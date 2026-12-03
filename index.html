@@ -1522,10 +1522,10 @@ function camTo(t,ms,done,opt={}){const from={...CAM},to=camRect(t);CAMT=t;if(sti
  requestAnimationFrame(step)}
 // one constellation turning in 3D as you fly at it, seen in perspective
 function tumbler(i){const g=$('cg'+i);if(!g||!WD)return null;const f=WD.cells[i].f,cx=WD.W/2,cy=WD.H/2,F=Math.max(WD.W,WD.H)*1.3,sg=()=>(Math.random()<.5?-1:1),d2r=Math.PI/180,
- A=sg()*(35+Math.random()*20)*d2r,B=sg()*2*Math.PI,C=sg()*(25+Math.random()*20)*d2r;
+ A=sg()*(18+Math.random()*10)*d2r,B=sg()*(40+Math.random()*15)*d2r,C=sg()*(8+Math.random()*8)*d2r;
  const proj=(x,y,a,b,c)=>{const X=x-cx,Y=y-cy,x1=X*Math.cos(c)-Y*Math.sin(c),y1=X*Math.sin(c)+Y*Math.cos(c),x2=x1*Math.cos(b),z2=-x1*Math.sin(b),y3=y1*Math.cos(a)-z2*Math.sin(a),z3=y1*Math.sin(a)+z2*Math.cos(a),p=F/(F+z3);return [cx+x2*p,cy+y3*p,p]};
- // it starts flat, where it sat in the sky: one full turn about its vertical axis while it pitches and leans out and back, ending flat again
- return u=>{if(!g.isConnected)return;const e=ease(Math.min(1,u)),s=Math.sin(Math.PI*e),a=A*s,b=B*e,c=C*s;
+ // it starts flat, where it sat in the sky, swings partway round its vertical axis with a little pitch and lean, and settles flat again
+ return u=>{if(!g.isConnected)return;const e=ease(Math.min(1,u)),s=Math.sin(Math.PI*e),a=A*s,b=B*s,c=C*s;
   const P2=f.pts.map(([x,y])=>proj(x,y,a,b,c));
   g.querySelectorAll('.sg').forEach(s=>{const p=P2[+s.dataset.k];if(!p)return;if(u>=1){s.dataset.x=f.pts[+s.dataset.k][0];s.dataset.y=f.pts[+s.dataset.k][1];delete s.dataset.p}else{s.dataset.x=p[0].toFixed(1);s.dataset.y=p[1].toFixed(1);s.dataset.p=p[2].toFixed(3)}});
   g.querySelectorAll('.ln').forEach(l=>{const pa=u>=1?f.pts[+l.dataset.a]:P2[+l.dataset.a],pb=u>=1?f.pts[+l.dataset.b]:P2[+l.dataset.b];if(!pa||!pb)return;l.setAttribute('x1',pa[0]);l.setAttribute('y1',pa[1]);l.setAttribute('x2',pb[0]);l.setAttribute('y2',pb[1])})}}
