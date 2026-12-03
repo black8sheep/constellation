@@ -67,6 +67,8 @@ html.playing .prompt,html.ending .prompt{flex:0 0 var(--ph,128px);overflow:visib
 
 /* ---------- the game frame: header, the syndrome, the chart, the answer dock ---------- */
 .app{position:relative;z-index:1;display:flex;flex-direction:column;height:var(--appH,100vh);height:var(--appH,100dvh);max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+/* while playing, the screen is pinned to the visible area (see fitApp) */
+html.playing .app{position:fixed;top:var(--vvT,0px);left:0;right:0}
 html.ending .world{position:absolute;height:var(--appH,100dvh)}
 html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
@@ -1165,8 +1167,17 @@ const TOUCH=matchMedia('(pointer:coarse)').matches;
 setInterval(()=>{if(newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()});
 // phones: keep the game exactly inside the visible area, above the keyboard
-const fitApp=()=>{const h=window.visualViewport?visualViewport.height:innerHeight;document.documentElement.style.setProperty('--appH',Math.round(h)+'px');if(S.phase==='ask'||S.phase==='reveal')scrollTo(0,0)};
-fitApp();window.visualViewport?.addEventListener('resize',()=>{fitApp();layout()});addEventListener('resize',()=>{fitApp();layout()});
+// the game screen always fills exactly what is visible. A phone keyboard shrinks that; iOS also pans the page up to
+// show the answer box and can leave it panned after the keyboard closes. While playing, the screen is pinned to the
+// visible area (its top follows any pan) and the page is held at the top, so the sky never slides out of view.
+const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=vv?vv.height:innerHeight,play=de.classList.contains('playing');
+ de.style.setProperty('--appH',Math.round(h)+'px');de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
+ if(play&&(scrollX||scrollY))scrollTo(0,0)};
+// the keyboard animates in and out for about a third of a second, and iOS reports its size late: settle a few times
+const settle=()=>{fitApp();layout();[60,180,350,600].forEach(t=>setTimeout(()=>{fitApp();layout()},t))};
+fitApp();window.visualViewport?.addEventListener('resize',settle);window.visualViewport?.addEventListener('scroll',fitApp);addEventListener('resize',settle);
+addEventListener('scroll',()=>{if(document.documentElement.classList.contains('playing'))fitApp()},{passive:true});
+addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListener('focusout',e=>{if(e.target.id==='ans')settle()});
 
 /* ---------- sound: glass chimes in a pentatonic scale, and a quiet ambient pad ---------- */
 let AC=null,BUS=null,PAD=null;
@@ -1482,7 +1493,7 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
  if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip')};vsWire('live')}
  if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Constellation 1v1: play tonight, then send me your result ✨':'How many constellations can you complete? ✨',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=begin;if(!TOUCH)$('play').focus({preventScroll:true})}
-function begin(){audio();padStart();sfx('blip');S.i=0;S.res=[];opening()}
+function begin(){audio();padStart();sfx('blip');S.i=0;S.res=[];opening();fitApp()}
 function howOpen(){$('howto').hidden=false;sfx('blip');$('howX').focus()}
 function howClose(){$('howto').hidden=true;$('play')?.focus({preventScroll:true})}
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
