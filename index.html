@@ -1378,7 +1378,7 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
  // everything behind the constellations turns with the camera, and the farther a layer is the less it moves: that is the depth
  const hx=SW/2,hy=SH/2;x.save();x.translate(hx,hy);x.rotate(V.rot*.6+(still?0:t*.0000022));
  const zf=Math.pow(V.z,.07),ox=-V.cx*DG*.06,oy=-V.cy*DG*.06,S0=DG*zf;
- x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,(.16+.84*L)*(TOUCH?.55:.78)+FLASH*.25);x.drawImage(NEB,ox-S0/2,oy-S0/2,S0,S0);
+ x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,L*(TOUCH?.55:.78)+FLASH*.25);x.drawImage(NEB,ox-S0/2,oy-S0/2,S0,S0);
  x.globalAlpha=Math.min(1,L*1.05);x.drawImage(MW,ox*1.3-S0/2,oy*1.3-S0/2,S0,S0);
  // supernovas: now and then a far star blows up in color, then fades over a few seconds
  if(!still&&L>.7&&SNE.length<2&&Math.random()<.0035*L)SNE.push({x:(Math.random()-.5)*DG*.75,y:(Math.random()-.5)*DG*.75,t0:t,life:6+Math.random()*3,R:40+Math.random()*70,c:NEBC[(Math.random()*NEBC.length)|0],c2:NEBC[(Math.random()*NEBC.length)|0]});
@@ -1395,13 +1395,15 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
  for(let i=0;i<24;i++){const a=i*Math.PI/12;x.beginPath();x.moveTo(ox,gy);x.lineTo(ox+Math.cos(a)*R,gy+Math.sin(a)*R);x.stroke()}
  // stars in three layers: the near ones drift and spread the most as the camera moves and zooms
  const cut=1-(.04+.96*L),ZD=DEPTHS.map(d=>Math.pow(V.z,d===.055?.07:d*1.3)),SX=DEPTHS.map(d=>-V.cx*DG*(d===.055?.078:d*1.4)),SY=DEPTHS.map(d=>-V.cy*DG*(d===.055?.078:d*1.4)),H2=DG/2,BS=BURSTS.filter(B=>B.age!==undefined);
- let cc='';for(const s of FIELD){if(s.m<cut)continue;const zd=ZD[s.d];
+ // when the lights are out they are all out: every star, cluster and the Milky Way, until you start relighting
+ const vis=Math.min(1,Math.max(0,(L-.04)/.3));
+ let cc='';if(vis>0)for(const s of FIELD){if(s.m<cut)continue;const zd=ZD[s.d];
   const px=((((s.x+SX[s.d])%DG)+DG)%DG-H2)*zd,py=((((s.y+SY[s.d])%DG)+DG)%DG-H2)*zd;if(px<-H2||px>H2||py<-H2||py>H2)continue;
   let tw=s.w&&!still?.55+.45*Math.sin(t*.001*s.sp+s.ph):1;if(s.w&&!still&&s.m>.8)tw*=.75+.25*Math.sin(t*.0037*s.sp+s.ph*2);
   if(!still&&s.m<cut+.035&&L<.97)tw*=Math.random()<.45?.15:1;
   // a ring of light running out from a star that was just lit wakes up every star it passes
   let b=0;for(const B of BS){const dd=Math.abs(Math.hypot(px+hx-B.x,py+hy-B.y)-B.r);if(dd<70)b+=(1-dd/70)*B.a*(B.big?1.2:.8)}
-  const a=Math.min(1,(.25+s.m*.75)*tw*(.4+.6*L)+b+FLASH*.35*s.m),sz=s.s*Math.sqrt(zd)*(1+b*1.4);
+  const a=Math.min(1,(.25+s.m*.75)*tw*(.4+.6*L)*vis+b+FLASH*.35*s.m),sz=s.s*Math.sqrt(zd)*(1+b*1.4);
   if(s.col!==cc){cc=s.col;x.fillStyle=`rgb(${cc})`}x.globalAlpha=a;x.fillRect(px,py,sz,sz);
   if(s.s>1.5||b>.35){const k=(s.s>1.5?1:0)+b,l=(2.2+2.6*k)*Math.sqrt(zd);x.globalAlpha=a*.28;x.fillRect(px-l+sz/2,py+sz/2-.5,l*2,1);x.fillRect(px+sz/2-.5,py-l+sz/2,1,l*2)}}
  x.globalAlpha=1;
