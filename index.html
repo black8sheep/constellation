@@ -1740,11 +1740,14 @@ function shatter(){const root=$('intro');if(still||!root)return 0;const box=docu
  root.style.visibility='hidden';sfx('whoosh');
  // every piece flies out from the button, all leaning the same way like a meteor shower, faster and faster
  const T=performance.now();
- items.forEach(o=>{const dx=o.x-cx,dy=o.y-cy,d=Math.hypot(dx,dy)||1,sp=520+Math.random()*700;const an=Math.atan2(dy,dx)+(Math.random()-.5)*2.4;o.ux=Math.cos(an);o.uy=Math.sin(an);o.sp=sp*(o.big?.8:1);
-  o.dl=Math.min(420,d*.45)+Math.random()*160;o.rot=(Math.random()-.5)*(o.big?200:560);o.T=T});
+ // in order, like a page being peeled away: a wave runs left to right and top to bottom, and each letter lifts off on its own
+ // line straight out from the middle of the screen, gathering speed, turning only a little
+ const mx=innerWidth/2,my=innerHeight/2;
+ items.forEach(o=>{const dx=o.x-mx,dy=o.y-my-60,an=Math.atan2(dy,dx)+(Math.random()-.5)*.16;o.ux=Math.cos(an);o.uy=Math.sin(an);o.sp=(o.big?640:760)+Math.random()*80;
+  o.dl=(o.x/innerWidth)*380+(o.y/innerHeight)*220+Math.random()*40;o.rot=Math.sign(dx||1)*(8+Math.random()*10);o.T=T});
  SHARDS=items;
- const step=now=>{let live=0;for(const o of items){const a=(now-o.T-o.dl)/1000;if(a<0){live++;continue}const L=o.sp*(a*.35+a*a*1.1);o.px=o.x+o.ux*L;o.py=o.y+o.uy*L;o.a=a;
-  const op=Math.max(0,1-a/1.25);if(op>0)live++;o.s.style.transform=`translate(${o.ux*L}px,${o.uy*L}px) rotate(${o.rot*a}deg) scale(${Math.max(.15,1-a*.7)})`;o.s.style.opacity=op.toFixed(3)}
+ const step=now=>{let live=0;for(const o of items){const a=(now-o.T-o.dl)/1000;if(a<0){live++;continue}const L=o.sp*(a*.12+a*a*1.05);o.px=o.x+o.ux*L;o.py=o.y+o.uy*L;o.a=a;
+  const op=Math.max(0,1-a/1.25);if(op>0)live++;o.s.style.transform=`translate(${o.ux*L}px,${o.uy*L}px) rotate(${o.rot*a}deg) scale(${Math.max(.4,1-a*.45)})`;o.s.style.opacity=op.toFixed(3)}
   if(live)requestAnimationFrame(step);else{box.remove();SHARDS=[];root.style.visibility=''}};
  requestAnimationFrame(step);return 900}
 function begin(){audio();padStart();sfx('blip');S.i=0;S.res=[];const t=shatter();setTimeout(()=>{opening();fitApp()},t)}
