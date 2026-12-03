@@ -1497,13 +1497,13 @@ function tilt(rx,ry,rz){TILT.x=rx;TILT.y=ry;TILT.z=rz;if(!SVG)return;if(!rx&&!ry
  SVG.style.transform=`perspective(1700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`}
 function applyCam(){if(!SVG||!CAM)return;const cr=chart.getBoundingClientRect(),sr=svgBox(),s=CAM.w/(cr.width||1);
  if(WD){const m=WD.map;VIEW.cx=(CAM.x+CAM.w/2-(m.x+m.w/2))/m.w;VIEW.cy=(CAM.y+CAM.h/2-(m.y+m.h/2))/m.w;VIEW.z=m.w/CAM.w}SVG.setAttribute('viewBox',`${CAM.x-(cr.left-sr.left)*s} ${CAM.y-(cr.top-sr.top)*s} ${sr.width*s} ${sr.height*s}`);const k=Math.pow(Math.max(1,CAM.w/WD.W),.82);
- SVG.querySelectorAll('.sg').forEach(s=>s.setAttribute('transform',`translate(${s.dataset.x} ${s.dataset.y}) scale(${k})`));SVG.classList.toggle('mapview',CAM.w>WD.W*1.5)}
+ SVG.querySelectorAll('.sg').forEach(s=>s.setAttribute('transform',`translate(${s.dataset.x} ${s.dataset.y}) scale(${k*(+s.dataset.p||1)})`));SVG.classList.toggle('mapview',CAM.w>WD.W*1.5)}
 function camSnap(t){CAMT=t;CAMA=null;CAM={...camRect(t)};applyCam()}
 let ROLL=1;
 function camTo(t,ms,done,opt={}){const from={...CAM},to=camRect(t);CAMT=t;if(still||ms<=0){camSnap(t);done&&done();return}
  const t0=performance.now(),A={done};CAMA=A;SVG.classList.add('moving');
  // the flight banks and pitches like a turn through space: a roll one way or the other, a tilt toward where it is going
- const T0={...TILT},zin=to.w<from.w,dx=Math.sign((to.x+to.w/2)-(from.x+from.w/2))||1,roll=(ROLL=-ROLL)*(9+Math.random()*5),spin=opt.spin!=null?opt.spin:zin?(roll>0?360:-360):0;
+ const T0={...TILT},zin=to.w<from.w,dx=Math.sign((to.x+to.w/2)-(from.x+from.w/2))||1,roll=(ROLL=-ROLL)*(9+Math.random()*5),tum=zin&&typeof t==='number'?tumbler(t):null;
  // the path bows out to one side instead of running straight, and the zoom overshoots a touch before it settles
  const fx0=from.x+from.w/2,fy0=from.y+from.h/2,tx0=to.x+to.w/2,ty0=to.y+to.h/2,dl=Math.hypot(tx0-fx0,ty0-fy0)||1,px=-(ty0-fy0)/dl,py=(tx0-fx0)/dl,bow=dl*.24*Math.sign(roll);
  const step=now=>{if(CAMA!==A)return;const u=Math.min(1,(now-t0)/ms),e=ease(u)+.07*Math.sin(Math.PI*u)*u*u,to2=camRect(t),r=to2.w/from.w;
@@ -1516,9 +1516,19 @@ function camTo(t,ms,done,opt={}){const from={...CAM},to=camRect(t);CAMT=t;if(sti
   const sw=Math.sin(Math.PI*u),s2=Math.sin(2*Math.PI*u),s3=Math.sin(3*Math.PI*u),k0=Math.max(0,1-ease(u)),bo=bow*sw*sw;x+=px*bo;y+=py*bo;
   // pitch rises and falls through the turn, the yaw leans into it, and the roll carries a small wobble
   // zooming in, the sky turns a full circle about its vertical axis and comes to rest face on; pulling back, it only leans
-  tilt(T0.x*k0+(zin?10*sw:-12*sw+5*s2),T0.y*k0+(spin?spin*(1-ease(u)):dx*16*sw-5*s2),T0.z*k0+(zin?0:roll*.5*sw+2*s3));VIEW.rot=TILT.z/57.3;
+  // flying in, the rest of the sky holds still and only the constellation ahead turns in space as you close on it
+  if(zin)tilt(T0.x*k0,T0.y*k0,T0.z*k0);else tilt(T0.x*k0-12*sw+5*s2,T0.y*k0+dx*16*sw-5*s2,T0.z*k0+roll*.5*sw+2*s3);VIEW.rot=TILT.z/57.3;
+  tum&&tum(u);
   CAM={x,y,w,h};applyCam();if(u<1)requestAnimationFrame(step);else{CAMA=null;SVG.classList.remove('moving');tilt(0,0,0);VIEW.rot=0;camSnap(t);A.done&&A.done()}};
  requestAnimationFrame(step)}
+// one constellation tumbling in 3D: its stars turn about all three axes, seen in perspective, and come to rest face on
+function tumbler(i){const g=$('cg'+i);if(!g||!WD)return null;const f=WD.cells[i].f,cx=WD.W/2,cy=WD.H/2,F=Math.max(WD.W,WD.H)*1.3,sg=()=>(Math.random()<.5?-1:1),d2r=Math.PI/180,
+ A=sg()*(50+Math.random()*25)*d2r,B=sg()*(70+Math.random()*40)*d2r,C=sg()*(35+Math.random()*35)*d2r;
+ const proj=(x,y,a,b,c)=>{const X=x-cx,Y=y-cy,x1=X*Math.cos(c)-Y*Math.sin(c),y1=X*Math.sin(c)+Y*Math.cos(c),x2=x1*Math.cos(b),z2=-x1*Math.sin(b),y3=y1*Math.cos(a)-z2*Math.sin(a),z3=y1*Math.sin(a)+z2*Math.cos(a),p=F/(F+z3);return [cx+x2*p,cy+y3*p,p]};
+ return u=>{if(!g.isConnected)return;const q=1-ease(Math.min(1,u*1.08)),w=Math.sin(Math.PI*u)*.12,a=A*q+w,b=B*q-w*.6,c=C*q;
+  const P2=f.pts.map(([x,y])=>proj(x,y,a,b,c));
+  g.querySelectorAll('.sg').forEach(s=>{const p=P2[+s.dataset.k];if(!p)return;if(u>=1){s.dataset.x=f.pts[+s.dataset.k][0];s.dataset.y=f.pts[+s.dataset.k][1];delete s.dataset.p}else{s.dataset.x=p[0].toFixed(1);s.dataset.y=p[1].toFixed(1);s.dataset.p=p[2].toFixed(3)}});
+  g.querySelectorAll('.ln').forEach(l=>{const pa=u>=1?f.pts[+l.dataset.a]:P2[+l.dataset.a],pb=u>=1?f.pts[+l.dataset.b]:P2[+l.dataset.b];if(!pa||!pb)return;l.setAttribute('x1',pa[0]);l.setAttribute('y1',pa[1]);l.setAttribute('x2',pb[0]);l.setAttribute('y2',pb[1])})}}
 const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 const spk=(L,w)=>`M0 ${-L}L${w} ${-w}L${L} 0L${w} ${w}L0 ${L}L${-w} ${w}L${-L} 0L${-w} ${-w}Z`;
 // draw one constellation into its cell. mode: lit (all stars on), ghost (dark sky), play (S.m), done (finished: lit stars and dim misses)
