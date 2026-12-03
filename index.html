@@ -267,13 +267,13 @@ html.home .top .mark{visibility:hidden}
 .q{display:flex;flex-direction:column;min-width:0}
 .q .flock{margin:0;border:0;padding:0;display:flex;flex-direction:column;flex:1}
 .q .flock{justify-content:flex-start}.q .fw{flex:1;position:relative;min-height:190px;margin:8px 0 4px}.q .fw canvas{position:absolute;inset:0;width:100%;height:100%;margin:0}
-.q .qh{margin:0;color:var(--dim);font-size:13px}
+.q .qh{margin:0;color:var(--mist);font-size:17px}.q{font-size:17px}.q .box h3{font-size:28px}.q .box p{font-size:17px}.q .vsmsg{font-size:16px}.q .bubble{font-size:17px}.q .rhead{font-size:17px}.q .bdesc{font-size:17px}.q .tally span{font-size:16px}.q .tally b{font-size:38px}.q .srow{font-size:17px}.q .srow .st{font-size:18px}.q .flock .ft{font-size:26px}.q .flock .fs{font-size:16px;color:var(--mist)}
 .q3 .bubble{margin:10px 0 14px;flex:1;display:flex;align-items:center;justify-content:center}
 .q4 .box{margin:0;max-width:none;border:0;background:none;padding:0}
 .q4 .coffee-big{margin-top:auto;flex-direction:row;gap:12px;text-align:left;padding:12px 14px;background:rgba(9,19,44,.6)}
 .q4 .box{margin-bottom:14px}.q4 .coffee-big{flex:1;margin-top:0;justify-content:center}
 .q4 .coffee-big .cup{font-size:30px}.q4 .coffee-big .ct{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.q4 .coffee-big b{font-size:21px}.q4 .coffee-big .ct span{font-size:13px}.q4 .coffee-big i{margin:0;padding:8px 14px;flex:none}
+.q4 .coffee-big b{font-size:24px}.q4 .coffee-big .ct span{font-size:16px}.q4 .coffee-big i{margin:0;padding:8px 14px;flex:none}
 .sibrow{display:flex;justify-content:center;margin-top:22px}
 .sibrow .sib{display:inline-flex;margin:0}
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
@@ -1633,7 +1633,7 @@ function drawFlock(c,h,s){const wr=c.parentNode;if(wr&&wr.classList.contains('fw
  // you: a four-pointed star on the curve
  x.save();x.translate(px,py);x.fillStyle='#fff8e6';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?5:16;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.restore();
  x.font='italic 600 34px "Cormorant Garamond",Georgia,serif';x.fillStyle='#f3d993';x.textBaseline='bottom';x.textAlign=px<70?'left':px>W-70?'right':'center';x.fillText('You',px<70?px-2:px>W-70?px+2:px,Tp-8);
- x.font='26px "Atkinson Hyperlegible",system-ui,sans-serif';x.fillStyle='rgba(169,183,214,.85)';x.textBaseline='top';x.textAlign='left';x.fillText(lo+' pts',0,H-B+10);x.textAlign='right';x.fillText(hi+' pts',W,H-B+10)}
+ x.font='34px "Atkinson Hyperlegible",system-ui,sans-serif';x.fillStyle='rgba(169,183,214,.85)';x.textBaseline='top';x.textAlign='left';x.fillText(lo+' pts',0,H-B+10);x.textAlign='right';x.fillText(hi+' pts',W,H-B+10)}
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return 0;
   t.innerHTML=`A brighter sky than <b>${Math.min(99,p)}%</b> of stargazers tonight`;
