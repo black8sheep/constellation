@@ -274,7 +274,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
   <li>You relight them one at a time, from a triad up to a figure of 8 stars.</li>
   <li>Type a feature and press Enter. Each one you name lights a star: <b>10 points</b>.</li>
   <li>Light every star to complete the constellation: <b>30 bonus points</b>.</li>
-  <li>You get 10 seconds for the first star, and every star you light adds 10 more. Wrong guesses only cost time.</li>
+  <li>You get 10 seconds for the first star, and every star you light adds 8 more. Wrong guesses only cost time.</li>
  </ul>
  <p>Every star you light brings the sky back. Your night is ranked on the Bortle scale, from 9 (a few stars) to 1 (the whole sky, Milky Way and all).</p>
  <p class="fine">Missed stars and a teaching pearl for every constellation are on the results page.</p>
@@ -815,7 +815,7 @@ PEARL: Withdrawal seizures peak at 12 to 48 hours after the last drink and delir
 <script>
 {
 /* ---------- rules ---------- */
-const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,START_S=10,BONUS_S=10; // 10 s for the first star; each star lit adds 10 s
+const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,START_S=10,BONUS_S=8; // 10 s for the first star; each star lit adds 8 s
 const GREEK='αβγδεζηθ';
 const LAUNCH='2026-12-03'; // Constellation #1
 const BORTLE=[null,
