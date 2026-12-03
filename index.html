@@ -37,6 +37,17 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gilt-hi);outline-offset:3px}
 [hidden]{display:none!important}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+/* the world: tonight's ring of constellations, drawn over the whole screen; the camera moves over it */
+.world{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+.mapname{fill:#a9b7d6;font-family:var(--serif);font-style:italic;font-weight:600;opacity:0;transition:opacity .7s}
+.mapview .mapname{opacity:.9}.mapname.done{fill:#f3d993}
+.sg.fresh .halo{animation:bloom .9s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes bloom{0%{transform:scale(0);opacity:0}55%{transform:scale(1.5);opacity:1}100%{transform:scale(1)}}
+.ln.fresh{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cst.complete .halo{animation:breathe 2.6s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:.6}}
+.syn.capt{color:var(--gilt-hi)}
 
 /* ---------- the game frame: header, the syndrome, the chart, the answer dock ---------- */
 .app{position:relative;z-index:1;display:flex;flex-direction:column;height:var(--appH,100vh);height:var(--appH,100dvh);max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
@@ -257,14 +268,15 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 <main class="results" id="results" hidden></main>
 <div class="dlg" id="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howH"><div class="dlgbox">
  <h2 id="howH">How to play</h2>
+ <p>The night opens on five constellations. Then the stars go out, and it's on you to light the sky again.</p>
  <p>Each constellation is a syndrome, and each star is one of its classic features.</p>
  <ul>
-  <li>You get 5 constellations a night, from a triad up to a figure of 8 stars.</li>
+  <li>You relight them one at a time, from a triad up to a figure of 8 stars.</li>
   <li>Type a feature and press Enter. Each one you name lights a star: <b>10 points</b>.</li>
   <li>Light every star to complete the constellation: <b>30 bonus points</b>.</li>
-  <li>You get 10 seconds for the first star, and every star you light adds 8 more. Wrong guesses only cost time.</li>
+  <li>You get 10 seconds for the first star, and every star you light adds 10 more. Wrong guesses only cost time.</li>
  </ul>
- <p>As you score, the light pollution fades. Your night is ranked on the Bortle dark-sky scale, from 9 (inner city) to 1 (a truly dark site).</p>
+ <p>Every star you light brings the sky back. Your night is ranked on the Bortle scale, from 9 (a few stars) to 1 (the whole sky, Milky Way and all).</p>
  <p class="fine">Missed stars and a teaching pearl for every constellation are on the results page.</p>
  <div class="row"><button class="primary" id="howX">Got it</button></div>
 </div></div>
@@ -280,8 +292,8 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 #     3 to 8 stars, in canonical order. The order sets where each star sits in the figure.
 #   ~ Near miss | aliases, comma separated | note
 #     Optional. A true, related finding that is not one of the stars. Typing it shows the note and costs nothing.
-# Each night serves 5: one with 3 stars, three with 4 or 5, one with 6 to 8, smallest first.
-# Constellations dated tonight come first; a rotation of the rest fills the other slots. Lines starting with # are ignored.
+# Each night serves 5, climbing in size: one each of 3, 4, 5 and 6 stars, then one of 7 or 8.
+# A constellation dated tonight takes its own size's slot; a rotation within each size fills the rest. Lines starting with # are ignored.
 
 C: Cardiac tamponade
 AKA: Beck's triad
@@ -688,11 +700,122 @@ PEARL: Draw three sets of blood cultures before antibiotics and get an echo; the
 * Splinter hemorrhages | 84 | nail bed hemorrhages, splinters, subungual hemorrhages
 * Emboli | 76 | septic emboli, embolic events, stroke, embolism, septic pulmonary emboli, systemic emboli
 ~ Clubbing | finger clubbing | Seen in longstanding cases, but not one of tonight's eight stars.
+
+C: Fragile X syndrome
+PEARL: Fragile X is a CGG trinucleotide repeat expansion in FMR1 on the X chromosome and the most common inherited cause of intellectual disability. Female premutation carriers are at risk of primary ovarian insufficiency.
+* Intellectual disability | 90 | developmental delay, cognitive impairment, learning disability, low iq, mental retardation
+* Long face | 80 | elongated face, long narrow face, long thin face
+* Large ears | 82 | prominent ears, big ears, protruding ears, large protruding ears
+* Macroorchidism | 86 | large testes, enlarged testes, big testicles, large testicles, macro orchidism
+* Joint hypermobility | 66 | hypermobile joints, hyperextensible joints, flexible joints, joint laxity
+~ Autism | autism spectrum disorder, asd, autistic features | Common in fragile X, but not one of tonight's five stars.
+~ Mitral valve prolapse | mvp | Associated, but not one of tonight's five stars.
+
+C: Limited cutaneous systemic sclerosis
+MNEMONIC: CREST
+PEARL: Anti-centromere antibodies mark the limited form; diffuse disease carries anti-Scl-70 (topoisomerase I) and more renal crisis and interstitial lung disease. Screen limited disease for pulmonary arterial hypertension.
+* Calcinosis | 82 | calcinosis cutis, calcium deposits, subcutaneous calcifications, calcinosis cutis
+* Raynaud phenomenon | 92 | raynaud, raynauds, raynauds phenomenon, raynaud syndrome
+* Esophageal dysmotility | 84 | esophageal dysfunction, dysphagia, gerd, reflux, esophageal hypomotility, oesophageal dysmotility
+* Sclerodactyly | 88 | tight skin on fingers, skin thickening of fingers, finger skin thickening, sclerodactylia
+* Telangiectasia | 86 | telangiectasias, spider veins
+~ Anticentromere antibody | anticentromere, centromere antibody, anti centromere | The classic antibody, but a lab test, not one of the five clinical stars.
+~ Pulmonary hypertension | pah, pulmonary arterial hypertension | The feared late complication, not one of the five stars.
+
+C: Schizophrenia (criterion A symptoms)
+PEARL: Two or more criterion A symptoms (at least one of delusions, hallucinations or disorganized speech), with signs lasting 6 months, make schizophrenia. One to 6 months is schizophreniform disorder; under 1 month is brief psychotic disorder.
+* Delusions | 92 | delusion, paranoia, paranoid delusions, false beliefs, fixed false beliefs
+* Hallucinations | 92 | auditory hallucinations, hearing voices, voices, visual hallucinations
+* Disorganized speech | 86 | word salad, loose associations, derailment, incoherence, tangentiality, formal thought disorder, disorganized thinking
+* Disorganized or catatonic behavior | 80 | disorganized behavior, catatonia, catatonic behavior, grossly disorganized behavior, bizarre behavior
+* Negative symptoms | 86 | flat affect, blunted affect, avolition, alogia, asociality, diminished emotional expression, apathy, anhedonia
+~ Social withdrawal | withdrawal, isolation | Often seen, and it counts toward negative symptoms if it reflects asociality.
+
+C: Narcolepsy
+PEARL: Narcolepsy type 1 is loss of hypocretin (orexin) neurons in the hypothalamus. A multiple sleep latency test shows a mean sleep latency of 8 minutes or less with 2 or more sleep-onset REM periods; treat with scheduled naps and modafinil, and sodium oxybate for cataplexy.
+* Excessive daytime sleepiness | 92 | daytime sleepiness, sleep attacks, eds, hypersomnolence, sleepiness
+* Cataplexy | 88 | sudden loss of muscle tone, loss of muscle tone with emotion, cataplexia, muscle weakness with laughter
+* Hypnagogic hallucinations | 82 | hypnopompic hallucinations, hallucinations when falling asleep, sleep onset hallucinations, hallucinations
+* Sleep paralysis | 84 | paralysis on waking, paralysis when waking up
+* Disrupted nighttime sleep | 56 | fragmented sleep, disturbed nocturnal sleep, sleep fragmentation, insomnia, poor nighttime sleep, nocturnal awakenings
+~ Low hypocretin | orexin, hypocretin, low orexin | The cause (loss of hypocretin neurons), not one of the five symptoms.
+~ Short REM latency | sorem, sleep onset rem, sorems | A sleep-study finding, not one of the five symptoms.
+
+C: Tumor lysis syndrome
+PEARL: Tumor lysis follows chemotherapy for bulky, fast-growing cancers such as Burkitt lymphoma and acute lymphoblastic leukemia. Prevent it with aggressive IV fluids plus allopurinol, or rasburicase when the risk is high.
+* Hyperkalemia | 92 | high potassium, hyperkalaemia, elevated potassium
+* Hyperphosphatemia | 86 | high phosphate, high phosphorus, hyperphosphataemia, elevated phosphate
+* Hyperuricemia | 90 | high uric acid, elevated uric acid, hyperuricaemia, uric acid
+* Hypocalcemia | 84 | low calcium, hypocalcaemia
+* Acute kidney injury | 82 | aki, renal failure, acute renal failure, kidney injury, uric acid nephropathy, kidney failure
+~ Arrhythmia | arrhythmias, cardiac arrhythmia | A consequence of the hyperkalemia, not one of tonight's five stars.
+
+C: Klinefelter syndrome
+PEARL: 47,XXY causes primary hypogonadism: high FSH and LH with low testosterone. Testosterone replacement helps virilization and bone density but does not restore fertility.
+* Tall stature | 84 | tall, long legs, eunuchoid body habitus, long limbs
+* Gynecomastia | 90 | breast enlargement, breast development, gynaecomastia
+* Small firm testes | 88 | small testes, testicular atrophy, small testicles, hypogonadism
+* Infertility | 86 | azoospermia, low sperm count, oligospermia, sterility
+* Decreased body hair | 70 | sparse body hair, reduced facial hair, little facial hair, decreased facial hair, sparse hair
+~ Learning disability | language delay, learning problems | Common, but not one of tonight's five stars.
+
+C: Cushing syndrome (exam findings)
+PEARL: The most common cause is exogenous glucocorticoids. Screen for endogenous disease with a 24-hour urine free cortisol, late-night salivary cortisol or 1 mg overnight dexamethasone suppression test, then use ACTH to separate ACTH-dependent from adrenal causes.
+* Central obesity | 90 | truncal obesity, abdominal obesity, weight gain, centripetal obesity
+* Moon facies | 90 | round face, moon face, facial plethora, moon shaped face
+* Buffalo hump | 88 | dorsocervical fat pad, dorsal fat pad, interscapular fat pad
+* Purple striae | 88 | violaceous striae, abdominal striae, wide purple striae, stretch marks, striae
+* Proximal muscle weakness | 76 | proximal myopathy, muscle weakness, proximal weakness, steroid myopathy
+~ Hypertension | high blood pressure | True, but tonight's stars are exam findings.
+~ Easy bruising | bruising, thin skin | True, but not one of tonight's five stars.
+~ Hyperglycemia | diabetes | True, but tonight's stars are exam findings.
+
+C: Behcet disease
+PEARL: Behcet disease is a variable-vessel vasculitis most common along the old Silk Road (Turkey, the Middle East, East Asia) and linked to HLA-B51. Recurrent oral ulcers plus two of the other features make the classic diagnosis.
+* Oral ulcers | 92 | recurrent oral ulcers, aphthous ulcers, mouth ulcers, canker sores, oral aphthae
+* Genital ulcers | 88 | genital sores, scrotal ulcers, vulvar ulcers
+* Uveitis | 84 | eye inflammation, anterior uveitis, posterior uveitis, hypopyon, retinal vasculitis
+* Skin lesions | 70 | erythema nodosum, pseudofolliculitis, acneiform lesions, papulopustular lesions
+* Positive pathergy test | 66 | pathergy, pathergy test
+~ Vascular thrombosis | dvt, thrombosis | Vascular disease is part of Behcet, but not one of tonight's five classic criteria.
+
+C: Generalized anxiety disorder (associated symptoms)
+PEARL: Generalized anxiety disorder needs excessive, hard-to-control worry on most days for at least 6 months plus 3 of these 6 symptoms (1 in children). First-line treatment is an SSRI or SNRI, or CBT.
+* Restlessness | 86 | on edge, keyed up, feeling on edge, restless
+* Easy fatigability | 78 | fatigue, tiredness, easily fatigued, tired
+* Poor concentration | 82 | difficulty concentrating, mind going blank, trouble concentrating, concentration
+* Irritability | 84 | irritable
+* Muscle tension | 82 | tension, tense muscles, muscle aches
+* Sleep disturbance | 86 | insomnia, trouble sleeping, difficulty sleeping, poor sleep, restless sleep
+~ Excessive worry | worry, worrying, anxiety | The core criterion. The six stars are the symptoms that come with it.
+
+C: Preeclampsia with severe features
+PEARL: Severe features call for magnesium sulfate for seizure prophylaxis, prompt treatment of severe-range pressures (IV labetalol, IV hydralazine or oral nifedipine), and delivery at 34 weeks or beyond, or once stabilized. Delivery is the only cure.
+* Severe-range blood pressure | 90 | blood pressure 160 over 110, systolic 160, severe hypertension, severe range bp, hypertension, high blood pressure
+* Thrombocytopenia | 84 | low platelets, platelets under 100
+* Elevated liver enzymes | 82 | transaminitis, high lfts, elevated lfts, elevated ast, elevated alt, ruq pain, epigastric pain, right upper quadrant pain
+* Renal insufficiency | 76 | elevated creatinine, aki, kidney injury, renal failure, acute kidney injury
+* Pulmonary edema | 72 | pulmonary oedema, fluid in lungs
+* Cerebral or visual symptoms | 84 | headache, new headache, visual disturbance, blurry vision, scotomata, visual changes
+~ Proteinuria | protein in urine | Proteinuria is no longer required for the diagnosis and is not a severe feature.
+~ Seizure | eclampsia, seizures | A seizure makes it eclampsia.
+
+C: Alcohol withdrawal (DSM-5-TR signs)
+PEARL: Withdrawal seizures peak at 12 to 48 hours after the last drink and delirium tremens at 48 to 96 hours. Treat with symptom-triggered benzodiazepines guided by the CIWA-Ar, and give thiamine.
+* Autonomic hyperactivity | 84 | tachycardia, sweating, diaphoresis, autonomic instability, high heart rate, pulse over 100
+* Hand tremor | 92 | tremor, tremors, shakes, the shakes, tremulousness
+* Insomnia | 76 | trouble sleeping, sleeplessness, difficulty sleeping
+* Nausea or vomiting | 78 | nausea, vomiting, emesis
+* Transient hallucinations | 82 | hallucinations, visual hallucinations, tactile hallucinations, alcoholic hallucinosis, formication
+* Psychomotor agitation | 78 | agitation, restlessness
+* Anxiety | 84 | anxious, nervousness
+* Generalized tonic-clonic seizures | 86 | seizures, seizure, withdrawal seizures, rum fits, tonic clonic seizures
+~ Delirium tremens | dts, delirium | A severe complication, not one of the eight DSM signs.
 </script>
 <script>
 {
 /* ---------- rules ---------- */
-const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,START_S=10,BONUS_S=8; // 10 s for the first star; each star lit adds 8 s
+const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,START_S=10,BONUS_S=10; // 10 s for the first star; each star lit adds 10 s
 const GREEK='αβγδεζηθ';
 const LAUNCH='2026-12-03'; // Constellation #1
 const BORTLE=[null,
@@ -721,16 +844,19 @@ const pad2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${pad2(d.getM
 const dayNum=d=>Math.max(1,Math.round((new Date(d+'T12:00')-new Date(LAUNCH+'T12:00'))/864e5)+1);
 const strHash=s=>{let x=2166136261;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619);return x>>>0};
 const rng=seed=>{let a=seed||1;return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}};
-const SIZE=c=>c.s.length<=3?0:c.s.length<=5?1:2,QUOTA=[1,3,1];
-// a night: constellations dated that night first, then a rotation within each size (one triad, three of 4 or 5 stars, one of 6 to 8), smallest first.
-// The same 5 for everyone on the same date.
+// a night climbs one step at a time: a triad, then 4, 5 and 6 stars, then a 7 or 8 star figure to finish
+const SIZE=c=>{const n=c.s.length;return n<=3?0:n===4?1:n===5?2:n===6?3:4},NSIZE=5;
+// constellations dated that night take their own size's slot; a rotation within each size fills the rest. The same 5 for everyone on the same date.
 function pickNight(bank,day){
- const pinned=bank.filter(c=>c.date===day).slice(0,PER_NIGHT),out=[...pinned],have=[0,0,0];pinned.forEach(c=>have[SIZE(c)]++);
- const pools=[0,1,2].map(z=>bank.filter(c=>SIZE(c)===z&&(!c.date||c.date<day)).sort((x,y)=>strHash(x.c)-strHash(y.c)));
- const take=(z,k)=>{const pl=pools[z];if(!pl.length)return;let st=((dayNum(day)-1)*QUOTA[z])%pl.length;for(let i=0;k>0&&i<pl.length;i++){const c=pl[(st+i)%pl.length];if(!out.includes(c)){out.push(c);k--}}};
- [0,1,2].forEach(z=>take(z,Math.max(0,QUOTA[z]-have[z])));
- for(const z of [1,0,2])if(out.length<PER_NIGHT)take(z,PER_NIGHT-out.length);
- return out.slice(0,PER_NIGHT).sort((a,b)=>a.s.length-b.s.length||strHash(a.c)-strHash(b.c))}
+ const slot=new Array(NSIZE).fill(null),extra=[];
+ bank.filter(c=>c.date===day).forEach(c=>{const z=SIZE(c);if(!slot[z])slot[z]=c;else extra.push(c)});
+ const pools=[...Array(NSIZE).keys()].map(z=>bank.filter(c=>SIZE(c)===z&&(!c.date||c.date<day)).sort((x,y)=>strHash(x.c)-strHash(y.c)));
+ const used=new Set(slot.filter(Boolean));
+ const from=z=>{const pl=pools[z];if(!pl.length)return null;const st=(dayNum(day)-1)%pl.length;for(let i=0;i<pl.length;i++){const c=pl[(st+i)%pl.length];if(!used.has(c)){used.add(c);return c}}return null};
+ for(let z=0;z<NSIZE;z++)if(!slot[z])slot[z]=extra.shift()||from(z);
+ // a size with nothing to give borrows from the nearest size that has
+ for(let z=0;z<NSIZE;z++)if(!slot[z])for(const d of [1,-1,2,-2,3,-3,4,-4]){const y=z+d;if(y>=0&&y<NSIZE){const c=from(y);if(c){slot[z]=c;break}}}
+ return slot.filter(Boolean).slice(0,PER_NIGHT).sort((a,b)=>a.s.length-b.s.length||strHash(a.c)-strHash(b.c))}
 
 /* ---------- 1v1: the whole challenge travels inside the link, no server ----------
    ?vs=<base64url JSON {d: night, h: fingerprint of the 5 constellations, p: [{i: id, n: name, r: [[stars lit as bits, tenths of a second, stars], ...]}]}>
@@ -826,6 +952,8 @@ function sfx(kind,k=0){const a=audio();if(!a)return;const t=a.currentTime+.01;
  else if(kind==='nope'){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(150,t+.18);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.25)}
  else if(kind==='tick')bell(1975,t,.15,.04);
  else if(kind==='blip')bell(1318.5,t,.35,.05);
+ else if(kind==='dim')bell(SCALE[(k*3)%5]/4,t,1.4,.05);
+ else if(kind==='whoosh'){const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*1.4,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const f=a.createBiquadFilter(),gn=a.createGain();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(1400,t+.7);f.frequency.exponentialRampToValueAtTime(400,t+1.3);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(.05,t+.5);gn.gain.linearRampToValueAtTime(0,t+1.35);n.connect(f).connect(gn).connect(BUS);n.start(t);n.stop(t+1.4)}
  else if(kind==='end')[4,2,0].forEach((s,i)=>bell(SCALE[s]/2,t+i*.14,2,.1))}
 function padStart(){const a=audio();if(!a||PAD||!PADON)return;const g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=700;g.gain.value=0;g.gain.linearRampToValueAtTime(.045,a.currentTime+4);g.connect(f).connect(a.destination);
  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.05;lg.gain.value=260;lfo.connect(lg).connect(f.frequency);lfo.start();
@@ -836,39 +964,46 @@ $('mus').onclick=()=>{PADON=!PADON;store.set('cn-snd',PADON?'1':'0');musBtn();PA
 addEventListener('pointerdown',()=>{audio();if(S.phase!=='start')padStart()},{once:false});
 addEventListener('pagehide',()=>{try{AC&&AC.suspend()}catch(e){}});
 
-/* ---------- the sky: field stars, the Milky Way, a faint coordinate grid, and light pollution that fades as you score ---------- */
-const sky=$('sky'),sx=sky.getContext('2d');let SW=0,SH=0,DPR=1,FIELD=[],MW=null,DARK=0,DARKT=0,SHOOT=null;
+/* ---------- the sky: field stars, the Milky Way and a faint atlas grid. LIFE is how alive the sky is: 1 is a full sky,
+   0 is the dead sky after the stars go out (near black, an ember glow on the horizon, ash drifting up). Lighting stars brings it back. ---------- */
+const sky=$('sky'),sx=sky.getContext('2d');let SW=0,SH=0,DPR=1,FIELD=[],MW=null,LIFE=1,LIFET=1,LSP=.04,SHOOT=null,ASH=[];
 function skySize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=innerHeight;sky.width=SW*DPR;sky.height=SH*DPR;
- const r=rng(7),n=Math.round(SW*SH/900);FIELD=[];for(let i=0;i<n;i++){const m=r();FIELD.push({x:r()*SW,y:r()*SH,m,s:m>.985?1.6:m>.9?1.1:.7,ph:r()*6.28,sp:.6+r()*1.6,w:r()<.12})}
+ const r=rng(7),n=Math.round(SW*SH/850);FIELD=[];for(let i=0;i<n;i++){const m=r();FIELD.push({x:r()*SW,y:r()*SH,m,s:m>.985?1.7:m>.9?1.15:.7,ph:r()*6.28,sp:.6+r()*1.6,w:r()<.14})}
+ ASH=[];const r3=rng(5);for(let i=0;i<Math.round(SW/18);i++)ASH.push({x:r3()*SW,y:r3()*SH,v:.15+r3()*.45,dx:(r3()-.5)*.25,s:.6+r3()*1.6,ph:r3()*6.28});
  // the Milky Way: a soft diagonal band of haze and dust, drawn once
  MW=document.createElement('canvas');MW.width=Math.round(SW/2);MW.height=Math.round(SH/2);const m=MW.getContext('2d'),W=MW.width,H=MW.height,r2=rng(11);
  m.translate(W/2,H/2);m.rotate(-.5);
- for(let i=0;i<260;i++){const x=(r2()-.5)*Math.hypot(W,H)*1.1,y=(r2()+r2()+r2()-1.5)*H*.16,rad=10+r2()*44,g=m.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,`rgba(${190+r2()*40|0},${190+r2()*30|0},255,${.03+r2()*.035})`);g.addColorStop(1,'rgba(180,190,255,0)');m.fillStyle=g;m.fillRect(x-rad,y-rad,rad*2,rad*2)}
+ for(let i=0;i<300;i++){const x=(r2()-.5)*Math.hypot(W,H)*1.1,y=(r2()+r2()+r2()-1.5)*H*.16,rad=10+r2()*44,g=m.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,`rgba(${190+r2()*50|0},${185+r2()*30|0},255,${.035+r2()*.04})`);g.addColorStop(1,'rgba(180,190,255,0)');m.fillStyle=g;m.fillRect(x-rad,y-rad,rad*2,rad*2)}
  for(let i=0;i<40;i++){const x=(r2()-.5)*Math.hypot(W,H),y=(r2()-.5)*H*.05,rad=5+r2()*14,g=m.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,'rgba(8,16,40,.22)');g.addColorStop(1,'rgba(6,12,30,0)');m.fillStyle=g;m.fillRect(x-rad,y-rad,rad*2,rad*2)}
- for(let i=0;i<Math.round(W*H/40);i++){const x=(r2()-.5)*Math.hypot(W,H),y=(r2()+r2()-1)*H*.14;m.fillStyle=`rgba(235,235,255,${r2()*.5})`;m.fillRect(x,y,.6,.6)}
+ for(let i=0;i<Math.round(W*H/36);i++){const x=(r2()-.5)*Math.hypot(W,H),y=(r2()+r2()-1)*H*.14;m.fillStyle=`rgba(235,235,255,${r2()*.55})`;m.fillRect(x,y,.6,.6)}
  if(still)drawSky(0)}
+const mixc=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
 function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
- DARK+=(DARKT-DARK)*.04;
- const g=x.createLinearGradient(0,0,0,SH);g.addColorStop(0,'#081128');g.addColorStop(.62,'#0d1c42');g.addColorStop(1,`rgb(${20+38*(1-DARK)|0},${32+18*(1-DARK)|0},${66-6*(1-DARK)|0})`);x.fillStyle=g;x.fillRect(0,0,SW,SH);
- // light pollution: an orange dome on the horizon that clears as the night darkens
- const lp=x.createRadialGradient(SW*.5,SH*1.15,0,SW*.5,SH*1.15,SH*.95);lp.addColorStop(0,`rgba(214,130,70,${.42*(1-DARK)})`);lp.addColorStop(1,'rgba(214,130,70,0)');x.fillStyle=lp;x.fillRect(0,0,SW,SH);
- x.globalAlpha=.08+.92*DARK;x.drawImage(MW,0,0,SW,SH);x.globalAlpha=1;
+ LIFE+=(LIFET-LIFE)*LSP;const L=LIFE,D=1-L;
+ const g=x.createLinearGradient(0,0,0,SH);g.addColorStop(0,mixc([4,5,10],[8,17,40],L));g.addColorStop(.6,mixc([9,7,12],[13,28,66],L));g.addColorStop(1,mixc([40,14,12],[22,41,90],L));x.fillStyle=g;x.fillRect(0,0,SW,SH);
+ // the dead sky: an ember glow along the horizon
+ if(D>.02){const e=x.createRadialGradient(SW*.5,SH*1.12,0,SW*.5,SH*1.12,SH*.9);e.addColorStop(0,`rgba(190,62,32,${.42*D})`);e.addColorStop(.55,`rgba(120,32,24,${.16*D})`);e.addColorStop(1,'rgba(90,20,20,0)');x.fillStyle=e;x.fillRect(0,0,SW,SH)}
+ x.globalAlpha=Math.min(1,L*1.05);x.drawImage(MW,0,0,SW,SH);x.globalAlpha=1;
  // a faint atlas grid: declination arcs and hour lines, turning very slowly
- const rot=t*.000004;x.strokeStyle='rgba(120,150,210,.07)';x.lineWidth=1;const cx=SW*.5,cy=SH*1.6,R=Math.hypot(SW,SH)*1.2;
+ const rot=t*.000004;x.strokeStyle=`rgba(120,150,210,${.03+.05*L})`;x.lineWidth=1;const cx=SW*.5,cy=SH*1.6,R=Math.hypot(SW,SH)*1.2;
  for(let i=1;i<=7;i++){x.beginPath();x.arc(cx,cy,R*i/7,0,Math.PI*2);x.stroke()}
  for(let i=0;i<24;i++){const a=rot+i*Math.PI/12;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.stroke()}
- // stars: the faint ones only come out as the sky gets darker
- const lim=.6+.4*DARK;
- for(const s of FIELD){if(s.m>lim)continue;const tw=s.w&&!still?.55+.45*Math.sin(t*.001*s.sp+s.ph):1,a=Math.min(1,(.25+s.m*.75)*tw*(.5+.5*DARK+(s.s>1?.3:0)));
+ // stars: the faint ones go first and come back last; the ones right at the edge flicker
+ const cut=1-(.04+.96*L);
+ for(const s of FIELD){if(s.m<cut)continue;let tw=s.w&&!still?.55+.45*Math.sin(t*.001*s.sp+s.ph):1;if(!still&&s.m<cut+.035&&L<.97)tw*=Math.random()<.45?.15:1;
+  const a=Math.min(1,(.25+s.m*.75)*tw*(.4+.6*L));
   x.fillStyle=s.s>1.5?`rgba(255,244,220,${a})`:`rgba(225,232,255,${a})`;x.fillRect(s.x,s.y,s.s,s.s);
-  if(s.s>1.5){x.fillStyle=`rgba(255,240,210,${a*.18})`;x.fillRect(s.x-1.5,s.y+.3,4.6,1);x.fillRect(s.x+.3,s.y-1.5,1,4.6)}}
- // a rare shooting star
- if(!still){if(!SHOOT&&Math.random()<.0009*(.3+DARK))SHOOT={x:Math.random()*SW,y:Math.random()*SH*.4,vx:5+Math.random()*4,vy:2+Math.random()*2,l:1};
+  if(s.s>1.5){x.fillStyle=`rgba(255,240,210,${a*.2})`;x.fillRect(s.x-1.6,s.y+.35,4.9,1);x.fillRect(s.x+.35,s.y-1.6,1,4.9)}}
+ // ash drifting up through the dead sky
+ if(D>.1&&!still)for(const p of ASH){p.y-=p.v;p.x+=p.dx+Math.sin(t*.0007+p.ph)*.15;if(p.y<-4){p.y=SH+4;p.x=Math.random()*SW}
+  x.fillStyle=`rgba(${p.s>1.5?'255,140,80':'200,170,160'},${(.12+.35*(p.y/SH))*D})`;x.fillRect(p.x,p.y,p.s,p.s)}
+ // a rare shooting star, only in a living sky
+ if(!still){if(!SHOOT&&L>.4&&Math.random()<.0012*L)SHOOT={x:Math.random()*SW,y:Math.random()*SH*.4,vx:5+Math.random()*4,vy:2+Math.random()*2,l:1};
   if(SHOOT){const s=SHOOT,gr=x.createLinearGradient(s.x,s.y,s.x-s.vx*12,s.y-s.vy*12);gr.addColorStop(0,`rgba(255,250,235,${s.l})`);gr.addColorStop(1,'rgba(255,250,235,0)');x.strokeStyle=gr;x.lineWidth=1.4;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*12,s.y-s.vy*12);x.stroke();s.x+=s.vx;s.y+=s.vy;s.l-=.02;if(s.l<=0)SHOOT=null}}}
 let skyRAF=0,lastF=0;function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-lastF<33)return;lastF=t;drawSky(t)}
 skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(skySize,150)});
-if(still){DARK=DARKT;drawSky(0)}else skyLoop(0);
-const setDark=v=>{DARKT=Math.max(0,Math.min(1,v));if(still){DARK=DARKT;drawSky(0)}};
+if(still){LIFE=LIFET;drawSky(0)}else skyLoop(0);
+const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE=LIFET;drawSky(0)}};
 
 /* ---------- figures: one shape per star count, turned and mirrored per syndrome so no two look alike ---------- */
 // s: which side each star's label sits on (l, r, t, b), set by hand so labels stay clear of the lines
@@ -895,30 +1030,76 @@ function drawFigure(svg,c,f,m,opt={}){const n=c.s.length,lit=i=>m>>i&1,all=m===f
   else h+=`<circle cx="${x}" cy="${y}" r="${9*big}" fill="none" stroke="${opt.miss?'#e0a3bf':'#7383a8'}" stroke-opacity=".55" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${2.2*big}" fill="${opt.miss?'#e0a3bf':'#a9b7d6'}" fill-opacity=".7"/>`});
  svg.innerHTML=h}
 
-/* ---------- the game screen ---------- */
+/* ---------- the game screen: one sky (the world) holding tonight's 5 constellations in a ring, smallest first going clockwise
+   from the top. A camera moves over it: the whole ring between constellations, one constellation filling the chart while you play.
+   A constellation's cell is exactly the chart's size, so when the camera is on it, world units are screen pixels. ---------- */
 const chart=$('chart'),prompt=$('prompt'),dock=$('dock');
+const NS='http://www.w3.org/2000/svg';
 let FIG=null,tick=null,raf=0,pend=-1,lastTick=0;
+let WD=null,CAM=null,CAMA=null,CAMT='map',SVG=null; // WD: world layout; CAM: current camera rect; CAMA: animation; CAMT: what the camera rests on ('map' or an index)
 function pips(){const el=$('pips');el.innerHTML=P.map((c,i)=>{const r=S.res[i];const cls=r?(r.m===full(r.n)?'done':pop(r.m)?'part':''):i===S.i&&S.phase!=='start'&&S.phase!=='end'?'now':'';return `<span class="pip ${cls}"></span>`}).join('');
- el.setAttribute('aria-label',`${doneOf(S.res)} of ${P.length} constellations complete`)}
-function hud(){$('pts').textContent=total();pips();setDark(total()/NIGHTMAX*1.08)}
-function layout(fresh){if(S.phase!=='ask'&&S.phase!=='reveal')return;const c=P[S.i];if(!c)return;
- const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)return;const narrow=W<560;
- FIG=figure(c,W,H,narrow?Math.max(28,W*.1):Math.min(190,W*.2),narrow?40:34);
- let svg=chart.querySelector('svg');if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');chart.prepend(svg)}
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const miss=S.phase==='reveal'&&S.m!==full(c.s.length);
- drawFigure(svg,c,FIG,S.m,{fresh,miss});
- chart.querySelectorAll('.lbl').forEach(l=>l.remove());
- FIG.pts.forEach(([x,y],i)=>{const on=S.m>>i&1,show=on||miss,l=document.createElement('div');
+ el.setAttribute('aria-label',`${doneOf(S.res)} of ${P.length} constellations relit`)}
+const share=()=>total()/NIGHTMAX;
+function hud(){$('pts').textContent=total();pips();if(S.phase!=='open')setLife(.03+share()*1.02)}
+// the world: cells around a ring, each the size of the chart
+function buildWorld(){const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)return false;const narrow=W<560;
+ const R=Math.max(W,H)*1.12,cells=P.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/P.length,ox=Math.cos(a)*R-W/2,oy=Math.sin(a)*R-H/2;
+  return {ox,oy,f:figure(c,W,H,narrow?Math.max(28,W*.1):Math.min(190,W*.2),narrow?40:34)}});
+ const x0=Math.min(...cells.map(c=>c.ox)),x1=Math.max(...cells.map(c=>c.ox+W)),y0=Math.min(...cells.map(c=>c.oy)),y1=Math.max(...cells.map(c=>c.oy+H)),pad=Math.max(W,H)*.04;
+ WD={W,H,narrow,cells,map:fitAspect({x:x0-pad,y:y0-pad,w:x1-x0+2*pad,h:y1-y0+2*pad},W,H)};
+ if(!SVG){SVG=document.createElementNS(NS,'svg');SVG.setAttribute('class','world');SVG.setAttribute('preserveAspectRatio','none');SVG.setAttribute('aria-hidden','true')}
+ if(!SVG.isConnected)$('app').before(SVG);
+ const k=WD.map.w/W;
+ SVG.innerHTML=`<defs><radialGradient id="halo"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset=".22" stop-color="#f3d993" stop-opacity=".4"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient>
+  <radialGradient id="haloR"><stop offset="0" stop-color="#ffe0ec" stop-opacity=".6"/><stop offset="1" stop-color="#e0a3bf" stop-opacity="0"/></radialGradient></defs>`+
+  cells.map((c,i)=>`<g class="cst" id="cg${i}" transform="translate(${c.ox} ${c.oy})"></g><text class="mapname" id="mn${i}" x="${c.ox+W/2}" y="${c.oy+H+16*k}" font-size="${15*k}" text-anchor="middle"></text>`).join('');
+ return true}
+function fitAspect(r,W,H){const a=W/H;if(r.w/r.h>a){const h=r.w/a;return {x:r.x,y:r.y-(h-r.h)/2,w:r.w,h}}const w=r.h*a;return {x:r.x-(w-r.w)/2,y:r.y,w,h:r.h}}
+const camRect=t=>t==='map'?WD.map:{x:WD.cells[t].ox,y:WD.cells[t].oy,w:WD.W,h:WD.H};
+// stars keep a readable size on screen at any zoom: each star is scaled by how far out the camera is
+function applyCam(){if(!SVG||!CAM)return;const cr=chart.getBoundingClientRect(),s=CAM.w/(cr.width||1);SVG.setAttribute('viewBox',`${CAM.x-cr.left*s} ${CAM.y-cr.top*s} ${innerWidth*s} ${innerHeight*s}`);const k=Math.pow(Math.max(1,CAM.w/WD.W),.82);
+ SVG.querySelectorAll('.sg').forEach(s=>s.setAttribute('transform',`translate(${s.dataset.x} ${s.dataset.y}) scale(${k})`));SVG.classList.toggle('mapview',CAM.w>WD.W*1.5)}
+function camSnap(t){CAMT=t;CAMA=null;CAM={...camRect(t)};applyCam()}
+const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+function camTo(t,ms,done){const from={...CAM},to=camRect(t);CAMT=t;if(still||ms<=0){camSnap(t);done&&done();return}
+ const t0=performance.now(),A={done};CAMA=A;
+ const step=now=>{if(CAMA!==A)return;const u=Math.min(1,(now-t0)/ms),e=ease(u),to2=camRect(t);
+  // zoom on a log scale so the move feels even; the center glides
+  const w=Math.exp(Math.log(from.w)+(Math.log(to2.w)-Math.log(from.w))*e),h=w*WD.H/WD.W,cx=from.x+from.w/2+((to2.x+to2.w/2)-(from.x+from.w/2))*e,cy=from.y+from.h/2+((to2.y+to2.h/2)-(from.y+from.h/2))*e;
+  CAM={x:cx-w/2,y:cy-h/2,w,h};applyCam();if(u<1)requestAnimationFrame(step);else{CAMA=null;camSnap(t);A.done&&A.done()}};
+ requestAnimationFrame(step)}
+// draw one constellation into its cell. mode: lit (all stars on), ghost (dark sky), play (S.m), done (finished: lit stars and dim misses)
+function drawCst(i,mode,m=0,fresh=-1){const g=$('cg'+i);if(!g)return;const c=P[i],f=WD.cells[i].f,n=c.s.length,on=k=>mode==='lit'||(mode!=='ghost'&&(m>>k&1)),all=mode==='lit'||((mode==='play'||mode==='done')&&m===full(n));
+ let h='';
+ f.e.forEach(([a,b],j)=>{const [x1,y1]=f.pts[a],[x2,y2]=f.pts[b],lit=on(a)&&on(b),nw=lit&&(fresh===a||fresh===b);
+  h+=`<line class="ln${nw?' fresh':''}" data-a="${a}" data-b="${b}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" pathLength="1" vector-effect="non-scaling-stroke" stroke="${lit?'#e4bf6a':'#a9b7d6'}" stroke-opacity="${lit?(all?.95:.8):(mode==='ghost'?.07:.14)}" stroke-width="${lit?(all?2.2:1.6):1}" stroke-linecap="round"/>`});
+ f.pts.forEach(([x,y],k)=>{const lit=on(k),miss=mode==='done'&&!lit;
+  h+=`<g class="sg${k===fresh?' fresh':''}" data-k="${k}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})">`+(lit
+   ?`<circle class="halo" r="${all?30:22}" fill="url(#halo)"/><circle class="core" r="4.4" fill="#fff8e6"/>`
+   :miss?`<circle r="12" fill="url(#haloR)"/><circle r="2.6" fill="#e0a3bf" fill-opacity=".8"/>`
+   :`<circle r="9" fill="none" stroke="#7383a8" stroke-opacity="${mode==='ghost'?.25:.5}" stroke-width="1" vector-effect="non-scaling-stroke"/><circle r="2.2" fill="#a9b7d6" fill-opacity="${mode==='ghost'?.35:.7}"/>`)+`</g>`});
+ g.innerHTML=h;g.classList.toggle('complete',all&&mode!=='lit');
+ const mn=$('mn'+i);if(mn){const r=S.res[i];mn.textContent=r?c.c:'';mn.setAttribute('class','mapname'+(r&&r.m===full(r.n)?' done':''))}
+ if(CAM)applyCam()}
+// redraw every constellation for where the night stands
+function drawAll(){P.forEach((c,i)=>{const r=S.res[i];if(r)drawCst(i,'done',r.m);else if(i===S.i&&(S.phase==='ask'||S.phase==='reveal'))drawCst(i,S.phase==='reveal'?'done':'play',S.m);else drawCst(i,S.phase==='open'&&S.opening==='lit'?'lit':'ghost')})}
+// labels: only while the camera rests on the constellation being played
+function labels(fresh){chart.querySelectorAll('.lbl').forEach(l=>l.remove());if((S.phase!=='ask'&&S.phase!=='reveal')||CAMA||CAMT!==S.i)return;
+ const c=P[S.i],f=WD.cells[S.i].f,W=WD.W,miss=S.phase==='reveal'&&S.m!==full(c.s.length);FIG=f;
+ f.pts.forEach(([x,y],i)=>{const on=S.m>>i&1,show=on||miss,l=document.createElement('div');
   l.className='lbl'+(on?(fresh===i?' fresh':''):miss?' miss fresh':' off');l.innerHTML=`<b>${GREEK[i]}</b>${show?esc(c.s[i][0]):''}`;
-  let side=FIG.side[i];if(narrow&&((side==='l'&&x<130)||(side==='r'&&W-x<130)))side=y<FIG.cy?'t':'b';if(!show)side=x<FIG.cx?'l':'r';
+  let side=f.side[i];if(WD.narrow&&((side==='l'&&x<130)||(side==='r'&&W-x<130)))side=y<f.cy?'t':'b';if(!show)side=x<f.cx?'l':'r';
   const T={l:[-100,-50,-14,0,'right'],r:[0,-50,14,0,'left'],t:[-50,-100,0,-14,'center'],b:[-50,0,0,14,'center']}[side];
   l.style.left=(x+T[2])+'px';l.style.top=(y+T[3])+'px';l.style.transform=`translate(${T[0]}%,${T[1]}%)`;l.style.textAlign=T[4];chart.appendChild(l);
-  // keep the label inside the chart
   const r=l.getBoundingClientRect(),cr=chart.getBoundingClientRect();let dx=0;if(r.left<cr.left)dx=cr.left-r.left;else if(r.right>cr.right)dx=cr.right-r.right;if(dx)l.style.left=(x+T[2]+dx)+'px'});
  if(S.phase==='reveal'&&!miss&&(c.mn||c.aka)){let ins=chart.querySelector('.inscr');if(!ins){ins=document.createElement('div');ins.className='inscr';ins.textContent=c.mn||c.aka;chart.appendChild(ins);requestAnimationFrame(()=>ins.classList.add('on'))}}}
+function layout(fresh){if(!WD)return;if(S.phase==='ask'||S.phase==='reveal')drawCst(S.i,S.phase==='reveal'?'done':'play',S.m,fresh);labels(fresh)}
+// the chart changes size (a phone keyboard, a two-line title, a rotated screen): rebuild the world and put the camera back
+new ResizeObserver(()=>{if(!WD||chart.hidden)return;const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H||(W===WD.W&&H===WD.H))return;
+ buildWorld();drawAll();if(!CAMA)camSnap(CAMT);else CAM={...camRect(CAMT)};labels()}).observe(chart);
 function header(c){const n=c.s.length;
  prompt.innerHTML=`<h1 class="syn" id="syn">${esc(c.c)}</h1><p class="sub">${c.aka?`<b>${esc(c.aka)}</b>, `:''}${n} stars, constellation ${S.i+1} of ${P.length}</p>`}
+function caption(big,small){prompt.innerHTML=`<h1 class="syn capt">${big}</h1><p class="sub">${small}</p>`}
 
 function buildDock(){if($('f'))return;
  dock.innerHTML=`<form class="form" id="f" autocomplete="off"><input id="ans" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name a feature"><button class="primary" id="go">Light</button></form>
@@ -926,13 +1107,41 @@ function buildDock(){if($('f'))return;
  const inp=$('ans');
  inp.addEventListener('input',()=>{if(pend>=0&&S.phase==='ask'){pend=-1;inp.classList.remove('pend');$('go').textContent='Light'}});
  // one input for the whole night, so a phone keyboard stays open between constellations
- $('f').onsubmit=e=>{e.preventDefault();if(S.phase==='reveal')S.adv&&S.adv();else submit(inp.value)}}
+ $('f').onsubmit=e=>{e.preventDefault();if(S.phase==='reveal'||S.phase==='open')S.adv&&S.adv();else if(S.phase==='ask')submit(inp.value)}}
+// the dock between constellations: the input stays (and keeps the keyboard), the timer hides
+function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=true;inp.value='';inp.classList.remove('pend','bad');inp.placeholder=ph;$('go').textContent=btn;$('go').disabled=!btn;$('go').style.visibility=btn?'':'hidden';$('tm').style.visibility='hidden'}
+
+/* the night opens on the whole ring, every star burning; then they flicker out one by one until the sky is dead */
+function opening(){S.phase='open';document.documentElement.classList.remove('home');document.documentElement.classList.add('playing');$('hud').hidden=false;
+ chart.hidden=false;chart.innerHTML='';SVG?.remove();SVG=null;WD=null;buildDock();dockIdle('Watch the sky','Skip');pips();$('pts').textContent=total();
+ caption(`Night ${DAYN}`,`${P.length} constellations, from ${P[0].s.length} stars to ${P[P.length-1].s.length}.`);
+ requestAnimationFrame(()=>{if(!buildWorld())return;
+  const resume=S.res.length>0; // back in a live room after a reload: no blackout, straight to where you were
+  S.opening=resume?'dark':'lit';setLife(resume?.03+share():1,.2);drawAll();camSnap('map');
+  let gone=false;const zoomIn=()=>{if(gone)return;gone=true;S.adv=null;S.opening='dark';drawAll();dockIdle('','');caption(`Night ${DAYN}`,'Light the sky again.');
+   setTimeout(()=>{sfx('whoosh');camTo(S.i,still?0:1500,()=>ask())},still?200:500)};
+  S.adv=zoomIn;
+  if(resume||still){setTimeout(zoomIn,still?1200:400);return}
+  // every star gets its own moment to die, with a stutter just before it goes
+  const stars=[...SVG.querySelectorAll('.sg')],lines=[...SVG.querySelectorAll('.ln')],r=rng(strHash(NIGHT+'out')),T0=performance.now()+1500,SPAN=3600;
+  stars.forEach(s=>{s._die=T0+Math.pow(r(),.8)*SPAN;s._o=1});
+  let fell=0;
+  const step=now=>{if(gone||S.phase!=='open')return;
+   if(now>T0&&!step.said){step.said=1;caption(`Night ${DAYN}`,'The stars are going out.');setLife(.03,.012)}
+   stars.forEach(s=>{const dt=s._die-now;let o=dt>700?1:dt>0?(Math.random()<.4+.5*(dt/700)?1:.12):Math.max(0,1+dt/260);
+    if(dt<=0&&!s._fell){s._fell=1;fell++;if(fell%2)sfx('dim',fell)}s._o=o;s.style.opacity=o});
+   lines.forEach(l=>{const a=stars.find(s=>s.parentNode===l.parentNode&&s.dataset.k===l.dataset.a),b=stars.find(s=>s.parentNode===l.parentNode&&s.dataset.k===l.dataset.b);l.style.opacity=Math.min(a?a._o:0,b?b._o:0)});
+   if(fell<stars.length)requestAnimationFrame(step);
+   else{caption(`Night ${DAYN}`,'The sky has gone dark.');S.opening='dark';drawAll();
+    stars.forEach(s=>s.style.opacity='');setTimeout(()=>{if(!gone){caption(`Night ${DAYN}`,'Light it again, one constellation at a time.');setTimeout(zoomIn,1900)}},1500)}};
+  requestAnimationFrame(step)})}
+
 function ask(){document.documentElement.classList.remove('home');const c=P[S.i];if(!c){prompt.innerHTML='<h1 class="syn">No constellations in the bank tonight.</h1>';return}
  S.phase='ask';S.m=0;pend=-1;document.documentElement.classList.add('playing');$('hud').hidden=false;
- header(c);chart.hidden=false;chart.innerHTML='';hud();buildDock();
+ header(c);chart.hidden=false;buildDock();if(!WD)buildWorld();if(CAMT!==S.i)camSnap(S.i);hud();
  const inp=$('ans');inp.readOnly=false;inp.value='';inp.classList.remove('pend','bad');inp.placeholder='Name a feature';inp.setAttribute('aria-label',`Name a feature of ${c.c}`);
- $('go').textContent='Light';$('tm').hidden=false;fb('');
- requestAnimationFrame(()=>layout());
+ $('go').textContent='Light';$('go').disabled=false;$('go').style.visibility='';$('tm').style.visibility='';fb('');
+ layout();
  inp.focus({preventScroll:true});
  S.t0=performance.now();S.dead=S.t0+START_S*1000;S.span=START_S*1000;lastTick=0; // the bar is drawn against the most time banked so far
  const step=()=>{const left=Math.max(0,S.dead-performance.now()),sec=Math.ceil(left/1000);
@@ -964,22 +1173,28 @@ function finish(){if(S.phase!=='ask')return;cancelAnimationFrame(raf);clearInter
  if(LIVE)liveSend({t:'ans',i:S.i,m:r.m,s:r.t,n});
  const done=r.m===full(n);hud();layout();
  if(done){sfx('done');$('syn')?.classList.add('lit')}else sfx('end');
- const last=S.i>=P.length-1,inp=$('ans');
- inp.readOnly=true;inp.value='';inp.classList.remove('pend');inp.placeholder=last?'Press Enter for results':'Press Enter to continue';$('go').textContent=last?'Results':'Next';$('tm').hidden=true;
- fb(done?`Complete. +${pop(r.m)*STAR_PTS} for stars, +${DONE_PTS} bonus.`:`${pop(r.m)} of ${n} stars. ${n-pop(r.m)===1?'The missing star is':'The missing stars are'} shown in rose.`,done?'ok':'note');
- const go=()=>{if(S.phase!=='reveal'||S.adv!==go)return;S.adv=null;if(last)end();else{S.i++;ask()}};S.adv=go;
+ const last=S.i>=P.length-1;
+ dockIdle(last?'Press Enter to see the sky':'Press Enter to continue',last?'The sky':'Next');
+ fb(done?`Relit. +${pop(r.m)*STAR_PTS} for stars, +${DONE_PTS} bonus.`:`${pop(r.m)} of ${n} stars. ${n-pop(r.m)===1?'The missing star is':'The missing stars are'} shown in rose.`,done?'ok':'note');
+ const go=()=>{if(S.phase!=='reveal'||S.adv!==go)return;S.adv=null;travel()};S.adv=go;
  setTimeout(go,done?(still?3200:3600):(still?6500:7000))} // the missed stars stay up a little longer, so they can be read
+// between constellations: pull back to the whole ring so you see the sky you have relit, then dive into the next one
+function travel(){const last=S.i>=P.length-1,d=doneOf(S.res);S.phase='travel';labels();chart.querySelector('.inscr')?.remove();drawAll();dockIdle('','');fb('');
+ caption(`Night ${DAYN}`,`${d} of ${P.length} constellations relit.`);sfx('whoosh');
+ camTo('map',still?0:1300,()=>{
+  if(last){caption(d===P.length?'The sky is whole again.':`${d} of ${P.length} relit.`,`${starsOf(S.res)} of ${P.reduce((t,c)=>t+c.s.length,0)} stars burning.`);sfx('done');setTimeout(end,still?1600:2600);return}
+  setTimeout(()=>{S.i++;pips();caption(`Night ${DAYN}`,`Next: ${P[S.i].s.length} stars.`);sfx('whoosh');camTo(S.i,still?0:1400,()=>ask())},still?500:900)})}
 
 /* ---------- start page ---------- */
 const TITLEFIG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" class="scorp" aria-hidden="true"><defs><radialGradient id="sh"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".3" stop-color="#f3d993" stop-opacity=".3"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient><radialGradient id="sa"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".3" stop-color="#f08a5d" stop-opacity=".5"/><stop offset="1" stop-color="#f08a5d" stop-opacity="0"/></radialGradient><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1530"/><stop offset="1" stop-color="#16295a"/></linearGradient></defs><g stroke="#dcb560" stroke-width="1.4" stroke-linecap="round" opacity=".85"><line x1="211.8" y1="19.2" x2="220.7" y2="44.5"/><line x1="220.7" y1="44.5" x2="220.8" y2="76.1"/><line x1="220.8" y1="76.1" x2="222.0" y2="104.2"/><line x1="220.7" y1="44.5" x2="175.8" y2="71.6"/><line x1="175.8" y1="71.6" x2="158.8" y2="78.9"/><line x1="158.8" y1="78.9" x2="145.2" y2="95.1"/><line x1="145.2" y1="95.1" x2="117.0" y2="150.3"/><line x1="117.0" y1="150.3" x2="114.2" y2="183.8"/><line x1="114.2" y1="183.8" x2="110.1" y2="223.6"/><line x1="110.1" y1="223.6" x2="81.2" y2="230.8"/><line x1="81.2" y1="230.8" x2="39.6" y2="229.0"/><line x1="39.6" y1="229.0" x2="18.0" y2="202.8"/><line x1="18.0" y1="202.8" x2="25.3" y2="192.9"/><line x1="25.3" y1="192.9" x2="38.9" y2="175.7"/><line x1="38.9" y1="175.7" x2="44.1" y2="177.5"/></g><circle cx="211.8" cy="19.2" r="8.2" fill="url(#sh)"/><circle cx="211.8" cy="19.2" r="2.7" fill="#fff8e6"/><circle cx="220.7" cy="44.5" r="9.1" fill="url(#sh)"/><circle cx="220.7" cy="44.5" r="3.0" fill="#fff8e6"/><circle cx="220.8" cy="76.1" r="7.3" fill="url(#sh)"/><circle cx="220.8" cy="76.1" r="2.4" fill="#fff8e6"/><circle cx="222.0" cy="104.2" r="4.3" fill="url(#sh)"/><circle cx="222.0" cy="104.2" r="1.4" fill="#fff8e6"/><circle cx="175.8" cy="71.6" r="7.3" fill="url(#sh)"/><circle cx="175.8" cy="71.6" r="2.4" fill="#fff8e6"/><circle cx="158.8" cy="78.9" r="13.0" fill="url(#sa)"/><circle cx="158.8" cy="78.9" r="4.3" fill="#ffb48c"/><circle cx="145.2" cy="95.1" r="7.6" fill="url(#sh)"/><circle cx="145.2" cy="95.1" r="2.5" fill="#fff8e6"/><circle cx="117.0" cy="150.3" r="9.1" fill="url(#sh)"/><circle cx="117.0" cy="150.3" r="3.0" fill="#fff8e6"/><circle cx="114.2" cy="183.8" r="7.0" fill="url(#sh)"/><circle cx="114.2" cy="183.8" r="2.3" fill="#fff8e6"/><circle cx="110.1" cy="223.6" r="5.2" fill="url(#sh)"/><circle cx="110.1" cy="223.6" r="1.7" fill="#fff8e6"/><circle cx="81.2" cy="230.8" r="6.1" fill="url(#sh)"/><circle cx="81.2" cy="230.8" r="2.0" fill="#fff8e6"/><circle cx="39.6" cy="229.0" r="10.3" fill="url(#sh)"/><circle cx="39.6" cy="229.0" r="3.4" fill="#fff8e6"/><circle cx="18.0" cy="202.8" r="7.0" fill="url(#sh)"/><circle cx="18.0" cy="202.8" r="2.3" fill="#fff8e6"/><circle cx="25.3" cy="192.9" r="8.8" fill="url(#sh)"/><circle cx="25.3" cy="192.9" r="2.9" fill="#fff8e6"/><circle cx="38.9" cy="175.7" r="11.2" fill="url(#sh)"/><circle cx="38.9" cy="175.7" r="3.7" fill="#fff8e6"/><circle cx="44.1" cy="177.5" r="7.9" fill="url(#sh)"/><circle cx="44.1" cy="177.5" r="2.6" fill="#fff8e6"/></svg>`; // Scorpius, the logo: real star positions, Antares in red
 const dateLong=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-function resetScreen(){chart.hidden=true;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML=''}
-function intro(){resetScreen();S.phase='start';setDark(0);document.documentElement.classList.add('home');
+function resetScreen(){chart.hidden=true;SVG?.remove();SVG=null;WD=null;CAMA=null;S.adv=null;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML=''}
+function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentElement.classList.add('home');
  const mineV=VS&&/^mine/.test(VS.mode);
  prompt.innerHTML=`<div class="intro" id="intro">
   <h1 class="title">${TITLEFIG}Constellation</h1>
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a 1v1':''}</p>
-  <p class="lede">Each constellation is a syndrome. Name its classic features to light its stars.</p>
+  <p class="lede">Tonight the stars go out. Each constellation is a syndrome: name its classic features to light it again.</p>
   ${vsIntro()}
   <div class="row">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="primary" id="play">Begin the night</button>`}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
@@ -990,7 +1205,7 @@ function intro(){resetScreen();S.phase='start';setDark(0);document.documentEleme
  if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip')};vsWire('live')}
  if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Constellation 1v1: play tonight, then send me your result ✨':'How many constellations can you complete? ✨',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=begin;if(!TOUCH)$('play').focus({preventScroll:true})}
-function begin(){audio();padStart();sfx('blip');S.i=0;S.res=[];ask()}
+function begin(){audio();padStart();sfx('blip');S.i=0;S.res=[];opening()}
 function howOpen(){$('howto').hidden=false;sfx('blip');$('howX').focus()}
 function howClose(){$('howto').hidden=true;$('play')?.focus({preventScroll:true})}
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
@@ -1023,7 +1238,7 @@ function drawFlock(c,h,s){const x=c.getContext('2d'),W=c.width,H=c.height,B=46,T
  x.font='26px "Atkinson Hyperlegible",system-ui,sans-serif';x.fillStyle='rgba(169,183,214,.85)';x.textBaseline='top';x.textAlign='left';x.fillText(lo+' pts',0,H-B+10);x.textAlign='right';x.fillText(hi+' pts',W,H-B+10)}
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return 0;
-  t.innerHTML=`A darker sky than <b>${Math.min(99,p)}%</b> of stargazers tonight`;
+  t.innerHTML=`A brighter sky than <b>${Math.min(99,p)}%</b> of stargazers tonight`;
   s.textContent=real?`${n.toLocaleString()} people played tonight's constellations.`:`Estimated from how often each star is lit${n?`, with ${n} players so far`:''}.`;
   drawFlock(c,h,tot);return p};
  show(flockEst(),false,0);
@@ -1032,13 +1247,13 @@ async function flock(tot,share){const c=$('flC');if(!c)return;
  const h=d.h.slice(0,MAXPTS+1);while(h.length<=MAXPTS)h.push(0);const others=d.n-(NIGHT===TODAY?1:0);
  if(NIGHT===TODAY&&h[tot]>0)h[tot]--;
  if(others<FLOCK_MIN){$('flS').textContent=`Estimated from how often each star is lit${others>0?`, with ${others} other players so far`:''}.`;return}
- const p=show(h,true,others);share&&share(p>=50?`Top ${Math.max(1,100-p)}% of stargazers`:`Darker than ${p}% of stargazers`)}
+ const p=show(h,true,others);share&&share(p>=50?`Top ${Math.max(1,100-p)}% of stargazers`:`Brighter than ${p}% of stargazers`)}
 
 /* ---------- results ---------- */
 const starRow=(r)=>'★'.repeat(pop(r.m))+'☆'.repeat(r.n-pop(r.m))+(r.m===full(r.n)?' ✨':'');
 function shareText(){const tot=total(),b=bortleOf(tot/NIGHTMAX);
  return `Constellation #${DAYN}\nBortle ${b}: ${BORTLE[b][0].toLowerCase()}\n${doneOf(S.res)}/${P.length} constellations, ${starsOf(S.res)} stars, ${tot} pts\n${S.res.map(starRow).join('\n')}\n${SITE}`}
-function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing');document.documentElement.classList.add('ending');
+function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);SVG?.remove();SVG=null;WD=null;CAMA=null;document.documentElement.classList.remove('playing');document.documentElement.classList.add('ending');
  $('app').hidden=true;const R=$('results');R.hidden=false;scrollTo(0,0);hud();
  const tot=total(),b=bortleOf(tot/NIGHTMAX),ch=VS&&VS.mode==='challenge';
  const mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0]),me:false}:null;
@@ -1123,7 +1338,7 @@ async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.te
 // a finished match link: straight to the comparison, no night to play
 function matchView(){resetScreen();S.phase='match';const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a),me:mi>=0},B={n:b.n,res:resOf(b),me:false};
- document.documentElement.classList.add('ending');$('app').hidden=true;const R=$('results');R.hidden=false;setDark(totOf(A.res)/NIGHTMAX);
+ document.documentElement.classList.add('ending');$('app').hidden=true;const R=$('results');R.hidden=false;setLife(.03+totOf(A.res)/NIGHTMAX);
  R.innerHTML=`<div class="top"><a class="mark" href="./">Constellation</a></div><div style="max-width:620px">${vsCard(A,B)}<div class="row"><button class="primary" id="vsHome">Play tonight</button></div></div>`;
  $('vsHome').onclick=()=>location.href=location.pathname}
 
@@ -1165,7 +1380,7 @@ function liveLobby(){const me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;
  $('lvSolo').onclick=()=>location.href=location.pathname}
 function liveCountdown(at){if(LV.cd)return;S.phase='count';prompt.innerHTML='';chart.hidden=false;padStart();
  const el=document.createElement('div');el.className='count';chart.appendChild(el);let lastN=0;
- const step=()=>{const left=at-Date.now();if(left<=0){clearInterval(LV.cd);el.remove();ask();liveOppBar();return}
+ const step=()=>{const left=at-Date.now();if(left<=0){clearInterval(LV.cd);el.remove();opening();liveOppBar();return}
   const n=Math.ceil(left/1000);if(n!==lastN){lastN=n;el.innerHTML=`<b>${Math.min(3,n)}</b><span>${n<=1?'Same 5 constellations. Go!':'Get ready'}</span>`;sfx('blip')}};
  LV.cd=setInterval(step,100);step()}
 // the friend, under the header: their constellations and stars, live

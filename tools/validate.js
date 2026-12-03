@@ -19,7 +19,10 @@ for(const c of B){
  if(c.aka&&c.s.some(([n,,al])=>[n,...al].some(a=>a.length>3&&(' '+c.aka.toLowerCase()+' ').includes(' '+a.toLowerCase()+' '))))err(c.c,'AKA gives away a star');
  if(c.s.some(([n,,al])=>[n,...al].some(a=>a.length>4&&(' '+c.c.toLowerCase()+' ').includes(' '+a.toLowerCase()+' '))))console.log('! title contains a star alias:',c.c);
 }
-const cnt=[0,0,0];B.forEach(c=>cnt[SIZE(c)]++);
-console.log(`${B.length} constellations: ${cnt[0]} triads, ${cnt[1]} with 4-5 stars, ${cnt[2]} with 6-8. ${bad} problems.`);
+// every night for the next 60 days: 5 constellations, never more than two with the same number of stars
+{const d0=new Date();for(let k=0;k<60;k++){const d=new Date(d0.getTime()+k*864e5),day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,n=pickNight(B,day),cn={};
+ n.forEach(c=>cn[c.s.length]=(cn[c.s.length]||0)+1);if(n.length!==5)err(day,`night has ${n.length} constellations`);for(const [k2,v] of Object.entries(cn))if(v>2)err(day,`${v} constellations with ${k2} stars`)}}
+const cnt=[0,0,0,0,0];B.forEach(c=>cnt[SIZE(c)]++);
+console.log(`${B.length} constellations: ${cnt[0]} with 3 stars, ${cnt[1]} with 4, ${cnt[2]} with 5, ${cnt[3]} with 6, ${cnt[4]} with 7 or 8. ${bad} problems.`);
 if(process.argv[3]){const d0=new Date(process.argv[3]+'T12:00');for(let k=0;k<+process.argv[4];k++){const d=new Date(d0.getTime()+k*864e5),s=d.toISOString().slice(0,10),n=pickNight(B,s);console.log(s,n.map(c=>`${c.c.slice(0,34)} (${c.s.length})`).join(' | '))}}
 process.exit(bad?1:0)
