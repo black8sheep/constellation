@@ -49,7 +49,12 @@ button{cursor:pointer}
 @keyframes draw{to{stroke-dashoffset:0}}
 .cst.complete .halo{animation:breathe 2.6s ease-in-out infinite alternate}
 @keyframes breathe{to{opacity:.6}}
-.syn.capt{color:var(--gilt-hi)}
+.captbox{text-align:center;padding:8px 0 0}
+.captbox .label{font:italic 600 clamp(19px,2.2vw,24px)/1.2 var(--serif);color:var(--gilt);margin:0}
+.captbox .main{font:italic 500 clamp(27px,4.6vw,46px)/1.15 var(--serif);color:var(--star);margin:6px auto 0;max-width:20ch;text-wrap:balance;animation:capin 1.1s ease-out}
+.captbox .main.still{animation:none}
+.captbox .sub2{color:var(--mist);font-size:15px;margin:10px 0 0}
+@keyframes capin{from{opacity:0;transform:translateY(8px)}}
 
 /* ---------- the game frame: header, the syndrome, the chart, the answer dock ---------- */
 .app{position:relative;z-index:1;display:flex;flex-direction:column;height:var(--appH,100vh);height:var(--appH,100dvh);max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
@@ -1160,7 +1165,9 @@ new ResizeObserver(()=>{if(!WD||chart.hidden)return;const W=chart.clientWidth,H=
 function header(c){const n=c.s.length;
  const lead=[c.aka&&`<b>${esc(c.aka)}</b>`,c.focus&&esc(c.focus[0].toUpperCase()+c.focus.slice(1))].filter(Boolean).join(', ');
  prompt.innerHTML=`<h1 class="syn" id="syn">${esc(c.c)}</h1><p class="sub">${lead?lead+'. ':''}${n} stars, ${S.i+1} of ${P.length}</p>`}
-function caption(big,small){prompt.innerHTML=`<h1 class="syn capt">${big}</h1><p class="sub">${small}</p>`}
+// the narrative between constellations: centered over the sky, the line itself large; a new line fades in
+function caption(label,main,sub=''){const same=prompt.querySelector('.captbox .main')?.textContent===main;
+ prompt.innerHTML=`<div class="captbox" aria-live="polite"><p class="label">${label}</p><p class="main${same?' still':''}">${main}</p>${sub?`<p class="sub2">${sub}</p>`:''}</div>`}
 
 function buildDock(){if($('f'))return;
  dock.innerHTML=`<form class="form" id="f" autocomplete="off"><input id="ans" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name a feature"><button class="primary" id="go">Light</button></form>
@@ -1175,11 +1182,11 @@ function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=true;inp.value='';inp.
 /* the night opens on the whole ring, every star burning; then they flicker out one by one until the sky is dead */
 function opening(){S.phase='open';document.documentElement.classList.remove('home');document.documentElement.classList.add('playing');$('hud').hidden=false;
  chart.hidden=false;chart.innerHTML='';SVG?.remove();SVG=null;WD=null;buildDock();dockIdle('Watch the sky','Skip');pips();$('pts').textContent=total();
- caption(`Night ${DAYN}`,`${P.length} constellations, from ${P[0].s.length} stars to ${P[P.length-1].s.length}.`);
+ caption(`Night ${DAYN}`,`Five constellations burn tonight.`);
  requestAnimationFrame(()=>{if(!buildWorld())return;
   const resume=S.res.length>0; // back in a live room after a reload: no blackout, straight to where you were
   S.opening=resume?'dark':'lit';setLife(resume?.03+share():1,.2);drawAll();camSnap('map');
-  let gone=false;const zoomIn=()=>{if(gone)return;gone=true;S.adv=null;S.opening='dark';drawAll();dockIdle('','');caption(`Night ${DAYN}`,'Light the sky again.');
+  let gone=false;const zoomIn=()=>{if(gone)return;gone=true;S.adv=null;S.opening='dark';drawAll();dockIdle('','');if(!prompt.textContent.includes('Light it again'))caption(`Night ${DAYN}`,'Light the sky again.');
    setTimeout(()=>{sfx('whoosh');camTo(S.i,still?0:1800,()=>ask())},still?200:500)};
   S.adv=zoomIn;
   if(resume||still){setTimeout(zoomIn,still?1200:400);return}
@@ -1248,7 +1255,7 @@ function travel(){const last=S.i>=P.length-1,d=doneOf(S.res);S.phase='travel';la
  caption(`Night ${DAYN}`,`${d} of ${P.length} constellations relit.`);sfx('whoosh');
  camTo('map',still?0:1600,()=>{
   if(last){sfx('done');end();return}
-  setTimeout(()=>{S.i++;pips();caption(`Night ${DAYN}`,`Next: ${P[S.i].s.length} stars.`);sfx('whoosh');camTo(S.i,still?0:1700,()=>ask())},still?500:900)})}
+  setTimeout(()=>{S.i++;pips();caption(`Night ${DAYN}`,`Next, ${P[S.i].s.length} stars.`);sfx('whoosh');camTo(S.i,still?0:1700,()=>ask())},still?500:900)})}
 
 /* ---------- start page ---------- */
 const TITLEFIG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" class="scorp" aria-hidden="true"><defs><radialGradient id="sh"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".3" stop-color="#f3d993" stop-opacity=".3"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient><radialGradient id="sa"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".3" stop-color="#f08a5d" stop-opacity=".5"/><stop offset="1" stop-color="#f08a5d" stop-opacity="0"/></radialGradient><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1530"/><stop offset="1" stop-color="#16295a"/></linearGradient></defs><g stroke="#dcb560" stroke-width="1.4" stroke-linecap="round" opacity=".85"><line x1="211.8" y1="19.2" x2="220.7" y2="44.5"/><line x1="220.7" y1="44.5" x2="220.8" y2="76.1"/><line x1="220.8" y1="76.1" x2="222.0" y2="104.2"/><line x1="220.7" y1="44.5" x2="175.8" y2="71.6"/><line x1="175.8" y1="71.6" x2="158.8" y2="78.9"/><line x1="158.8" y1="78.9" x2="145.2" y2="95.1"/><line x1="145.2" y1="95.1" x2="117.0" y2="150.3"/><line x1="117.0" y1="150.3" x2="114.2" y2="183.8"/><line x1="114.2" y1="183.8" x2="110.1" y2="223.6"/><line x1="110.1" y1="223.6" x2="81.2" y2="230.8"/><line x1="81.2" y1="230.8" x2="39.6" y2="229.0"/><line x1="39.6" y1="229.0" x2="18.0" y2="202.8"/><line x1="18.0" y1="202.8" x2="25.3" y2="192.9"/><line x1="25.3" y1="192.9" x2="38.9" y2="175.7"/><line x1="38.9" y1="175.7" x2="44.1" y2="177.5"/></g><circle cx="211.8" cy="19.2" r="8.2" fill="url(#sh)"/><circle cx="211.8" cy="19.2" r="2.7" fill="#fff8e6"/><circle cx="220.7" cy="44.5" r="9.1" fill="url(#sh)"/><circle cx="220.7" cy="44.5" r="3.0" fill="#fff8e6"/><circle cx="220.8" cy="76.1" r="7.3" fill="url(#sh)"/><circle cx="220.8" cy="76.1" r="2.4" fill="#fff8e6"/><circle cx="222.0" cy="104.2" r="4.3" fill="url(#sh)"/><circle cx="222.0" cy="104.2" r="1.4" fill="#fff8e6"/><circle cx="175.8" cy="71.6" r="7.3" fill="url(#sh)"/><circle cx="175.8" cy="71.6" r="2.4" fill="#fff8e6"/><circle cx="158.8" cy="78.9" r="13.0" fill="url(#sa)"/><circle cx="158.8" cy="78.9" r="4.3" fill="#ffb48c"/><circle cx="145.2" cy="95.1" r="7.6" fill="url(#sh)"/><circle cx="145.2" cy="95.1" r="2.5" fill="#fff8e6"/><circle cx="117.0" cy="150.3" r="9.1" fill="url(#sh)"/><circle cx="117.0" cy="150.3" r="3.0" fill="#fff8e6"/><circle cx="114.2" cy="183.8" r="7.0" fill="url(#sh)"/><circle cx="114.2" cy="183.8" r="2.3" fill="#fff8e6"/><circle cx="110.1" cy="223.6" r="5.2" fill="url(#sh)"/><circle cx="110.1" cy="223.6" r="1.7" fill="#fff8e6"/><circle cx="81.2" cy="230.8" r="6.1" fill="url(#sh)"/><circle cx="81.2" cy="230.8" r="2.0" fill="#fff8e6"/><circle cx="39.6" cy="229.0" r="10.3" fill="url(#sh)"/><circle cx="39.6" cy="229.0" r="3.4" fill="#fff8e6"/><circle cx="18.0" cy="202.8" r="7.0" fill="url(#sh)"/><circle cx="18.0" cy="202.8" r="2.3" fill="#fff8e6"/><circle cx="25.3" cy="192.9" r="8.8" fill="url(#sh)"/><circle cx="25.3" cy="192.9" r="2.9" fill="#fff8e6"/><circle cx="38.9" cy="175.7" r="11.2" fill="url(#sh)"/><circle cx="38.9" cy="175.7" r="3.7" fill="#fff8e6"/><circle cx="44.1" cy="177.5" r="7.9" fill="url(#sh)"/><circle cx="44.1" cy="177.5" r="2.6" fill="#fff8e6"/></svg>`; // Scorpius, the logo: real star positions, Antares in red
@@ -1325,7 +1332,7 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  chart.hidden=false;chart.querySelectorAll('.lbl,.inscr').forEach(e=>e.remove());if(!WD)buildWorld();if(WD){drawAll();camSnap('map')}
  const R=$('results');R.hidden=false;hud();
  const K=skyOf(share()),dn=doneOf(S.res),allStars=P.reduce((t,c)=>t+c.s.length,0);
- caption(dn===P.length?'The sky is whole again.':`${K.p}% of the sky relit.`,`${dn} of ${P.length} constellations, ${starsOf(S.res)} of ${allStars} stars burning.`);
+ caption(`Night ${DAYN}`,dn===P.length?'The sky is whole again.':`${K.p}% of the sky relit.`,`${dn} of ${P.length} constellations, ${starsOf(S.res)} of ${allStars} stars burning.`);
  dock.innerHTML=`<button class="more" id="more">${VS||LIVE?'Your 1v1':'Your night'} <i aria-hidden="true">▾</i></button>`;$('more').onclick=()=>R.scrollIntoView({behavior:'smooth'});
  const tot=total(),ch=VS&&VS.mode==='challenge';
  const mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0]),me:false}:null;
