@@ -262,7 +262,20 @@ html.home .top .mark{visibility:hidden}
 .coffee-big b{font:italic 600 26px var(--serif);color:var(--gilt-hi)}
 .coffee-big span{color:var(--mist);font-size:15px;max-width:32ch}
 .coffee-big i{font-style:normal;margin-top:6px;background:var(--gilt);color:#1d1606;font-weight:700;border-radius:6px;padding:10px 20px}
-.rgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:20px;align-items:stretch}
+/* four equal quadrants: your night, the curve, share, and head to head with the coffee link */
+.q{display:flex;flex-direction:column;min-width:0}
+.q .flock{margin:0;border:0;padding:0;display:flex;flex-direction:column;flex:1}
+.q .flock{justify-content:flex-start}.q .fw{flex:1;position:relative;min-height:190px;margin:8px 0 4px}.q .fw canvas{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.q .qh{margin:0;color:var(--dim);font-size:13px}
+.q3 .bubble{margin:10px 0 14px;flex:1;display:flex;align-items:center;justify-content:center}
+.q4 .box{margin:0;max-width:none;border:0;background:none;padding:0}
+.q4 .coffee-big{margin-top:auto;flex-direction:row;gap:12px;text-align:left;padding:12px 14px;background:rgba(9,19,44,.6)}
+.q4 .box{margin-bottom:14px}.q4 .coffee-big{flex:1;margin-top:0;justify-content:center}
+.q4 .coffee-big .cup{font-size:30px}.q4 .coffee-big .ct{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.q4 .coffee-big b{font-size:21px}.q4 .coffee-big .ct span{font-size:13px}.q4 .coffee-big i{margin:0;padding:8px 14px;flex:none}
+.sibrow{display:flex;justify-content:center;margin-top:22px}
+.sibrow .sib{display:inline-flex;margin:0}
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--mist);font-size:15px}
 .rhead b{font:italic 600 22px var(--serif);color:var(--star)}
@@ -329,7 +342,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 .vswait{color:var(--mist);text-align:center}
 
 @media (max-width:760px){
- .rgrid{grid-template-columns:minmax(0,1fr)}
+ .rgrid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  .rvb{grid-template-columns:minmax(0,1fr)}
  .mini{max-width:360px}
  .top{padding-top:10px}
@@ -1571,7 +1584,7 @@ function travel(){const last=S.i>=P.length-1,d=doneOf(S.res);S.phase='travel';la
 /* ---------- start page ---------- */
 const TITLEFIG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" class="scorp" aria-hidden="true"><defs><radialGradient id="sh"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".3" stop-color="#f3d993" stop-opacity=".3"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1530"/><stop offset="1" stop-color="#16295a"/></linearGradient></defs><g fill="none" stroke="#8fcbb0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><polyline points="214.0,41.7 228.0,62.8 218.9,80.6 212.2,89.0 213.6,123.3 182.5,128.8 115.2,164.1 97.7,175.2 93.4,164.3 74.3,150.8 72.1,124.4 49.6,121.0 12.0,90.3"/><line x1="216.6" y1="23.2" x2="210.1" y2="29.9"/><line x1="210.1" y1="29.9" x2="203.2" y2="40.6"/><line x1="203.2" y1="40.6" x2="214.0" y2="41.7"/><line x1="214.0" y1="41.7" x2="216.6" y2="23.2"/></g><g stroke="#dcb560" stroke-width="1.5" stroke-linecap="round" opacity=".9"><line x1="100.3" y1="54.0" x2="139.8" y2="67.8"/><line x1="100.3" y1="54.0" x2="90.5" y2="88.7"/><line x1="139.8" y1="67.8" x2="169.0" y2="99.9"/><line x1="169.0" y1="99.9" x2="186.9" y2="124.4"/><line x1="186.9" y1="124.4" x2="182.5" y2="128.8"/><line x1="90.5" y1="88.7" x2="85.7" y2="96.7"/><line x1="85.7" y1="96.7" x2="74.3" y2="150.8"/><line x1="139.8" y1="67.8" x2="161.6" y2="154.2"/><line x1="161.6" y1="154.2" x2="126.1" y2="176.6"/><line x1="126.1" y1="176.6" x2="90.5" y2="88.7"/><line x1="126.1" y1="176.6" x2="115.2" y2="199.9"/><line x1="115.2" y1="199.9" x2="114.4" y2="216.8"/></g><circle cx="100.3" cy="54.0" r="10.3" fill="url(#sh)"/><circle cx="100.3" cy="54.0" r="3.4" fill="#fff8e6"/><circle cx="139.8" cy="67.8" r="7.2" fill="url(#sh)"/><circle cx="139.8" cy="67.8" r="2.4" fill="#fff8e6"/><circle cx="90.5" cy="88.7" r="8.3" fill="url(#sh)"/><circle cx="90.5" cy="88.7" r="2.8" fill="#fff8e6"/><circle cx="85.7" cy="96.7" r="5.5" fill="url(#sh)"/><circle cx="85.7" cy="96.7" r="1.8" fill="#fff8e6"/><circle cx="74.3" cy="150.8" r="6.9" fill="url(#sh)"/><circle cx="74.3" cy="150.8" r="2.3" fill="#fff8e6"/><circle cx="169.0" cy="99.9" r="5.5" fill="url(#sh)"/><circle cx="169.0" cy="99.9" r="1.8" fill="#fff8e6"/><circle cx="186.9" cy="124.4" r="8.6" fill="url(#sh)"/><circle cx="186.9" cy="124.4" r="2.9" fill="#fff8e6"/><circle cx="182.5" cy="128.8" r="7.2" fill="url(#sh)"/><circle cx="182.5" cy="128.8" r="2.4" fill="#fff8e6"/><circle cx="161.6" cy="154.2" r="8.9" fill="url(#sh)"/><circle cx="161.6" cy="154.2" r="3.0" fill="#fff8e6"/><circle cx="126.1" cy="176.6" r="9.4" fill="url(#sh)"/><circle cx="126.1" cy="176.6" r="3.1" fill="#fff8e6"/><circle cx="114.4" cy="216.8" r="6.9" fill="url(#sh)"/><circle cx="114.4" cy="216.8" r="2.3" fill="#fff8e6"/><circle cx="115.2" cy="199.9" r="3.8" fill="url(#sh)"/><circle cx="115.2" cy="199.9" r="1.3" fill="#fff8e6"/><circle cx="214.0" cy="41.7" r="5.8" fill="url(#sh)"/><circle cx="214.0" cy="41.7" r="1.9" fill="#fff8e6"/><circle cx="203.2" cy="40.6" r="5.2" fill="url(#sh)"/><circle cx="203.2" cy="40.6" r="1.7" fill="#fff8e6"/><circle cx="210.1" cy="29.9" r="4.7" fill="url(#sh)"/><circle cx="210.1" cy="29.9" r="1.6" fill="#fff8e6"/><circle cx="216.6" cy="23.2" r="3.5" fill="url(#sh)"/><circle cx="216.6" cy="23.2" r="1.2" fill="#fff8e6"/><circle cx="228.0" cy="62.8" r="5.5" fill="url(#sh)"/><circle cx="228.0" cy="62.8" r="1.8" fill="#fff8e6"/><circle cx="218.9" cy="80.6" r="8.9" fill="url(#sh)"/><circle cx="218.9" cy="80.6" r="3.0" fill="#fff8e6"/><circle cx="212.2" cy="89.0" r="5.8" fill="url(#sh)"/><circle cx="212.2" cy="89.0" r="1.9" fill="#fff8e6"/><circle cx="213.6" cy="123.3" r="6.4" fill="url(#sh)"/><circle cx="213.6" cy="123.3" r="2.1" fill="#fff8e6"/><circle cx="115.2" cy="164.1" r="4.1" fill="url(#sh)"/><circle cx="115.2" cy="164.1" r="1.4" fill="#fff8e6"/><circle cx="97.7" cy="175.2" r="6.4" fill="url(#sh)"/><circle cx="97.7" cy="175.2" r="2.1" fill="#fff8e6"/><circle cx="93.4" cy="164.3" r="4.1" fill="url(#sh)"/><circle cx="93.4" cy="164.3" r="1.4" fill="#fff8e6"/><circle cx="72.1" cy="124.4" r="3.3" fill="url(#sh)"/><circle cx="72.1" cy="124.4" r="1.1" fill="#fff8e6"/><circle cx="49.6" cy="121.0" r="6.9" fill="url(#sh)"/><circle cx="49.6" cy="121.0" r="2.3" fill="#fff8e6"/><circle cx="12.0" cy="90.3" r="4.7" fill="url(#sh)"/><circle cx="12.0" cy="90.3" r="1.6" fill="#fff8e6"/></svg>`; // Scorpius, the logo: real star positions, Antares in red
 const dateLong=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-function resetScreen(){clearTimeout(S.lookT);S.look=false;chart.querySelector('.lookn')?.remove();chart.hidden=true;SVG?.remove();SVG=null;WD=null;CAMA=null;SKYHOLD=false;S.adv=null;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML='';dock.classList.remove('away')}
+function resetScreen(){dock.style.minHeight='';clearTimeout(S.lookT);S.look=false;chart.querySelector('.lookn')?.remove();chart.hidden=true;SVG?.remove();SVG=null;WD=null;CAMA=null;SKYHOLD=false;S.adv=null;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML='';dock.classList.remove('away')}
 function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentElement.classList.add('home');
  const mineV=VS&&/^mine/.test(VS.mode);
  prompt.innerHTML=`<div class="intro" id="intro">
@@ -1604,7 +1617,7 @@ function flockEst(){const h=new Array(MAXPTS+1).fill(0),r=rng(strHash(NIGHT+'sky
  for(let k=0;k<4000;k++){const sk=.45+r()*.75;let s=0;for(const c of P){let m=0;c.s.forEach((st,i)=>{if(r()<Math.min(.98,st[1]/100*sk))m|=1<<i});s+=ptsOf({m,n:c.s.length})}h[Math.min(MAXPTS,s)]++}
  return h}
 function flockPct(h,s){let below=0,n=0;h.forEach((c,i)=>{n+=c;if(i<s)below+=c});return n?Math.round(100*(below+(h[s]||0)/2)/n):50}
-function drawFlock(c,h,s){const x=c.getContext('2d'),W=c.width,H=c.height,B=46,Tp=46,n=h.reduce((a,b)=>a+b,0);x.clearRect(0,0,W,H);if(!n)return;
+function drawFlock(c,h,s){const wr=c.parentNode;if(wr&&wr.classList.contains('fw')&&wr.clientWidth>0){c.width=1000;c.height=Math.max(260,Math.min(900,Math.round(1000*wr.clientHeight/wr.clientWidth)))}const x=c.getContext('2d'),W=c.width,H=c.height,B=46,Tp=46,n=h.reduce((a,b)=>a+b,0);x.clearRect(0,0,W,H);if(!n)return;
  let acc=0,lo=0,hi=MAXPTS;for(let i=0;i<=MAXPTS;i++){acc+=h[i];if(acc>=n*.01){lo=i;break}}acc=0;for(let i=MAXPTS;i>=0;i--){acc+=h[i];if(acc>=n*.01){hi=i;break}}
  lo=Math.max(0,Math.min(lo,s)-20);hi=Math.min(MAXPTS,Math.max(hi,s)+20);if(hi-lo<120){const m=(hi+lo)/2;lo=Math.max(0,Math.round(m-60));hi=Math.min(MAXPTS,lo+120)}
  let mu=0,v=0;h.forEach((c,i)=>mu+=c*i);mu/=n;h.forEach((c,i)=>v+=c*(i-mu)**2);const bw=Math.max(14,.6*(Math.sqrt(v/n)||30));
@@ -1639,9 +1652,10 @@ const starRow=(r)=>'★'.repeat(pop(r.m))+'☆'.repeat(r.n-pop(r.m))+(r.m===full
 function shareText(){const tot=total(),k=skyOf(tot/NIGHTMAX);
  return `Constellation #${DAYN}\n${k.p}% of the sky relit\n${doneOf(S.res)}/${P.length} constellations, ${starsOf(S.res)} stars, ${tot} pts\n${S.res.map(starRow).join('\n')}\n${SITE}`}
 function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=null;SKYHOLD=false;S.adv=null;
- const de=document.documentElement;de.classList.remove('playing','home');de.classList.add('ending');$('app').hidden=false;
+ const de=document.documentElement,dh=dock.getBoundingClientRect().height;dock.style.minHeight=dh+'px'; // the sky keeps exactly its size as the screen changes over
+ de.classList.remove('playing','home');de.classList.add('ending');$('app').hidden=false;
  // the relit sky stays on the first screen, like the morning in Black Sheep; your night waits below it
- chart.hidden=false;chart.querySelectorAll('.lbl,.inscr').forEach(e=>e.remove());if(!WD)buildWorld();if(WD){drawAll();camSnap('map')}
+ chart.hidden=false;chart.querySelectorAll('.lbl,.inscr').forEach(e=>e.remove());if(!WD)buildWorld();if(WD){drawAll();if(CAMT!=='map'||!CAM)camSnap('map')}
  const R=$('results');R.hidden=false;hud();
  const K=skyOf(share()),dn=doneOf(S.res),allStars=P.reduce((t,c)=>t+c.s.length,0);
  caption(dn===P.length?'The sky is whole again.':`${K.p}% of the sky relit.`,`${dn} of ${P.length} constellations, ${starsOf(S.res)} of ${allStars} stars burning.`);
@@ -1651,16 +1665,20 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  const side=LIVE?'':ch?vsBox('back'):VS?(VS.mode==='invite'?vsBox('reply'):''):vsBox('new');
  let txt=shareText();
  R.innerHTML=`${ch?vsCard(mine,them):''}${LIVE?'<div id="liveVs"></div>':''}
- <div class="rgrid"><div class="panel">
+ <div class="rgrid">
+ <div class="panel q q1">
   <div class="rhead"><b>Night ${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})}</span></div>
   <p class="bortle">${K.p}%</p><p class="bname">of tonight's sky relit</p><p class="bdesc">${K.line} You score 10 points a star and 30 for each constellation you complete.</p>
   <div class="tally"><div><b>${tot}</b><span>points</span></div><div><b>${doneOf(S.res)}/${P.length}</b><span>constellations</span></div><div><b>${starsOf(S.res)}</b><span>of ${P.reduce((t,c)=>t+c.s.length,0)} stars</span></div></div>
   <div class="rows">${S.res.map((r,i)=>`<div class="srow${r.m===full(r.n)?' done':''}"><span class="st">${'★'.repeat(pop(r.m))}<i>${'☆'.repeat(r.n-pop(r.m))}</i></span><span class="nm">${esc(P[i].c)}</span></div>`).join('')}</div>
-  <div class="flock"><p class="ft" id="flT">&nbsp;</p><canvas id="flC" width="1000" height="380" aria-hidden="true"></canvas><p class="fs" id="flS">&nbsp;</p></div>
  </div>
- <div class="side"><div><p class="cap">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
+ <div class="panel q q2"><div class="flock"><p class="ft" id="flT">&nbsp;</p><div class="fw"><canvas id="flC" width="1000" height="380" aria-hidden="true"></canvas></div><p class="fs" id="flS">&nbsp;</p></div>
+</div>
+ <div class="panel q q3"><p class="qh">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
   <div class="row"><button class="primary" id="cp">Copy result</button><button class="ghost" id="again">${VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p></div>
-  ${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><b>Buy me a coffee</b><span>Constellation is free. Tips keep new constellations coming every week.</span><i>Buy a coffee</i></a>${SIB}</div></div>
+ <div class="panel q q4">${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b><span>Constellation is free. Tips keep new constellations coming every week.</span></span><i>Buy a coffee</i></a></div>
+ </div>
+ <div class="sibrow">${SIB}</div>
  <section class="review"><h2>Every constellation</h2>${P.map((c,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span><span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span></summary><div class="rvb" data-i="${i}"></div></details>`}).join('')}</section>`;
  R.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i)}));
  flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});
