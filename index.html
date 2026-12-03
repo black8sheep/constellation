@@ -368,7 +368,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
   <li>You relight them one at a time, from a triad up to a figure of 8 stars.</li>
   <li>Type a feature and press Enter. Each one you name lights a star: <b>10 points</b>.</li>
   <li>Light every star to complete the constellation: <b>30 bonus points</b>.</li>
-  <li>You get 15 seconds for the first star, and every star you light adds 10 more. Wrong guesses only cost time.</li>
+  <li>Each constellation opens with 5 seconds to study its name and shape. Then the clock starts: 15 seconds for the first star, and every star you light adds 10 more. Wrong guesses only cost time.</li>
  </ul>
  <p>Every star you light brings the sky back. Your result is how much of tonight's sky you relit.</p>
  <p class="fine">Missed stars and a teaching pearl for every constellation are on the results page.</p>
@@ -1086,7 +1086,7 @@ PEARL: Draw three sets of blood cultures before antibiotics and get an echo; the
 <script>
 {
 /* ---------- rules ---------- */
-const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,START_S=15,BONUS_S=10; // 15 s for the first star; each star lit adds 10 s
+const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,START_S=15,BONUS_S=10,LOOK_S=5; // 15 s for the first star; each star lit adds 10 s
 const GREEK='αβγδεζηθ';
 const LAUNCH='2026-12-03'; // Constellation #1
 // the night's result in plain words: how much of tonight's sky you relit (points as a share of the night's maximum)
@@ -1464,7 +1464,7 @@ function buildDock(){if($('f'))return;
  // one input for the whole night, so a phone keyboard stays open between constellations
  $('f').onsubmit=e=>{e.preventDefault();if(S.phase==='reveal'||S.phase==='open')S.adv&&S.adv();else if(S.phase==='ask')submit(inp.value)}}
 // the dock between constellations: the input stays (and keeps the keyboard), the timer hides
-function clearAns(){const inp=$('ans');if(!inp)return;inp.value='';inp.classList.remove('pend','bad');if(pend>=0&&S.phase==='ask'){pend=-1;$('go').textContent='Light'}if(!TOUCH||document.activeElement===inp)inp.focus({preventScroll:true})}
+function clearAns(){const inp=$('ans');if(!inp||S.look)return;inp.value='';inp.classList.remove('pend','bad');if(pend>=0&&S.phase==='ask'){pend=-1;$('go').textContent='Light'}if(!TOUCH||document.activeElement===inp)inp.focus({preventScroll:true})}
 function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder=ph||' ';$('go').textContent=btn;$('go').disabled=!btn;$('go').style.visibility=btn?'':'hidden';$('tm').style.visibility='hidden'}
 
 /* the night opens on the whole ring, every star burning; then they flicker out one by one until the sky is dead */
@@ -1507,18 +1507,25 @@ function ask(){document.documentElement.classList.remove('home');const c=P[S.i];
  inp.setAttribute('aria-label',`Name a feature of ${c.c}${c.focus?', '+c.focus:''}`);
  $('go').textContent='Light';$('go').disabled=false;$('go').style.visibility='';$('tm').style.visibility='';fb('');
  layout();
- // on a phone the keyboard opens only when the player taps the box: a focus() call made outside a tap
- // leaves iOS holding focus with no keyboard, and the next tap on the box then shows nothing
- if(!TOUCH)inp.focus({preventScroll:true});
- S.t0=performance.now();S.dead=S.t0+START_S*1000;S.span=START_S*1000;lastTick=0; // the bar is drawn against the most time banked so far
- const step=()=>{const left=Math.max(0,S.dead-performance.now()),sec=Math.ceil(left/1000);
-  const tb=$('tb');if(tb)tb.style.transform=`scaleX(${Math.min(1,left/S.span)})`;const tl=$('tl');if(tl)tl.textContent=sec+'s';$('tm')?.classList.toggle('low',left<=5000);
-  if(left<=5000&&sec!==lastTick&&sec>0){lastTick=sec;sfx('tick')}
-  if(left<=0){finish();return}raf=requestAnimationFrame(step)};
- cancelAnimationFrame(raf);raf=requestAnimationFrame(step);
- clearInterval(tick);tick=setInterval(()=>{if(S.phase==='ask'&&performance.now()>=S.dead)finish()},250)} // a backstop when frames stop (hidden tab)
+ // a few seconds to read the name and see the shape before the box opens and the clock starts
+ S.look=true;inp.readOnly=true;dock.classList.add('away');$('tm').style.visibility='hidden';
+ const sub=prompt.querySelector('.sub'),base=sub?sub.innerHTML:'',t0=performance.now();clearTimeout(S.lookT);
+ const tickLook=()=>{if(S.phase!=='ask'||!S.look)return;const left=Math.ceil((LOOK_S*1000-(performance.now()-t0))/1000);
+  if(left<=0){begin2();return}if(sub)sub.textContent=`Study the stars. Typing opens in ${left}.`;S.lookT=setTimeout(tickLook,200)};
+ const begin2=()=>{S.look=false;if(sub)sub.innerHTML=base;inp.readOnly=false;dock.classList.remove('away');$('tm').style.visibility='';sfx('blip');
+  // on a phone the keyboard opens only when the player taps the box: a focus() call made outside a tap
+  // leaves iOS holding focus with no keyboard, and the next tap on the box then shows nothing
+  if(!TOUCH)inp.focus({preventScroll:true});
+  S.t0=performance.now();S.dead=S.t0+START_S*1000;S.span=START_S*1000;lastTick=0; // the bar is drawn against the most time banked so far
+  const step=()=>{const left=Math.max(0,S.dead-performance.now()),sec=Math.ceil(left/1000);
+   const tb=$('tb');if(tb)tb.style.transform=`scaleX(${Math.min(1,left/S.span)})`;const tl=$('tl');if(tl)tl.textContent=sec+'s';$('tm')?.classList.toggle('low',left<=5000);
+   if(left<=5000&&sec!==lastTick&&sec>0){lastTick=sec;sfx('tick')}
+   if(left<=0){finish();return}raf=requestAnimationFrame(step)};
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(step);
+  clearInterval(tick);tick=setInterval(()=>{if(S.phase==='ask'&&performance.now()>=S.dead)finish()},250)}; // a backstop when frames stop (hidden tab)
+ cancelAnimationFrame(raf);clearInterval(tick);tickLook()}
 const fb=(t,cls='')=>{const f=$('fb');if(f){f.className='fb '+cls;f.innerHTML=t}};
-function submit(v){if(S.phase!=='ask')return;const c=P[S.i],inp=$('ans');v=v.trim();if(!v)return;
+function submit(v){if(S.phase!=='ask'||S.look)return;const c=P[S.i],inp=$('ans');v=v.trim();if(!v)return;
  if(pend>=0&&norm(v)===norm(c.s[pend][0])){const k=pend;pend=-1;inp.classList.remove('pend');$('go').textContent='Light';return light(k)}
  const ex=c.d.findIndex(([n,,al])=>[n,...al].some(a=>norm(a)===norm(v))); // an exact near miss wins over a looser star match
  if(ex>=0){fb(`<b>${esc(c.d[ex][0])}.</b> ${esc(c.d[ex][3])}`,'note');inp.value='';sfx('blip');return}
@@ -1557,7 +1564,7 @@ function travel(){const last=S.i>=P.length-1,d=doneOf(S.res);S.phase='travel';la
 /* ---------- start page ---------- */
 const TITLEFIG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" class="scorp" aria-hidden="true"><defs><radialGradient id="sh"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".3" stop-color="#f3d993" stop-opacity=".3"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1530"/><stop offset="1" stop-color="#16295a"/></linearGradient></defs><g fill="none" stroke="#8fcbb0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><polyline points="214.0,41.7 228.0,62.8 218.9,80.6 212.2,89.0 213.6,123.3 182.5,128.8 115.2,164.1 97.7,175.2 93.4,164.3 74.3,150.8 72.1,124.4 49.6,121.0 12.0,90.3"/><line x1="216.6" y1="23.2" x2="210.1" y2="29.9"/><line x1="210.1" y1="29.9" x2="203.2" y2="40.6"/><line x1="203.2" y1="40.6" x2="214.0" y2="41.7"/><line x1="214.0" y1="41.7" x2="216.6" y2="23.2"/></g><g stroke="#dcb560" stroke-width="1.5" stroke-linecap="round" opacity=".9"><line x1="100.3" y1="54.0" x2="139.8" y2="67.8"/><line x1="100.3" y1="54.0" x2="90.5" y2="88.7"/><line x1="139.8" y1="67.8" x2="169.0" y2="99.9"/><line x1="169.0" y1="99.9" x2="186.9" y2="124.4"/><line x1="186.9" y1="124.4" x2="182.5" y2="128.8"/><line x1="90.5" y1="88.7" x2="85.7" y2="96.7"/><line x1="85.7" y1="96.7" x2="74.3" y2="150.8"/><line x1="139.8" y1="67.8" x2="161.6" y2="154.2"/><line x1="161.6" y1="154.2" x2="126.1" y2="176.6"/><line x1="126.1" y1="176.6" x2="90.5" y2="88.7"/><line x1="126.1" y1="176.6" x2="115.2" y2="199.9"/><line x1="115.2" y1="199.9" x2="114.4" y2="216.8"/></g><circle cx="100.3" cy="54.0" r="10.3" fill="url(#sh)"/><circle cx="100.3" cy="54.0" r="3.4" fill="#fff8e6"/><circle cx="139.8" cy="67.8" r="7.2" fill="url(#sh)"/><circle cx="139.8" cy="67.8" r="2.4" fill="#fff8e6"/><circle cx="90.5" cy="88.7" r="8.3" fill="url(#sh)"/><circle cx="90.5" cy="88.7" r="2.8" fill="#fff8e6"/><circle cx="85.7" cy="96.7" r="5.5" fill="url(#sh)"/><circle cx="85.7" cy="96.7" r="1.8" fill="#fff8e6"/><circle cx="74.3" cy="150.8" r="6.9" fill="url(#sh)"/><circle cx="74.3" cy="150.8" r="2.3" fill="#fff8e6"/><circle cx="169.0" cy="99.9" r="5.5" fill="url(#sh)"/><circle cx="169.0" cy="99.9" r="1.8" fill="#fff8e6"/><circle cx="186.9" cy="124.4" r="8.6" fill="url(#sh)"/><circle cx="186.9" cy="124.4" r="2.9" fill="#fff8e6"/><circle cx="182.5" cy="128.8" r="7.2" fill="url(#sh)"/><circle cx="182.5" cy="128.8" r="2.4" fill="#fff8e6"/><circle cx="161.6" cy="154.2" r="8.9" fill="url(#sh)"/><circle cx="161.6" cy="154.2" r="3.0" fill="#fff8e6"/><circle cx="126.1" cy="176.6" r="9.4" fill="url(#sh)"/><circle cx="126.1" cy="176.6" r="3.1" fill="#fff8e6"/><circle cx="114.4" cy="216.8" r="6.9" fill="url(#sh)"/><circle cx="114.4" cy="216.8" r="2.3" fill="#fff8e6"/><circle cx="115.2" cy="199.9" r="3.8" fill="url(#sh)"/><circle cx="115.2" cy="199.9" r="1.3" fill="#fff8e6"/><circle cx="214.0" cy="41.7" r="5.8" fill="url(#sh)"/><circle cx="214.0" cy="41.7" r="1.9" fill="#fff8e6"/><circle cx="203.2" cy="40.6" r="5.2" fill="url(#sh)"/><circle cx="203.2" cy="40.6" r="1.7" fill="#fff8e6"/><circle cx="210.1" cy="29.9" r="4.7" fill="url(#sh)"/><circle cx="210.1" cy="29.9" r="1.6" fill="#fff8e6"/><circle cx="216.6" cy="23.2" r="3.5" fill="url(#sh)"/><circle cx="216.6" cy="23.2" r="1.2" fill="#fff8e6"/><circle cx="228.0" cy="62.8" r="5.5" fill="url(#sh)"/><circle cx="228.0" cy="62.8" r="1.8" fill="#fff8e6"/><circle cx="218.9" cy="80.6" r="8.9" fill="url(#sh)"/><circle cx="218.9" cy="80.6" r="3.0" fill="#fff8e6"/><circle cx="212.2" cy="89.0" r="5.8" fill="url(#sh)"/><circle cx="212.2" cy="89.0" r="1.9" fill="#fff8e6"/><circle cx="213.6" cy="123.3" r="6.4" fill="url(#sh)"/><circle cx="213.6" cy="123.3" r="2.1" fill="#fff8e6"/><circle cx="115.2" cy="164.1" r="4.1" fill="url(#sh)"/><circle cx="115.2" cy="164.1" r="1.4" fill="#fff8e6"/><circle cx="97.7" cy="175.2" r="6.4" fill="url(#sh)"/><circle cx="97.7" cy="175.2" r="2.1" fill="#fff8e6"/><circle cx="93.4" cy="164.3" r="4.1" fill="url(#sh)"/><circle cx="93.4" cy="164.3" r="1.4" fill="#fff8e6"/><circle cx="72.1" cy="124.4" r="3.3" fill="url(#sh)"/><circle cx="72.1" cy="124.4" r="1.1" fill="#fff8e6"/><circle cx="49.6" cy="121.0" r="6.9" fill="url(#sh)"/><circle cx="49.6" cy="121.0" r="2.3" fill="#fff8e6"/><circle cx="12.0" cy="90.3" r="4.7" fill="url(#sh)"/><circle cx="12.0" cy="90.3" r="1.6" fill="#fff8e6"/></svg>`; // Scorpius, the logo: real star positions, Antares in red
 const dateLong=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-function resetScreen(){chart.hidden=true;SVG?.remove();SVG=null;WD=null;CAMA=null;SKYHOLD=false;S.adv=null;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML='';dock.classList.remove('away')}
+function resetScreen(){clearTimeout(S.lookT);S.look=false;chart.hidden=true;SVG?.remove();SVG=null;WD=null;CAMA=null;SKYHOLD=false;S.adv=null;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML='';dock.classList.remove('away')}
 function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentElement.classList.add('home');
  const mineV=VS&&/^mine/.test(VS.mode);
  prompt.innerHTML=`<div class="intro" id="intro">
