@@ -1351,13 +1351,13 @@ function skySize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=M
    put(u+Math.cos(a)*rr,v+Math.sin(a)*rr,{m,s:glob?(m>.88?1.2:.8):(m>.93?2:m>.86?1.5:1.1),col:glob?(rb()<.5?'255,226,170':'255,240,210'):(rb()<.75?'200,222,255':'240,246,255')})}}
  ASH=[];const r3=rng(5);for(let i=0;i<Math.round(SW/18);i++)ASH.push({x:r3()*SW,y:r3()*SH,v:.15+r3()*.45,dx:(r3()-.5)*.25,s:.6+r3()*1.6,ph:r3()*6.28});
  // the Milky Way: a soft diagonal band of haze and dust, drawn once at half size
- MW=document.createElement('canvas');MW.width=MW.height=Math.round(DG/2);const m=MW.getContext('2d'),W=MW.width,BH=Math.min(SW,SH)/2,r2=rng(11);
- m.translate(W/2,W/2);m.rotate(-.5);
+ MW=document.createElement('canvas');MW.width=MW.height=Math.round(DG);const m=MW.getContext('2d'),W=MW.width/2,BH=Math.min(SW,SH)/2,r2=rng(11);
+ m.translate(W,W);m.scale(2,2);m.rotate(-.5);
  for(let i=0;i<320;i++){const x=(r2()-.5)*W*1.4,y=(r2()+r2()+r2()-1.5)*BH*.3,rad=10+r2()*44,g=m.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,`rgba(${190+r2()*50|0},${185+r2()*30|0},255,${.05+r2()*.055})`);g.addColorStop(1,'rgba(180,190,255,0)');m.fillStyle=g;m.fillRect(x-rad,y-rad,rad*2,rad*2)}
  for(let i=0;i<40;i++){const x=(r2()-.5)*W*1.3,y=(r2()-.5)*BH*.08,rad=5+r2()*14,g=m.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,'rgba(8,16,40,.22)');g.addColorStop(1,'rgba(6,12,30,0)');m.fillStyle=g;m.fillRect(x-rad,y-rad,rad*2,rad*2)}
  CL.forEach(c=>{const x=(c.u*ca-c.v*sa)/2,y=(c.u*sa+c.v*ca)/2,rad=c.rad*(c.glob?1.3:1.1),gl=m.createRadialGradient(x,y,0,x,y,rad);gl.addColorStop(0,c.glob?'rgba(255,222,160,.3)':'rgba(170,200,255,.16)');gl.addColorStop(1,'rgba(170,200,255,0)');m.save();m.rotate(.5);m.fillStyle=gl;m.fillRect(x-rad,y-rad,rad*2,rad*2);m.restore()});
  // nebulas: a few colored clouds of glowing gas, with dark dust drifting across them, and two old supernova shells
- NEB=document.createElement('canvas');NEB.width=NEB.height=Math.round(DG/(TOUCH?2:2.5));const q=NEB.getContext('2d'),N=NEB.width,r4=rng(23);q.globalCompositeOperation='lighter';
+ NEB=document.createElement('canvas');NEB.width=NEB.height=Math.round(2*DG/(TOUCH?2:2.5));const q=NEB.getContext('2d'),N=NEB.width/2,r4=rng(23);q.scale(2,2);q.globalCompositeOperation='lighter';
  for(let k=0;k<5;k++){const cx=N*(.1+r4()*.8),cy=N*(.1+r4()*.8),c1=NEBC[(r4()*NEBC.length)|0],c2=NEBC[(r4()*NEBC.length)|0],sz=N*(.1+r4()*.14),ang=r4()*6.28;
   for(let i=0;i<110;i++){const c=r4()<.55?c1:c2,u=(r4()+r4()+r4()-1.5)*1.3,v=(r4()+r4()-1)*.6,x=cx+Math.cos(ang)*u*sz-Math.sin(ang)*v*sz,y=cy+Math.sin(ang)*u*sz+Math.cos(ang)*v*sz,rad=sz*(.08+r4()*.4),gr=q.createRadialGradient(x,y,0,x,y,rad);
    gr.addColorStop(0,`rgba(${c},${.05+r4()*.08})`);gr.addColorStop(.45,`rgba(${c},${.02+r4()*.035})`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(x-rad,y-rad,rad*2,rad*2)}}
@@ -1369,8 +1369,7 @@ function skySize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=M
  for(let i=0;i<60;i++){const x=r4()*N,y=r4()*N,rad=N*(.01+r4()*.04),gr=q.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,'rgba(3,6,16,.3)');gr.addColorStop(1,'rgba(3,6,16,0)');q.fillStyle=gr;q.fillRect(x-rad,y-rad,rad*2,rad*2)}
  MW=soften(MW);NEB=soften(NEB);
  if(still)drawSky(0)}
-function soften(c){const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const q=t.getContext('2d');q.globalCompositeOperation='lighter';q.globalAlpha=1/9;
- for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)q.drawImage(c,i*1.5,j*1.5);return t}
+function soften(c){const t=document.createElement('canvas');t.width=c.width>>1;t.height=c.height>>1;const q=t.getContext('2d');q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(c,0,0,t.width,t.height);return t}
 const mixc=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
 // a star coming back to life: a flash, a ring of light running out through the sky, and sparks. big: a whole constellation
 function burst(x,y,big){if(still)return;const now=performance.now(),c=big?NEBC[(Math.random()*NEBC.length)|0]:[255,228,170],p=[];
@@ -1420,9 +1419,6 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
   for(const p of B.p){const d=p.v*age*(1-.28*age),px=B.x+Math.cos(p.a)*d,py=B.y+Math.sin(p.a)*d,tl=Math.min(d,14+p.v*.05);
    x.strokeStyle=`rgba(${p.c},${a})`;x.lineWidth=p.s;x.beginPath();x.moveTo(px,py);x.lineTo(px-Math.cos(p.a)*tl,py-Math.sin(p.a)*tl);x.stroke()}}
   x.globalCompositeOperation='source-over'}
- // the start page's letters, streaking away
- if(SHARDS.length){x.globalCompositeOperation='lighter';for(const o of SHARDS){if(!(o.a>0)||o.a>1.25||o.img)continue;const sp=o.sp*(.35+2.2*o.a),tl=Math.min(o.big?70:45,sp*.04),f=Math.max(0,1-o.a/1.25),gr=x.createLinearGradient(o.px,o.py,o.px-o.ux*tl,o.py-o.uy*tl);
-  gr.addColorStop(0,`rgba(255,236,190,${.35*f})`);gr.addColorStop(1,'rgba(255,236,190,0)');x.strokeStyle=gr;x.lineWidth=o.big?1.6:1;x.beginPath();x.moveTo(o.px,o.py);x.lineTo(o.px-o.ux*tl,o.py-o.uy*tl);x.stroke()}x.globalCompositeOperation='source-over'}
  // ash drifting up through the dead sky
  if(D>.1&&!still)for(const p of ASH){p.y-=p.v;p.x+=p.dx+Math.sin(t*.0007+p.ph)*.15;if(p.y<-4){p.y=SH+4;p.x=Math.random()*SW}
   x.fillStyle=`rgba(${p.s>1.5?'255,140,80':'200,170,160'},${(.12+.35*(p.y/SH))*D})`;x.fillRect(p.x,p.y,p.s,p.s)}
@@ -1718,7 +1714,7 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
  if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip')};vsWire('live')}
  if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Constellation 1v1: play tonight, then send me your result ✨':'How many constellations can you complete? ✨',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=begin;if(!TOUCH)$('play').focus({preventScroll:true})}
-// the start page breaks into its letters, and they streak off like shooting stars
+// the start page breaks into its letters, and they fly off every which way
 let SHARDS=[];
 function shatter(){const root=$('intro');if(still||!root)return 0;const box=document.createElement('div');box.className='shards';box.setAttribute('aria-hidden','true');document.body.appendChild(box);
  const items=[],bt=$('play')?.getBoundingClientRect(),cx=bt?bt.left+bt.width/2:innerWidth/2,cy=bt?bt.top+bt.height/2:innerHeight/2,rg=document.createRange();
@@ -1731,8 +1727,8 @@ function shatter(){const root=$('intro');if(still||!root)return 0;const box=docu
  root.querySelectorAll('.sib.corner img').forEach(im=>{const r=im.getBoundingClientRect(),c=im.cloneNode();c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;box.appendChild(c);items.push({s:c,x:r.left+r.width/2,y:r.top+r.height/2,img:1})});
  root.style.visibility='hidden';sfx('whoosh');
  // every piece flies out from the button, all leaning the same way like a meteor shower, faster and faster
- const T=performance.now(),lean=[.62,.34];
- items.forEach(o=>{const dx=o.x-cx,dy=o.y-cy,d=Math.hypot(dx,dy)||1,sp=520+Math.random()*700;o.ux=dx/d*.7+lean[0]+(Math.random()-.5)*.6;o.uy=dy/d*.7+lean[1]+(Math.random()-.5)*.6;const m=Math.hypot(o.ux,o.uy)||1;o.ux/=m;o.uy/=m;o.sp=sp*(o.big?.8:1);
+ const T=performance.now();
+ items.forEach(o=>{const dx=o.x-cx,dy=o.y-cy,d=Math.hypot(dx,dy)||1,sp=520+Math.random()*700;const an=Math.atan2(dy,dx)+(Math.random()-.5)*2.4;o.ux=Math.cos(an);o.uy=Math.sin(an);o.sp=sp*(o.big?.8:1);
   o.dl=Math.min(420,d*.45)+Math.random()*160;o.rot=(Math.random()-.5)*(o.big?200:560);o.T=T});
  SHARDS=items;
  const step=now=>{let live=0;for(const o of items){const a=(now-o.T-o.dl)/1000;if(a<0){live++;continue}const L=o.sp*(a*.35+a*a*1.1);o.px=o.x+o.ux*L;o.py=o.y+o.uy*L;o.a=a;
