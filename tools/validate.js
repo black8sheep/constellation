@@ -3,7 +3,7 @@ const fs=require('fs');const html=fs.readFileSync(process.argv[2],'utf8');
 const bank=html.split('<script type="text/plain" id="bank">')[1].split('</script>')[0];
 const js=html.split('<script>\n')[1].split('</script>')[0];
 const cut=(a,b)=>{const i=js.indexOf(a),j=js.indexOf(b,i);if(i<0||j<0)throw new Error('marker '+a);return js.slice(i,j)};
-const src=cut('const PER_NIGHT','const BORTLE')+cut('function parseBank','/* ---------- 1v1')+cut('const norm=','const esc=')+
+const src=cut('const PER_NIGHT','const skyOf')+cut('function parseBank','/* ---------- 1v1')+cut('const norm=','const esc=')+
  ';module.exports={parseBank,pickNight,match,suggest,dayNum,SIZE}';
 const m={exports:{}};new Function('module',src)(m);const {parseBank,pickNight,match,suggest,SIZE}=m.exports;
 const B=parseBank(bank);let bad=0;const err=(c,t)=>{bad++;console.log('✗',c,'::',t)};
@@ -16,7 +16,7 @@ for(const c of B){
  c.s.forEach(([n,p,al],i)=>{if(!(p>=0&&p<=100))err(c.c,'pct '+n);
   for(const a of [n,...al]){const k=match(a,c.s);if(k!==i)err(c.c,`"${a}" (star ${n}) matches ${k<0?'nothing':c.s[k][0]}`)}});
  c.d.forEach(([n,,al,note])=>{if(!note)err(c.c,'near miss without note '+n);});
- if(c.aka&&c.s.some(([n,,al])=>[n,...al].some(a=>a.length>3&&(' '+c.aka.toLowerCase()+' ').includes(' '+a.toLowerCase()+' '))))err(c.c,'AKA gives away a star');
+ if((c.aka||c.focus)&&c.s.some(([n,,al])=>[n,...al].some(a=>a.length>3&&(' '+(c.aka+' '+c.focus).toLowerCase()+' ').includes(' '+a.toLowerCase()+' '))))err(c.c,'AKA gives away a star');
  if(c.s.some(([n,,al])=>[n,...al].some(a=>a.length>4&&(' '+c.c.toLowerCase()+' ').includes(' '+a.toLowerCase()+' '))))console.log('! title contains a star alias:',c.c);
 }
 // every night for the next 60 days: 5 constellations, never more than two with the same number of stars

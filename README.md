@@ -4,16 +4,17 @@ A daily medical trivia game. Each constellation is a syndrome and each star is o
 
 - `index.html` is the whole game. Constellations live in the plain-text block `<script type="text/plain" id="bank">` near the bottom of the page head.
 - Each night serves 5 constellations climbing in size: one each of 3, 4, 5 and 6 stars, then one of 7 or 8. Never more than two with the same number of stars. A constellation dated for tonight takes its own size's slot; a rotation within each size fills the rest. Same 5 for everyone on the same date.
-- The night opens on all 5 constellations lit in a ring; they flicker out, then the camera zooms into each in turn and back out to the ring after it. Timer: 10 seconds for the first star; each star lit adds 8 seconds. Score: 10 per star, plus 30 for each completed constellation. The night is ranked on the Bortle dark-sky scale (9 to 1) by share of the night's maximum.
+- The night opens on all 5 constellations lit in a ring; they flicker out, then the camera zooms into each in turn and back out to the ring after it. Timer: 10 seconds for the first star; each star lit adds 8 seconds. Score: 10 per star, plus 30 for each completed constellation. The result is the share of tonight's sky relit (points as a share of the night's maximum).
 - 1v1: most constellations completed wins; stars lit break a tie, then total time.
 - Link challenges (`/?vs=...`) need no server: the results travel inside the link.
 - Live 1v1 rooms and the nightly score curve: `worker/index.js` (Durable Objects). Links look like `/?room=ABC234`.
-- Pushing to `main` deploys the Cloudflare Worker `constellation`.
+- Pushing to `main` deploys the Cloudflare Worker `constellation`, served at medconstellation.org (and www.medconstellation.org).
 - `node tools/validate.js index.html 2026-12-10 7` checks the bank and lists the next 7 nights.
 
 ## Bank format
 
-    C: Cardiac tamponade              (the syndrome, shown to players; must be self-contained)
+    C: Cardiac tamponade              (the syndrome: the title and the name in the sky; 24 characters or fewer)
+    FOCUS: end-organ damage           (optional qualifier shown under the title; use it instead of a long title)
     AKA: Beck's triad                 (optional eponym shown under it; never a mnemonic that spells out the stars)
     MNEMONIC: CRAB                    (optional, shown in the results and engraved on completion)
     PEARL: Teaching point shown in the results.

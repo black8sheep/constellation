@@ -30,7 +30,8 @@
  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;font-feature-settings:"lnum"}
 html{color-scheme:dark;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ink);color:var(--star);font:17px/1.5 var(--sans);overflow-x:hidden;font-variant-numeric:lining-nums}
+html{overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--star);font:17px/1.5 var(--sans);overflow-x:clip;font-variant-numeric:lining-nums}
 html.playing,html.playing body{overflow:hidden;overscroll-behavior:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -39,6 +40,7 @@ button{cursor:pointer}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
 /* the world: tonight's ring of constellations, drawn over the whole screen; the camera moves over it */
 .world{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+.world.moving *{animation-play-state:paused!important}
 .mapname{fill:#a9b7d6;font-family:var(--serif);font-style:italic;font-weight:600;opacity:0;transition:opacity .7s}
 .mapview .mapname{opacity:.9}.mapname.done{fill:#f3d993}
 .sg.fresh .halo{animation:bloom .9s ease-out;transform-box:fill-box;transform-origin:center}
@@ -51,15 +53,16 @@ button{cursor:pointer}
 
 /* ---------- the game frame: header, the syndrome, the chart, the answer dock ---------- */
 .app{position:relative;z-index:1;display:flex;flex-direction:column;height:var(--appH,100vh);height:var(--appH,100dvh);max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
-html.ending .app{height:auto;min-height:var(--appH,100dvh)}
+html.ending .world{position:absolute;height:var(--appH,100dvh)}
+html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
 .mark{font:italic 600 25px/1 var(--serif);color:var(--gilt);margin:0;letter-spacing:.01em;background:none;border:0;padding:0;text-decoration:none}
 .hud{display:flex;align-items:center;gap:16px}
-.pips{display:flex;gap:7px;align-items:center}
-.pip{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--dim);position:relative}
-.pip.now{border-color:var(--gilt-hi);box-shadow:0 0 0 3px rgba(220,181,96,.18)}
-.pip.done{background:var(--gilt);border-color:var(--gilt)}
-.pip.part{border-color:var(--mist);background:linear-gradient(90deg,var(--mist) 50%,transparent 50%)}
+.pips{display:flex;gap:4px;align-items:center;font-size:19px;line-height:1}
+.pips span{opacity:.55;filter:grayscale(.3)}
+.pips span.done{opacity:1;filter:none}
+.pips span.now{opacity:1;filter:drop-shadow(0 0 5px rgba(243,217,147,.85));animation:moon 1.8s ease-in-out infinite alternate}
+@keyframes moon{to{filter:drop-shadow(0 0 1px rgba(243,217,147,.3))}}
 .score{display:flex;align-items:baseline;gap:5px;font:600 27px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
 .score small{font:14px var(--sans);color:var(--mist)}
 .snd{white-space:nowrap;background:none;border:1px solid var(--line);border-radius:4px;padding:4px 9px;font-size:13px;color:var(--mist)}
@@ -163,7 +166,18 @@ html.home .top .mark{visibility:hidden}
 .dlgbox .fine{color:var(--mist);font-size:15px}
 
 /* ---------- results ---------- */
-.results{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:10px 16px 70px}
+.results{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 16px 70px}
+.more{display:flex;align-items:center;gap:10px;background:rgba(9,19,44,.6);border:1px solid var(--gilt);color:var(--gilt-hi);border-radius:999px;padding:11px 22px;font-weight:700;font-size:16px}
+.more i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+.coffee{display:inline-block;margin-top:18px;color:var(--gilt);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(220,181,96,.35);padding-bottom:2px}
+.coffee:hover{color:var(--gilt-hi);border-color:var(--gilt)}
+.coffee-big{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:var(--star);background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
+.coffee-big:hover{border-color:var(--gilt)}
+.coffee-big .cup{font-size:40px;line-height:1}
+.coffee-big b{font:italic 600 26px var(--serif);color:var(--gilt-hi)}
+.coffee-big span{color:var(--mist);font-size:15px;max-width:32ch}
+.coffee-big i{font-style:normal;margin-top:6px;background:var(--gilt);color:#1d1606;font-weight:700;border-radius:6px;padding:10px 20px}
 .rgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--mist);font-size:15px}
@@ -187,7 +201,7 @@ html.home .top .mark{visibility:hidden}
 .flock .fs{color:var(--dim);font-size:13px}
 .bubble{white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--mist);margin:14px 0 12px;user-select:all}
 .cap{color:var(--dim);font-size:13px;margin:18px 0 -8px}
-.side{display:grid;gap:20px}
+.side{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
 .side .box{margin:0;max-width:none}
 .review{margin-top:28px}
 .review h2{font:italic 600 32px var(--serif);margin:0 0 12px;color:var(--star)}
@@ -195,6 +209,7 @@ details.rv{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radi
 details.rv summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 16px}
 details.rv summary::-webkit-details-marker{display:none}
 details.rv summary .n{font:italic 600 22px/1.15 var(--serif)}
+details.rv summary .n small{display:block;font:15px/1.3 var(--sans);color:var(--mist);margin-top:2px}
 details.rv summary .k{color:var(--mist);font-size:15px;white-space:nowrap}
 details.rv summary .k.done{color:var(--gilt-hi)}
 details.rv[open] summary{border-bottom:1px solid var(--line)}
@@ -230,8 +245,8 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 .vswait{color:var(--mist);text-align:center}
 
 @media (max-width:760px){
- .rgrid{grid-template-columns:1fr}
- .rvb{grid-template-columns:1fr}
+ .rgrid{grid-template-columns:minmax(0,1fr)}
+ .rvb{grid-template-columns:minmax(0,1fr)}
  .mini{max-width:360px}
  .top{padding-top:10px}
  .mark{font-size:21px}
@@ -244,7 +259,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .form input{font-size:17px;padding:11px 12px}
  .panel{padding:18px}
 }
-@media (max-width:380px){.mark{font-size:18px}.hud{gap:8px}.pips{gap:5px}.pip{width:9px;height:9px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
+@media (max-width:380px){.mark{font-size:18px}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
 @media (max-height:700px){.scorp{width:96px}.night{margin-top:8px}.lede{margin-bottom:16px}.foot{margin-top:18px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -276,14 +291,15 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
   <li>Light every star to complete the constellation: <b>30 bonus points</b>.</li>
   <li>You get 10 seconds for the first star, and every star you light adds 8 more. Wrong guesses only cost time.</li>
  </ul>
- <p>Every star you light brings the sky back. Your night is ranked on the Bortle scale, from 9 (a few stars) to 1 (the whole sky, Milky Way and all).</p>
+ <p>Every star you light brings the sky back. Your result is how much of tonight's sky you relit.</p>
  <p class="fine">Missed stars and a teaching pearl for every constellation are on the results page.</p>
  <div class="row"><button class="primary" id="howX">Got it</button></div>
 </div></div>
 <script type="text/plain" id="bank">
 # CONSTELLATION BANK
 # Each constellation is a syndrome; each star is one of its classic features.
-#   C:        the syndrome, shown to the player (must be self-contained: say what it is)
+#   C:        the syndrome, shown to the player as the title and in the sky. Keep it short (24 characters or fewer)
+#   FOCUS:    optional qualifier shown under the title, e.g. "end-organ damage", "exam findings". Use it rather than a long title
 #   AKA:      optional eponym shown under it in the game (e.g. Beck's triad). Never a mnemonic that spells out the stars
 #   MNEMONIC: optional, shown only in the results
 #   PEARL:    one or two sentences, high-yield clinical teaching point, shown in the results
@@ -319,20 +335,23 @@ PEARL: Give IV thiamine before glucose in any malnourished or alcohol-using pati
 * Ataxia | 90 | gait ataxia, wide based gait, unsteady gait, truncal ataxia, ataxic gait, broad based gait
 ~ Confabulation | confabulating | That points to Korsakoff syndrome, the chronic amnestic stage, not the Wernicke triad.
 
-C: Normal pressure hydrocephalus
+C: NPH
+FOCUS: normal pressure hydrocephalus
 PEARL: Imaging shows ventriculomegaly out of proportion to atrophy. Gait improvement after a large-volume lumbar puncture predicts response to a ventriculoperitoneal shunt.
 * Gait disturbance | 88 | magnetic gait, gait apraxia, wobbly, shuffling gait, broad based gait, wide based gait, gait instability, abnormal gait, gait problems, wobbly gait
 * Urinary incontinence | 90 | incontinence, wet, urinary urgency, urge incontinence, bladder incontinence
 * Dementia | 86 | cognitive decline, cognitive impairment, wacky, memory loss, confusion, memory impairment, cognitive dysfunction
 
-C: Venous thrombosis risk (deep vein thrombosis and pulmonary embolism)
+C: Venous thromboembolism
+FOCUS: risk factors
 AKA: Virchow's triad
 PEARL: Each limb of the triad maps to real risk factors: immobility and long flights (stasis), surgery or trauma (endothelial injury), and malignancy, pregnancy, estrogen or inherited thrombophilia (hypercoagulability).
 * Venous stasis | 88 | stasis, immobility, immobilization, slow blood flow, blood stasis, stasis of blood flow
 * Endothelial injury | 84 | vessel wall injury, endothelial damage, vascular injury, vessel injury, endothelial dysfunction, vessel damage, trauma to vessel wall
 * Hypercoagulability | 88 | hypercoagulable state, hypercoagulable, thrombophilia, increased coagulability, prothrombotic state, hypercoagulation
 
-C: Raised intracranial pressure
+C: Raised ICP
+FOCUS: raised intracranial pressure
 AKA: Cushing reflex
 PEARL: Cushing's triad is a late sign of brainstem compression and impending herniation. Elevate the head of the bed, give hyperosmolar therapy (mannitol or hypertonic saline) and get neurosurgery involved.
 * Hypertension | 86 | high blood pressure, high bp, widened pulse pressure, wide pulse pressure, hypertensive, systolic hypertension, increased blood pressure
@@ -353,26 +372,30 @@ PEARL: Naloxone reverses the toxidrome, but it is shorter-acting than many opioi
 * Respiratory depression | 90 | bradypnea, slow breathing, hypoventilation, apnea, decreased respiratory rate, low respiratory rate, shallow breathing
 * CNS depression | 86 | coma, decreased consciousness, sedation, unresponsive, altered mental status, somnolence, decreased level of consciousness, lethargy, obtundation, stupor, drowsiness
 
-C: Hemolytic uremic syndrome
+C: HUS
+FOCUS: hemolytic uremic syndrome
 PEARL: Classic HUS follows bloody diarrhea from Shiga toxin-producing E. coli (O157:H7) in a young child. Care is supportive; antibiotics may worsen it.
 * Microangiopathic hemolytic anemia | 86 | maha, hemolytic anemia, schistocytes, anemia, hemolysis, microangiopathic anemia, helmet cells
 * Thrombocytopenia | 92 | low platelets, low platelet count, decreased platelets, thrombocytopaenia
 * Acute kidney injury | 92 | aki, renal failure, acute renal failure, kidney failure, renal injury, uremia, renal insufficiency, kidney injury, azotemia
 ~ Fever | fevers | Fever and neurologic signs point toward TTP's pentad; HUS is the renal-dominant triad.
 
-C: Ruptured ectopic pregnancy (classic presentation)
+C: Ectopic pregnancy
+FOCUS: classic presentation
 PEARL: A beta-hCG above the discriminatory zone with no intrauterine pregnancy on transvaginal ultrasound means ectopic until proven otherwise. Unstable patients go to surgery; stable, unruptured ones may get methotrexate.
 * Abdominal pain | 92 | pelvic pain, lower abdominal pain, abdominal pain, adnexal pain, unilateral pelvic pain
 * Vaginal bleeding | 90 | spotting, bleeding, vaginal spotting, abnormal vaginal bleeding, pv bleeding
 * Amenorrhea | 82 | missed period, missed menses, positive pregnancy test, late period, absent menses, amenorrhoea
 
-C: Severe aortic stenosis (symptoms)
+C: Aortic stenosis
+FOCUS: symptoms of severe disease
 PEARL: Once symptoms appear, survival falls quickly without valve replacement (roughly 5 years after angina, 3 after syncope and 2 after heart failure). The murmur is crescendo-decrescendo at the right upper sternal border, radiating to the carotids.
 * Syncope | 88 | fainting, exertional syncope, passing out, loss of consciousness
 * Angina | 90 | chest pain, exertional chest pain, anginal pain
 * Dyspnea | 86 | heart failure, shortness of breath, sob, dyspnoea, exertional dyspnea, congestive heart failure, chf, dyspnea on exertion
 
-C: Brown-Sequard syndrome (spinal cord hemisection)
+C: Brown-Sequard syndrome
+FOCUS: spinal cord hemisection
 PEARL: The crossing points explain it: corticospinal and dorsal column fibers are still ipsilateral in the cord, while spinothalamic fibers cross within one or two levels of entry. Penetrating trauma is the classic cause.
 * Ipsilateral weakness | 74 | ipsilateral paralysis, ipsilateral hemiparesis, ipsilateral motor loss, ipsilateral upper motor neuron signs, weakness, paralysis, motor loss, ipsilateral spastic paralysis, same side weakness, ipsilateral paresis
 * Ipsilateral loss of vibration and proprioception | 66 | ipsilateral proprioception loss, ipsilateral vibration loss, ipsilateral dorsal column loss, loss of proprioception, loss of vibration, proprioception, vibration, dorsal column, ipsilateral position sense loss, ipsilateral fine touch loss
@@ -393,7 +416,8 @@ PEARL: Meniere disease is endolymphatic hydrops. Low-frequency sensorineural hea
 * Aural fullness | 70 | ear fullness, ear pressure, fullness in the ear, aural pressure, feeling of fullness
 ~ Nystagmus | horizontal nystagmus | Seen during attacks, but not one of the four classic features.
 
-C: Pheochromocytoma (classic paroxysm)
+C: Pheochromocytoma
+FOCUS: the classic paroxysm
 PEARL: Screen with plasma free or 24-hour urine fractionated metanephrines. Start alpha blockade (phenoxybenzamine) before any beta blocker, then resect.
 * Headache | 88 | headaches, episodic headache, pounding headache
 * Palpitations | 86 | tachycardia, racing heart, heart pounding, rapid heart rate
@@ -410,7 +434,8 @@ PEARL: Loss of antithrombin III makes nephrotic patients hypercoagulable, so ren
 ~ Lipiduria | oval fat bodies, fatty casts, maltese cross | True, but outside the classic four.
 ~ Hematuria | rbc casts, blood in urine | That points to nephritic syndrome.
 
-C: Multiple endocrine neoplasia type 2B
+C: MEN 2B
+FOCUS: multiple endocrine neoplasia type 2B
 PEARL: MEN 2B is a RET mutation. Medullary thyroid carcinoma arises early and aggressively, so prophylactic thyroidectomy is advised in the first year of life.
 * Medullary thyroid carcinoma | 90 | mtc, medullary thyroid cancer, thyroid cancer, medullary carcinoma
 * Pheochromocytoma | 88 | pheo, phaeochromocytoma, pheochromocytomas
@@ -418,7 +443,8 @@ PEARL: MEN 2B is a RET mutation. Medullary thyroid carcinoma arises early and ag
 * Marfanoid habitus | 72 | marfanoid, marfan habitus, tall thin, long limbs
 ~ Parathyroid hyperplasia | hyperparathyroidism, parathyroid | That belongs to MEN 2A, not 2B.
 
-C: Parkinson disease (cardinal signs)
+C: Parkinson disease
+FOCUS: cardinal signs
 PEARL: Parkinson disease is loss of dopaminergic neurons in the substantia nigra pars compacta. Carbidopa-levodopa is the most effective treatment; postural instability tends to come later and responds least.
 * Resting tremor | 92 | tremor, pill rolling tremor, pill-rolling tremor, rest tremor
 * Rigidity | 88 | cogwheel rigidity, lead pipe rigidity, cogwheeling, stiffness
@@ -435,7 +461,8 @@ PEARL: Gerstmann syndrome localizes to the dominant (usually left) angular gyrus
 * Left-right disorientation | 80 | left right confusion, right left disorientation, left right disorientation, right left confusion
 ~ Alexia | dyslexia | Alexia can accompany it, but the tetrad is agraphia, acalculia, finger agnosia and left-right disorientation.
 
-C: Hypercalcemia of primary hyperparathyroidism
+C: Hyperparathyroidism
+FOCUS: primary, symptoms of hypercalcemia
 MNEMONIC: Stones, bones, groans and psychiatric moans
 PEARL: Most primary hyperparathyroidism is a single parathyroid adenoma, often found on routine labs. High calcium with an inappropriately normal or high PTH makes the diagnosis.
 * Kidney stones | 90 | nephrolithiasis, stones, renal stones, renal calculi, kidney stone
@@ -444,7 +471,8 @@ PEARL: Most primary hyperparathyroidism is a single parathyroid adenoma, often f
 * Psychiatric symptoms | 72 | psychiatric moans, moans, depression, fatigue, anxiety, confusion, psychiatric overtones, psychiatric changes
 ~ Polyuria | polydipsia, nephrogenic diabetes insipidus | True, but not one of the four classic complaints.
 
-C: Multiple myeloma (end-organ damage)
+C: Multiple myeloma
+FOCUS: end-organ damage
 MNEMONIC: CRAB
 PEARL: Look for an M spike on serum protein electrophoresis, Bence Jones protein in urine, rouleaux on smear and punched-out lytic lesions on skeletal survey. Bone marrow plasma cells of 10% or more confirm it.
 * Hypercalcemia | 90 | high calcium, elevated calcium, calcium, hypercalcaemia
@@ -453,7 +481,8 @@ PEARL: Look for an M spike on serum protein electrophoresis, Bence Jones protein
 * Bone lesions | 88 | lytic lesions, punched out lesions, lytic bone lesions, bone pain, osteolytic lesions, fractures, pathologic fractures
 ~ Recurrent infections | infections, infection | True, but outside CRAB.
 
-C: Dementia with Lewy bodies (core features)
+C: Lewy body dementia
+FOCUS: core clinical features
 PEARL: Patients are dangerously sensitive to antipsychotics, so avoid typical agents; low-dose quetiapine or pimavanserin is preferred if one is needed. Cholinesterase inhibitors help both cognition and hallucinations.
 * Visual hallucinations | 90 | hallucinations, well formed visual hallucinations, seeing things
 * Fluctuating cognition | 82 | fluctuations, fluctuating attention, fluctuating alertness, fluctuating cognitive function, waxing and waning cognition
@@ -461,7 +490,8 @@ PEARL: Patients are dangerously sensitive to antipsychotics, so avoid typical ag
 * REM sleep behavior disorder | 74 | rbd, rem behavior disorder, acting out dreams, dream enactment, rem sleep behaviour disorder
 ~ Neuroleptic sensitivity | antipsychotic sensitivity | A supportive feature, not one of the four core features.
 
-C: Acute intermittent porphyria
+C: Acute porphyria
+FOCUS: acute intermittent porphyria
 PEARL: A deficiency of porphobilinogen deaminase. Attacks are set off by alcohol, fasting, barbiturates and sulfa drugs; treat with IV hemin and glucose.
 * Abdominal pain | 92 | painful abdomen, severe abdominal pain, colicky abdominal pain
 * Polyneuropathy | 82 | neuropathy, peripheral neuropathy, motor neuropathy, weakness, polyneuritis
@@ -469,8 +499,9 @@ PEARL: A deficiency of porphobilinogen deaminase. Attacks are set off by alcohol
 * Dark urine | 82 | port wine urine, red urine, purple urine, urine darkening, discolored urine, burgundy urine
 ~ Photosensitivity | blistering | No skin findings in AIP; photosensitivity points to porphyria cutanea tarda.
 
-C: IgA vasculitis (Henoch-Schonlein purpura)
-PEARL: The purpura is palpable with a normal platelet count, usually on the buttocks and legs. Watch for intussusception and follow urinalysis for IgA nephropathy.
+C: IgA vasculitis
+FOCUS: the classic tetrad
+PEARL: Formerly called Henoch-Schonlein. The purpura is palpable with a normal platelet count, usually on the buttocks and legs. Watch for intussusception and follow urinalysis for IgA nephropathy.
 * Palpable purpura | 92 | purpura, rash, petechiae, purpuric rash, palpable purpuric rash
 * Arthralgia | 86 | arthritis, joint pain, joint swelling
 * Abdominal pain | 88 | colicky abdominal pain, gi bleeding, intussusception, abdominal colic
@@ -492,7 +523,8 @@ PEARL: A form of primary ciliary dyskinesia: a dynein arm defect impairs ciliary
 * Bronchiectasis | 86 | recurrent pneumonia, chronic cough, recurrent lung infections
 * Infertility | 80 | male infertility, immotile sperm, subfertility, ectopic pregnancy
 
-C: Primary hyperaldosteronism
+C: Hyperaldosteronism
+FOCUS: primary
 AKA: Conn syndrome
 PEARL: Screen with the plasma aldosterone-to-renin ratio. Adrenal venous sampling separates an adenoma (surgery) from bilateral hyperplasia (spironolactone or eplerenone).
 * Hypertension | 92 | high blood pressure, resistant hypertension, high bp
@@ -518,7 +550,8 @@ PEARL: Charcot's triad (fever, jaundice, right upper quadrant pain) plus shock a
 * Hypotension | 78 | shock, septic shock, low blood pressure, hypotensive
 * Altered mental status | 76 | confusion, ams, delirium, encephalopathy, mental status change
 
-C: Thrombotic thrombocytopenic purpura
+C: TTP
+FOCUS: the classic pentad
 PEARL: Severe ADAMTS13 deficiency lets ultra-large von Willebrand multimers build microthrombi. Start plasma exchange urgently; the full pentad is rare at presentation.
 * Fever | 82 | fevers, pyrexia
 * Microangiopathic hemolytic anemia | 88 | maha, hemolytic anemia, schistocytes, anemia, hemolysis, microangiopathic anemia
@@ -526,7 +559,8 @@ PEARL: Severe ADAMTS13 deficiency lets ultra-large von Willebrand multimers buil
 * Renal failure | 82 | aki, acute kidney injury, renal dysfunction, kidney injury, renal insufficiency, kidney failure
 * Neurologic symptoms | 84 | confusion, altered mental status, seizures, stroke, headache, focal deficits, neuro symptoms, neurologic deficits, neurological symptoms
 
-C: Neuroleptic malignant syndrome
+C: NMS
+FOCUS: neuroleptic malignant syndrome
 PEARL: NMS develops over days after starting or raising a dopamine blocker. Stop the drug, cool and hydrate; dantrolene or bromocriptine for severe cases. Rigidity and slow onset separate it from serotonin syndrome.
 * Fever | 92 | hyperthermia, high temperature, pyrexia
 * Altered mental status | 84 | confusion, encephalopathy, delirium, ams, mental status change
@@ -535,8 +569,8 @@ PEARL: NMS develops over days after starting or raising a dopamine blocker. Stop
 * Lead-pipe rigidity | 92 | rigidity, muscle rigidity, lead pipe rigidity
 ~ Clonus | myoclonus, hyperreflexia | Clonus and hyperreflexia point to serotonin syndrome.
 
-C: 22q11.2 deletion syndrome
-AKA: DiGeorge syndrome
+C: DiGeorge syndrome
+FOCUS: 22q11.2 deletion
 MNEMONIC: CATCH-22
 PEARL: A failure of the third and fourth pharyngeal pouches. Conotruncal heart defects are common, and adults carry a high risk of schizophrenia.
 * Cardiac defects | 88 | conotruncal defects, tetralogy of fallot, truncus arteriosus, interrupted aortic arch, heart defects, congenital heart disease
@@ -545,8 +579,8 @@ PEARL: A failure of the third and fourth pharyngeal pouches. Conotruncal heart d
 * Cleft palate | 84 | palatal defects, velopharyngeal insufficiency, cleft lip, cleft
 * Hypocalcemia | 90 | hypoparathyroidism, low calcium, tetany, hypocalcaemia
 
-C: Bilateral amygdala damage
-AKA: Kluver-Bucy syndrome
+C: Kluver-Bucy syndrome
+FOCUS: bilateral amygdala damage
 PEARL: Kluver-Bucy syndrome comes from bilateral anterior temporal lobe (amygdala) damage. In humans, HSV encephalitis is a classic cause.
 * Hyperorality | 86 | oral exploration, putting objects in mouth, hyperphagia, mouthing objects
 * Hypersexuality | 88 | disinhibited sexual behavior, increased sexual behavior, sexual disinhibition
@@ -555,7 +589,8 @@ PEARL: Kluver-Bucy syndrome comes from bilateral anterior temporal lobe (amygdal
 * Hypermetamorphosis | 54 | compulsive attention to stimuli, distractibility, hypermetamorphosis
 ~ Amnesia | memory loss | Memory loss can occur, but it is outside the classic five.
 
-C: Acute rheumatic fever (major Jones criteria)
+C: Acute rheumatic fever
+FOCUS: major Jones criteria
 PEARL: Diagnosis needs evidence of a recent group A strep infection plus two major criteria, or one major and two minor. The long-term damage is to the mitral valve.
 * Migratory polyarthritis | 90 | arthritis, polyarthritis, joint pain, migratory arthritis, joints
 * Carditis | 90 | pancarditis, myocarditis, valvulitis, mitral regurgitation, new murmur, endocarditis
@@ -609,7 +644,8 @@ PEARL: Dry skin and axillae separate anticholinergic toxicity from sympathomimet
 * Tachycardia | 84 | fast heart rate, sinus tachycardia, rapid heart rate
 ~ Decreased bowel sounds | ileus, constipation | True, but not one of tonight's seven stars.
 
-C: Cholinergic toxicity (organophosphate poisoning)
+C: Organophosphates
+FOCUS: poisoning, muscarinic signs
 MNEMONIC: DUMBBELSS
 PEARL: Give atropine for the muscarinic effects, titrated to dry secretions, and pralidoxime early, before the enzyme ages. Nicotinic effects (fasciculations, weakness) do not respond to atropine.
 * Diarrhea | 88 | diarrhoea, vomiting, emesis, gi upset, abdominal cramps, nausea
@@ -635,7 +671,8 @@ PEARL: Serotonin syndrome comes on within hours of a serotonergic drug change. C
 ~ Tachycardia | fast heart rate | True, but not one of tonight's seven stars.
 ~ Rigidity | lead pipe rigidity | Generalized rigidity points to NMS, though severe serotonin syndrome can have it in the legs.
 
-C: Hereditary hemochromatosis
+C: Hemochromatosis
+FOCUS: hereditary
 PEARL: An HFE (C282Y) mutation raises iron absorption. Check transferrin saturation and ferritin; treat with phlebotomy. Cirrhosis raises the risk of hepatocellular carcinoma.
 * Cirrhosis | 90 | liver disease, hepatomegaly, liver cirrhosis, hepatic fibrosis
 * Diabetes mellitus | 88 | diabetes, bronze diabetes, hyperglycemia
@@ -664,8 +701,8 @@ PEARL: NF1 is autosomal dominant on chromosome 17. Two or more diagnostic featur
 * Bone lesions | 62 | sphenoid dysplasia, tibial pseudarthrosis, bowing of the tibia, osseous lesions, long bone dysplasia
 ~ Bilateral acoustic neuromas | vestibular schwannomas, acoustic neuroma | That is NF2.
 
-C: Lateral medullary syndrome
-AKA: Wallenberg syndrome
+C: Wallenberg syndrome
+FOCUS: lateral medullary syndrome
 PEARL: Lateral medullary syndrome is a PICA or vertebral artery stroke. Dysphagia and hoarseness (nucleus ambiguus) place it in the medulla rather than the lateral pons.
 * Ipsilateral facial pain and temperature loss | 76 | ipsilateral face numbness, facial numbness, loss of facial pain and temperature, ipsilateral facial sensory loss, face pain and temperature loss
 * Contralateral body pain and temperature loss | 76 | contralateral body numbness, contralateral pain and temperature loss, loss of pain and temperature in body, body pain and temperature
@@ -711,7 +748,8 @@ PEARL: Fragile X is a CGG trinucleotide repeat expansion in FMR1 on the X chromo
 ~ Autism | autism spectrum disorder, asd, autistic features | Common in fragile X, but not one of tonight's five stars.
 ~ Mitral valve prolapse | mvp | Associated, but not one of tonight's five stars.
 
-C: Limited cutaneous systemic sclerosis
+C: Limited scleroderma
+FOCUS: limited cutaneous systemic sclerosis
 MNEMONIC: CREST
 PEARL: Anti-centromere antibodies mark the limited form; diffuse disease carries anti-Scl-70 (topoisomerase I) and more renal crisis and interstitial lung disease. Screen limited disease for pulmonary arterial hypertension.
 * Calcinosis | 82 | calcinosis cutis, calcium deposits, subcutaneous calcifications, calcinosis cutis
@@ -722,7 +760,8 @@ PEARL: Anti-centromere antibodies mark the limited form; diffuse disease carries
 ~ Anticentromere antibody | anticentromere, centromere antibody, anti centromere | The classic antibody, but a lab test, not one of the five clinical stars.
 ~ Pulmonary hypertension | pah, pulmonary arterial hypertension | The feared late complication, not one of the five stars.
 
-C: Schizophrenia (criterion A symptoms)
+C: Schizophrenia
+FOCUS: criterion A symptoms
 PEARL: Two or more criterion A symptoms (at least one of delusions, hallucinations or disorganized speech), with signs lasting 6 months, make schizophrenia. One to 6 months is schizophreniform disorder; under 1 month is brief psychotic disorder.
 * Delusions | 92 | delusion, paranoia, paranoid delusions, false beliefs, fixed false beliefs
 * Hallucinations | 92 | auditory hallucinations, hearing voices, voices, visual hallucinations
@@ -759,7 +798,8 @@ PEARL: 47,XXY causes primary hypogonadism: high FSH and LH with low testosterone
 * Decreased body hair | 70 | sparse body hair, reduced facial hair, little facial hair, decreased facial hair, sparse hair
 ~ Learning disability | language delay, learning problems | Common, but not one of tonight's five stars.
 
-C: Cushing syndrome (exam findings)
+C: Cushing syndrome
+FOCUS: exam findings
 PEARL: The most common cause is exogenous glucocorticoids. Screen for endogenous disease with a 24-hour urine free cortisol, late-night salivary cortisol or 1 mg overnight dexamethasone suppression test, then use ACTH to separate ACTH-dependent from adrenal causes.
 * Central obesity | 90 | truncal obesity, abdominal obesity, weight gain, centripetal obesity
 * Moon facies | 90 | round face, moon face, facial plethora, moon shaped face
@@ -779,7 +819,8 @@ PEARL: Behcet disease is a variable-vessel vasculitis most common along the old 
 * Positive pathergy test | 66 | pathergy, pathergy test
 ~ Vascular thrombosis | dvt, thrombosis | Vascular disease is part of Behcet, but not one of tonight's five classic criteria.
 
-C: Generalized anxiety disorder (associated symptoms)
+C: GAD
+FOCUS: generalized anxiety disorder, associated symptoms
 PEARL: Generalized anxiety disorder needs excessive, hard-to-control worry on most days for at least 6 months plus 3 of these 6 symptoms (1 in children). First-line treatment is an SSRI or SNRI, or CBT.
 * Restlessness | 86 | on edge, keyed up, feeling on edge, restless
 * Easy fatigability | 78 | fatigue, tiredness, easily fatigued, tired
@@ -789,7 +830,8 @@ PEARL: Generalized anxiety disorder needs excessive, hard-to-control worry on mo
 * Sleep disturbance | 86 | insomnia, trouble sleeping, difficulty sleeping, poor sleep, restless sleep
 ~ Excessive worry | worry, worrying, anxiety | The core criterion. The six stars are the symptoms that come with it.
 
-C: Preeclampsia with severe features
+C: Preeclampsia
+FOCUS: severe features
 PEARL: Severe features call for magnesium sulfate for seizure prophylaxis, prompt treatment of severe-range pressures (IV labetalol, IV hydralazine or oral nifedipine), and delivery at 34 weeks or beyond, or once stabilized. Delivery is the only cure.
 * Severe-range blood pressure | 90 | blood pressure 160 over 110, systolic 160, severe hypertension, severe range bp, hypertension, high blood pressure
 * Thrombocytopenia | 84 | low platelets, platelets under 100
@@ -800,7 +842,8 @@ PEARL: Severe features call for magnesium sulfate for seizure prophylaxis, promp
 ~ Proteinuria | protein in urine | Proteinuria is no longer required for the diagnosis and is not a severe feature.
 ~ Seizure | eclampsia, seizures | A seizure makes it eclampsia.
 
-C: Alcohol withdrawal (DSM-5-TR signs)
+C: Alcohol withdrawal
+FOCUS: DSM-5-TR signs
 PEARL: Withdrawal seizures peak at 12 to 48 hours after the last drink and delirium tremens at 48 to 96 hours. Treat with symptom-triggered benzodiazepines guided by the CIWA-Ar, and give thiamine.
 * Autonomic hyperactivity | 84 | tachycardia, sweating, diaphoresis, autonomic instability, high heart rate, pulse over 100
 * Hand tremor | 92 | tremor, tremors, shakes, the shakes, tremulousness
@@ -818,24 +861,15 @@ PEARL: Withdrawal seizures peak at 12 to 48 hours after the last drink and delir
 const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,START_S=10,BONUS_S=8; // 10 s for the first star; each star lit adds 8 s
 const GREEK='αβγδεζηθ';
 const LAUNCH='2026-12-03'; // Constellation #1
-const BORTLE=[null,
- ['Excellent dark-sky site','The zodiacal light, the gegenschein and airglow are all visible.'],
- ['Truly dark sky','The summer Milky Way is highly structured and clouds look like holes in the stars.'],
- ['Rural sky','A little light pollution on the horizon, but the Milky Way still looks complex.'],
- ['Rural to suburban transition','Light domes hang over distant towns and the Milky Way loses detail near the horizon.'],
- ['Suburban sky','The Milky Way is washed out near the horizon.'],
- ['Bright suburban sky','The Milky Way only shows near the zenith.'],
- ['Suburban to urban transition','The whole sky glows grayish white and the Milky Way is gone.'],
- ['City sky','The sky glows orange; only the brightest constellations show.'],
- ['Inner-city sky','Only the Moon, the planets and a few bright stars.']];
-const BCUT=[0,.92,.8,.68,.56,.44,.32,.2,.08,-1]; // share of the night's maximum needed for each class
-const bortleOf=share=>{for(let b=1;b<=9;b++)if(share>=BCUT[b])return b;return 9};
+// the night's result in plain words: how much of tonight's sky you relit (points as a share of the night's maximum)
+const skyOf=share=>{const p=Math.min(100,Math.round(share*100));return {p,line:p>=100?'Every star is burning.':p>=85?'A clear, dark sky. Almost every star is back.':p>=65?'The Milky Way is back.':p>=45?'Half the sky is lit.':p>=25?'A few constellations shine through.':'The sky is still mostly dark.'}};
+const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
 
 /* ---------- the bank: plain text in the #bank block above ---------- */
 function parseBank(txt){const out=[];let cur=null;
  for(const raw of txt.split('\n')){const line=raw.trim();if(!line||line[0]==='#')continue;
-  const m=line.match(/^(C|AKA|MNEMONIC|PEARL|DATE)\s*:\s*(.*)$/i);
-  if(m){const k=m[1].toUpperCase();if(k==='C'){cur={c:m[2],aka:'',mn:'',pearl:'',date:'',s:[],d:[]};out.push(cur)}else if(cur)cur[{AKA:'aka',MNEMONIC:'mn',PEARL:'pearl',DATE:'date'}[k]]=m[2];continue}
+  const m=line.match(/^(C|AKA|FOCUS|MNEMONIC|PEARL|DATE)\s*:\s*(.*)$/i);
+  if(m){const k=m[1].toUpperCase();if(k==='C'){cur={c:m[2],aka:'',focus:'',mn:'',pearl:'',date:'',s:[],d:[]};out.push(cur)}else if(cur)cur[{AKA:'aka',FOCUS:'focus',MNEMONIC:'mn',PEARL:'pearl',DATE:'date'}[k]]=m[2];continue}
   if(!cur)continue;
   if(line[0]==='*'){const [n,p,al]=line.slice(1).split('|').map(s=>(s||'').trim()),pct=parseFloat(p);if(n)cur.s.push([n,pct>=0?pct:50,(al||'').split(',').map(s=>s.trim()).filter(Boolean)])}
   else if(line[0]==='~'){const [n,al,note]=line.slice(1).split('|').map(s=>(s||'').trim());if(n)cur.d.push([n,0,(al||'').split(',').map(s=>s.trim()).filter(Boolean),note||''])}}
@@ -955,10 +989,22 @@ function sfx(kind,k=0){const a=audio();if(!a)return;const t=a.currentTime+.01;
  else if(kind==='dim')bell(SCALE[(k*3)%5]/4,t,1.4,.05);
  else if(kind==='whoosh'){const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*1.4,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const f=a.createBiquadFilter(),gn=a.createGain();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(1400,t+.7);f.frequency.exponentialRampToValueAtTime(400,t+1.3);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(.05,t+.5);gn.gain.linearRampToValueAtTime(0,t+1.35);n.connect(f).connect(gn).connect(BUS);n.start(t);n.stop(t+1.4)}
  else if(kind==='end')[4,2,0].forEach((s,i)=>bell(SCALE[s]/2,t+i*.14,2,.1))}
-function padStart(){const a=audio();if(!a||PAD||!PADON)return;const g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=700;g.gain.value=0;g.gain.linearRampToValueAtTime(.045,a.currentTime+4);g.connect(f).connect(a.destination);
- const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.05;lg.gain.value=260;lfo.connect(lg).connect(f.frequency);lfo.start();
- const os=[110,164.81,220.5,277.18].map((fr,i)=>{const o=a.createOscillator();o.type=i%2?'triangle':'sine';o.frequency.value=fr;o.detune.value=(i-1.5)*4;o.connect(g);o.start();return o});PAD={g,os,lfo}}
-function padStop(){if(!PAD||!AC)return;const p=PAD;PAD=null;p.g.gain.cancelScheduledValues(AC.currentTime);p.g.gain.setTargetAtTime(0,AC.currentTime,.4);setTimeout(()=>{p.os.forEach(o=>o.stop());p.lfo.stop()},2500)}
+// ambience: no drone. Sparse, distant chimes drift in every few seconds, with an occasional low swell far underneath,
+// so most of the time there is silence: the emptiness of space rather than a hum
+const AMB=[293.66,329.63,369.99,440,493.88,587.33,659.25,739.99,880]; // D major pentatonic, high and soft
+function ambNote(a,out,t){const f=AMB[Math.floor(Math.random()*AMB.length)]*(Math.random()<.25?.5:1),o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),v=.018+Math.random()*.014,dur=4+Math.random()*3;
+ o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.01;const g2=a.createGain();g2.gain.value=.18;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.35+Math.random()*.4);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);o2.connect(g2).connect(g);g.connect(out);o.start(t);o2.start(t);o.stop(t+dur+.1);o2.stop(t+dur+.1)}
+function ambSwell(a,out,t){const f=[73.42,98,110][Math.floor(Math.random()*3)],o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;
+ o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*1.5;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+3.5);g.gain.linearRampToValueAtTime(0,t+9);
+ o.connect(lp);o2.connect(lp);lp.connect(g).connect(out);o.start(t);o2.start(t);o.stop(t+9.2);o2.stop(t+9.2)}
+function padStart(){const a=audio();if(!a||PAD||!PADON)return;const out=a.createGain();out.gain.value=0;out.gain.linearRampToValueAtTime(1,a.currentTime+2);out.connect(BUS);
+ const P2={out,t:0};PAD=P2;
+ const next=()=>{if(PAD!==P2)return;const t=a.currentTime+.05;ambNote(a,out,t);if(Math.random()<.35)ambNote(a,out,t+.6+Math.random()*.8);if(Math.random()<.18)ambSwell(a,out,t+.2);
+  P2.t=setTimeout(next,3500+Math.random()*5000)};
+ P2.t=setTimeout(next,1200)}
+function padStop(){if(!PAD||!AC)return;const p=PAD;PAD=null;clearTimeout(p.t);p.out.gain.cancelScheduledValues(AC.currentTime);p.out.gain.setTargetAtTime(0,AC.currentTime,.4);setTimeout(()=>{try{p.out.disconnect()}catch(e){}},3000)}
 function musBtn(){const b=$('mus');b.textContent=PADON?'♪ On':'♪ Off';b.setAttribute('aria-pressed',String(PADON));b.title=PADON?'Turn the ambient sound off':'Turn the ambient sound on'}
 $('mus').onclick=()=>{PADON=!PADON;store.set('cn-snd',PADON?'1':'0');musBtn();PADON?padStart():padStop()};musBtn();
 addEventListener('pointerdown',()=>{audio();if(S.phase!=='start')padStart()},{once:false});
@@ -1000,7 +1046,7 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
  // a rare shooting star, only in a living sky
  if(!still){if(!SHOOT&&L>.4&&Math.random()<.0012*L)SHOOT={x:Math.random()*SW,y:Math.random()*SH*.4,vx:5+Math.random()*4,vy:2+Math.random()*2,l:1};
   if(SHOOT){const s=SHOOT,gr=x.createLinearGradient(s.x,s.y,s.x-s.vx*12,s.y-s.vy*12);gr.addColorStop(0,`rgba(255,250,235,${s.l})`);gr.addColorStop(1,'rgba(255,250,235,0)');x.strokeStyle=gr;x.lineWidth=1.4;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*12,s.y-s.vy*12);x.stroke();s.x+=s.vx;s.y+=s.vy;s.l-=.02;if(s.l<=0)SHOOT=null}}}
-let skyRAF=0,lastF=0;function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-lastF<33)return;lastF=t;drawSky(t)}
+let skyRAF=0,lastF=0,SKYHOLD=false;function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-lastF<33||SKYHOLD)return;lastF=t;drawSky(t)}
 skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(skySize,150)});
 if(still){LIFE=LIFET;drawSky(0)}else skyLoop(0);
 const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE=LIFET;drawSky(0)}};
@@ -1037,7 +1083,9 @@ const chart=$('chart'),prompt=$('prompt'),dock=$('dock');
 const NS='http://www.w3.org/2000/svg';
 let FIG=null,tick=null,raf=0,pend=-1,lastTick=0;
 let WD=null,CAM=null,CAMA=null,CAMT='map',SVG=null; // WD: world layout; CAM: current camera rect; CAMA: animation; CAMT: what the camera rests on ('map' or an index)
-function pips(){const el=$('pips');el.innerHTML=P.map((c,i)=>{const r=S.res[i];const cls=r?(r.m===full(r.n)?'done':pop(r.m)?'part':''):i===S.i&&S.phase!=='start'&&S.phase!=='end'?'now':'';return `<span class="pip ${cls}"></span>`}).join('');
+// one moon per constellation: new moon until played, then waxing with the share of stars lit, full when complete
+const moonOf=(m,n)=>{const f=pop(m)/n;return f>=1?'🌕':f>=.7?'🌔':f>=.4?'🌓':f>0?'🌒':'🌑'};
+function pips(){const el=$('pips');el.innerHTML=P.map((c,i)=>{const r=S.res[i],now=!r&&i===S.i&&S.phase!=='start'&&S.phase!=='end';return `<span class="${now?'now':r?'done':''}">${r?moonOf(r.m,r.n):now&&S.phase==='ask'?moonOf(S.m,c.s.length):'🌑'}</span>`}).join('');
  el.setAttribute('aria-label',`${doneOf(S.res)} of ${P.length} constellations relit`)}
 const share=()=>total()/NIGHTMAX;
 function hud(){$('pts').textContent=total();pips();if(S.phase!=='open')setLife(.03+share()*1.02)}
@@ -1046,28 +1094,34 @@ function buildWorld(){const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)r
  const R=Math.max(W,H)*1.12,cells=P.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/P.length,ox=Math.cos(a)*R-W/2,oy=Math.sin(a)*R-H/2;
   return {ox,oy,f:figure(c,W,H,narrow?Math.max(28,W*.1):Math.min(190,W*.2),narrow?40:34)}});
  const x0=Math.min(...cells.map(c=>c.ox)),x1=Math.max(...cells.map(c=>c.ox+W)),y0=Math.min(...cells.map(c=>c.oy)),y1=Math.max(...cells.map(c=>c.oy+H)),pad=Math.max(W,H)*.04;
- WD={W,H,narrow,cells,map:fitAspect({x:x0-pad,y:y0-pad,w:x1-x0+2*pad,h:y1-y0+2*pad},W,H)};
+ let map=fitAspect({x:x0-pad,y:y0-pad,w:x1-x0+2*pad,h:y1-y0+2*pad},W,H);const k0=map.w/W;
+ map=fitAspect({x:x0-pad,y:y0-pad,w:x1-x0+2*pad,h:y1-y0+2*pad+26*k0},W,H); // room for the names under the bottom constellations
+ WD={W,H,narrow,cells,map};
  if(!SVG){SVG=document.createElementNS(NS,'svg');SVG.setAttribute('class','world');SVG.setAttribute('preserveAspectRatio','none');SVG.setAttribute('aria-hidden','true')}
  if(!SVG.isConnected)$('app').before(SVG);
  const k=WD.map.w/W;
  SVG.innerHTML=`<defs><radialGradient id="halo"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset=".22" stop-color="#f3d993" stop-opacity=".4"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient>
   <radialGradient id="haloR"><stop offset="0" stop-color="#ffe0ec" stop-opacity=".6"/><stop offset="1" stop-color="#e0a3bf" stop-opacity="0"/></radialGradient></defs>`+
-  cells.map((c,i)=>`<g class="cst" id="cg${i}" transform="translate(${c.ox} ${c.oy})"></g><text class="mapname" id="mn${i}" x="${c.ox+W/2}" y="${c.oy+H+16*k}" font-size="${15*k}" text-anchor="middle"></text>`).join('');
+  cells.map((c,i)=>`<g class="cst" id="cg${i}" transform="translate(${c.ox} ${c.oy})"></g><text class="mapname" id="mn${i}" x="${c.ox+W/2}" y="${c.oy+H+16*k}" font-size="${(narrow?12:14)*k}" data-fs="${(narrow?12:14)*k}" text-anchor="middle"></text>`).join('');
  return true}
 function fitAspect(r,W,H){const a=W/H;if(r.w/r.h>a){const h=r.w/a;return {x:r.x,y:r.y-(h-r.h)/2,w:r.w,h}}const w=r.h*a;return {x:r.x-(w-r.w)/2,y:r.y,w,h:r.h}}
 const camRect=t=>t==='map'?WD.map:{x:WD.cells[t].ox,y:WD.cells[t].oy,w:WD.W,h:WD.H};
 // stars keep a readable size on screen at any zoom: each star is scaled by how far out the camera is
-function applyCam(){if(!SVG||!CAM)return;const cr=chart.getBoundingClientRect(),s=CAM.w/(cr.width||1);SVG.setAttribute('viewBox',`${CAM.x-cr.left*s} ${CAM.y-cr.top*s} ${innerWidth*s} ${innerHeight*s}`);const k=Math.pow(Math.max(1,CAM.w/WD.W),.82);
+function applyCam(){if(!SVG||!CAM)return;const cr=chart.getBoundingClientRect(),sr=SVG.getBoundingClientRect(),s=CAM.w/(cr.width||1);SVG.setAttribute('viewBox',`${CAM.x-(cr.left-sr.left)*s} ${CAM.y-(cr.top-sr.top)*s} ${sr.width*s} ${sr.height*s}`);const k=Math.pow(Math.max(1,CAM.w/WD.W),.82);
  SVG.querySelectorAll('.sg').forEach(s=>s.setAttribute('transform',`translate(${s.dataset.x} ${s.dataset.y}) scale(${k})`));SVG.classList.toggle('mapview',CAM.w>WD.W*1.5)}
 function camSnap(t){CAMT=t;CAMA=null;CAM={...camRect(t)};applyCam()}
-const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 function camTo(t,ms,done){const from={...CAM},to=camRect(t);CAMT=t;if(still||ms<=0){camSnap(t);done&&done();return}
- const t0=performance.now(),A={done};CAMA=A;
- const step=now=>{if(CAMA!==A)return;const u=Math.min(1,(now-t0)/ms),e=ease(u),to2=camRect(t);
-  // zoom on a log scale so the move feels even; the center glides
-  const w=Math.exp(Math.log(from.w)+(Math.log(to2.w)-Math.log(from.w))*e),h=w*WD.H/WD.W,cx=from.x+from.w/2+((to2.x+to2.w/2)-(from.x+from.w/2))*e,cy=from.y+from.h/2+((to2.y+to2.h/2)-(from.y+from.h/2))*e;
-  CAM={x:cx-w/2,y:cy-h/2,w,h};applyCam();if(u<1)requestAnimationFrame(step);else{CAMA=null;camSnap(t);A.done&&A.done()}};
+ const t0=performance.now(),A={done};CAMA=A;SVG.classList.add('moving');SKYHOLD=true;
+ const step=now=>{if(CAMA!==A)return;const u=Math.min(1,(now-t0)/ms),e=ease(u),to2=camRect(t),r=to2.w/from.w;
+  let x,y,w,h;
+  if(Math.abs(r-1)>.02){
+   // zoom about the fixed point F: the world point that sits at the same place on screen before and after
+   const fx=(from.x*to2.w-to2.x*from.w)/(to2.w-from.w),fy=(from.y*to2.h-to2.y*from.h)/(to2.h-from.h),z=Math.pow(r,e);
+   w=from.w*z;h=from.h*z;x=fx-(fx-from.x)*z;y=fy-(fy-from.y)*z}
+  else{w=from.w+(to2.w-from.w)*e;h=from.h+(to2.h-from.h)*e;x=from.x+(to2.x-from.x)*e;y=from.y+(to2.y-from.y)*e}
+  CAM={x,y,w,h};applyCam();if(u<1)requestAnimationFrame(step);else{CAMA=null;SKYHOLD=false;SVG.classList.remove('moving');camSnap(t);A.done&&A.done()}};
  requestAnimationFrame(step)}
+const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 // draw one constellation into its cell. mode: lit (all stars on), ghost (dark sky), play (S.m), done (finished: lit stars and dim misses)
 function drawCst(i,mode,m=0,fresh=-1){const g=$('cg'+i);if(!g)return;const c=P[i],f=WD.cells[i].f,n=c.s.length,on=k=>mode==='lit'||(mode!=='ghost'&&(m>>k&1)),all=mode==='lit'||((mode==='play'||mode==='done')&&m===full(n));
  let h='';
@@ -1079,8 +1133,14 @@ function drawCst(i,mode,m=0,fresh=-1){const g=$('cg'+i);if(!g)return;const c=P[i
    :miss?`<circle r="12" fill="url(#haloR)"/><circle r="2.6" fill="#e0a3bf" fill-opacity=".8"/>`
    :`<circle r="9" fill="none" stroke="#7383a8" stroke-opacity="${mode==='ghost'?.25:.5}" stroke-width="1" vector-effect="non-scaling-stroke"/><circle r="2.2" fill="#a9b7d6" fill-opacity="${mode==='ghost'?.35:.7}"/>`)+`</g>`});
  g.innerHTML=h;g.classList.toggle('complete',all&&mode!=='lit');
- const mn=$('mn'+i);if(mn){const r=S.res[i];mn.textContent=r?c.c:'';mn.setAttribute('class','mapname'+(r&&r.m===full(r.n)?' done':''))}
+ const mn=$('mn'+i);if(mn){const r=S.res[i];mn.textContent=r?c.c:'';mn.setAttribute('class','mapname'+(r&&r.m===full(r.n)?' done':''));fitName(i)}
  if(CAM)applyCam()}
+// a name in the sky never runs into its neighbour or off the edge: shrink it to fit, and cut it short only as a last resort
+function fitName(i){const t=$('mn'+i);if(!t||!t.textContent||!WD)return;const full0=P[i].c,fs=+t.dataset.fs,k=WD.map.w/WD.W,xi=+t.getAttribute('x'),yi=+t.getAttribute('y');
+ let room=2*Math.min(xi-WD.map.x,WD.map.x+WD.map.w-xi)-16*k;
+ WD.cells.forEach((c,j)=>{if(j===i)return;const xj=c.ox+WD.W/2,yj=c.oy+WD.H+16*k;if(Math.abs(yj-yi)<fs*1.6)room=Math.min(room,Math.abs(xj-xi)-14*k)});
+ t.setAttribute('font-size',fs);t.textContent=full0;let w=t.getComputedTextLength();if(!w||w<=room)return;
+ const f2=Math.max(fs*.68,fs*room/w);t.setAttribute('font-size',f2);let s=full0;while(t.getComputedTextLength()>room&&s.length>4){s=s.slice(0,-1);t.textContent=s.trimEnd()+'…'}}
 // redraw every constellation for where the night stands
 function drawAll(){P.forEach((c,i)=>{const r=S.res[i];if(r)drawCst(i,'done',r.m);else if(i===S.i&&(S.phase==='ask'||S.phase==='reveal'))drawCst(i,S.phase==='reveal'?'done':'play',S.m);else drawCst(i,S.phase==='open'&&S.opening==='lit'?'lit':'ghost')})}
 // labels: only while the camera rests on the constellation being played
@@ -1098,7 +1158,8 @@ function layout(fresh){if(!WD)return;if(S.phase==='ask'||S.phase==='reveal')draw
 new ResizeObserver(()=>{if(!WD||chart.hidden)return;const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H||(W===WD.W&&H===WD.H))return;
  buildWorld();drawAll();if(!CAMA)camSnap(CAMT);else CAM={...camRect(CAMT)};labels()}).observe(chart);
 function header(c){const n=c.s.length;
- prompt.innerHTML=`<h1 class="syn" id="syn">${esc(c.c)}</h1><p class="sub">${c.aka?`<b>${esc(c.aka)}</b>, `:''}${n} stars, constellation ${S.i+1} of ${P.length}</p>`}
+ const lead=[c.aka&&`<b>${esc(c.aka)}</b>`,c.focus&&esc(c.focus[0].toUpperCase()+c.focus.slice(1))].filter(Boolean).join(', ');
+ prompt.innerHTML=`<h1 class="syn" id="syn">${esc(c.c)}</h1><p class="sub">${lead?lead+'. ':''}${n} stars, ${S.i+1} of ${P.length}</p>`}
 function caption(big,small){prompt.innerHTML=`<h1 class="syn capt">${big}</h1><p class="sub">${small}</p>`}
 
 function buildDock(){if($('f'))return;
@@ -1119,27 +1180,31 @@ function opening(){S.phase='open';document.documentElement.classList.remove('hom
   const resume=S.res.length>0; // back in a live room after a reload: no blackout, straight to where you were
   S.opening=resume?'dark':'lit';setLife(resume?.03+share():1,.2);drawAll();camSnap('map');
   let gone=false;const zoomIn=()=>{if(gone)return;gone=true;S.adv=null;S.opening='dark';drawAll();dockIdle('','');caption(`Night ${DAYN}`,'Light the sky again.');
-   setTimeout(()=>{sfx('whoosh');camTo(S.i,still?0:1500,()=>ask())},still?200:500)};
+   setTimeout(()=>{sfx('whoosh');camTo(S.i,still?0:1800,()=>ask())},still?200:500)};
   S.adv=zoomIn;
   if(resume||still){setTimeout(zoomIn,still?1200:400);return}
   // every star gets its own moment to die, with a stutter just before it goes
-  const stars=[...SVG.querySelectorAll('.sg')],lines=[...SVG.querySelectorAll('.ln')],r=rng(strHash(NIGHT+'out')),T0=performance.now()+1500,SPAN=3600;
-  stars.forEach(s=>{s._die=T0+Math.pow(r(),.8)*SPAN;s._o=1});
+  const stars=[...SVG.querySelectorAll('.sg')],lines=[...SVG.querySelectorAll('.ln')],r=rng(strHash(NIGHT+'out')),T0=performance.now()+1400,SPAN=5200;
+  // shuffle, then space the deaths so the gaps shrink: two lonely stars first, slow to fade, then a gathering collapse
+  for(let i=stars.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[stars[i],stars[j]]=[stars[j],stars[i]]}
+  const n=stars.length;stars.forEach((s,i)=>{const u=n>3?(i<2?i*.11:.22+.78*Math.sqrt((i-2)/(n-3))):i/n;s._die=T0+SPAN*u+(i<2?0:(r()-.5)*160);s._fade=i<2?1500:Math.max(220,1100-900*u);s._o=1});
   let fell=0;
   const step=now=>{if(gone||S.phase!=='open')return;
-   if(now>T0&&!step.said){step.said=1;caption(`Night ${DAYN}`,'The stars are going out.');setLife(.03,.012)}
-   stars.forEach(s=>{const dt=s._die-now;let o=dt>700?1:dt>0?(Math.random()<.4+.5*(dt/700)?1:.12):Math.max(0,1+dt/260);
-    if(dt<=0&&!s._fell){s._fell=1;fell++;if(fell%2)sfx('dim',fell)}s._o=o;s.style.opacity=o});
+   if(now>T0&&!step.said){step.said=1;caption(`Night ${DAYN}`,'The stars are going out.')}
+   // the sky dies on the same curve: barely at first, then all at once
+   const q=Math.max(0,Math.min(1,(now-T0)/(SPAN+500)));LIFE=LIFET=1-.97*q*q;
+   stars.forEach(s=>{const dt=s._die-now,fl=s._fade*.7;let o=dt>fl?1:dt>0?(Math.random()<.35+.6*(dt/fl)?1:.15):Math.max(0,1+dt/s._fade);
+    if(dt<=0&&!s._fell){s._fell=1;fell++;if(fell<=3||fell%3===0)sfx('dim',fell)}s._o=o;s.style.opacity=o});
    lines.forEach(l=>{const a=stars.find(s=>s.parentNode===l.parentNode&&s.dataset.k===l.dataset.a),b=stars.find(s=>s.parentNode===l.parentNode&&s.dataset.k===l.dataset.b);l.style.opacity=Math.min(a?a._o:0,b?b._o:0)});
-   if(fell<stars.length)requestAnimationFrame(step);
-   else{caption(`Night ${DAYN}`,'The sky has gone dark.');S.opening='dark';drawAll();
+   if(stars.some(s=>s._o>0))requestAnimationFrame(step);
+   else{setLife(.03,.05);caption(`Night ${DAYN}`,'The sky has gone dark.');S.opening='dark';drawAll();
     stars.forEach(s=>s.style.opacity='');setTimeout(()=>{if(!gone){caption(`Night ${DAYN}`,'Light it again, one constellation at a time.');setTimeout(zoomIn,1900)}},1500)}};
   requestAnimationFrame(step)})}
 
 function ask(){document.documentElement.classList.remove('home');const c=P[S.i];if(!c){prompt.innerHTML='<h1 class="syn">No constellations in the bank tonight.</h1>';return}
  S.phase='ask';S.m=0;pend=-1;document.documentElement.classList.add('playing');$('hud').hidden=false;
  header(c);chart.hidden=false;buildDock();if(!WD)buildWorld();if(CAMT!==S.i)camSnap(S.i);hud();
- const inp=$('ans');inp.readOnly=false;inp.value='';inp.classList.remove('pend','bad');inp.placeholder='Name a feature';inp.setAttribute('aria-label',`Name a feature of ${c.c}`);
+ const inp=$('ans');inp.readOnly=false;inp.value='';inp.classList.remove('pend','bad');inp.placeholder='Name a feature';inp.setAttribute('aria-label',`Name a feature of ${c.c}${c.focus?', '+c.focus:''}`);
  $('go').textContent='Light';$('go').disabled=false;$('go').style.visibility='';$('tm').style.visibility='';fb('');
  layout();
  inp.focus({preventScroll:true});
@@ -1164,7 +1229,7 @@ function submit(v){if(S.phase!=='ask')return;const c=P[S.i],inp=$('ans');v=v.tri
  inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');fb(`"${esc(v)}" is not a star in this constellation.`,'no');sfx('nope')}
 function light(k){const c=P[S.i],inp=$('ans');S.m|=1<<k;inp.value='';sfx('star',k);
  if(S.m!==full(c.s.length)){const now=performance.now();S.dead=Math.max(S.dead,now)+BONUS_S*1000;S.span=Math.max(S.span,S.dead-now);lastTick=0}
- fb(`<b>${GREEK[k]}</b> ${esc(c.s[k][0])} +${STAR_PTS}${S.m!==full(c.s.length)?`, +${BONUS_S}s`:''}`,'ok');hud();layout(k);
+ pips();fb(`<b>${GREEK[k]}</b> ${esc(c.s[k][0])} +${STAR_PTS}${S.m!==full(c.s.length)?`, +${BONUS_S}s`:''}`,'ok');hud();layout(k);
  if(LIVE)liveSend({t:'lit',i:S.i,m:S.m});
  if(S.m===full(c.s.length))finish()}
 function finish(){if(S.phase!=='ask')return;cancelAnimationFrame(raf);clearInterval(tick);
@@ -1181,26 +1246,27 @@ function finish(){if(S.phase!=='ask')return;cancelAnimationFrame(raf);clearInter
 // between constellations: pull back to the whole ring so you see the sky you have relit, then dive into the next one
 function travel(){const last=S.i>=P.length-1,d=doneOf(S.res);S.phase='travel';labels();chart.querySelector('.inscr')?.remove();drawAll();dockIdle('','');fb('');
  caption(`Night ${DAYN}`,`${d} of ${P.length} constellations relit.`);sfx('whoosh');
- camTo('map',still?0:1300,()=>{
-  if(last){caption(d===P.length?'The sky is whole again.':`${d} of ${P.length} relit.`,`${starsOf(S.res)} of ${P.reduce((t,c)=>t+c.s.length,0)} stars burning.`);sfx('done');setTimeout(end,still?1600:2600);return}
-  setTimeout(()=>{S.i++;pips();caption(`Night ${DAYN}`,`Next: ${P[S.i].s.length} stars.`);sfx('whoosh');camTo(S.i,still?0:1400,()=>ask())},still?500:900)})}
+ camTo('map',still?0:1600,()=>{
+  if(last){sfx('done');end();return}
+  setTimeout(()=>{S.i++;pips();caption(`Night ${DAYN}`,`Next: ${P[S.i].s.length} stars.`);sfx('whoosh');camTo(S.i,still?0:1700,()=>ask())},still?500:900)})}
 
 /* ---------- start page ---------- */
 const TITLEFIG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" class="scorp" aria-hidden="true"><defs><radialGradient id="sh"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".3" stop-color="#f3d993" stop-opacity=".3"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient><radialGradient id="sa"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".3" stop-color="#f08a5d" stop-opacity=".5"/><stop offset="1" stop-color="#f08a5d" stop-opacity="0"/></radialGradient><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1530"/><stop offset="1" stop-color="#16295a"/></linearGradient></defs><g stroke="#dcb560" stroke-width="1.4" stroke-linecap="round" opacity=".85"><line x1="211.8" y1="19.2" x2="220.7" y2="44.5"/><line x1="220.7" y1="44.5" x2="220.8" y2="76.1"/><line x1="220.8" y1="76.1" x2="222.0" y2="104.2"/><line x1="220.7" y1="44.5" x2="175.8" y2="71.6"/><line x1="175.8" y1="71.6" x2="158.8" y2="78.9"/><line x1="158.8" y1="78.9" x2="145.2" y2="95.1"/><line x1="145.2" y1="95.1" x2="117.0" y2="150.3"/><line x1="117.0" y1="150.3" x2="114.2" y2="183.8"/><line x1="114.2" y1="183.8" x2="110.1" y2="223.6"/><line x1="110.1" y1="223.6" x2="81.2" y2="230.8"/><line x1="81.2" y1="230.8" x2="39.6" y2="229.0"/><line x1="39.6" y1="229.0" x2="18.0" y2="202.8"/><line x1="18.0" y1="202.8" x2="25.3" y2="192.9"/><line x1="25.3" y1="192.9" x2="38.9" y2="175.7"/><line x1="38.9" y1="175.7" x2="44.1" y2="177.5"/></g><circle cx="211.8" cy="19.2" r="8.2" fill="url(#sh)"/><circle cx="211.8" cy="19.2" r="2.7" fill="#fff8e6"/><circle cx="220.7" cy="44.5" r="9.1" fill="url(#sh)"/><circle cx="220.7" cy="44.5" r="3.0" fill="#fff8e6"/><circle cx="220.8" cy="76.1" r="7.3" fill="url(#sh)"/><circle cx="220.8" cy="76.1" r="2.4" fill="#fff8e6"/><circle cx="222.0" cy="104.2" r="4.3" fill="url(#sh)"/><circle cx="222.0" cy="104.2" r="1.4" fill="#fff8e6"/><circle cx="175.8" cy="71.6" r="7.3" fill="url(#sh)"/><circle cx="175.8" cy="71.6" r="2.4" fill="#fff8e6"/><circle cx="158.8" cy="78.9" r="13.0" fill="url(#sa)"/><circle cx="158.8" cy="78.9" r="4.3" fill="#ffb48c"/><circle cx="145.2" cy="95.1" r="7.6" fill="url(#sh)"/><circle cx="145.2" cy="95.1" r="2.5" fill="#fff8e6"/><circle cx="117.0" cy="150.3" r="9.1" fill="url(#sh)"/><circle cx="117.0" cy="150.3" r="3.0" fill="#fff8e6"/><circle cx="114.2" cy="183.8" r="7.0" fill="url(#sh)"/><circle cx="114.2" cy="183.8" r="2.3" fill="#fff8e6"/><circle cx="110.1" cy="223.6" r="5.2" fill="url(#sh)"/><circle cx="110.1" cy="223.6" r="1.7" fill="#fff8e6"/><circle cx="81.2" cy="230.8" r="6.1" fill="url(#sh)"/><circle cx="81.2" cy="230.8" r="2.0" fill="#fff8e6"/><circle cx="39.6" cy="229.0" r="10.3" fill="url(#sh)"/><circle cx="39.6" cy="229.0" r="3.4" fill="#fff8e6"/><circle cx="18.0" cy="202.8" r="7.0" fill="url(#sh)"/><circle cx="18.0" cy="202.8" r="2.3" fill="#fff8e6"/><circle cx="25.3" cy="192.9" r="8.8" fill="url(#sh)"/><circle cx="25.3" cy="192.9" r="2.9" fill="#fff8e6"/><circle cx="38.9" cy="175.7" r="11.2" fill="url(#sh)"/><circle cx="38.9" cy="175.7" r="3.7" fill="#fff8e6"/><circle cx="44.1" cy="177.5" r="7.9" fill="url(#sh)"/><circle cx="44.1" cy="177.5" r="2.6" fill="#fff8e6"/></svg>`; // Scorpius, the logo: real star positions, Antares in red
 const dateLong=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-function resetScreen(){chart.hidden=true;SVG?.remove();SVG=null;WD=null;CAMA=null;S.adv=null;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML=''}
+function resetScreen(){chart.hidden=true;SVG?.remove();SVG=null;WD=null;CAMA=null;SKYHOLD=false;S.adv=null;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML=''}
 function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentElement.classList.add('home');
  const mineV=VS&&/^mine/.test(VS.mode);
  prompt.innerHTML=`<div class="intro" id="intro">
   <h1 class="title">${TITLEFIG}Constellation</h1>
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a 1v1':''}</p>
-  <p class="lede">Tonight the stars go out. Each constellation is a syndrome: name its classic features to light it again.</p>
+  <p class="lede">Relight the night sky.</p>
   ${vsIntro()}
   <div class="row">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="primary" id="play">Begin the night</button>`}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
   <div class="links"><button class="linkbtn" id="how">How to play</button>${VS?'':'<button class="linkbtn" id="vsStart" aria-expanded="false">Play a friend live</button>'}</div>
   ${VS?'':`<div id="vsStartBox" hidden>${vsBox('live')}</div>`}
-  <p class="foot">Five new constellations every night. Star percentages are estimates for now. Not medical advice.</p></div>`;
+  <p class="foot">Five new constellations every night. Not medical advice.</p>
+  <a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Free to play. Tips keep new constellations coming.</a></div>`;
  $('how').onclick=howOpen;
  if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip')};vsWire('live')}
  if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Constellation 1v1: play tonight, then send me your result ✨':'How many constellations can you complete? ✨',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
@@ -1251,33 +1317,38 @@ async function flock(tot,share){const c=$('flC');if(!c)return;
 
 /* ---------- results ---------- */
 const starRow=(r)=>'★'.repeat(pop(r.m))+'☆'.repeat(r.n-pop(r.m))+(r.m===full(r.n)?' ✨':'');
-function shareText(){const tot=total(),b=bortleOf(tot/NIGHTMAX);
- return `Constellation #${DAYN}\nBortle ${b}: ${BORTLE[b][0].toLowerCase()}\n${doneOf(S.res)}/${P.length} constellations, ${starsOf(S.res)} stars, ${tot} pts\n${S.res.map(starRow).join('\n')}\n${SITE}`}
-function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);SVG?.remove();SVG=null;WD=null;CAMA=null;document.documentElement.classList.remove('playing');document.documentElement.classList.add('ending');
- $('app').hidden=true;const R=$('results');R.hidden=false;scrollTo(0,0);hud();
- const tot=total(),b=bortleOf(tot/NIGHTMAX),ch=VS&&VS.mode==='challenge';
+function shareText(){const tot=total(),k=skyOf(tot/NIGHTMAX);
+ return `Constellation #${DAYN}\n${k.p}% of the sky relit\n${doneOf(S.res)}/${P.length} constellations, ${starsOf(S.res)} stars, ${tot} pts\n${S.res.map(starRow).join('\n')}\n${SITE}`}
+function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=null;SKYHOLD=false;S.adv=null;
+ const de=document.documentElement;de.classList.remove('playing','home');de.classList.add('ending');$('app').hidden=false;
+ // the relit sky stays on the first screen, like the morning in Black Sheep; your night waits below it
+ chart.hidden=false;chart.querySelectorAll('.lbl,.inscr').forEach(e=>e.remove());if(!WD)buildWorld();if(WD){drawAll();camSnap('map')}
+ const R=$('results');R.hidden=false;hud();
+ const K=skyOf(share()),dn=doneOf(S.res),allStars=P.reduce((t,c)=>t+c.s.length,0);
+ caption(dn===P.length?'The sky is whole again.':`${K.p}% of the sky relit.`,`${dn} of ${P.length} constellations, ${starsOf(S.res)} of ${allStars} stars burning.`);
+ dock.innerHTML=`<button class="more" id="more">${VS||LIVE?'Your 1v1':'Your night'} <i aria-hidden="true">▾</i></button>`;$('more').onclick=()=>R.scrollIntoView({behavior:'smooth'});
+ const tot=total(),ch=VS&&VS.mode==='challenge';
  const mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0]),me:false}:null;
  const side=LIVE?'':ch?vsBox('back'):VS?(VS.mode==='invite'?vsBox('reply'):''):vsBox('new');
  let txt=shareText();
- R.innerHTML=`<div class="top"><a class="mark" href="./">Constellation</a></div>
- ${ch?vsCard(mine,them):''}${LIVE?'<div id="liveVs"></div>':''}
+ R.innerHTML=`${ch?vsCard(mine,them):''}${LIVE?'<div id="liveVs"></div>':''}
  <div class="rgrid"><div class="panel">
   <div class="rhead"><b>Night ${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})}</span></div>
-  <p class="bortle">Bortle ${b}</p><p class="bname">${BORTLE[b][0]}</p><p class="bdesc">${BORTLE[b][1]}</p>
+  <p class="bortle">${K.p}%</p><p class="bname">of tonight's sky relit</p><p class="bdesc">${K.line} You score 10 points a star and 30 for each constellation you complete.</p>
   <div class="tally"><div><b>${tot}</b><span>points</span></div><div><b>${doneOf(S.res)}/${P.length}</b><span>constellations</span></div><div><b>${starsOf(S.res)}</b><span>of ${P.reduce((t,c)=>t+c.s.length,0)} stars</span></div></div>
   <div class="rows">${S.res.map((r,i)=>`<div class="srow${r.m===full(r.n)?' done':''}"><span class="st">${'★'.repeat(pop(r.m))}<i>${'☆'.repeat(r.n-pop(r.m))}</i></span><span class="nm">${esc(P[i].c)}</span></div>`).join('')}</div>
   <div class="flock"><p class="ft" id="flT">&nbsp;</p><canvas id="flC" width="1000" height="380" aria-hidden="true"></canvas><p class="fs" id="flS">&nbsp;</p></div>
  </div>
  <div class="side"><div><p class="cap">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
   <div class="row"><button class="primary" id="cp">Copy result</button><button class="ghost" id="again">${VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p></div>
-  ${side}</div></div>
- <section class="review"><h2>Every constellation</h2>${P.map((c,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}</span><span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span></summary><div class="rvb" data-i="${i}"></div></details>`}).join('')}</section>`;
+  ${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><b>Buy me a coffee</b><span>Constellation is free. Tips keep new constellations coming every week.</span><i>Buy a coffee</i></a></div></div>
+ <section class="review"><h2>Every constellation</h2>${P.map((c,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span><span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span></summary><div class="rvb" data-i="${i}"></div></details>`}).join('')}</section>`;
  R.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i)}));
  flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});
  vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new');if(LIVE)liveEnd();
  $('cp').onclick=()=>copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');
  $('again').onclick=()=>{if(VS||LIVE||newDay())location.href=location.pathname;else{S.i=0;S.res=[];intro();scrollTo(0,0)}};
- sfx('done')}
+ }
 function reviewBody(bd,i,them){const c=P[i],r=S.res[i];
  bd.innerHTML=`<div class="mini"><svg></svg></div><div><ul class="slist">${c.s.map((s,k)=>{const on=r.m>>k&1;return `<li class="${on?'':'miss'}"><b>${GREEK[k]}</b><span>${esc(s[0])}${on?'':' (missed)'}</span><span class="p">${s[1]}% light it</span></li>`}).join('')}</ul>
  ${c.mn?`<p class="lab">Mnemonic</p><p class="mn">${esc(c.mn)}</p>`:''}<p class="lab">Pearl</p><p class="pearl">${esc(c.pearl)}</p></div>`;
@@ -1339,7 +1410,7 @@ async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.te
 function matchView(){resetScreen();S.phase='match';const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a),me:mi>=0},B={n:b.n,res:resOf(b),me:false};
  document.documentElement.classList.add('ending');$('app').hidden=true;const R=$('results');R.hidden=false;setLife(.03+totOf(A.res)/NIGHTMAX);
- R.innerHTML=`<div class="top"><a class="mark" href="./">Constellation</a></div><div style="max-width:620px">${vsCard(A,B)}<div class="row"><button class="primary" id="vsHome">Play tonight</button></div></div>`;
+ R.innerHTML=`<div class="top"><a class="mark" href="./">Constellation</a></div><div style="max-width:620px">${vsCard(A,B)}<div class="row"><button class="primary" id="vsHome">Play tonight</button></div><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Enjoyed it? Buy me a coffee</a></div>`;
  $('vsHome').onclick=()=>location.href=location.pathname}
 
 /* ---------- live 1v1: a room on the server, both players at once ---------- */
