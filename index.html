@@ -18,6 +18,7 @@
 <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Cormorant Garamond (Cormorant Project), SIL Open Font License 1.1, see fonts/OFL-cormorant-garamond.txt: the engraved-atlas lettering */
+@font-face{font-family:"Pixelify Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-600.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-600.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-500-italic.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-display:swap;src:url(fonts/cormorant-600-italic.woff2) format("woff2")}
@@ -163,15 +164,22 @@ html.home .top .mark{visibility:hidden}
 .sib:hover img,.sib:focus-visible img{transform:translateY(-3px) rotate(-4deg)}
 @media (prefers-reduced-motion:reduce){.sib img{transition:none}.sib:hover img{transform:none}}
 .results .sib{display:flex;justify-content:center;margin-top:16px}
-/* on the start page the sheep wanders in at the top-left corner, head tilted, where the wordmark sits during play */
-.sib.corner{position:fixed;top:calc(10px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));gap:8px;font-size:13px;line-height:1.25;text-align:left;z-index:2}
-.sib.corner img{width:58px;transform:rotate(-12deg);transform-origin:60% 80%}
-.sib.corner span{display:flex;flex-direction:column;transform:rotate(-4deg);transform-origin:left center;margin-top:-6px}
-.sib.corner small{font-size:12px;color:var(--mist)}
-.sib.corner b{font:italic 600 18px/1.1 var(--serif);color:var(--gilt-hi);border:0;align-self:flex-start}
-.sib.corner:hover img,.sib.corner:focus-visible img{transform:rotate(-20deg) translateY(-3px)}
-.sib.corner:hover b,.sib.corner:focus-visible b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-@media (prefers-reduced-motion:reduce){.sib.corner:hover img{transform:rotate(-12deg)}}
+/* on the start page Black Sheep's sheep dozes in the top-left corner, tipped over, z's drifting up, its name underneath */
+.sib.corner{position:fixed;top:calc(12px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px}
+.sib.corner img{width:64px;transform:rotate(-24deg);transform-origin:55% 70%;margin-bottom:2px}
+.sib.corner .sbl{display:flex;flex-direction:column;align-items:center;line-height:1.15;text-align:center}
+.sib.corner small{font-size:11px;color:var(--mist)}
+.bst{font:600 15px/1.1 "Pixelify Sans",system-ui,sans-serif;color:#f0c674;letter-spacing:.03em;text-shadow:0 2px 0 #0a101c;white-space:nowrap;border:0!important}
+.pxH{display:inline-block;width:.435em;height:.642em;margin:0 .121em 0 .091em;vertical-align:-.008em;overflow:visible}
+.sib.corner:hover img,.sib.corner:focus-visible img{transform:rotate(-32deg) translateY(-3px)}
+.sib.corner:hover .bst,.sib.corner:focus-visible .bst{color:#f7d999}
+.zz{position:absolute;left:58px;top:-14px;width:40px;height:44px;pointer-events:none}
+.zz i{position:absolute;left:0;bottom:0;font:italic 600 13px/1 var(--serif);color:var(--mist);opacity:0;animation:zz 3.6s ease-in infinite}
+.zz i:nth-child(2){font-size:16px;animation-delay:1.2s}
+.zz i:nth-child(3){font-size:20px;animation-delay:2.4s}
+@media (min-width:900px) and (min-height:601px){.sib.corner{top:20px;left:24px}.sib.corner img{width:84px}.sib.corner small{font-size:13px}.bst{font-size:19px}.zz{left:78px}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) rotate(-12deg)}20%{opacity:.85}100%{opacity:0;transform:translate(14px,-26px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.sib.corner:hover img{transform:rotate(-24deg)}.zz i{animation:none;opacity:.7}.zz i:nth-child(1){transform:translate(2px,-2px)}.zz i:nth-child(2){transform:translate(10px,-14px)}.zz i:nth-child(3){transform:translate(20px,-28px)}}
 .scorp{display:block;width:min(clamp(190px,52vw,290px),30vh);height:auto;margin:0 auto 6px;overflow:visible}
 .title{font:italic 600 clamp(46px,13vw,112px)/.95 var(--serif);color:var(--gilt-hi);margin:0;letter-spacing:-.01em}
 .night{color:var(--mist);margin:14px 0 0;font-size:16px}
@@ -309,7 +317,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 }
 @media (max-width:380px){.mark{font-size:18px}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
 @media (max-height:700px){.scorp{width:min(150px,24vh)}.intro>.coffee{margin-top:8px}.sib img{width:44px}.night{margin-top:8px}.lede{margin-bottom:16px}.foot{margin-top:18px}}
-@media (max-height:600px){.scorp{width:min(112px,19vh)}.title{font-size:44px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
+@media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(6px + env(safe-area-inset-top))}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:44px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1063,8 +1071,10 @@ const LAUNCH='2026-12-03'; // Constellation #1
 const skyOf=share=>{const p=Math.min(100,Math.round(share*100));return {p,line:p>=100?'Every star is burning.':p>=85?'A clear, dark sky. Almost every star is back.':p>=65?'The Milky Way is back.':p>=45?'Half the sky is lit.':p>=25?'A few constellations shine through.':'The sky is still mostly dark.'}};
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
 // the sibling game: its sheep, cut from its icon at the sprite's own pixel size, bleats like it does in Black Sheep
-const SIB_URL='https://sleepblacksheep.org',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>Play the sibling game, <b>Black Sheep</b></span></a>`;
-const SIBC=`<a class="sib corner" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span><small>Play the sibling game</small><b>Black Sheep</b></span></a>`;
+// Black Sheep's own title: Pixelify Sans, with its hand-drawn pixel H
+const BSTITLE=`<b class="bst" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</b>`;
+const SIB_URL='https://sleepblacksheep.org',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>Can't sleep? Try counting ${BSTITLE}</span></a>`;
+const SIBC=`<a class="sib corner" href="${SIB_URL}" target="_blank" rel="noopener"><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span><img src="icons/black-sheep.png" width="79" height="65" alt=""><span class="sbl"><small>Can't sleep? Try counting</small>${BSTITLE}</span></a>`;
 function bleat(f,dur,fall){const a=audio();if(!a)return;const t0=a.currentTime+.01,o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*fall,t0+dur);lf.frequency.value=19;lg.gain.value=f*.05;lf.connect(lg).connect(o.frequency);
  flt.type='bandpass';flt.frequency.value=f*2.4;flt.Q.value=1.4;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.03);g.gain.setValueAtTime(.07,t0+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
