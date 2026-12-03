@@ -72,6 +72,7 @@ html.playing .prompt,html.ending .prompt{flex:0 0 var(--ph,128px);overflow:visib
 .cst.complete .halo{animation:breathe 2.6s ease-in-out infinite alternate}
 @keyframes breathe{to{opacity:.6}}
 .captbox{text-align:center;padding:8px 0 0}
+.shards{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.shards span{position:absolute;white-space:pre;will-change:transform,opacity;text-shadow:0 0 10px rgba(255,214,140,.85),0 0 2px rgba(255,240,210,.9)}.shards i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff8e6;box-shadow:0 0 10px 2px #f3d993;will-change:transform,opacity}.shards img{position:absolute;will-change:transform,opacity}
 /* text over the brighter sky keeps a soft dark edge so it stays readable on any nebula */
 .intro,.prompt .sub,.prompt .syn{text-shadow:0 1px 10px rgba(5,9,24,.9),0 0 3px rgba(5,9,24,.7)}.intro button,.intro .primary,.intro .begin,.intro .ghost{text-shadow:none}.intro .night{color:#c9d3ec}
 .captbox .label{font:italic 600 clamp(19px,2.2vw,24px)/1.2 var(--serif);color:var(--gilt);margin:0}
@@ -1416,6 +1417,9 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
   for(const p of B.p){const d=p.v*age*(1-.28*age),px=B.x+Math.cos(p.a)*d,py=B.y+Math.sin(p.a)*d,tl=Math.min(d,14+p.v*.05);
    x.strokeStyle=`rgba(${p.c},${a})`;x.lineWidth=p.s;x.beginPath();x.moveTo(px,py);x.lineTo(px-Math.cos(p.a)*tl,py-Math.sin(p.a)*tl);x.stroke()}}
   x.globalCompositeOperation='source-over'}
+ // the start page's letters, streaking away
+ if(SHARDS.length){x.globalCompositeOperation='lighter';for(const o of SHARDS){if(!(o.a>0)||o.a>1.25||o.img)continue;const sp=o.sp*(.35+2.2*o.a),tl=Math.min(o.big?260:170,sp*.11),f=Math.max(0,1-o.a/1.25),gr=x.createLinearGradient(o.px,o.py,o.px-o.ux*tl,o.py-o.uy*tl);
+  gr.addColorStop(0,`rgba(255,236,190,${.85*f})`);gr.addColorStop(1,'rgba(255,236,190,0)');x.strokeStyle=gr;x.lineWidth=o.big?2.4:1.5;x.beginPath();x.moveTo(o.px,o.py);x.lineTo(o.px-o.ux*tl,o.py-o.uy*tl);x.stroke()}x.globalCompositeOperation='source-over'}
  // ash drifting up through the dead sky
  if(D>.1&&!still)for(const p of ASH){p.y-=p.v;p.x+=p.dx+Math.sin(t*.0007+p.ph)*.15;if(p.y<-4){p.y=SH+4;p.x=Math.random()*SW}
   x.fillStyle=`rgba(${p.s>1.5?'255,140,80':'200,170,160'},${(.12+.35*(p.y/SH))*D})`;x.fillRect(p.x,p.y,p.s,p.s)}
@@ -1483,7 +1487,7 @@ function buildWorld(){const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)r
  const k=WD.map.w/W;
  SVG.innerHTML=`<defs><radialGradient id="halo"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset=".22" stop-color="#f3d993" stop-opacity=".4"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient>
   <radialGradient id="spk"><stop offset="0" stop-color="#fffdf4"/><stop offset=".35" stop-color="#ffeec4" stop-opacity=".75"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient><radialGradient id="haloR"><stop offset="0" stop-color="#ffe0ec" stop-opacity=".6"/><stop offset="1" stop-color="#e0a3bf" stop-opacity="0"/></radialGradient></defs>`+
-  cells.map((c,i)=>`<g class="cst" id="cg${i}" transform="translate(${c.ox} ${c.oy})"></g><text class="mapname" id="mn${i}" x="${c.ox+W/2}" y="${c.oy+H+16*k}" font-size="${(narrow?12:14)*k}" data-fs="${(narrow?12:14)*k}" text-anchor="middle"></text>`).join('');
+  cells.map((c,i)=>`<g id="fl${i}"><g class="cst" id="cg${i}" transform="translate(${c.ox} ${c.oy})"></g><text class="mapname" id="mn${i}" x="${c.ox+W/2}" y="${c.oy+H+16*k}" font-size="${(narrow?12:14)*k}" data-fs="${(narrow?12:14)*k}" text-anchor="middle"></text></g>`).join('');
  return true}
 function fitAspect(r,W,H){const a=W/H;if(r.w/r.h>a){const h=r.w/a;return {x:r.x,y:r.y-(h-r.h)/2,w:r.w,h}}const w=r.h*a;return {x:r.x-(w-r.w)/2,y:r.y,w,h:r.h}}
 const camRect=t=>t==='map'?WD.map:t==='intro'?(m=>({x:m.x-m.w*.11,y:m.y-m.h*.2,w:m.w*1.22,h:m.h*1.22}))(WD.map):{x:WD.cells[t].ox,y:WD.cells[t].oy,w:WD.W,h:WD.H};
@@ -1582,16 +1586,24 @@ function clearAns(){const inp=$('ans');if(!inp||S.look)return;inp.value='';inp.c
 function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder=ph||' ';$('go').textContent=btn;$('go').disabled=!btn;$('go').style.visibility=btn?'':'hidden';$('tm').style.visibility='hidden'}
 
 /* the night opens on the whole ring, every star burning; then they flicker out one by one until the sky is dead */
+// tonight's constellations drop into the sky one by one, each from its own corner or side: from close up and turned,
+// they fall away to their places and land with a small flash
+function fallIn(){const k=CAM.w/(chart.clientWidth||1),D=Math.hypot(innerWidth,innerHeight)*.8*k,dirs=[[-1,-1],[1,-.15],[-.9,1],[1,-1],[.2,1],[-1,.1],[1,1],[0,-1]],T=performance.now();
+ P.forEach((c,i)=>{const el=$('fl'+i);if(!el)return;const cell=WD.cells[i],cx=cell.ox+WD.W/2,cy=cell.oy+WD.H/2,[ux,uy]=dirs[i%8],n=Math.hypot(ux,uy),r0=(i%2?1:-1)*(80+i*20),t0=T+250+i*420,dur=1250;let landed=false;
+  el.style.opacity='0';
+  const st=now=>{if(!el.isConnected)return;const u=Math.max(0,Math.min(1,(now-t0)/dur)),e=1-Math.pow(1-u,3),q=1-e,bob=u>.78?.07*Math.sin((u-.78)/.22*Math.PI):0;
+   el.setAttribute('transform',`translate(${(cx+ux/n*D*q).toFixed(1)} ${(cy+uy/n*D*q).toFixed(1)}) rotate(${(r0*q).toFixed(2)}) scale(${(1+2.2*q-bob).toFixed(3)}) translate(${-cx} ${-cy})`);el.style.opacity=Math.min(1,u*2.5).toFixed(2);
+   if(u>.8&&!landed){landed=true;const b=el.querySelector('.cst')?.getBoundingClientRect();if(b&&b.width)burst(b.left+b.width/2,b.top+b.height/2,false);sfx('star',i)}
+   if(u<1)requestAnimationFrame(st);else{el.removeAttribute('transform');el.style.opacity=''}};
+  requestAnimationFrame(st)})}
 function opening(){S.phase='open';document.documentElement.classList.remove('home');document.documentElement.classList.add('playing');$('hud').hidden=false;
  chart.hidden=false;chart.innerHTML='';SVG?.remove();SVG=null;WD=null;buildDock();dockIdle('Type when you are ready','Skip');if(!TOUCH)$('ans').focus({preventScroll:true});pips();$('pts').textContent=total();
  narrate('Five constellations burn tonight.');
  requestAnimationFrame(()=>{if(!buildWorld())return;
   const resume=S.res.length>0; // back in a live room after a reload: no blackout, straight to where you were
   S.opening=resume?'dark':'lit';setLife(resume?.03+share():1,.2);drawAll();camSnap('intro');
-  // tonight's sky swings in from far off: tipped back, turned, small and faint, it rolls flat as it comes in close
   const swing=!resume&&!still;
-  if(swing){const to=camRect('intro');CAM={x:to.x-to.w*.85,y:to.y-to.h*.6,w:to.w*2.7,h:to.h*2.7};applyCam();tilt(35,0,0);
-   SVG.style.opacity='0';SVG.style.transition='opacity 1.6s ease';requestAnimationFrame(()=>{if(SVG)SVG.style.opacity='1'});sfx('whoosh');camTo('intro',3000,null,{spin:-360})}
+  if(swing)fallIn();
   let gone=false;const zoomIn=()=>{if(gone)return;gone=true;S.adv=null;S.opening='dark';if(!resume)setLife(.03,.06);drawAll();dockIdle('','');dock.classList.add('away'); // no empty box while the camera flies in: it returns with the first constellation
   if(!prompt.textContent.includes('Light it again'))narrate('Light the sky again.');
    setTimeout(()=>{sfx('whoosh');camTo(S.i,still?0:1800,()=>ask())},still?200:500)};
@@ -1704,7 +1716,28 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
  if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip')};vsWire('live')}
  if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Constellation 1v1: play tonight, then send me your result ✨':'How many constellations can you complete? ✨',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=begin;if(!TOUCH)$('play').focus({preventScroll:true})}
-function begin(){audio();padStart();sfx('blip');S.i=0;S.res=[];opening();fitApp()}
+// the start page breaks into its letters, and they streak off like shooting stars
+let SHARDS=[];
+function shatter(){const root=$('intro');if(still||!root)return 0;const box=document.createElement('div');box.className='shards';box.setAttribute('aria-hidden','true');document.body.appendChild(box);
+ const items=[],bt=$('play')?.getBoundingClientRect(),cx=bt?bt.left+bt.width/2:innerWidth/2,cy=bt?bt.top+bt.height/2:innerHeight/2,rg=document.createRange();
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while((n=w.nextNode())){const pe=n.parentElement,tx=n.textContent;if(!pe||!tx.trim()||pe.closest('[hidden],svg'))continue;const cs=getComputedStyle(pe);
+  for(let i=0;i<tx.length;i++){if(!tx[i].trim())continue;rg.setStart(n,i);rg.setEnd(n,i+1);const r=rg.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)continue;
+   const s=document.createElement('span');s.textContent=tx[i];s.style.cssText=`left:${r.left}px;top:${r.top}px;height:${r.height}px;line-height:${r.height}px;font-family:${cs.fontFamily};font-size:${cs.fontSize};font-style:${cs.fontStyle};font-weight:${cs.fontWeight};color:${cs.color}`;
+   box.appendChild(s);items.push({s,x:r.left+r.width/2,y:r.top+r.height/2,big:parseFloat(cs.fontSize)>40})}}
+ root.querySelectorAll('.scorp circle,.bst4 path').forEach(c=>{if((c.getAttribute('fill')||'').startsWith('url'))return;const r=c.getBoundingClientRect();if(!r.width)return;const s=document.createElement('i');s.style.cssText=`left:${r.left+r.width/2-2}px;top:${r.top+r.height/2-2}px`;box.appendChild(s);items.push({s,x:r.left+r.width/2,y:r.top+r.height/2,dot:1})});
+ root.querySelectorAll('.sib.corner img').forEach(im=>{const r=im.getBoundingClientRect(),c=im.cloneNode();c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;box.appendChild(c);items.push({s:c,x:r.left+r.width/2,y:r.top+r.height/2,img:1})});
+ root.style.visibility='hidden';if(bt)burst(cx,cy,false);sfx('whoosh');
+ // every piece flies out from the button, all leaning the same way like a meteor shower, faster and faster
+ const T=performance.now(),lean=[.62,.34];
+ items.forEach(o=>{const dx=o.x-cx,dy=o.y-cy,d=Math.hypot(dx,dy)||1,sp=520+Math.random()*700;o.ux=dx/d*.7+lean[0]+(Math.random()-.5)*.6;o.uy=dy/d*.7+lean[1]+(Math.random()-.5)*.6;const m=Math.hypot(o.ux,o.uy)||1;o.ux/=m;o.uy/=m;o.sp=sp*(o.big?.8:1);
+  o.dl=Math.min(420,d*.45)+Math.random()*160;o.rot=(Math.random()-.5)*(o.big?200:560);o.T=T});
+ SHARDS=items;
+ const step=now=>{let live=0;for(const o of items){const a=(now-o.T-o.dl)/1000;if(a<0){live++;continue}const L=o.sp*(a*.35+a*a*1.1);o.px=o.x+o.ux*L;o.py=o.y+o.uy*L;o.a=a;
+  const op=Math.max(0,1-a/1.25);if(op>0)live++;o.s.style.transform=`translate(${o.ux*L}px,${o.uy*L}px) rotate(${o.rot*a}deg) scale(${Math.max(.15,1-a*.7)})`;o.s.style.opacity=op.toFixed(3)}
+  if(live)requestAnimationFrame(step);else{box.remove();SHARDS=[];root.style.visibility=''}};
+ requestAnimationFrame(step);return 900}
+function begin(){audio();padStart();sfx('blip');S.i=0;S.res=[];const t=shatter();setTimeout(()=>{opening();fitApp()},t)}
 function howOpen(){$('howto').hidden=false;sfx('blip');$('howX').focus()}
 function howClose(){$('howto').hidden=true;$('play')?.focus({preventScroll:true})}
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
