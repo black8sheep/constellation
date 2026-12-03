@@ -51,7 +51,7 @@ html.ending .app{height:auto;min-height:var(--appH,100dvh)}
 .pip.part{border-color:var(--mist);background:linear-gradient(90deg,var(--mist) 50%,transparent 50%)}
 .score{display:flex;align-items:baseline;gap:5px;font:600 27px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
 .score small{font:14px var(--sans);color:var(--mist)}
-.snd{background:none;border:1px solid var(--line);border-radius:4px;padding:4px 9px;font-size:13px;color:var(--mist)}
+.snd{white-space:nowrap;background:none;border:1px solid var(--line);border-radius:4px;padding:4px 9px;font-size:13px;color:var(--mist)}
 .snd[aria-pressed=false]{opacity:.6}
 .opp{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mist);margin:2px 0 0}
 .opp b{color:var(--star)}
@@ -106,17 +106,22 @@ html.ending .app{height:auto;min-height:var(--appH,100dvh)}
 .nextrow{display:flex;align-items:center;gap:14px}
 .nextrow p{margin:0;color:var(--mist);font-size:15px}
 
-/* ---------- start page and lobby: left-aligned, the title is the figure ---------- */
-.intro{max-width:600px;padding:12px 0 40px}
-.title{font:italic 600 clamp(58px,13vw,118px)/.9 var(--serif);color:var(--gilt-hi);margin:0 0 6px;letter-spacing:-.01em;position:relative}
-.title svg{position:absolute;left:0;top:-.42em;width:2.3em;height:.6em;overflow:visible;pointer-events:none}
-.night{color:var(--mist);margin:18px 0 0;font-size:16px}
-.lede{font:italic 500 clamp(22px,3vw,28px)/1.3 var(--serif);margin:10px 0 26px;color:var(--star);max-width:26ch}
+/* ---------- start page and lobby: centered, Scorpius above the title ---------- */
+html.home .top .mark{visibility:hidden}
+.prompt:has(.intro){flex:1;display:flex;align-items:center;justify-content:center}
+.intro{max-width:620px;width:100%;margin:0 auto;padding:4px 0 32px;text-align:center}
+.scorp{display:block;width:clamp(130px,30vw,190px);height:auto;margin:0 auto 6px;overflow:visible}
+.title{font:italic 600 clamp(46px,13vw,112px)/.95 var(--serif);color:var(--gilt-hi);margin:0;letter-spacing:-.01em}
+.night{color:var(--mist);margin:14px 0 0;font-size:16px}
+.lede{font:italic 500 clamp(21px,3vw,27px)/1.3 var(--serif);margin:10px auto 24px;color:var(--star);max-width:24ch;text-wrap:balance}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.links{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px}
-.foot{color:var(--dim);font-size:14px;margin:34px 0 0;max-width:46ch}
-.vsin{border-left:2px solid var(--gilt);padding:4px 0 4px 14px;margin:0 0 24px}
+.intro .row,.intro .links{justify-content:center}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px}
+.foot{color:var(--dim);font-size:14px;margin:30px auto 0;max-width:40ch}
+.vsin{border-top:1px solid var(--gilt);border-bottom:1px solid var(--line);padding:10px 0;margin:0 auto 22px;max-width:44ch}
 .vsin p{margin:0}.vsin .t{font-weight:700}.vsin .s{color:var(--mist);font-size:15px;margin-top:4px}
+.intro .box{margin:18px auto 0;text-align:left}
+.intro .vsmsg{text-align:center}
 .box{margin-top:18px;border:1px solid var(--line);border-radius:8px;padding:16px;background:rgba(9,19,44,.72);max-width:460px}
 .box h3{margin:0 0 4px;font:italic 600 24px var(--serif);color:var(--gilt-hi)}
 .box p{margin:0 0 12px;color:var(--mist);font-size:15px}
@@ -125,7 +130,7 @@ html.ending .app{height:auto;min-height:var(--appH,100dvh)}
 .vsform button{white-space:nowrap}
 .vsmsg{margin:10px 0 0!important;color:var(--mist);font-size:14px;min-height:1em}
 .vsmsg .bubble{margin-top:6px}
-.lobby{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:10px 0 22px;max-width:460px}
+.lobby{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:14px auto 22px;max-width:460px}
 .seat{border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center;background:rgba(9,19,44,.6)}
 .seat b{display:block;font:italic 600 22px var(--serif)}
 .seat span{font-size:14px;color:var(--mist)}
@@ -228,6 +233,8 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .form input{font-size:17px;padding:11px 12px}
  .panel{padding:18px}
 }
+@media (max-width:380px){.mark{font-size:18px}.hud{gap:8px}.pips{gap:5px}.pip{width:9px;height:9px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
+@media (max-height:700px){.scorp{width:96px}.night{margin-top:8px}.lede{margin-bottom:16px}.foot{margin-top:18px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -255,7 +262,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
   <li>You get 5 constellations a night, from a triad up to a figure of 8 stars.</li>
   <li>Type a feature and press Enter. Each one you name lights a star: <b>10 points</b>.</li>
   <li>Light every star to complete the constellation: <b>30 bonus points</b>.</li>
-  <li>The clock gives you 12 seconds plus 6 per star. Wrong guesses only cost time.</li>
+  <li>You get 10 seconds for the first star, and every star you light adds 8 more. Wrong guesses only cost time.</li>
  </ul>
  <p>As you score, the light pollution fades. Your night is ranked on the Bortle dark-sky scale, from 9 (inner city) to 1 (a truly dark site).</p>
  <p class="fine">Missed stars and a teaching pearl for every constellation are on the results page.</p>
@@ -685,7 +692,7 @@ PEARL: Draw three sets of blood cultures before antibiotics and get an echo; the
 <script>
 {
 /* ---------- rules ---------- */
-const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,secsFor=n=>12+6*n;
+const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,START_S=10,BONUS_S=8; // 10 s for the first star; each star lit adds 8 s
 const GREEK='αβγδεζηθ';
 const LAUNCH='2026-12-03'; // Constellation #1
 const BORTLE=[null,
@@ -920,16 +927,16 @@ function buildDock(){if($('f'))return;
  inp.addEventListener('input',()=>{if(pend>=0&&S.phase==='ask'){pend=-1;inp.classList.remove('pend');$('go').textContent='Light'}});
  // one input for the whole night, so a phone keyboard stays open between constellations
  $('f').onsubmit=e=>{e.preventDefault();if(S.phase==='reveal')S.adv&&S.adv();else submit(inp.value)}}
-function ask(){const c=P[S.i];if(!c){prompt.innerHTML='<h1 class="syn">No constellations in the bank tonight.</h1>';return}
+function ask(){document.documentElement.classList.remove('home');const c=P[S.i];if(!c){prompt.innerHTML='<h1 class="syn">No constellations in the bank tonight.</h1>';return}
  S.phase='ask';S.m=0;pend=-1;document.documentElement.classList.add('playing');$('hud').hidden=false;
  header(c);chart.hidden=false;chart.innerHTML='';hud();buildDock();
  const inp=$('ans');inp.readOnly=false;inp.value='';inp.classList.remove('pend','bad');inp.placeholder='Name a feature';inp.setAttribute('aria-label',`Name a feature of ${c.c}`);
  $('go').textContent='Light';$('tm').hidden=false;fb('');
  requestAnimationFrame(()=>layout());
  inp.focus({preventScroll:true});
- const dur=secsFor(c.s.length)*1000;S.t0=performance.now();S.dead=S.t0+dur;lastTick=0;
+ S.t0=performance.now();S.dead=S.t0+START_S*1000;S.span=START_S*1000;lastTick=0; // the bar is drawn against the most time banked so far
  const step=()=>{const left=Math.max(0,S.dead-performance.now()),sec=Math.ceil(left/1000);
-  const tb=$('tb');if(tb)tb.style.transform=`scaleX(${left/dur})`;const tl=$('tl');if(tl)tl.textContent=sec+'s';$('tm')?.classList.toggle('low',left<=5000);
+  const tb=$('tb');if(tb)tb.style.transform=`scaleX(${Math.min(1,left/S.span)})`;const tl=$('tl');if(tl)tl.textContent=sec+'s';$('tm')?.classList.toggle('low',left<=5000);
   if(left<=5000&&sec!==lastTick&&sec>0){lastTick=sec;sfx('tick')}
   if(left<=0){finish();return}raf=requestAnimationFrame(step)};
  cancelAnimationFrame(raf);raf=requestAnimationFrame(step);
@@ -947,7 +954,8 @@ function submit(v){if(S.phase!=='ask')return;const c=P[S.i],inp=$('ans');v=v.tri
  if(g>=0&&!(S.m>>g&1)){pend=g;inp.value=c.s[g][0];inp.classList.add('pend');$('go').textContent='Confirm';fb(`Did you mean <b>${esc(c.s[g][0])}</b>? Press <kbd>Enter</kbd> to light it, or edit it.`);sfx('blip');return}
  inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');fb(`"${esc(v)}" is not a star in this constellation.`,'no');sfx('nope')}
 function light(k){const c=P[S.i],inp=$('ans');S.m|=1<<k;inp.value='';sfx('star',k);
- fb(`<b>${GREEK[k]}</b> ${esc(c.s[k][0])} +${STAR_PTS}`,'ok');hud();layout(k);
+ if(S.m!==full(c.s.length)){const now=performance.now();S.dead=Math.max(S.dead,now)+BONUS_S*1000;S.span=Math.max(S.span,S.dead-now);lastTick=0}
+ fb(`<b>${GREEK[k]}</b> ${esc(c.s[k][0])} +${STAR_PTS}${S.m!==full(c.s.length)?`, +${BONUS_S}s`:''}`,'ok');hud();layout(k);
  if(LIVE)liveSend({t:'lit',i:S.i,m:S.m});
  if(S.m===full(c.s.length))finish()}
 function finish(){if(S.phase!=='ask')return;cancelAnimationFrame(raf);clearInterval(tick);
@@ -963,10 +971,10 @@ function finish(){if(S.phase!=='ask')return;cancelAnimationFrame(raf);clearInter
  setTimeout(go,done?(still?3200:3600):(still?6500:7000))} // the missed stars stay up a little longer, so they can be read
 
 /* ---------- start page ---------- */
-const TITLEFIG=`<svg viewBox="0 0 230 60" aria-hidden="true"><g stroke="#dcb560" stroke-opacity=".55" stroke-width="1"><line x1="8" y1="48" x2="70" y2="14"/><line x1="70" y1="14" x2="128" y2="34"/><line x1="128" y1="34" x2="210" y2="8"/></g><g fill="#fff6dc"><circle cx="8" cy="48" r="2.4"/><circle cx="70" cy="14" r="3.2"/><circle cx="128" cy="34" r="2.2"/><circle cx="210" cy="8" r="2.8"/></g></svg>`;
+const TITLEFIG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" class="scorp" aria-hidden="true"><defs><radialGradient id="sh"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".3" stop-color="#f3d993" stop-opacity=".3"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient><radialGradient id="sa"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".3" stop-color="#f08a5d" stop-opacity=".5"/><stop offset="1" stop-color="#f08a5d" stop-opacity="0"/></radialGradient><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1530"/><stop offset="1" stop-color="#16295a"/></linearGradient></defs><g stroke="#dcb560" stroke-width="1.4" stroke-linecap="round" opacity=".85"><line x1="211.8" y1="19.2" x2="220.7" y2="44.5"/><line x1="220.7" y1="44.5" x2="220.8" y2="76.1"/><line x1="220.8" y1="76.1" x2="222.0" y2="104.2"/><line x1="220.7" y1="44.5" x2="175.8" y2="71.6"/><line x1="175.8" y1="71.6" x2="158.8" y2="78.9"/><line x1="158.8" y1="78.9" x2="145.2" y2="95.1"/><line x1="145.2" y1="95.1" x2="117.0" y2="150.3"/><line x1="117.0" y1="150.3" x2="114.2" y2="183.8"/><line x1="114.2" y1="183.8" x2="110.1" y2="223.6"/><line x1="110.1" y1="223.6" x2="81.2" y2="230.8"/><line x1="81.2" y1="230.8" x2="39.6" y2="229.0"/><line x1="39.6" y1="229.0" x2="18.0" y2="202.8"/><line x1="18.0" y1="202.8" x2="25.3" y2="192.9"/><line x1="25.3" y1="192.9" x2="38.9" y2="175.7"/><line x1="38.9" y1="175.7" x2="44.1" y2="177.5"/></g><circle cx="211.8" cy="19.2" r="8.2" fill="url(#sh)"/><circle cx="211.8" cy="19.2" r="2.7" fill="#fff8e6"/><circle cx="220.7" cy="44.5" r="9.1" fill="url(#sh)"/><circle cx="220.7" cy="44.5" r="3.0" fill="#fff8e6"/><circle cx="220.8" cy="76.1" r="7.3" fill="url(#sh)"/><circle cx="220.8" cy="76.1" r="2.4" fill="#fff8e6"/><circle cx="222.0" cy="104.2" r="4.3" fill="url(#sh)"/><circle cx="222.0" cy="104.2" r="1.4" fill="#fff8e6"/><circle cx="175.8" cy="71.6" r="7.3" fill="url(#sh)"/><circle cx="175.8" cy="71.6" r="2.4" fill="#fff8e6"/><circle cx="158.8" cy="78.9" r="13.0" fill="url(#sa)"/><circle cx="158.8" cy="78.9" r="4.3" fill="#ffb48c"/><circle cx="145.2" cy="95.1" r="7.6" fill="url(#sh)"/><circle cx="145.2" cy="95.1" r="2.5" fill="#fff8e6"/><circle cx="117.0" cy="150.3" r="9.1" fill="url(#sh)"/><circle cx="117.0" cy="150.3" r="3.0" fill="#fff8e6"/><circle cx="114.2" cy="183.8" r="7.0" fill="url(#sh)"/><circle cx="114.2" cy="183.8" r="2.3" fill="#fff8e6"/><circle cx="110.1" cy="223.6" r="5.2" fill="url(#sh)"/><circle cx="110.1" cy="223.6" r="1.7" fill="#fff8e6"/><circle cx="81.2" cy="230.8" r="6.1" fill="url(#sh)"/><circle cx="81.2" cy="230.8" r="2.0" fill="#fff8e6"/><circle cx="39.6" cy="229.0" r="10.3" fill="url(#sh)"/><circle cx="39.6" cy="229.0" r="3.4" fill="#fff8e6"/><circle cx="18.0" cy="202.8" r="7.0" fill="url(#sh)"/><circle cx="18.0" cy="202.8" r="2.3" fill="#fff8e6"/><circle cx="25.3" cy="192.9" r="8.8" fill="url(#sh)"/><circle cx="25.3" cy="192.9" r="2.9" fill="#fff8e6"/><circle cx="38.9" cy="175.7" r="11.2" fill="url(#sh)"/><circle cx="38.9" cy="175.7" r="3.7" fill="#fff8e6"/><circle cx="44.1" cy="177.5" r="7.9" fill="url(#sh)"/><circle cx="44.1" cy="177.5" r="2.6" fill="#fff8e6"/></svg>`; // Scorpius, the logo: real star positions, Antares in red
 const dateLong=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-function resetScreen(){chart.hidden=true;cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML=''}
-function intro(){resetScreen();S.phase='start';setDark(0);
+function resetScreen(){chart.hidden=true;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML=''}
+function intro(){resetScreen();S.phase='start';setDark(0);document.documentElement.classList.add('home');
  const mineV=VS&&/^mine/.test(VS.mode);
  prompt.innerHTML=`<div class="intro" id="intro">
   <h1 class="title">${TITLEFIG}Constellation</h1>
@@ -1132,7 +1140,7 @@ function liveConnect(){if(LV.dead)return;
  clearInterval(LV.ping);LV.ping=setInterval(()=>liveSend({t:'ping'}),25000)}
 document.addEventListener('visibilitychange',()=>{if(LIVE&&!document.hidden&&LV.ws&&LV.ws.readyState>1)liveConnect()});
 const liveMe=()=>LV.st?.players.find(p=>p.you),liveOpp=()=>LV.st?.players.find(p=>!p.you);
-function liveInit(){resetScreen();S.phase='lobby';liveLobby();liveConnect()}
+function liveInit(){resetScreen();document.documentElement.classList.add('home');S.phase='lobby';liveLobby();liveConnect()}
 function liveState(){const m=LV.st,me=liveMe();if(!me)return;
  if(m.night&&m.night!==NIGHT&&S.phase==='lobby'){location.replace(`${location.pathname}?room=${ROOM.c}&d=${m.night}`);return}
  if(m.start&&S.phase==='lobby'){
@@ -1168,8 +1176,8 @@ function liveOppBar(){const op=liveOpp();let el=$('opp');if(!op||!LV.st?.start||
  const key=`${d}:${st}:${op.on}`;if(el.dataset.k===key)return;const bump=!!el.dataset.k;el.dataset.k=key;
  el.innerHTML=`<span class="dot${op.on?' on':''}"></span><b>${esc(op.n||'Friend')}</b><span>${d} complete, ${st} stars, on ${Math.min(PER_NIGHT,op.r.length+1)} of ${PER_NIGHT}</span>`;
  if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
-function liveFull(){resetScreen();S.phase='full';prompt.innerHTML=`<div class="intro"><h1 class="title">${TITLEFIG}Constellation</h1><p class="lede">This room is full. Two players are already in this 1v1.</p><div class="row"><button id="lvSolo" class="primary">Play solo</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
-function liveDown(){LV.dead=true;if(S.phase!=='lobby')return;prompt.innerHTML=`<div class="intro"><h1 class="title">${TITLEFIG}Constellation</h1><p class="lede">The live room couldn't connect right now.</p><p class="night">You can still play tonight solo, then challenge a friend from your results.</p><div class="row" style="margin-top:20px"><button id="lvSolo" class="primary">Play solo</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
+function liveFull(){resetScreen();document.documentElement.classList.add('home');S.phase='full';prompt.innerHTML=`<div class="intro"><h1 class="title">${TITLEFIG}Constellation</h1><p class="lede">This room is full. Two players are already in this match.</p><div class="row"><button id="lvSolo" class="primary">Play solo</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
+function liveDown(){LV.dead=true;if(S.phase!=='lobby')return;document.documentElement.classList.add('home');prompt.innerHTML=`<div class="intro"><h1 class="title">${TITLEFIG}Constellation</h1><p class="lede">The live room couldn't connect right now.</p><p class="night">You can still play tonight solo, then challenge a friend from your results.</p><div class="row" style="margin-top:20px"><button id="lvSolo" class="primary">Play solo</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
 function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
  const key=op.r.length+':'+(op.c?op.c[1]:0)+':'+op.on+':'+op.n;if(box.dataset.k===key)return;const was=box.dataset.k;box.dataset.k=key;
  const A={n:MYNAME,res:S.res,me:true},B={n:op.n,res:resOf({r:op.r}),me:false};
