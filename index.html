@@ -1515,11 +1515,11 @@ function ask(){document.documentElement.classList.remove('home');const c=P[S.i];
  layout();
  // a few seconds to read the name and see the shape before the box opens and the clock starts
  S.look=true;inp.readOnly=true;dock.classList.add('away');$('tm').style.visibility='hidden';
- const sub=prompt.querySelector('.sub'),base=sub?sub.innerHTML:'',t0=performance.now();clearTimeout(S.lookT);chart.querySelector('.lookn')?.remove();
+ const t0=performance.now();clearTimeout(S.lookT);chart.querySelector('.lookn')?.remove();
  const ln=document.createElement('div');ln.className='lookn';ln.setAttribute('aria-hidden','true');chart.appendChild(ln);let shown=0;
  const tickLook=()=>{if(S.phase!=='ask'||!S.look)return;const left=Math.ceil((LOOK_S*1000-(performance.now()-t0))/1000);
-  if(left<=0){begin2();return}if(sub)sub.textContent='Study the stars.';if(left!==shown){shown=left;ln.innerHTML=`<b>${left}</b>`}S.lookT=setTimeout(tickLook,100)};
- const begin2=()=>{S.look=false;ln.classList.add('gone');setTimeout(()=>ln.remove(),600);if(sub)sub.innerHTML=base;inp.readOnly=false;dock.classList.remove('away');$('tm').style.visibility='';sfx('blip');
+  if(left<=0){begin2();return}if(left!==shown){shown=left;ln.innerHTML=`<b>${left}</b>`}S.lookT=setTimeout(tickLook,100)};
+ const begin2=()=>{S.look=false;ln.classList.add('gone');setTimeout(()=>ln.remove(),600);inp.readOnly=false;dock.classList.remove('away');$('tm').style.visibility='';sfx('blip');
   // on a phone the keyboard opens only when the player taps the box: a focus() call made outside a tap
   // leaves iOS holding focus with no keyboard, and the next tap on the box then shows nothing
   if(!TOUCH)inp.focus({preventScroll:true});
