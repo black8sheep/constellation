@@ -16,7 +16,7 @@ A daily medical trivia game. Each constellation is a named syndrome (Down syndro
     C: Cardiac tamponade              (the syndrome: the title and the name in the sky; 24 characters or fewer)
     FOCUS: end-organ damage           (optional qualifier shown under the title; use it instead of a long title)
     AKA: Beck's triad                 (optional eponym shown under it; never a mnemonic that spells out the stars)
-    MNEMONIC: CRAB                    (optional, shown in the results and engraved on completion)
+    MNEMONIC: CRAB                    (whenever a standard mnemonic exists; shown when the constellation is finished and in the results)
     PEARL: Teaching point shown in the results.
     DATE: 2026-12-10                  (optional; pins it to that night, hidden before it)
     * Hypotension | 88 | low blood pressure, low bp, shock

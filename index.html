@@ -120,7 +120,7 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .lbl.miss{color:var(--rose)}.lbl.miss b{color:var(--rose)}
 .lbl.fresh{animation:fresh .7s ease-out}
 @keyframes fresh{0%{opacity:0;filter:blur(3px)}100%{opacity:1;filter:none}}
-.inscr{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:italic 500 clamp(18px,2.4vw,24px) var(--serif);color:var(--gilt-hi);letter-spacing:.06em;opacity:0;transition:opacity 1s .5s;pointer-events:none}
+.inscr{position:absolute;left:4%;right:4%;bottom:4px;text-align:center;font:italic 500 clamp(18px,2.4vw,24px)/1.3 var(--serif);color:var(--gilt-hi);letter-spacing:.06em;opacity:0;transition:opacity 1s .5s;pointer-events:none}
 .inscr.on{opacity:1}
 
 .dock{padding:6px 0 calc(14px + env(safe-area-inset-bottom))}
@@ -412,7 +412,8 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 #   C:        the syndrome, shown to the player as the title and in the sky. Keep it short (24 characters or fewer)
 #   FOCUS:    optional qualifier shown under the title, e.g. "end-organ damage", "exam findings". Use it rather than a long title
 #   AKA:      optional eponym shown under it in the game (e.g. Beck's triad). Never a mnemonic that spells out the stars
-#   MNEMONIC: optional, shown only in the results
+#   MNEMONIC: the standard mnemonic whenever one exists (CRAB, DIGFAST, "PAM is horny"). Shown once the constellation is
+#             finished, lit or not, and in the results. Leave it out when there is no widely taught one
 #   PEARL:    one or two sentences, high-yield clinical teaching point, shown in the results
 #   DATE:     optional YYYY-MM-DD. Pins the constellation to that night and hides it until then
 #   * Star | % of players expected to name it | aliases, comma separated
@@ -423,6 +424,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 # A constellation dated tonight takes its own size's slot; a rotation within each size fills the rest. Lines starting with # are ignored.
 
 C: Horner syndrome
+MNEMONIC: PAM is horny: ptosis, anhidrosis, miosis
 PEARL: Horner syndrome is interrupted sympathetic supply to the eye. A new painful Horner syndrome with neck pain suggests carotid dissection; with shoulder pain and a lung apex mass, think Pancoast tumor.
 * Ptosis | 92 | droopy eyelid, eyelid droop, lid droop, drooping eyelid, partial ptosis, droopy lid
 * Miosis | 90 | constricted pupil, small pupil, pinpoint pupil, pupillary constriction, meiosis
@@ -438,6 +440,7 @@ PEARL: Give IV thiamine before glucose in any malnourished or alcohol-using pati
 ~ Confabulation | confabulating | That points to Korsakoff syndrome, the chronic amnestic stage, not the Wernicke triad.
 
 C: Reiter syndrome
+MNEMONIC: Can't see, can't pee, can't climb a tree
 PEARL: Now called reactive arthritis. It follows chlamydial urethritis or enteric infection (Shigella, Salmonella, Campylobacter, Yersinia) and is linked to HLA-B27. Treat the arthritis with NSAIDs; treat chlamydia if present.
 * Arthritis | 90 | asymmetric oligoarthritis, oligoarthritis, joint pain, knee arthritis, can't climb a tree, arthralgia, joint swelling
 * Urethritis | 84 | dysuria, cervicitis, urethral discharge, can't pee
@@ -487,6 +490,7 @@ PEARL: Gerstmann syndrome localizes to the dominant (usually left) angular gyrus
 ~ Alexia | dyslexia | Alexia can accompany it, but the tetrad is agraphia, acalculia, finger agnosia and left-right disorientation.
 
 C: Carcinoid syndrome
+MNEMONIC: B FDR: bronchospasm, flushing, diarrhea, right-sided valve disease
 PEARL: Carcinoid syndrome usually means liver metastases, since the liver otherwise clears serotonin. Check urine 5-HIAA, treat with octreotide, and watch for niacin deficiency.
 * Flushing | 92 | facial flushing, cutaneous flushing, flush
 * Diarrhea | 90 | secretory diarrhea, diarrhoea, watery diarrhea
@@ -519,6 +523,7 @@ PEARL: Get an emergent MRI. Surgical decompression, ideally within 48 hours, giv
 ~ Hyperreflexia | babinski, upper motor neuron signs | Cauda equina causes lower motor neuron signs. Hyperreflexia suggests conus or cord.
 
 C: NMS
+MNEMONIC: FEVER: fever, encephalopathy, vitals unstable, enzymes (CK) up, rigidity
 FOCUS: neuroleptic malignant syndrome
 PEARL: NMS develops over days after starting or raising a dopamine blocker. Stop the drug, cool and hydrate; dantrolene or bromocriptine for severe cases. Rigidity and slow onset separate it from serotonin syndrome.
 * Fever | 92 | hyperthermia, high temperature, pyrexia
@@ -549,6 +554,7 @@ PEARL: Kluver-Bucy syndrome comes from bilateral anterior temporal lobe (amygdal
 ~ Amnesia | memory loss | Memory loss can occur, but it is outside the classic five.
 
 C: Kawasaki disease
+MNEMONIC: CRASH and burn: conjunctivitis, rash, adenopathy, strawberry tongue, hands and feet, fever
 FOCUS: mucocutaneous lymph node syndrome
 PEARL: Give IVIG and high-dose aspirin, ideally within 10 days of fever onset, and get an echocardiogram for coronary artery aneurysms. This is one of the few times aspirin is given to a child.
 * Fever for 5 or more days | 92 | fever, persistent fever, prolonged fever, high fever, fevers
@@ -571,6 +577,7 @@ PEARL: Turner syndrome (45,X) is the most common cause of primary amenorrhea fro
 * Lymphedema | 72 | hand and foot edema, puffy hands, swollen feet, lymphoedema, edema of hands and feet, swollen hands and feet
 
 C: Anticholinergic syndrome
+MNEMONIC: Hot as a hare, dry as a bone, red as a beet, blind as a bat, mad as a hatter, full as a flask
 FOCUS: anticholinergic toxicity
 PEARL: Dry skin and axillae separate anticholinergic toxicity from sympathomimetic toxicity, which is sweaty. Physostigmine reverses central and peripheral effects.
 * Hyperthermia | 88 | fever, hot as a hare, hot, high temperature
@@ -820,6 +827,7 @@ PEARL: Lambert-Eaton is caused by antibodies to presynaptic voltage-gated calciu
 * Autonomic dysfunction | 78 | dry mouth, constipation, erectile dysfunction, impotence, orthostatic hypotension
 
 C: Sturge-Weber syndrome
+MNEMONIC: STURGE
 PEARL: Sturge-Weber is a sporadic GNAQ mutation, not inherited. The port-wine stain follows the ophthalmic (V1) distribution, and imaging can show tram-track calcifications.
 * Port-wine stain | 92 | port wine stain, facial port wine stain, nevus flammeus, facial birthmark
 * Leptomeningeal angioma | 80 | leptomeningeal angiomatosis, pial angioma, tram track calcifications, intracranial calcifications
@@ -936,6 +944,7 @@ PEARL: Fetal alcohol syndrome is the leading preventable cause of intellectual d
 ~ Heart defects | vsd, asd, septal defects | Associated, but not one of tonight's six stars.
 
 C: Compartment syndrome
+MNEMONIC: The 6 P's: pain, paresthesia, pallor, paralysis, pulselessness, poikilothermia
 FOCUS: acute, the six P's
 PEARL: Pain out of proportion and pain on passive stretch are the earliest signs; pulselessness is late. A compartment pressure over 30 mm Hg, or a delta pressure under 30, calls for emergent fasciotomy.
 * Pain out of proportion | 92 | severe pain, pain on passive stretch, pain with passive stretch, pain
@@ -963,6 +972,7 @@ PEARL: Most Down syndrome comes from maternal meiotic nondisjunction, and risk r
 ~ Sandal gap | sandal gap toe | True, but not one of tonight's eight stars.
 
 C: Cardiac tamponade
+MNEMONIC: Beck's triad, the 3 D's: distant heart sounds, distended neck veins, decreased blood pressure
 AKA: Beck's triad
 PEARL: Beck's triad plus pulsus paradoxus (a fall of more than 10 mm Hg in systolic pressure on inspiration) points to tamponade. Echo shows diastolic collapse of the right atrium and ventricle; treat unstable patients with pericardiocentesis and give fluids, not diuretics.
 * Hypotension | 88 | low blood pressure, low bp, hypotensive, shock, low systolic blood pressure
@@ -1441,10 +1451,10 @@ const SHAPES={
  6:{p:[[.06,.16],[.3,.3],[.52,.48],[.86,.4],[.92,.8],[.58,.86]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,2]],s:'ltbrrb'},     // a small dipper
  7:{p:[[.03,.2],[.2,.3],[.37,.34],[.53,.46],[.58,.82],[.93,.84],[.96,.46]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],s:'tbtblrr'}, // the Big Dipper
  8:{p:[[.5,.04],[.18,.22],[.84,.18],[.32,.5],[.5,.55],[.68,.6],[.26,.94],[.78,.9]],e:[[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]],s:'tlrlbrlr'}}; // Orion
-function figure(c,W,H,padX,padY){const sh=SHAPES[c.s.length],r=rng(strHash(c.c)),flip=r()<.5,ang=(r()-.5)*.6;
+function figure(c,W,H,padX,padY,padB=padY){const sh=SHAPES[c.s.length],r=rng(strHash(c.c)),flip=r()<.5,ang=(r()-.5)*.6;
  let pts=sh.p.map(([x,y])=>{x=(flip?1-x:x)-.5+(r()-.5)*.05;y=y-.5+(r()-.5)*.05;return [x*Math.cos(ang)-y*Math.sin(ang),x*Math.sin(ang)+y*Math.cos(ang)]});
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
- const s=Math.max(10,Math.min((W-2*padX)/(x1-x0||1),(H-2*padY)/(y1-y0||1))),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+ const s=Math.max(10,Math.min((W-2*padX)/(x1-x0||1),(H-padY-padB)/(y1-y0||1))),ox=(W-(x1-x0)*s)/2,oy=padY+(H-padY-padB-(y1-y0)*s)/2;
  pts=pts.map(([x,y])=>[ox+(x-x0)*s,oy+(y-y0)*s]);
  return {pts,e:sh.e,cx:W/2,cy:H/2,side:[...sh.s].map(c=>flip&&c==='l'?'r':flip&&c==='r'?'l':c)}}
 // draw a figure into an svg; m = lit stars, miss = reveal the unlit ones as missed
@@ -1471,9 +1481,11 @@ function pips(){const el=$('pips');el.innerHTML=P.map((c,i)=>{const r=S.res[i],n
 const share=()=>total()/NIGHTMAX;
 function hud(){$('pts').textContent=total();pips();if(S.phase!=='open')setLife(.03+share()*1.02)}
 // the world: cells around a ring, each the size of the chart
+// the mnemonic written under a finished constellation: its size, and the room kept free for it under the stars
+function insFit(t,W){if(!t)return null;let fs=Math.max(18,Math.min(24,innerWidth*.024));if(t.length>60)fs*=.86;const lines=Math.max(1,Math.ceil(t.length*fs*.55/(W*.92)));return {fs,h:lines*fs*1.3+36}} // plus room for a two-line star label hanging below the lowest star
 function buildWorld(){const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)return false;const narrow=W<560;
  const R=Math.max(W,H)*1.12,cells=P.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/P.length,ox=Math.cos(a)*R-W/2,oy=Math.sin(a)*R-H/2;
-  return {ox,oy,f:figure(c,W,H,narrow?Math.max(28,W*.1):Math.min(190,W*.2),narrow?40:34)}});
+  const py=narrow?40:34,ins=insFit(c.mn||c.aka,W);return {ox,oy,ins,f:figure(c,W,H,narrow?Math.max(28,W*.1):Math.min(190,W*.2),py,py+(ins?ins.h:0))}});
  const x0=Math.min(...cells.map(c=>c.ox)),x1=Math.max(...cells.map(c=>c.ox+W)),y0=Math.min(...cells.map(c=>c.oy)),y1=Math.max(...cells.map(c=>c.oy+H)),pad=Math.max(W,H)*.04;
  let map=fitAspect({x:x0-pad,y:y0-pad,w:x1-x0+2*pad,h:y1-y0+2*pad},W,H);const k0=map.w/W;
  map=fitAspect({x:x0-pad,y:y0-pad,w:x1-x0+2*pad,h:y1-y0+2*pad+26*k0},W,H); // room for the names under the bottom constellations
@@ -1557,7 +1569,9 @@ function labels(fresh){chart.querySelectorAll('.lbl').forEach(l=>l.remove());if(
   const T={l:[-100,-50,-14,0,'right'],r:[0,-50,14,0,'left'],t:[-50,-100,0,-14,'center'],b:[-50,0,0,14,'center']}[side];
   l.style.left=(x+T[2])+'px';l.style.top=(y+T[3])+'px';l.style.transform=`translate(${T[0]}%,${T[1]}%)`;l.style.textAlign=T[4];chart.appendChild(l);
   const r=l.getBoundingClientRect(),cr=chart.getBoundingClientRect();let dx=0;if(r.left<cr.left)dx=cr.left-r.left;else if(r.right>cr.right)dx=cr.right-r.right;if(dx)l.style.left=(x+T[2]+dx)+'px'});
- if(S.phase==='reveal'&&!miss&&(c.mn||c.aka)){let ins=chart.querySelector('.inscr');if(!ins){ins=document.createElement('div');ins.className='inscr';ins.textContent=c.mn||c.aka;chart.appendChild(ins);requestAnimationFrame(()=>ins.classList.add('on'))}}}
+ // once it is finished, lit or not, its mnemonic is written underneath (or its eponym, when it was completed and has no mnemonic)
+ const it=c.mn||(!miss&&c.aka);
+ if(S.phase==='reveal'&&it){let ins=chart.querySelector('.inscr');if(!ins){ins=document.createElement('div');ins.className='inscr';ins.textContent=it;const fit=WD.cells[S.i].ins;if(fit)ins.style.fontSize=fit.fs+'px';chart.appendChild(ins);requestAnimationFrame(()=>ins.classList.add('on'))}}}
 function layout(fresh){if(!WD)return;if(S.phase==='ask'||S.phase==='reveal')drawCst(S.i,S.phase==='reveal'?'done':'play',S.m,fresh);labels(fresh)}
 // the chart changes size (a phone keyboard, a two-line title, a rotated screen): rebuild the world and put the camera back
 new ResizeObserver(()=>{if(!WD||chart.hidden)return;const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H||(W===WD.W&&H===WD.H))return;
