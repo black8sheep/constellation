@@ -148,8 +148,14 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 /* ---------- start page and lobby: centered, Ophiuchus, the healer Asclepius, above the title ---------- */
 html.home .top .mark{visibility:hidden}
 .prompt:has(.intro){flex:1;display:flex;align-items:center;justify-content:center}
-.intro{max-width:620px;width:100%;margin:0 auto;padding:4px 0 32px;text-align:center}
-.scorp{display:block;width:clamp(150px,36vw,220px);height:auto;margin:0 auto 6px;overflow:visible}
+.intro{max-width:620px;width:100%;margin:0 auto;padding:4px 0 calc(14px + env(safe-area-inset-bottom));text-align:center;display:flex;flex-direction:column}
+/* the start page: everything centered in the screen, the coffee link alone at the very bottom */
+.prompt:has(.intro){align-items:stretch}
+.intro>:first-child{margin-top:auto}
+.intro>:last-child{margin-bottom:auto}
+.intro .foot{margin-bottom:auto}
+.intro>.coffee{margin:28px auto 0;align-self:center}
+.scorp{display:block;width:min(clamp(190px,52vw,290px),36vh);height:auto;margin:0 auto 6px;overflow:visible}
 .title{font:italic 600 clamp(46px,13vw,112px)/.95 var(--serif);color:var(--gilt-hi);margin:0;letter-spacing:-.01em}
 .night{color:var(--mist);margin:14px 0 0;font-size:16px}
 .lede{font:italic 500 clamp(21px,3vw,27px)/1.3 var(--serif);margin:10px auto 24px;color:var(--star);max-width:24ch;text-wrap:balance}
@@ -285,7 +291,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .panel{padding:18px}
 }
 @media (max-width:380px){.mark{font-size:18px}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
-@media (max-height:700px){.scorp{width:96px}.night{margin-top:8px}.lede{margin-bottom:16px}.foot{margin-top:18px}}
+@media (max-height:700px){.scorp{width:min(150px,30vh)}.night{margin-top:8px}.lede{margin-bottom:16px}.foot{margin-top:18px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
