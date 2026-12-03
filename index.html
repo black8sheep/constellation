@@ -156,10 +156,11 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 @media (prefers-reduced-motion:reduce){.primary,.ghost{transition:none}}
 .linkbtn{background:none;border:0;padding:4px 0;color:var(--mist);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .linkbtn:hover{color:var(--star);text-decoration-color:var(--gilt)}
-.timer{display:flex;align-items:center;gap:12px;margin-top:10px;height:22px}
+.timer{display:flex;align-items:center;gap:12px;margin-top:10px;min-height:28px}
 .bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gilt);transform-origin:left;will-change:transform}
 .timer.low .bar i{background:var(--err)}
+.skip{flex:none;background:none;border:1px solid var(--line);border-radius:999px;color:var(--mist);font:600 15px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;padding:4px 13px 5px;cursor:pointer}.skip:hover{border-color:var(--gilt);color:var(--gilt-hi)}
 .tleft{font-size:14px;color:var(--mist);font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
 .timer.low .tleft{color:var(--err)}
 .fb{min-height:1.5em;margin:6px 0 0;font-size:15px;color:var(--mist)}
@@ -251,7 +252,7 @@ html.home .top .mark{visibility:hidden}
 
 /* ---------- results ---------- */
 .results{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 16px 70px}
-.more{display:flex;align-items:center;gap:10px;background:rgba(9,19,44,.6);border:1px solid var(--gilt);color:var(--gilt-hi);border-radius:999px;padding:11px 24px 12px;font:600 20px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 4px 0 #6f5320,0 7px 16px rgba(0,0,0,.4)}
+.more{display:flex;align-items:center;align-self:center;margin:0 auto;gap:10px;background:rgba(9,19,44,.6);border:1px solid var(--gilt);color:var(--gilt-hi);border-radius:999px;padding:6px 18px 7px;font:600 21px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 0 #6f5320,0 5px 12px rgba(0,0,0,.4)}
 .more i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
 .coffee{display:inline-block;margin-top:18px;color:var(--gilt);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(220,181,96,.35);padding-bottom:2px}
@@ -267,13 +268,14 @@ html.home .top .mark{visibility:hidden}
 .q{display:flex;flex-direction:column;min-width:0}
 .q .flock{margin:0;border:0;padding:0;display:flex;flex-direction:column;flex:1}
 .q .flock{justify-content:flex-start}.q .fw{flex:1;position:relative;min-height:190px;margin:8px 0 4px}.q .fw canvas{position:absolute;inset:0;width:100%;height:100%;margin:0}
-.q .qh{margin:0;color:var(--mist);font-size:17px}.q{font-size:17px}.q .box h3{font-size:28px}.q .box p{font-size:17px}.q .vsmsg{font-size:16px}.q .bubble{font-size:17px}.q .rhead{font-size:17px}.q .bdesc{font-size:17px}.q .tally span{font-size:16px}.q .tally b{font-size:38px}.q .srow{font-size:17px}.q .srow .st{font-size:18px}.q .flock .ft{font-size:26px}.q .flock .fs{font-size:16px;color:var(--mist)}
-.q3 .bubble{margin:10px 0 14px;flex:1;display:flex;align-items:center;justify-content:center}
+.q .qh{margin:0;color:var(--mist);font-size:17px}.q{font-size:17px}.q .box h3{font-size:28px}.q .box p{font-size:17px}.q .vsmsg{font-size:16px}.q .rhead{font-size:17px}.q .bdesc{font-size:17px}.q .tally span{font-size:16px}.q .tally b{font-size:38px}.q .srow{font-size:17px}.q .srow .st{font-size:18px}.q .flock .ft{font-size:26px}.q .flock .fs{font-size:16px;color:var(--mist)}
+.q3 .bubble{margin:12px 0 16px;flex:1;display:block;padding:16px 20px;font-size:19px;line-height:1.5;color:var(--star)}.q3 .row{gap:14px}
 .q4 .box{margin:0;max-width:none;border:0;background:none;padding:0}
 .q4 .coffee-big{margin-top:auto;flex-direction:row;gap:12px;text-align:left;padding:12px 14px;background:rgba(9,19,44,.6)}
 .q4 .box{margin-bottom:14px}.q4 .coffee-big{flex:1;margin-top:0;justify-content:center}
-.q4 .coffee-big .cup{font-size:30px}.q4 .coffee-big .ct{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.q4 .coffee-big b{font-size:24px}.q4 .coffee-big .ct span{font-size:16px}.q4 .coffee-big i{margin:0;padding:8px 14px;flex:none}
+.q4 .coffee-big .cup{font-size:48px}.q4 .coffee-big{gap:18px;padding:20px}.q4 .coffee-big .ct{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.q4 .coffee-big b{font-size:30px}.q4 .coffee-big .ct{gap:6px}.q4 .coffee-big .ct span{font-size:18px;line-height:1.4}.q4 .coffee-big i{font-size:18px;padding:11px 18px}
+@media (max-width:700px){.q4 .coffee-big{gap:12px;padding:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:24px}.q4 .coffee-big .ct span{font-size:15px}.q4 .coffee-big i{font-size:16px;padding:9px 12px}}.q4 .coffee-big i{margin:0;padding:8px 14px;flex:none}
 .sibrow{display:flex;justify-content:center;margin-top:22px}
 .sibrow .sib{display:inline-flex;margin:0}
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
@@ -1473,7 +1475,7 @@ function caption(big,small){prompt.innerHTML=`<h1 class="syn capt">${big}</h1><p
 
 function buildDock(){if($('f'))return;
  dock.innerHTML=`<form class="form" id="f" autocomplete="off"><span class="field"><input id="ans" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name a feature"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></span><button class="primary" id="go">Light</button></form>
- <div class="timer" id="tm"><div class="bar"><i id="tb"></i></div><span class="tleft" id="tl"></span></div><p class="fb" id="fb" aria-live="polite"></p>`;
+ <div class="timer" id="tm"><div class="bar"><i id="tb"></i></div><span class="tleft" id="tl"></span><button type="button" class="skip" id="skip" tabindex="-1">Skip</button></div><p class="fb" id="fb" aria-live="polite"></p>`;
  const inp=$('ans');
  ['pointerdown','mousedown'].forEach(t=>$('go').addEventListener(t,e=>e.preventDefault()));$('go').addEventListener('click',()=>{if(!TOUCH)inp.focus({preventScroll:true})});
  // a quick way to start over: the x in the box, or Escape. Neither moves focus, so a phone keyboard stays open
@@ -1481,6 +1483,7 @@ function buildDock(){if($('f'))return;
  inp.addEventListener('keydown',e=>{if(e.key==='Escape'&&inp.value){e.preventDefault();e.stopPropagation();clearAns()}});
  inp.addEventListener('input',()=>{if(pend>=0&&S.phase==='ask'){pend=-1;inp.classList.remove('pend');$('go').textContent='Light'}});
  // one input for the whole night, so a phone keyboard stays open between constellations
+ ['pointerdown','mousedown'].forEach(t=>$('skip').addEventListener(t,e=>e.preventDefault()));$('skip').addEventListener('click',()=>{if(S.phase==='ask'&&!S.look)finish()});
  $('f').onsubmit=e=>{e.preventDefault();if(S.phase==='reveal'||S.phase==='open')S.adv&&S.adv();else if(S.phase==='ask')submit(inp.value)}}
 // the dock between constellations: the input stays (and keeps the keyboard), the timer hides
 function clearAns(){const inp=$('ans');if(!inp||S.look)return;inp.value='';inp.classList.remove('pend','bad');if(pend>=0&&S.phase==='ask'){pend=-1;$('go').textContent='Light'}if(!TOUCH||document.activeElement===inp)inp.focus({preventScroll:true})}
