@@ -130,6 +130,24 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .primary{background:var(--gilt);color:#1d1606;border:0;border-radius:6px;padding:12px 22px;font-weight:700;font-size:17px}
 .primary:hover{background:var(--gilt-hi)}
 .primary:disabled{background:var(--line);color:var(--dim);cursor:default}
+/* the start button: a raised gold key with a star at each end, set in upright Cormorant so it reads apart from the title */
+.begin{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(290px,86vw);padding:13px 26px 14px;border-radius:999px;border:1px solid #f9e6b3;
+ background:linear-gradient(#f6dc9c,#e0b95f 55%,#c99a42);color:#2a1d06;font:600 24px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.07em;cursor:pointer;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,80,10,.25),0 5px 0 #8f6a22,0 9px 22px rgba(0,0,0,.45),0 0 28px rgba(243,217,147,.22);
+ transition:transform .12s ease,box-shadow .12s ease,filter .2s ease;text-shadow:0 1px 0 rgba(255,244,210,.55)}
+.begin span{padding-top:1px}
+.begin .bst4{width:22px;height:22px;flex:none;fill:#2a1d06;opacity:.88;overflow:visible}
+.begin .bst4 .sm{opacity:.7;transform-origin:20px 5.5px;transform:scale(.8)}
+.begin .bst4.r{transform:scaleX(-1)}
+.begin:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.begin:hover .bst4 .big{animation:spin 1.2s ease-in-out}
+.begin:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(120,80,10,.25),0 1px 0 #8f6a22,0 3px 10px rgba(0,0,0,.45),0 0 20px rgba(243,217,147,.2)}
+.begin .bst4 .big{transform-origin:12px 12px;animation:twk 3.4s ease-in-out infinite}
+.begin .bst4.r .big{animation-delay:1.7s}
+@keyframes twk{0%,100%{transform:scale(1)}50%{transform:scale(.8)}}
+@keyframes spin{from{transform:rotate(0) scale(1)}to{transform:rotate(180deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.begin .bst4 .big{animation:none!important}.begin{transition:none}}
+@media (max-height:600px){.begin{font-size:21px;padding:10px 22px 11px;min-width:240px}.begin .bst4{width:18px;height:18px}}
 .ghost{background:none;border:1px solid var(--line);border-radius:6px;padding:11px 20px;color:var(--star);font-weight:700}
 .ghost:hover{border-color:var(--gilt)}
 .linkbtn{background:none;border:0;padding:4px 0;color:var(--mist);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
@@ -1543,7 +1561,7 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a 1v1':''}</p>
   <p class="lede">Relight the night sky.</p>
   ${vsIntro()}
-  <div class="row">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="primary" id="play">Begin the night</button>`}</div>
+  <div class="row">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>Begin the night</span><svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></button>`}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
   <div class="links"><button class="linkbtn" id="how">How to play</button>${VS?'':'<button class="linkbtn" id="vsStart" aria-expanded="false">Play a friend live</button>'}</div>
   ${VS?'':`<div id="vsStartBox" hidden>${vsBox('live')}</div>`}
