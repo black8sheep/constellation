@@ -41,6 +41,14 @@ button{cursor:pointer}
 /* the world: tonight's ring of constellations, drawn over the whole screen; the camera moves over it */
 .world{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
 .world.moving *{animation-play-state:paused!important}
+.cst.appear{animation:appear 2.2s ease-out}
+@keyframes appear{from{opacity:0}}
+/* while playing, the top area keeps one height whatever it shows (narrative, title, caption), so the sky below never resizes mid-move */
+html.playing .prompt,html.ending .prompt{flex:0 0 var(--ph,128px);overflow:visible}
+@media (max-width:760px){html.playing .prompt,html.ending .prompt{--ph:108px}}
+@media (max-height:700px){html.playing .prompt,html.ending .prompt{--ph:92px}}
+.lbl{animation:lblin .6s ease-out}
+@keyframes lblin{from{opacity:0}}
 .mapname{fill:#a9b7d6;font-family:var(--serif);font-style:italic;font-weight:600;opacity:0;transition:opacity .7s}
 .mapview .mapname{opacity:.9}.mapname.done{fill:#f3d993}
 .sg.fresh .halo{animation:bloom .9s ease-out;transform-box:fill-box;transform-origin:center}
@@ -51,8 +59,8 @@ button{cursor:pointer}
 @keyframes breathe{to{opacity:.6}}
 .captbox{text-align:center;padding:8px 0 0}
 .captbox .label{font:italic 600 clamp(19px,2.2vw,24px)/1.2 var(--serif);color:var(--gilt);margin:0}
-.captbox .main{font:italic 500 clamp(27px,4.6vw,46px)/1.15 var(--serif);color:var(--star);margin:6px auto 0;max-width:20ch;text-wrap:balance;animation:capin 1.1s ease-out}
-.captbox .main.still{animation:none}
+.captbox .main{font:italic 500 clamp(27px,4.6vw,46px)/1.15 var(--serif);color:var(--star);margin:6px auto 0;max-width:24ch;text-wrap:balance;animation:capin 1.1s ease-out}
+.captbox .main.out{opacity:0;transform:translateY(-4px);transition:opacity .5s ease-in,transform .5s ease-in}
 .captbox .sub2{color:var(--mist);font-size:15px;margin:10px 0 0}
 @keyframes capin{from{opacity:0;transform:translateY(8px)}}
 
@@ -113,7 +121,7 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .ghost:hover{border-color:var(--gilt)}
 .linkbtn{background:none;border:0;padding:4px 0;color:var(--mist);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .linkbtn:hover{color:var(--star);text-decoration-color:var(--gilt)}
-.timer{display:flex;align-items:center;gap:12px;margin-top:10px}
+.timer{display:flex;align-items:center;gap:12px;margin-top:10px;height:22px}
 .bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gilt);transform-origin:left;will-change:transform}
 .timer.low .bar i{background:var(--err)}
@@ -1166,8 +1174,11 @@ function header(c){const n=c.s.length;
  const lead=[c.aka&&`<b>${esc(c.aka)}</b>`,c.focus&&esc(c.focus[0].toUpperCase()+c.focus.slice(1))].filter(Boolean).join(', ');
  prompt.innerHTML=`<h1 class="syn" id="syn">${esc(c.c)}</h1><p class="sub">${lead?lead+'. ':''}${n} stars, ${S.i+1} of ${P.length}</p>`}
 // the opening's narrative: centered over the sky, the line itself large; a new line fades in
-function narrate(main){const same=prompt.querySelector('.captbox .main')?.textContent===main;
- prompt.innerHTML=`<div class="captbox" aria-live="polite"><p class="label">Night ${DAYN}</p><p class="main${same?' still':''}">${main}</p></div>`}
+let NAR=0;
+function narrate(main){const cur=prompt.querySelector('.captbox .main');if(cur&&cur.textContent===main)return;const tok=++NAR;
+ const put=()=>{if(tok!==NAR)return;prompt.innerHTML=`<div class="captbox" aria-live="polite"><p class="label">Night ${DAYN}</p><p class="main">${main}</p></div>`};
+ // the old line fades out before the new one fades in
+ if(cur&&!still){cur.classList.add('out');setTimeout(put,520)}else put()}
 // between constellations and at the end: a quiet heading in the title's place
 function caption(big,small){prompt.innerHTML=`<h1 class="syn capt">${big}</h1><p class="sub">${small}</p>`}
 
@@ -1209,7 +1220,7 @@ function opening(){S.phase='open';document.documentElement.classList.remove('hom
     if(p>.5&&!s._fell){s._fell=1;fell++;if(fell<=3||fell%3===0)sfx('dim',fell)}s._o=o;s.style.opacity=o.toFixed(3)});
    lines.forEach(l=>{const a=stars.find(s=>s.parentNode===l.parentNode&&s.dataset.k===l.dataset.a),b=stars.find(s=>s.parentNode===l.parentNode&&s.dataset.k===l.dataset.b);l.style.opacity=Math.min(a?a._o:0,b?b._o:0)});
    if(stars.some(s=>s._o>0))requestAnimationFrame(step);
-   else{setLife(.03,.05);narrate('The sky has gone dark.');S.opening='dark';drawAll();
+   else{setLife(.03,.05);narrate('The sky has gone dark.');S.opening='dark';drawAll();SVG.querySelectorAll('.cst').forEach(c=>c.classList.add('appear'));
     stars.forEach(s=>s.style.opacity='');setTimeout(()=>{if(!gone){narrate('Light it again, one constellation at a time.');setTimeout(zoomIn,1900)}},1500)}};
   requestAnimationFrame(step)})}
 
