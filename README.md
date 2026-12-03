@@ -1,6 +1,6 @@
 # Constellation
 
-A daily medical trivia game. Each constellation is a named syndrome (Down syndrome, Horner syndrome, never a general disease like narcolepsy) and each star is one of its classic features. Players see the syndrome and light stars by typing its features before the timer runs out.
+A daily medical trivia game. Each constellation is a named syndrome (Down syndrome, Horner syndrome) or a condition with a definitive mnemonic or named sign set (multiple myeloma: CRAB; mania: DIGFAST; Beck's triad), never a general disease like narcolepsy. Each star is one of its classic features. Players see the constellation and light stars by typing its features before the timer runs out.
 
 - `index.html` is the whole game. Constellations live in the plain-text block `<script type="text/plain" id="bank">` near the bottom of the page head.
 - Each night serves 5 constellations climbing in size: one each of 3, 4, 5 and 6 stars, then one of 7 or 8. Never more than two with the same number of stars. A constellation dated for tonight takes its own size's slot; a rotation within each size fills the rest. Same 5 for everyone on the same date.
