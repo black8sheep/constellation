@@ -1370,7 +1370,7 @@ function buildDock(){if($('f'))return;
  dock.innerHTML=`<form class="form" id="f" autocomplete="off"><input id="ans" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name a feature"><button class="primary" id="go">Light</button></form>
  <div class="timer" id="tm"><div class="bar"><i id="tb"></i></div><span class="tleft" id="tl"></span></div><p class="fb" id="fb" aria-live="polite"></p>`;
  const inp=$('ans');
- ['pointerdown','mousedown'].forEach(t=>$('go').addEventListener(t,e=>e.preventDefault()));$('go').addEventListener('click',()=>inp.focus({preventScroll:true}));
+ ['pointerdown','mousedown'].forEach(t=>$('go').addEventListener(t,e=>e.preventDefault()));$('go').addEventListener('click',()=>{if(!TOUCH)inp.focus({preventScroll:true})});
  inp.addEventListener('input',()=>{if(pend>=0&&S.phase==='ask'){pend=-1;inp.classList.remove('pend');$('go').textContent='Light'}});
  // one input for the whole night, so a phone keyboard stays open between constellations
  $('f').onsubmit=e=>{e.preventDefault();if(S.phase==='reveal'||S.phase==='open')S.adv&&S.adv();else if(S.phase==='ask')submit(inp.value)}}
@@ -1379,7 +1379,7 @@ function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=false;inp.classList.re
 
 /* the night opens on the whole ring, every star burning; then they flicker out one by one until the sky is dead */
 function opening(){S.phase='open';document.documentElement.classList.remove('home');document.documentElement.classList.add('playing');$('hud').hidden=false;
- chart.hidden=false;chart.innerHTML='';SVG?.remove();SVG=null;WD=null;buildDock();dockIdle('Type when you are ready','Skip');$('ans').focus({preventScroll:true});pips();$('pts').textContent=total();
+ chart.hidden=false;chart.innerHTML='';SVG?.remove();SVG=null;WD=null;buildDock();dockIdle('Type when you are ready','Skip');if(!TOUCH)$('ans').focus({preventScroll:true});pips();$('pts').textContent=total();
  narrate('Five constellations burn tonight.');
  requestAnimationFrame(()=>{if(!buildWorld())return;
   const resume=S.res.length>0; // back in a live room after a reload: no blackout, straight to where you were
@@ -1412,10 +1412,13 @@ function opening(){S.phase='open';document.documentElement.classList.remove('hom
 function ask(){document.documentElement.classList.remove('home');const c=P[S.i];if(!c){prompt.innerHTML='<h1 class="syn">No constellations in the bank tonight.</h1>';return}
  S.phase='ask';S.m=0;pend=-1;document.documentElement.classList.add('playing');$('hud').hidden=false;
  header(c);chart.hidden=false;buildDock();if(!WD)buildWorld();if(CAMT!==S.i)camSnap(S.i);hud();
- const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder='Name a feature'; // anything typed ahead is keptinp.setAttribute('aria-label',`Name a feature of ${c.c}${c.focus?', '+c.focus:''}`);
+ const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder='Name a feature'; // anything typed ahead is kept
+ inp.setAttribute('aria-label',`Name a feature of ${c.c}${c.focus?', '+c.focus:''}`);
  $('go').textContent='Light';$('go').disabled=false;$('go').style.visibility='';$('tm').style.visibility='';fb('');
  layout();
- inp.focus({preventScroll:true});
+ // on a phone the keyboard opens only when the player taps the box: a focus() call made outside a tap
+ // leaves iOS holding focus with no keyboard, and the next tap on the box then shows nothing
+ if(!TOUCH)inp.focus({preventScroll:true});
  S.t0=performance.now();S.dead=S.t0+START_S*1000;S.span=START_S*1000;lastTick=0; // the bar is drawn against the most time banked so far
  const step=()=>{const left=Math.max(0,S.dead-performance.now()),sec=Math.ceil(left/1000);
   const tb=$('tb');if(tb)tb.style.transform=`scaleX(${Math.min(1,left/S.span)})`;const tl=$('tl');if(tl)tl.textContent=sec+'s';$('tm')?.classList.toggle('low',left<=5000);
