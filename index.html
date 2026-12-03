@@ -1854,7 +1854,7 @@ function vsCard(A,B){const o=vsOutcome(A,B),W=o.out>0?A:B;
  const pl=(X,d,s,win)=>`<div class="vsp${win>0?' win':''}"><span class="who">${vsName(X)}</span><span class="big">${d}</span><span class="sm">constellations, ${s} stars</span></div>`;
  const cell=r=>`<span class="d">${'★'.repeat(pop(r.m))}${'☆'.repeat(r.n-pop(r.m))}</span>`;
  const rows=A.res.map((r,i)=>{const q=B.res[i],wa=ptsOf(r)>ptsOf(q),wb=ptsOf(q)>ptsOf(r);return `<div class="vsrow"><span class="a${wa?' w':''}">${cell(r)}</span><span class="c">${VSSAME||LIVE||!VS?esc(P[i]?.c||''):'Constellation '+(i+1)}</span><span class="b${wb?' w':''}">${cell(q)}</span></div>`}).join('');
- return `<div class="vs" role="group" aria-label="1v1 result"><div class="rhead"><b>Head to head, night ${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
+ return `<div class="vs" role="group" aria-label="1v1 result"><div class="rhead"><b>Shared sky, night ${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
  <div class="vshead">${pl(A,o.da,o.sa,o.out)}<span class="vsmid">vs</span>${pl(B,o.db,o.sb,-o.out)}</div>
  <p class="vsres">${head}</p><p class="vssub">${o.sub}</p>${rows}
  ${VS&&!VSSAME&&!LIVE?'<p class="vssub" style="margin-top:12px">The constellations changed after this challenge was made, so only the counts are compared.</p>':''}</div>`}
@@ -1864,9 +1864,9 @@ function vsIntro(){if(!VS)return '';const who=esc(VS.p[0].n||'A friend');
  if(VS.mode==='mine')return `<div class="vsin"><p class="t">This is your 1v1 link</p><p class="s">Send it to a friend. They play the same 5 constellations, then send their result back to you.</p></div>`;
  if(VS.mode==='challenge')return `<div class="vsin"><p class="t">${who} challenged you to a 1v1</p><p class="s">Same 5 constellations${NIGHT<TODAY?` from night ${DAYN}`:''}. Most constellations completed wins; stars break a tie. Their score stays hidden until you finish.</p></div>`;
  return ''}
-const VSBOX={new:['Head to head','Send tonight to a friend. They play the same 5 constellations, then you both see who completed more.','Challenge a friend'],
- invite:['Head to head',"Your friend plays tonight's constellations first and sends you their night. You play it next.",'Send invite'],
- live:['Live head to head','Send a friend the link. Same 5 constellations, at the same time.','Create a room'],
+const VSBOX={new:['Share the sky','Send tonight to a friend. They play the same 5 constellations, then you both see who completed more.','Challenge a friend'],
+ invite:['Share the sky',"Your friend plays tonight's constellations first and sends you their night. You play it next.",'Send invite'],
+ live:['Share the sky, live','Send a friend the link. Same 5 constellations, at the same time.','Create a room'],
  back:['Send it back','Send your result to WHO so they see who won too.','Send result'],
  reply:['Your turn to send','Send your night to WHO. They play it next, then you both see who won.','Send to WHO']};
 function vsBox(kind){const who=VS?esc(VS.p[0].n||'your friend'):'',[hd,tx,bt]=VSBOX[kind].map(x=>x.replace('WHO',who));
@@ -1948,7 +1948,7 @@ function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
  const A={n:MYNAME,res:S.res,me:true},B={n:op.n,res:resOf({r:op.r}),me:false};
  if(op.r.length>=PER_NIGHT){box.innerHTML=vsCard(A,B);if(was&&+was.split(':')[0]<PER_NIGHT){sfx(vsOutcome(A,B).out>=0?'done':'end');box.scrollIntoView({behavior:'smooth',block:'start'})}return}
  const nm=esc(op.n||'Your friend'),d=doneOf(B.res),st=starsOf(B.res)+(op.c&&op.c[0]===op.r.length?pop(op.c[1]):0);
- box.innerHTML=`<div class="vs"><div class="rhead"><b>Live head to head, night ${DAYN}</b><span>room ${ROOM.c}</span></div>
+ box.innerHTML=`<div class="vs"><div class="rhead"><b>Shared sky live, night ${DAYN}</b><span>room ${ROOM.c}</span></div>
  <p class="vsres" style="margin-top:14px">Waiting for ${nm}</p><p class="vssub">${op.on?`${nm} is on constellation ${Math.min(PER_NIGHT,op.r.length+1)} of ${PER_NIGHT}: ${d} complete, ${st} stars so far. This fills in as they play.`:`${nm} stepped away. Their night will show up when they're back.`}</p>
  <p class="vswait">You: ${doneOf(S.res)} complete, ${starsOf(S.res)} stars</p></div>`}
 
