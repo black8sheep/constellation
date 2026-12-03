@@ -154,8 +154,25 @@ html.home .top .mark{visibility:hidden}
 .intro>:first-child{margin-top:auto}
 .intro>:last-child{margin-bottom:auto}
 .intro .foot{margin-bottom:auto}
-.intro>.coffee{margin:28px auto 0;align-self:center}
-.scorp{display:block;width:min(clamp(190px,52vw,290px),36vh);height:auto;margin:0 auto 6px;overflow:visible}
+.intro>.coffee{margin:14px auto 0;align-self:center}
+/* the sibling game: Black Sheep's sheep, kept at its pixel size, hops a little and bleats on hover */
+.sib{display:inline-flex;align-items:center;gap:12px;color:var(--mist);font-size:15px;text-decoration:none}
+.sib img{width:52px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(243,217,147,.18));transition:transform .2s ease}
+.sib b{color:var(--star);font-weight:600;border-bottom:1px solid rgba(169,183,214,.35)}
+.sib:hover b,.sib:focus-visible b{border-color:var(--star)}
+.sib:hover img,.sib:focus-visible img{transform:translateY(-3px) rotate(-4deg)}
+@media (prefers-reduced-motion:reduce){.sib img{transition:none}.sib:hover img{transform:none}}
+.results .sib{display:flex;justify-content:center;margin-top:16px}
+/* on the start page the sheep wanders in at the top-left corner, head tilted, where the wordmark sits during play */
+.sib.corner{position:fixed;top:calc(10px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));gap:8px;font-size:13px;line-height:1.25;text-align:left;z-index:2}
+.sib.corner img{width:58px;transform:rotate(-12deg);transform-origin:60% 80%}
+.sib.corner span{display:flex;flex-direction:column;transform:rotate(-4deg);transform-origin:left center;margin-top:-6px}
+.sib.corner small{font-size:12px;color:var(--mist)}
+.sib.corner b{font:italic 600 18px/1.1 var(--serif);color:var(--gilt-hi);border:0;align-self:flex-start}
+.sib.corner:hover img,.sib.corner:focus-visible img{transform:rotate(-20deg) translateY(-3px)}
+.sib.corner:hover b,.sib.corner:focus-visible b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (prefers-reduced-motion:reduce){.sib.corner:hover img{transform:rotate(-12deg)}}
+.scorp{display:block;width:min(clamp(190px,52vw,290px),30vh);height:auto;margin:0 auto 6px;overflow:visible}
 .title{font:italic 600 clamp(46px,13vw,112px)/.95 var(--serif);color:var(--gilt-hi);margin:0;letter-spacing:-.01em}
 .night{color:var(--mist);margin:14px 0 0;font-size:16px}
 .lede{font:italic 500 clamp(21px,3vw,27px)/1.3 var(--serif);margin:10px auto 24px;color:var(--star);max-width:24ch;text-wrap:balance}
@@ -291,7 +308,8 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .panel{padding:18px}
 }
 @media (max-width:380px){.mark{font-size:18px}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
-@media (max-height:700px){.scorp{width:min(150px,30vh)}.night{margin-top:8px}.lede{margin-bottom:16px}.foot{margin-top:18px}}
+@media (max-height:700px){.scorp{width:min(150px,24vh)}.intro>.coffee{margin-top:8px}.sib img{width:44px}.night{margin-top:8px}.lede{margin-bottom:16px}.foot{margin-top:18px}}
+@media (max-height:600px){.scorp{width:min(112px,19vh)}.title{font-size:44px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1044,6 +1062,16 @@ const LAUNCH='2026-12-03'; // Constellation #1
 // the night's result in plain words: how much of tonight's sky you relit (points as a share of the night's maximum)
 const skyOf=share=>{const p=Math.min(100,Math.round(share*100));return {p,line:p>=100?'Every star is burning.':p>=85?'A clear, dark sky. Almost every star is back.':p>=65?'The Milky Way is back.':p>=45?'Half the sky is lit.':p>=25?'A few constellations shine through.':'The sky is still mostly dark.'}};
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
+// the sibling game: its sheep, cut from its icon at the sprite's own pixel size, bleats like it does in Black Sheep
+const SIB_URL='https://sleepblacksheep.org',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>Play the sibling game, <b>Black Sheep</b></span></a>`;
+const SIBC=`<a class="sib corner" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span><small>Play the sibling game</small><b>Black Sheep</b></span></a>`;
+function bleat(f,dur,fall){const a=audio();if(!a)return;const t0=a.currentTime+.01,o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
+ o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*fall,t0+dur);lf.frequency.value=19;lg.gain.value=f*.05;lf.connect(lg).connect(o.frequency);
+ flt.type='bandpass';flt.frequency.value=f*2.4;flt.Q.value=1.4;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.03);g.gain.setValueAtTime(.07,t0+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+ o.connect(flt).connect(g).connect(a.destination);o.start(t0);lf.start(t0);o.stop(t0+dur+.05);lf.stop(t0+dur+.05)}
+let SIBT=0;const sibBleat=()=>{const n=performance.now();if(n-SIBT<700)return;SIBT=n;bleat(520,.38,.95)};
+addEventListener('pointerover',e=>{const s=e.target.closest?.('.sib');if(s&&e.pointerType==='mouse'&&!s.contains(e.relatedTarget))sibBleat()});
+addEventListener('click',e=>{if(e.target.closest?.('.sib'))sibBleat()});
 
 /* ---------- the bank: plain text in the #bank block above ---------- */
 function parseBank(txt){const out=[];let cur=null;
@@ -1510,7 +1538,8 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <div class="links"><button class="linkbtn" id="how">How to play</button>${VS?'':'<button class="linkbtn" id="vsStart" aria-expanded="false">Play a friend live</button>'}</div>
   ${VS?'':`<div id="vsStartBox" hidden>${vsBox('live')}</div>`}
   <p class="foot">Five new constellations every night. Not medical advice.</p>
-  <a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Free to play. Tips keep new constellations coming.</a></div>`;
+  <a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Free to play. Tips keep new constellations coming.</a>
+  ${VS?'':SIBC}</div>`;
  $('how').onclick=howOpen;
  if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip')};vsWire('live')}
  if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Constellation 1v1: play tonight, then send me your result ✨':'How many constellations can you complete? ✨',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
@@ -1585,7 +1614,7 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  </div>
  <div class="side"><div><p class="cap">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
   <div class="row"><button class="primary" id="cp">Copy result</button><button class="ghost" id="again">${VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p></div>
-  ${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><b>Buy me a coffee</b><span>Constellation is free. Tips keep new constellations coming every week.</span><i>Buy a coffee</i></a></div></div>
+  ${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><b>Buy me a coffee</b><span>Constellation is free. Tips keep new constellations coming every week.</span><i>Buy a coffee</i></a>${SIB}</div></div>
  <section class="review"><h2>Every constellation</h2>${P.map((c,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span><span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span></summary><div class="rvb" data-i="${i}"></div></details>`}).join('')}</section>`;
  R.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i)}));
  flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});
