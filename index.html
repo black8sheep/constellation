@@ -113,12 +113,18 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .dock{transition:opacity .5s ease}
 .dock.away{opacity:0;pointer-events:none;transition:opacity .35s ease}
 .form{display:flex;gap:10px}
-.form input{flex:1;min-width:0;background:rgba(9,19,44,.72);border:1px solid var(--line);border-bottom:2px solid var(--gilt);border-radius:6px 6px 0 0;padding:13px 14px;font-size:18px;color:var(--star)}
+.field{position:relative;flex:1;min-width:0;display:flex}
+.form input{flex:1;min-width:0;width:100%;background:rgba(9,19,44,.72);border:1px solid var(--line);border-bottom:2px solid var(--gilt);border-radius:6px 6px 0 0;padding:13px 14px;font-size:18px;color:var(--star)}
 .form input::placeholder{color:var(--dim)}
 .form input:focus{outline:none;border-color:var(--gilt)}
 .form input.bad{animation:shake .35s}
 .form input.pend{border-bottom-color:var(--rose)}
 .form input:disabled{opacity:.5}
+.form input#ans{padding-right:44px}
+.clr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--mist);display:grid;place-items:center;cursor:pointer;padding:0}
+.clr svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.clr:hover{color:var(--star);background:rgba(169,183,214,.12)}
+.form input:placeholder-shown+.clr{display:none}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .primary{background:var(--gilt);color:#1d1606;border:0;border-radius:6px;padding:12px 22px;font-weight:700;font-size:17px}
 .primary:hover{background:var(--gilt-hi)}
@@ -1381,15 +1387,19 @@ function narrate(main){const cur=prompt.querySelector('.captbox .main');if(cur&&
 function caption(big,small){prompt.innerHTML=`<h1 class="syn capt">${big}</h1><p class="sub">${small}</p>`}
 
 function buildDock(){if($('f'))return;
- dock.innerHTML=`<form class="form" id="f" autocomplete="off"><input id="ans" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name a feature"><button class="primary" id="go">Light</button></form>
+ dock.innerHTML=`<form class="form" id="f" autocomplete="off"><span class="field"><input id="ans" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name a feature"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></span><button class="primary" id="go">Light</button></form>
  <div class="timer" id="tm"><div class="bar"><i id="tb"></i></div><span class="tleft" id="tl"></span></div><p class="fb" id="fb" aria-live="polite"></p>`;
  const inp=$('ans');
  ['pointerdown','mousedown'].forEach(t=>$('go').addEventListener(t,e=>e.preventDefault()));$('go').addEventListener('click',()=>{if(!TOUCH)inp.focus({preventScroll:true})});
+ // a quick way to start over: the x in the box, or Escape. Neither moves focus, so a phone keyboard stays open
+ ['pointerdown','mousedown'].forEach(t=>$('clr').addEventListener(t,e=>e.preventDefault()));$('clr').addEventListener('click',()=>clearAns());
+ inp.addEventListener('keydown',e=>{if(e.key==='Escape'&&inp.value){e.preventDefault();e.stopPropagation();clearAns()}});
  inp.addEventListener('input',()=>{if(pend>=0&&S.phase==='ask'){pend=-1;inp.classList.remove('pend');$('go').textContent='Light'}});
  // one input for the whole night, so a phone keyboard stays open between constellations
  $('f').onsubmit=e=>{e.preventDefault();if(S.phase==='reveal'||S.phase==='open')S.adv&&S.adv();else if(S.phase==='ask')submit(inp.value)}}
 // the dock between constellations: the input stays (and keeps the keyboard), the timer hides
-function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder=ph;$('go').textContent=btn;$('go').disabled=!btn;$('go').style.visibility=btn?'':'hidden';$('tm').style.visibility='hidden'}
+function clearAns(){const inp=$('ans');if(!inp)return;inp.value='';inp.classList.remove('pend','bad');if(pend>=0&&S.phase==='ask'){pend=-1;$('go').textContent='Light'}if(!TOUCH||document.activeElement===inp)inp.focus({preventScroll:true})}
+function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder=ph||' ';$('go').textContent=btn;$('go').disabled=!btn;$('go').style.visibility=btn?'':'hidden';$('tm').style.visibility='hidden'}
 
 /* the night opens on the whole ring, every star burning; then they flicker out one by one until the sky is dead */
 function opening(){S.phase='open';document.documentElement.classList.remove('home');document.documentElement.classList.add('playing');$('hud').hidden=false;
@@ -1452,7 +1462,7 @@ function submit(v){if(S.phase!=='ask')return;const c=P[S.i],inp=$('ans');v=v.tri
  if(d>=0){fb(`<b>${esc(c.d[d][0])}.</b> ${esc(c.d[d][3])}`,'note');inp.value='';sfx('blip');return}
  const g=suggest(v,c.s);
  if(g>=0&&!(S.m>>g&1)){pend=g;inp.value=c.s[g][0];inp.classList.add('pend');$('go').textContent='Confirm';fb(`Did you mean <b>${esc(c.s[g][0])}</b>? Press <kbd>Enter</kbd> to light it, or edit it.`);sfx('blip');return}
- inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');fb(`"${esc(v)}" is not a star in this constellation.`,'no');sfx('nope')}
+ inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');if(!TOUCH)inp.select(); /* on a computer the next keystroke replaces it */fb(`"${esc(v)}" is not a star in this constellation.`,'no');sfx('nope')}
 function light(k){const c=P[S.i],inp=$('ans');S.m|=1<<k;inp.value='';sfx('star',k);
  if(S.m!==full(c.s.length)){const now=performance.now();S.dead=Math.max(S.dead,now)+BONUS_S*1000;S.span=Math.max(S.span,S.dead-now);lastTick=0}
  pips();fb(`<b>${GREEK[k]}</b> ${esc(c.s[k][0])} +${STAR_PTS}${S.m!==full(c.s.length)?`, +${BONUS_S}s`:''}`,'ok');hud();layout(k);
@@ -1460,7 +1470,7 @@ function light(k){const c=P[S.i],inp=$('ans');S.m|=1<<k;inp.value='';sfx('star',
  if(S.m===full(c.s.length))finish()}
 function finish(){if(S.phase!=='ask')return;cancelAnimationFrame(raf);clearInterval(tick);
  const c=P[S.i],n=c.s.length,t=Math.min(1200,Math.round((Math.min(performance.now(),S.dead)-S.t0)/100));
- const r={m:S.m,t,n};S.res.push(r);S.phase='reveal';
+ const r={m:S.m,t,n};S.res.push(r);S.phase='reveal';pend=-1;$('ans').value=''; /* the last guess goes with its constellation */
  if(LIVE)liveSend({t:'ans',i:S.i,m:r.m,s:r.t,n});
  const done=r.m===full(n);hud();layout();
  if(done){sfx('done');$('syn')?.classList.add('lit')}else sfx('end');
