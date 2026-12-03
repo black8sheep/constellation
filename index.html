@@ -265,6 +265,7 @@ html.home .top .mark{visibility:hidden}
 .dlgbox ul{margin:0 0 14px;padding-left:20px}
 .dlgbox li{margin-bottom:6px}
 .dlgbox .fine{color:var(--mist);font-size:15px}
+.dlgbox .box{margin:0;border:0;background:none;padding:0;max-width:none;text-align:left}.dlgbox .box h3{font-size:32px;margin:0 0 10px}.dlgbox .vsX{margin-top:4px}.dlg>.dlgbox{width:min(470px,100%);box-sizing:border-box}.dlgbox .vsform{display:flex;flex-wrap:wrap;gap:10px}.dlgbox .vsform input{flex:1 1 150px;min-width:0}.dlgbox .vsform button{flex:1 0 auto}
 
 /* ---------- results ---------- */
 .results{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 16px 70px}
@@ -399,16 +400,13 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 <main class="results" id="results" hidden></main>
 <div class="dlg" id="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howH"><div class="dlgbox">
  <h2 id="howH">How to play</h2>
- <p>The night opens on five constellations. Then the stars go out, and it's on you to light the sky again.</p>
- <p>Each constellation is a syndrome, and each star is one of its classic features.</p>
+ <p>Each constellation is a syndrome. Each star is one of its classic features.</p>
  <ul>
-  <li>You relight them one at a time, from a triad up to a figure of 8 stars.</li>
-  <li>Type a feature and press Enter. Each one you name lights a star: <b>10 points</b>.</li>
-  <li>Light every star to complete the constellation: <b>30 bonus points</b>.</li>
-  <li>Each constellation opens with 5 seconds to study its name and shape. Then the clock starts: 15 seconds for the first star, and every star you light adds 10 more. Wrong guesses only cost time.</li>
+  <li>Study the name for 5 seconds, then type features and press Enter.</li>
+  <li>Each star you light: <b>10 points</b> and 10 more seconds. You start with 15.</li>
+  <li>Light every star: <b>30 bonus points</b>.</li>
  </ul>
- <p>Every star you light brings the sky back. Your result is how much of tonight's sky you relit.</p>
- <p class="fine">Missed stars and a teaching pearl for every constellation are on the results page.</p>
+ <p class="fine">Missed stars and a pearl for each constellation are on the results page.</p>
  <div class="row"><button class="primary" id="howX">Got it</button></div>
 </div></div>
 <script type="text/plain" id="bank">
@@ -1716,12 +1714,14 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <div class="row">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>Begin the night</span><svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></button>`}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
   <div class="links"><button class="linkbtn" id="how">How to play</button>${VS?'':'<button class="linkbtn" id="vsStart" aria-expanded="false">Play a friend live</button>'}</div>
-  ${VS?'':`<div id="vsStartBox" hidden>${vsBox('live')}</div>`}
+  ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
   <p class="foot">Five new constellations every night. Not medical advice.</p>
   <a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Free to play. Tips keep new constellations coming.</a>
   ${VS?'':SIBC}</div>`;
  $('how').onclick=howOpen;
- if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip')};vsWire('live')}
+ if(!VS){const bx=$('vsStartBox'),shut=()=>{bx.hidden=true;$('vsStart').setAttribute('aria-expanded','false');$('vsStart').focus({preventScroll:true})};
+  $('vsStart').onclick=()=>{bx.hidden=false;$('vsStart').setAttribute('aria-expanded','true');sfx('blip');if(!TOUCH)$('vsName').focus({preventScroll:true})};
+  $('vsX').onclick=shut;bx.addEventListener('click',e=>{if(e.target===bx)shut()});bx.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});vsWire('live')}
  if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Constellation 1v1: play tonight, then send me your result ✨':'How many constellations can you complete? ✨',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=begin;if(!TOUCH)$('play').focus({preventScroll:true})}
 // the start page breaks into its letters, and they fly off every which way
