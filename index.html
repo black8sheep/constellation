@@ -1466,11 +1466,13 @@ function finish(){if(S.phase!=='ask')return;cancelAnimationFrame(raf);clearInter
  if(done){sfx('done');$('syn')?.classList.add('lit')}else sfx('end');
  const last=S.i>=P.length-1;
  dockIdle(last?'Press Enter to see the sky':'Press Enter to continue',last?'The sky':'Next');
+ // after the last constellation there is nothing more to type: the box fades away (a phone keyboard closes) and the sky follows
+ if(last){dock.classList.add('away');if(TOUCH)$('ans').blur()}
  fb(done?`Relit. +${pop(r.m)*STAR_PTS} for stars, +${DONE_PTS} bonus.`:`${pop(r.m)} of ${n} stars. ${n-pop(r.m)===1?'The missing star is':'The missing stars are'} shown in rose.`,done?'ok':'note');
  const go=()=>{if(S.phase!=='reveal'||S.adv!==go)return;S.adv=null;travel()};S.adv=go;
  setTimeout(go,done?(still?3200:3600):(still?6500:7000))} // the missed stars stay up a little longer, so they can be read
 // between constellations: pull back to the whole ring so you see the sky you have relit, then dive into the next one
-function travel(){const last=S.i>=P.length-1,d=doneOf(S.res);S.phase='travel';labels();chart.querySelector('.inscr')?.remove();drawAll();dockIdle('','');fb('');
+function travel(){const last=S.i>=P.length-1,d=doneOf(S.res);S.phase='travel';labels();chart.querySelector('.inscr')?.remove();drawAll();dockIdle('','');fb('');dock.classList.add('away'); // the empty box steps aside while the camera moves
  caption(`Night ${DAYN}`,`${d} of ${P.length} constellations relit.`);sfx('whoosh');
  camTo('map',still?0:1600,()=>{
   if(last){sfx('done');end();return}
@@ -1552,7 +1554,7 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  const R=$('results');R.hidden=false;hud();
  const K=skyOf(share()),dn=doneOf(S.res),allStars=P.reduce((t,c)=>t+c.s.length,0);
  caption(dn===P.length?'The sky is whole again.':`${K.p}% of the sky relit.`,`${dn} of ${P.length} constellations, ${starsOf(S.res)} of ${allStars} stars burning.`);
- dock.innerHTML=`<button class="more" id="more">${VS||LIVE?'Your 1v1':'Your night'} <i aria-hidden="true">▾</i></button>`;$('more').onclick=()=>R.scrollIntoView({behavior:'smooth'});
+ dock.innerHTML=`<button class="more" id="more">${VS||LIVE?'Your 1v1':'Your night'} <i aria-hidden="true">▾</i></button>`;$('more').onclick=()=>R.scrollIntoView({behavior:'smooth'});dock.classList.remove('away');
  const tot=total(),ch=VS&&VS.mode==='challenge';
  const mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0]),me:false}:null;
  const side=LIVE?'':ch?vsBox('back'):VS?(VS.mode==='invite'?vsBox('reply'):''):vsBox('new');
