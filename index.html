@@ -190,8 +190,8 @@ html.home .top .mark{visibility:hidden}
 .prompt:has(.intro){align-items:stretch}
 .intro>:first-child{margin-top:auto}
 .intro>:last-child{margin-bottom:auto}
-.intro .foot{margin-bottom:auto}
-.intro>.coffee{margin:14px auto 0;align-self:center}
+.intro .footrow{margin-top:auto;padding-top:30px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 22px}
+.intro .footrow .foot,.intro .footrow .coffee{margin:0;max-width:none}
 /* the sibling game: Black Sheep's sheep, kept at its pixel size, hops a little and bleats on hover */
 .sib{display:inline-flex;align-items:center;gap:12px;color:var(--mist);font-size:15px;text-decoration:none}
 .sib img{width:52px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(243,217,147,.18));transition:transform .2s ease}
@@ -371,7 +371,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .panel{padding:18px}
 }
 @media (max-width:380px){.mark{font-size:14px;letter-spacing:.02em}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
-@media (max-height:700px){.scorp{width:min(150px,24vh)}.intro>.coffee{margin-top:8px}.sib img{width:44px}.night{margin-top:8px}.lede{margin-bottom:16px}.foot{margin-top:18px}}
+@media (max-height:700px){.scorp{width:min(150px,24vh)}.intro .footrow{padding-top:18px}.sib img{width:44px}.night{margin-top:8px}.lede{margin-bottom:16px}}
 @media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(30px + env(safe-area-inset-top));left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:36px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -1774,8 +1774,7 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
   <div class="links"><button class="linkbtn" id="how">How to play</button>${VS?'':'<button class="linkbtn" id="vsStart" aria-expanded="false">Play a friend live</button>'}</div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
-  <p class="foot">Five new constellations every night. Not medical advice.</p>
-  <a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+  <div class="footrow"><p class="foot">Five new constellations every night. Not medical advice.</p><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
   ${VS?'':SIBC}</div>`;
  $('how').onclick=howOpen;
  if(!VS){const bx=$('vsStartBox'),shut=()=>{bx.hidden=true;$('vsStart').setAttribute('aria-expanded','false');$('vsStart').focus({preventScroll:true})};
