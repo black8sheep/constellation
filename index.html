@@ -1687,8 +1687,9 @@ function opening(){S.phase='open';document.documentElement.classList.remove('hom
   const swing=!resume&&!still;
   if(swing)fallIn();
   let gone=false;const zoomIn=()=>{if(gone)return;gone=true;S.adv=null;S.opening='dark';if(!resume)setLife(.03,.06);drawAll();dockIdle('','');dock.classList.add('away'); // no empty box while the camera flies in: it returns with the first constellation
-  if(!prompt.textContent.includes('Light it again'))narrate('Light the sky again.');
-   setTimeout(()=>{sfx('whoosh');camTo(S.i,still?0:1800,()=>ask())},still?200:500)};
+  narrate('Light it again.');
+   // the line settles in, then the flight to the first constellation begins
+   setTimeout(()=>{sfx('whoosh');camTo(S.i,still?0:1800,()=>ask())},still?200:1300)};
   S.adv=zoomIn;
   if(resume||still){setTimeout(zoomIn,still?1200:400);return}
   // every star gets its own moment to die, with a stutter just before it goes
@@ -1710,8 +1711,11 @@ function opening(){S.phase='open';document.documentElement.classList.remove('hom
    // each figure's drawing fades with its own stars
    SVG.querySelectorAll('.figart').forEach(im=>{const st=stars.filter(s=>s.parentNode===im.parentNode);im.style.animation='none';im.style.opacity=(.26*st.reduce((t,s)=>t+s._o,0)/(st.length||1)).toFixed(3)});
    if(stars.some(s=>s._o>0))requestAnimationFrame(step);
-   else{setLife(.03,.05);narrate('The sky has gone dark.');S.opening='dark';drawAll();SVG.querySelectorAll('.cst').forEach(c=>c.classList.add('appear'));
-    stars.forEach(s=>s.style.opacity='');setTimeout(()=>{if(!gone){narrate('Light it again, one constellation at a time.');setTimeout(zoomIn,1900)}},1500)}};
+   // the last star is out: a held breath of darkness, one short line, then one more beat before the flight,
+   // on the same even rhythm as the lines before it
+   else if(!step.out){step.out=1;setLife(.03,.05);S.opening='dark';
+    setTimeout(()=>{if(gone)return;narrate('Darkness.');drawAll();SVG.querySelectorAll('.cst').forEach(c=>c.classList.add('appear'));stars.forEach(s=>s.style.opacity='');
+     setTimeout(zoomIn,2600)},700)}};
   requestAnimationFrame(step)})}
 
 function ask(){document.documentElement.classList.remove('home');const c=P[S.i];if(!c){prompt.innerHTML='<h1 class="syn">No constellations in the bank tonight.</h1>';return}
