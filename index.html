@@ -1386,12 +1386,11 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
  if(D>.02){const e=x.createRadialGradient(SW*.5,SH*1.12,0,SW*.5,SH*1.12,SH*.9);e.addColorStop(0,`rgba(190,62,32,${.42*D})`);e.addColorStop(.55,`rgba(120,32,24,${.16*D})`);e.addColorStop(1,'rgba(90,20,20,0)');x.fillStyle=e;x.fillRect(0,0,SW,SH)}
  for(let i=BURSTS.length-1;i>=0;i--){const B=BURSTS[i],age=(t-B.t0)/1000;if(age>B.life||age<0&&!still){if(age>B.life)BURSTS.splice(i,1);continue}B.age=age;B.r=age*B.v;B.a=Math.pow(1-age/B.life,1.4)}
  // everything behind the constellations turns with the camera, and the farther a layer is the less it moves: that is the depth
- const hx=SW/2,hy=SH/2;x.save();// the sky no longer turns; instead the Milky Way drifts slowly along its own length and back, within the margin the tile has
- const cb=Math.cos(BAND),sb=Math.sin(BAND),SLA=Math.max(0,Math.min(((DG-SW)/2-8)/Math.max(.01,Math.abs(cb)),((DG-SH)/2-8)/Math.max(.01,Math.abs(sb)))),sl=still?0:SLA*Math.sin(t*2*Math.PI/150000);
- x.translate(hx+cb*sl,hy+sb*sl);
- const zf=Math.pow(V.z,.07),ox=-V.cx*DG*.06,oy=-V.cy*DG*.06,S0=DG*zf;
+ const hx=SW/2,hy=SH/2;x.save();
+ x.translate(Math.round(hx),Math.round(hy)); // the sky holds still; faint stars sit on whole pixels so none of them flicker
+ const zf=1,ox=-V.cx*DG*.06,oy=-V.cy*DG*.06,S0=DG; // the faint stars never rescale, so they never shimmer
  x.globalCompositeOperation='lighter';
-  {const v=Math.min(1,Math.max(0,(L-.04)/.3));if(v>0){x.globalAlpha=v;x.globalCompositeOperation='source-over';x.drawImage(STARC,ox*1.3-S0/2,oy*1.3-S0/2,S0,S0);x.globalCompositeOperation='lighter'}}
+  {const v=Math.min(1,Math.max(0,(L-.04)/.3));if(v>0){x.globalAlpha=v;x.globalCompositeOperation='source-over';x.drawImage(STARC,Math.round(ox*1.3-S0/2),Math.round(oy*1.3-S0/2),Math.round(S0),Math.round(S0));x.globalCompositeOperation='lighter'}}
  x.globalAlpha=1;x.globalCompositeOperation='source-over';
  // a faint atlas grid: declination arcs and hour lines
  x.strokeStyle=`rgba(120,150,210,${.03+.05*L})`;x.lineWidth=1;const gy=SH*1.1*zf+oy,R=Math.hypot(SW,SH)*1.2*zf;
