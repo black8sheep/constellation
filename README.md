@@ -26,4 +26,4 @@ A daily medical trivia game. Each constellation is a named syndrome (Down syndro
 
 3 to 8 stars per constellation, in canonical order (the order sets where each star sits in the figure).
 
-Fonts: Cormorant Garamond and Atkinson Hyperlegible, SIL Open Font License 1.1 (`fonts/`).
+Fonts: Cinzel and Atkinson Hyperlegible, SIL Open Font License 1.1 (`fonts/`).

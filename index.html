@@ -17,19 +17,18 @@
 <link rel="preload" href="fonts/cormorant-600-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Cormorant Garamond (Cormorant Project), SIL Open Font License 1.1, see fonts/OFL-cormorant-garamond.txt: the engraved-atlas lettering */
-@font-face{font-family:"Cinzel";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cinzel-600.woff2) format("woff2")}
-@font-face{font-family:"Pixelify Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-600.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-600.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-500-italic.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-display:swap;src:url(fonts/cormorant-600-italic.woff2) format("woff2")}
+/* Two typefaces only. Cinzel (Natanael Gama), SIL Open Font License 1.1, see fonts/OFL-cinzel.txt: classical Roman capitals for every
+   title, heading and button. Set 18% smaller than its nominal size so it sits at the same visual size as the old serif */
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:400;font-display:swap;size-adjust:82%;src:url(fonts/cinzel-400.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:600;font-display:swap;size-adjust:82%;src:url(fonts/cinzel-600.woff2) format("woff2")}
 /* Atkinson Hyperlegible (Braille Institute), SIL Open Font License 1.1, see fonts/OFL-atkinson-hyperlegible.txt: everything players read quickly */
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-400.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-700.woff2) format("woff2")}
 
 /* An engraved celestial atlas: Prussian-blue plate, gilt figures, warm starlight. Gilt marks what you lit; rose marks what you missed. */
+html{font-synthesis-style:none}
 :root{--ink:#0a1530;--plate:#0f1d40;--line:#2a3e6c;--star:#f7f1de;--gilt:#dcb560;--gilt-hi:#f3d993;--rose:#e0a3bf;--mist:#a9b7d6;--dim:#7383a8;--err:#f09a84;
- --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+ --serif:"Cinzel",Georgia,"Times New Roman",serif;--sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;font-feature-settings:"lnum"}
 html{color-scheme:dark;-webkit-text-size-adjust:100%;background:#081128}
 html{overflow-x:clip}
@@ -87,9 +86,9 @@ html.playing .prompt,html.ending .prompt{flex:0 0 var(--ph,128px);overflow:visib
 html.playing .app{position:fixed;top:var(--vvT,0px);left:0;right:0}
 html.ending .world{position:absolute;left:0;top:0;width:100%;height:var(--appH,100dvh)}
 html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
-.mark{font:600 19px/1 "Cinzel","Cormorant Garamond",Georgia,serif;color:var(--gilt);margin:0;letter-spacing:.08em;background:none;border:0;padding:0;text-decoration:none}
-.hud{display:flex;align-items:center;gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;gap:12px;padding:14px 0 6px}
+.mark{font:600 19px/1 "Cinzel",var(--serif);color:var(--gilt);margin:0;letter-spacing:.08em;background:none;border:0;padding:0;text-decoration:none}
+.hud{display:flex;align-items:center;gap:16px;min-width:0}
 .pips{display:flex;gap:4px;align-items:center;font-size:19px;line-height:1}
 .pips span{opacity:.55;filter:grayscale(.3)}
 .pips span.done{opacity:1;filter:none}
@@ -143,14 +142,14 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .clr:hover{color:var(--star);background:rgba(169,183,214,.12)}
 .form input:placeholder-shown+.clr{display:none}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.primary{background:linear-gradient(#f6dc9c,#e0b95f 55%,#c99a42);color:#2a1d06;border:1px solid #f9e6b3;border-radius:999px;padding:11px 24px 12px;font:600 20px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.05em;cursor:pointer;
+.primary{background:linear-gradient(#f6dc9c,#e0b95f 55%,#c99a42);color:#2a1d06;border:1px solid #f9e6b3;border-radius:999px;padding:11px 24px 12px;font:600 20px/1.1 var(--serif);letter-spacing:.05em;cursor:pointer;
  text-shadow:0 1px 0 rgba(255,244,210,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(120,80,10,.25),0 4px 0 #8f6a22,0 7px 16px rgba(0,0,0,.4);transition:transform .12s ease,box-shadow .12s ease,filter .2s ease}
 .primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .primary:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(120,80,10,.25),0 1px 0 #8f6a22,0 2px 8px rgba(0,0,0,.4)}
 .primary:disabled{background:var(--line);border-color:var(--line);color:var(--dim);cursor:default;box-shadow:0 4px 0 #1b2a50;text-shadow:none;filter:none;transform:none}
-/* the start button: a raised gold key with a star at each end, set in upright Cormorant so it reads apart from the title */
+/* the start button: a raised gold key with a star at each end, set in upright the serif */
 .begin{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(290px,86vw);padding:13px 26px 14px;border-radius:999px;border:1px solid #f9e6b3;
- background:linear-gradient(#f6dc9c,#e0b95f 55%,#c99a42);color:#2a1d06;font:600 24px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.07em;cursor:pointer;
+ background:linear-gradient(#f6dc9c,#e0b95f 55%,#c99a42);color:#2a1d06;font:600 24px/1 var(--serif);letter-spacing:.07em;cursor:pointer;
  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,80,10,.25),0 5px 0 #8f6a22,0 9px 22px rgba(0,0,0,.45),0 0 28px rgba(243,217,147,.22);
  transition:transform .12s ease,box-shadow .12s ease,filter .2s ease;text-shadow:0 1px 0 rgba(255,244,210,.55)}
 .begin span{padding-top:1px}
@@ -166,7 +165,7 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 @keyframes spin{from{transform:rotate(0) scale(1)}to{transform:rotate(180deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.begin .bst4 .big{animation:none!important}.begin{transition:none}}
 @media (max-height:600px){.begin{font-size:21px;padding:10px 22px 11px;min-width:240px}.begin .bst4{width:18px;height:18px}}
-.ghost{background:rgba(9,19,44,.55);border:1px solid var(--line);border-radius:999px;padding:11px 22px 12px;color:var(--star);font:600 20px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 4px 0 #14214a,0 7px 14px rgba(0,0,0,.3);transition:transform .12s ease,box-shadow .12s ease,border-color .2s}
+.ghost{background:rgba(9,19,44,.55);border:1px solid var(--line);border-radius:999px;padding:11px 22px 12px;color:var(--star);font:600 20px/1.1 var(--serif);letter-spacing:.05em;cursor:pointer;box-shadow:0 4px 0 #14214a,0 7px 14px rgba(0,0,0,.3);transition:transform .12s ease,box-shadow .12s ease,border-color .2s}
 .ghost:hover{border-color:var(--gilt);color:var(--gilt-hi);transform:translateY(-1px)}
 .ghost:active{transform:translateY(3px);box-shadow:0 1px 0 #14214a}
 @media (prefers-reduced-motion:reduce){.primary,.ghost{transition:none}}
@@ -176,7 +175,7 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gilt);transform-origin:left;will-change:transform}
 .timer.low .bar i{background:var(--err)}
-.skip{flex:none;background:none;border:1px solid var(--line);border-radius:999px;color:var(--mist);font:600 15px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;padding:4px 13px 5px;cursor:pointer}.skip:hover{border-color:var(--gilt);color:var(--gilt-hi)}
+.skip{flex:none;background:none;border:1px solid var(--line);border-radius:999px;color:var(--mist);font:600 15px/1 var(--serif);letter-spacing:.06em;padding:4px 13px 5px;cursor:pointer}.skip:hover{border-color:var(--gilt);color:var(--gilt-hi)}
 .tleft{font-size:14px;color:var(--mist);font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
 .timer.low .tleft{color:var(--err)}
 .fb{min-height:1.5em;margin:6px 0 0;font-size:15px;color:var(--mist)}
@@ -206,8 +205,7 @@ html.home .top .mark{visibility:hidden}
 .sib.corner img{width:64px;transform-origin:55% 70%;margin-bottom:2px}
 .sib.corner .sbl{display:flex;flex-direction:column;align-items:center;line-height:1.15;text-align:center}
 .sib.corner small{font-size:11px;color:var(--mist)}
-.sib .bst,.bst{font:600 15px/1.1 "Pixelify Sans",system-ui,sans-serif;color:#f0c674;letter-spacing:.03em;text-shadow:0 2px 0 #0a101c;white-space:nowrap;border:0!important}
-.pxH{display:inline-block;width:.435em;height:.642em;margin:0 .121em 0 .091em;vertical-align:-.008em;overflow:visible}
+.sib .bst,.bst{font:600 15px/1.1 var(--serif);color:#f0c674;letter-spacing:.03em;text-shadow:0 2px 0 #0a101c;white-space:nowrap;border:0!important}
 .sib.corner:hover img,.sib.corner:focus-visible img{transform:rotate(-8deg) translateY(-3px)}
 .sib.corner:hover .bst,.sib.corner:focus-visible .bst{color:#f7d999}
 .zz{position:absolute;left:58px;top:-14px;width:40px;height:44px;pointer-events:none}
@@ -220,7 +218,7 @@ html.home .top .mark{visibility:hidden}
 .scorp{display:block;width:min(clamp(190px,52vw,290px),30vh);height:auto;margin:0 auto 6px;overflow:visible}
 /* the logo sits in the sky like any constellation: fine, faint lines and stars that glow rather than dots */
 .scorp g[stroke],.scorp g[fill="none"]{opacity:.55}.scorp line,.scorp polyline{stroke-width:1}.scorp{filter:drop-shadow(0 0 2px rgba(255,244,220,.55)) drop-shadow(0 0 7px rgba(255,236,200,.25))}
-.title{font:600 clamp(26px,8.2vw,78px)/1.05 "Cinzel","Cormorant Garamond",Georgia,serif;letter-spacing:.08em;color:var(--gilt-hi);margin:0 -.08em 0 0}
+.title{font:600 clamp(26px,8.2vw,78px)/1.05 "Cinzel",var(--serif);letter-spacing:.08em;color:var(--gilt-hi);margin:0 -.08em 0 0}
 .night{color:var(--mist);margin:14px 0 0;font-size:16px}
 .lede{font:italic 500 clamp(21px,3vw,27px)/1.3 var(--serif);margin:10px auto 24px;color:var(--star);max-width:24ch;text-wrap:balance}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -269,7 +267,7 @@ html.home .top .mark{visibility:hidden}
 
 /* ---------- results ---------- */
 .results{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 16px 70px}
-.more{display:flex;align-items:center;align-self:center;margin:0 auto;gap:10px;background:rgba(9,19,44,.6);border:1px solid var(--gilt);color:var(--gilt-hi);border-radius:999px;padding:6px 18px 7px;font:600 21px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 0 #6f5320,0 5px 12px rgba(0,0,0,.4)}
+.more{display:flex;align-items:center;align-self:center;margin:0 auto;gap:10px;background:rgba(9,19,44,.6);border:1px solid var(--gilt);color:var(--gilt-hi);border-radius:999px;padding:6px 18px 7px;font:600 21px/1.1 var(--serif);letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 0 #6f5320,0 5px 12px rgba(0,0,0,.4)}
 .more i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
 .coffee{display:inline-block;margin-top:18px;color:var(--gilt);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(220,181,96,.35);padding-bottom:2px}
@@ -362,7 +360,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .rvb{grid-template-columns:minmax(0,1fr)}
  .mini{max-width:360px}
  .top{padding-top:10px}
- .mark{font-size:17px}
+ .mark{font-size:16px;letter-spacing:.04em}
  .score{font-size:23px}
  .hud{gap:10px}
  .lbl{font-size:13px;max-width:9.5em}
@@ -372,9 +370,9 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .form input{font-size:17px;padding:11px 12px}
  .panel{padding:18px}
 }
-@media (max-width:380px){.mark{font-size:15px}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
+@media (max-width:380px){.mark{font-size:14px;letter-spacing:.02em}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
 @media (max-height:700px){.scorp{width:min(150px,24vh)}.intro>.coffee{margin-top:8px}.sib img{width:44px}.night{margin-top:8px}.lede{margin-bottom:16px}.foot{margin-top:18px}}
-@media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(30px + env(safe-area-inset-top));left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:30px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
+@media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(30px + env(safe-area-inset-top));left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:36px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1135,8 +1133,7 @@ const LAUNCH='2026-12-03'; // Constellation #1
 const skyOf=share=>{const p=Math.min(100,Math.round(share*100));return {p,line:p>=100?'Every star is shining.':p>=85?'A clear, dark sky. Almost every star is back.':p>=65?'The Milky Way is back.':p>=45?'Half the sky is lit.':p>=25?'A few constellations shine through.':'The sky is still mostly dark.'}};
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
 // the sibling game: its sheep, cut from its icon at the sprite's own pixel size, bleats like it does in Black Sheep
-// Black Sheep's own title: Pixelify Sans, with its hand-drawn pixel H
-const BSTITLE=`<b class="bst" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</b>`;
+const BSTITLE=`<b class="bst">Black Sheep</b>`;
 const SIB_URL='https://sleepblacksheep.org',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>Can't sleep? Try counting ${BSTITLE}</span></a>`;
 const SIBC=`<a class="sib corner" href="${SIB_URL}" target="_blank" rel="noopener"><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span><img src="icons/black-sheep.png" width="79" height="65" alt=""><span class="sbl"><small>Can't sleep? Try counting</small>${BSTITLE}</span></a>`;
 function bleat(f,dur,fall){const a=audio();if(!a)return;const t0=a.currentTime+.01,o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
@@ -1423,7 +1420,9 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
  if(D>.02){const e=x.createRadialGradient(SW*.5,SH*1.12,0,SW*.5,SH*1.12,SH*.9);e.addColorStop(0,`rgba(190,62,32,${.42*D})`);e.addColorStop(.55,`rgba(120,32,24,${.16*D})`);e.addColorStop(1,'rgba(90,20,20,0)');x.fillStyle=e;x.fillRect(0,0,SW,SH)}
  for(let i=BURSTS.length-1;i>=0;i--){const B=BURSTS[i],age=(t-B.t0)/1000;if(age>B.life||age<0&&!still){if(age>B.life)BURSTS.splice(i,1);continue}B.age=age;B.r=age*B.v;B.a=Math.pow(1-age/B.life,1.4)}
  // everything behind the constellations turns with the camera, and the farther a layer is the less it moves: that is the depth
- const hx=SW/2,hy=SH/2;x.save();x.translate(hx,hy);x.rotate(V.rot*.6+(still?0:t*.0000022));
+ const hx=SW/2,hy=SH/2;x.save();// the sky no longer turns; instead the Milky Way drifts slowly along its own length and back, within the margin the tile has
+ const cb=Math.cos(BAND),sb=Math.sin(BAND),SLA=Math.max(0,Math.min(((DG-SW)/2-8)/Math.max(.01,Math.abs(cb)),((DG-SH)/2-8)/Math.max(.01,Math.abs(sb)))),sl=still?0:SLA*Math.sin(t*2*Math.PI/150000);
+ x.translate(hx+cb*sl,hy+sb*sl);x.rotate(V.rot*.6);
  const zf=Math.pow(V.z,.07),ox=-V.cx*DG*.06,oy=-V.cy*DG*.06,S0=DG*zf;
  x.globalCompositeOperation='lighter';
   {const v=Math.min(1,Math.max(0,(L-.04)/.3));if(v>0){x.globalAlpha=v;x.imageSmoothingQuality='high';x.drawImage(GLOW,ox*1.3-S0/2,oy*1.3-S0/2,S0,S0);x.globalCompositeOperation='source-over';x.drawImage(STARC,ox*1.3-S0/2,oy*1.3-S0/2,S0,S0);x.globalCompositeOperation='lighter'}}
@@ -1769,7 +1768,7 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <div class="links"><button class="linkbtn" id="how">How to play</button>${VS?'':'<button class="linkbtn" id="vsStart" aria-expanded="false">Play a friend live</button>'}</div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
   <p class="foot">Five new constellations every night. Not medical advice.</p>
-  <a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Free to play. Tips keep new constellations coming.</a>
+  <a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a>
   ${VS?'':SIBC}</div>`;
  $('how').onclick=howOpen;
  if(!VS){const bx=$('vsStartBox'),shut=()=>{bx.hidden=true;$('vsStart').setAttribute('aria-expanded','false');$('vsStart').focus({preventScroll:true})};
@@ -1830,7 +1829,7 @@ function drawFlock(c,h,s){const wr=c.parentNode;if(wr&&wr.classList.contains('fw
  const py=Y(Math.round(fy));x.fillStyle='#f3d993';x.fillRect(px-2,Tp-4,4,base-Tp+4);
  // you: a four-pointed star on the curve
  x.save();x.translate(px,py);x.fillStyle='#fff8e6';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?5:16;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.restore();
- x.font='italic 600 34px "Cormorant Garamond",Georgia,serif';x.fillStyle='#f3d993';x.textBaseline='bottom';x.textAlign=px<70?'left':px>W-70?'right':'center';x.fillText('You',px<70?px-2:px>W-70?px+2:px,Tp-8);
+ x.font='600 34px Cinzel,Georgia,serif';x.fillStyle='#f3d993';x.textBaseline='bottom';x.textAlign=px<70?'left':px>W-70?'right':'center';x.fillText('You',px<70?px-2:px>W-70?px+2:px,Tp-8);
  x.font='34px "Atkinson Hyperlegible",system-ui,sans-serif';x.fillStyle='rgba(169,183,214,.85)';x.textBaseline='top';x.textAlign='left';x.fillText(lo+' pts',0,H-B+10);x.textAlign='right';x.fillText(hi+' pts',W,H-B+10)}
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return 0;
@@ -1888,7 +1887,7 @@ function reviewBody(bd,i,them){const c=P[i],r=S.res[i];
  bd.innerHTML=`<div class="mini"><svg></svg></div><div><ul class="slist">${c.s.map((s,k)=>{const on=r.m>>k&1;return `<li class="${on?'':'miss'}"><b>${GREEK[k]}</b><span>${esc(s[0])}${on?'':' (missed)'}</span><span class="p">${s[1]}% light it</span></li>`}).join('')}</ul>
  ${c.mn?`<p class="lab">Mnemonic</p><p class="mn">${esc(c.mn)}</p>`:''}<p class="lab">Pearl</p><p class="pearl">${esc(c.pearl)}</p></div>`;
  const box=bd.querySelector('.mini'),W=400,H=320,f=figure(c,W,H,40,36),svg=box.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);drawFigure(svg,c,f,r.m,{miss:true,small:true,id:'r'+i});
- f.pts.forEach(([x,y],k)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x+10);t.setAttribute('y',y-8);t.setAttribute('fill',r.m>>k&1?'#f3d993':'#e0a3bf');t.setAttribute('font-family','Cormorant Garamond, Georgia, serif');t.setAttribute('font-style','italic');t.setAttribute('font-size','20');t.textContent=GREEK[k];svg.appendChild(t)})}
+ f.pts.forEach(([x,y],k)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x+10);t.setAttribute('y',y-8);t.setAttribute('fill',r.m>>k&1?'#f3d993':'#e0a3bf');t.setAttribute('font-family','Cinzel, Georgia, serif');t.setAttribute('font-style','italic');t.setAttribute('font-size','20');t.textContent=GREEK[k];svg.appendChild(t)})}
 async function copyText(txt,btn,msg,box,label){let ok=false;
  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
  if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
