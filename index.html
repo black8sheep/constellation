@@ -1350,6 +1350,7 @@ function makeSky(DG, SD, touch, BAND){
   const COL=['255,178,132','255,222,180','250,246,255','222,230,255','190,205,255'],col=()=>{const c=R();return COL[c<.05?0:c<.18?1:c<.5?2:c<.8?3:4]};
   const bright=[],buckets=COL.map(()=>[]);
   const place=(x,y,m,band)=>{if(m>.87){bright.push({x,y,m,c:col(),ph:R()*6.28,sp:.6+R()*2});return}
+    if(m>.66&&R()<(touch?.3:.45)){bright.push({x,y,m,c:col(),ph:R()*6.28,sp:.35+R()*1.3,small:1});return}
     const c=col(),ci=COL.indexOf(c);buckets[ci].push(x,y,m,band?1:0)};
   const lum=()=>1-Math.pow(R(),.45);                                                     // many faint, a few bright
   const nField=Math.round(DG*DG/(touch?110:70));for(let i=0;i<nField;i++)place(R()*DG,R()*DG,lum(),0);
@@ -1368,7 +1369,7 @@ function skySize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=M
  // the glow and the many thousands of faint stars are made once; only the brightest stars are drawn live,
  // so they can twinkle, drift with the camera and flare as a ring of light passes
  const K=makeSky(DG,Math.min(DPR,TOUCH?2:1.5),TOUCH,BAND),r=rng(7);STARC=K.stars;
- FIELD=K.bright.map((b,i)=>({x:b.x,y:b.y,m:b.m,col:b.c,ph:b.ph,sp:b.sp,w:r()<.75,d:i%3})).sort((a,b)=>a.col<b.col?-1:a.col>b.col?1:0);
+ FIELD=K.bright.map((b,i)=>({x:b.x,y:b.y,m:b.m,col:b.c,ph:b.ph,sp:b.sp,w:b.small?true:r()<.75,small:b.small,d:i%3})).sort((a,b)=>a.col<b.col?-1:a.col>b.col?1:0);
  PSF={};FIELD.forEach(s=>{if(!PSF[s.col])PSF[s.col]=psf(s.col)});
  ASH=[];const r3=rng(5);for(let i=0;i<Math.round(SW/18);i++)ASH.push({x:r3()*SW,y:r3()*SH,v:.15+r3()*.45,dx:(r3()-.5)*.25,s:.6+r3()*1.6,ph:r3()*6.28});
  if(still)drawSky(0)}
@@ -1400,14 +1401,14 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
  const cut=1-(.04+.96*L),ZD=DEPTHS.map(d=>Math.pow(V.z,d===.055?.07:d*1.3)),SX=DEPTHS.map(d=>-V.cx*DG*(d===.055?.078:d*1.4)),SY=DEPTHS.map(d=>-V.cy*DG*(d===.055?.078:d*1.4)),H2=DG/2,BS=BURSTS.filter(B=>B.age!==undefined);
  // when the lights are out they are all out: every star, cluster and the Milky Way, until you start relighting
  const vis=Math.min(1,Math.max(0,(L-.04)/.3));
- if(vis>0)for(const s of FIELD){if(s.m<cut)continue;const zd=ZD[s.d];
+ let sc0='';if(vis>0)for(const s of FIELD){if(s.m<cut)continue;const zd=ZD[s.d];
   const px=((((s.x+SX[s.d])%DG)+DG)%DG-H2)*zd,py=((((s.y+SY[s.d])%DG)+DG)%DG-H2)*zd;if(px<-H2||px>H2||py<-H2||py>H2)continue;
   let tw=s.w&&!still?.55+.45*Math.sin(t*.001*s.sp+s.ph):1;if(s.w&&!still&&s.m>.8)tw*=.75+.25*Math.sin(t*.0037*s.sp+s.ph*2);
-  if(!still&&s.m<cut+.035&&L<.97)tw*=Math.random()<.45?.15:1;
   // a ring of light running out from a star that was just lit wakes up every star it passes
   let b=0;for(const B of BS){const dd=Math.abs(Math.hypot(px+hx-B.x,py+hy-B.y)-B.r);if(dd<70)b+=(1-dd/70)*B.a*(B.big?1.2:.8)}
   const a=Math.min(1,.95*tw*(.4+.6*L)*vis+b+FLASH*.35),rr=(2.2+(s.m-.87)*45)*Math.sqrt(zd)*(1+b*1.2);
-  x.globalAlpha=a;x.drawImage(PSF[s.col],px-rr,py-rr,rr*2,rr*2)}
+  if(s.small){if(s.col!==sc0){sc0=s.col;x.fillStyle=`rgb(${sc0})`}x.globalAlpha=Math.min(1,a*(.35+s.m*.55));const z=(s.m>.78?1.3:1)*Math.sqrt(zd);x.fillRect(px,py,z,z)}
+  else{x.globalAlpha=a;x.drawImage(PSF[s.col],px-rr,py-rr,rr*2,rr*2)}}
  x.globalAlpha=1;
  x.restore();
  // bursts, drawn over the sky but behind the constellations
