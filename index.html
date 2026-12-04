@@ -219,11 +219,11 @@ html.home .top .mark{visibility:hidden}
 /* the logo sits in the sky like any constellation: fine, faint lines and stars that glow rather than dots */
 .scorp g[stroke],.scorp g[fill="none"]{opacity:.55}.scorp line,.scorp polyline{stroke-width:1}.scorp{filter:drop-shadow(0 0 2px rgba(255,244,220,.55)) drop-shadow(0 0 7px rgba(255,236,200,.25))}
 .title{font:600 clamp(26px,8.2vw,78px)/1.05 "Cinzel",var(--serif);letter-spacing:.08em;color:var(--gilt-hi);margin:0 -.08em 0 0}
-.night{color:var(--mist);margin:14px 0 0;font-size:16px}
-.lede{font:italic 500 clamp(21px,3vw,27px)/1.3 var(--serif);margin:10px auto 24px;color:var(--star);max-width:24ch;text-wrap:balance}
+.night{color:var(--mist);margin:clamp(30px,6vh,56px) 0 14px;font-size:15px;letter-spacing:.02em}
+.lede{font:400 clamp(15px,1.9vw,19px)/1.3 var(--serif);letter-spacing:.14em;margin:14px auto 0;color:#d9dcec;max-width:none;text-wrap:balance}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .intro .row,.intro .links{justify-content:center}
-.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px}
 .foot{color:var(--dim);font-size:14px;margin:30px auto 0;max-width:40ch}
 .vsin{border-top:1px solid var(--gilt);border-bottom:1px solid var(--line);padding:10px 0;margin:0 auto 22px;max-width:44ch}
 .vsin p{margin:0}.vsin .t{font-weight:700}.vsin .s{color:var(--mist);font-size:15px;margin-top:4px}
@@ -371,7 +371,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .panel{padding:18px}
 }
 @media (max-width:380px){.mark{font-size:14px;letter-spacing:.02em}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
-@media (max-height:700px){.scorp{width:min(150px,24vh)}.intro .footrow{padding-top:18px}.sib img{width:44px}.night{margin-top:8px}.lede{margin-bottom:16px}}
+@media (max-height:700px){.scorp{width:min(150px,24vh)}.intro .footrow{padding-top:18px}.sib img{width:44px}.night{margin-top:22px;margin-bottom:10px}.links{margin-top:18px}}
 @media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(30px + env(safe-area-inset-top));left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:36px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -1716,8 +1716,8 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
  const mineV=VS&&/^mine/.test(VS.mode);
  prompt.innerHTML=`<div class="intro" id="intro">
   <h1 class="title">${TITLEFIG}Constellation</h1>
-  <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a 1v1':''}</p>
   <p class="lede">Relight the night sky.</p>
+  <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a 1v1':''}</p>
   ${vsIntro()}
   <div class="row">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>Begin the night</span><svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></button>`}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
