@@ -70,6 +70,9 @@ html.playing .prompt,html.ending .prompt{flex:0 0 var(--ph,128px);overflow:visib
 .ln.fresh{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .cst.complete .halo{animation:breathe 2.6s ease-in-out infinite alternate}
+.figart{opacity:.26;animation:figin 2.4s ease-out .3s backwards;pointer-events:none}
+@keyframes figin{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.figart{animation:none}}
 @keyframes breathe{to{opacity:.6}}
 .captbox{text-align:center;padding:8px 0 0}
 .skyname{margin:4px 0 0;color:var(--gilt);font:600 13px/1.2 var(--serif);letter-spacing:.06em;opacity:.85}
@@ -421,13 +424,14 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 #   PEARL:    one or two sentences, high-yield clinical teaching point, shown in the results
 #   DATE:     optional YYYY-MM-DD. Pins the constellation to that night and hides it until then
 #   SKY:      optional. The real constellation the figure is drawn on, by name, from the game's list for that star count:
-#             3 stars: Summer Triangle, Winter Triangle, Orion's Belt, Triangulum, Aries
-#             4 stars: Crux, Corvus, Great Square of Pegasus, Sagitta, Keystone of Hercules
-#             5 stars: Cassiopeia, Cepheus, Delphinus, Auriga
-#             6 stars: Lyra, Cygnus, Sickle of Leo, Pleiades
-#             7 stars: Big Dipper, Little Dipper, Corona Borealis
-#             8 stars: Orion, Teapot, Leo
-#             Without it, the figure changes every two nights. The name is shown under the title as a tidbit
+#             3 stars: Triangulum*, Triangulum Australe*, Libra*, Summer Triangle, Winter Triangle, Orion's Belt, Aries
+#             4 stars: Crux*, Corvus*, Sagitta*, Great Square of Pegasus, Keystone of Hercules
+#             5 stars: Cassiopeia*, Cepheus*, Delphinus*, Auriga*
+#             6 stars: Lyra*, Cygnus*, Sickle of Leo, Pleiades
+#             7 stars: Big Dipper*, Little Dipper*, Corona Borealis*
+#             8 stars: Orion*, Teapot*, Leo*
+#             * carries its mythological figure, traced in white behind the stars once every star is lit. Prefer these.
+#             Without SKY, the shape changes every two nights. The name is shown under the title as a tidbit
 #   * Star | % of players expected to name it | aliases, comma separated
 #     3 to 8 stars, in canonical order. The order sets where each star sits in the figure.
 #   ~ Near miss | aliases, comma separated | note
@@ -1183,35 +1187,14 @@ function pickNight(bank,day){
  return slot.filter(Boolean).slice(0,PER_NIGHT).sort((a,b)=>a.s.length-b.s.length||strHash(a.c)-strHash(b.c))}
 
 /* ---------- the real constellations each figure is drawn on ----------
-   p: the stars as on a sky chart (x right, y down, 0..1), in the order the bank lists a constellation's stars; e: the lines.
+   p: the stars' real positions, projected as on a sky chart (north up, east left) and scaled to 0..1, in the order the bank
+   lists a constellation's stars; e: the lines. a: the constellation's figure (Stellarium's illustrations by Johan Meuris,
+   Free Art License, traced to white lines in figures/), with m the affine map from its pixels to the same 0..1 frame,
+   solved from three stars Stellarium anchors the drawing to. Built by a script from the Hipparcos positions.
    A constellation is drawn on one of these with its star count: the bank's SKY line names one, or else the choice turns every
    two nights, so the shapes keep changing. The name is shown under the title as a tidbit. */
-const SKYLIB={
- 3:[{n:'the Summer Triangle',t:'Vega, Deneb and Altair',p:[[.12,.78],[.5,.12],[.88,.7]],e:[[0,1],[1,2],[2,0]]},
-    {n:'the Winter Triangle',t:'Betelgeuse, Procyon and Sirius',p:[[.18,.12],[.92,.32],[.46,.92]],e:[[0,1],[1,2],[2,0]]},
-    {n:"Orion's Belt",t:'Alnitak, Alnilam and Mintaka',p:[[.06,.78],[.5,.52],[.94,.26]],e:[[0,1],[1,2]]},
-    {n:'Triangulum',t:'the Triangle',p:[[.06,.66],[.86,.14],[.96,.52]],e:[[0,1],[1,2],[2,0]]},
-    {n:'Aries',t:'the Ram',p:[[.94,.22],[.4,.56],[.06,.88]],e:[[0,1],[1,2]]}],
- 4:[{n:'Crux',t:'the Southern Cross',p:[[.5,.04],[.88,.42],[.54,.96],[.14,.36]],e:[[0,2],[3,1]]},
-    {n:'Corvus',t:'the Crow',p:[[.16,.16],[.84,.06],[.92,.84],[.1,.74]],e:[[0,1],[1,2],[2,3],[3,0]]},
-    {n:'the Great Square of Pegasus',t:'the winged horse',p:[[.1,.12],[.88,.06],[.94,.88],[.06,.92]],e:[[0,1],[1,2],[2,3],[3,0]]},
-    {n:'Sagitta',t:'the Arrow',p:[[.96,.18],[.6,.44],[.06,.46],[.1,.78]],e:[[0,1],[1,2],[1,3]]},
-    {n:'the Keystone of Hercules',t:'the hero',p:[[.28,.06],[.74,.12],[.92,.9],[.08,.86]],e:[[0,1],[1,2],[2,3],[3,0]]}],
- 5:[{n:'Cassiopeia',t:'the queen on her throne',p:[[.04,.28],[.27,.76],[.5,.38],[.73,.82],[.96,.24]],e:[[0,1],[1,2],[2,3],[3,4]]},
-    {n:'Cepheus',t:'the king',p:[[.5,.04],[.86,.42],[.8,.94],[.2,.92],[.14,.4]],e:[[0,1],[1,2],[2,3],[3,4],[4,0],[4,1]]},
-    {n:'Delphinus',t:'the Dolphin',p:[[.6,.06],[.94,.3],[.66,.52],[.36,.3],[.04,.92]],e:[[0,1],[1,2],[2,3],[3,0],[2,4]]},
-    {n:'Auriga',t:'the Charioteer',p:[[.36,.04],[.86,.2],[.92,.68],[.5,.96],[.06,.52]],e:[[0,1],[1,2],[2,3],[3,4],[4,0]]}],
- 6:[{n:'Lyra',t:'the lyre of Orpheus',p:[[.22,.06],[.62,.04],[.46,.36],[.86,.46],[.74,.94],[.36,.84]],e:[[0,1],[1,2],[2,0],[2,3],[3,4],[4,5],[5,2]]},
-    {n:'Cygnus',t:'the Swan, or the Northern Cross',p:[[.5,.04],[.5,.36],[.52,.66],[.54,.96],[.08,.5],[.92,.2]],e:[[0,1],[1,2],[2,3],[4,1],[1,5]]},
-    {n:'the Sickle of Leo',t:"the lion's mane",p:[[.62,.96],[.56,.68],[.7,.44],[.62,.2],[.38,.04],[.12,.16]],e:[[0,1],[1,2],[2,3],[3,4],[4,5]]},
-    {n:'the Pleiades',t:'the Seven Sisters',p:[[.06,.54],[.3,.44],[.46,.22],[.72,.14],[.92,.36],[.64,.5]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,2]]}],
- 7:[{n:'the Big Dipper',t:'in Ursa Major',p:[[.03,.2],[.2,.3],[.37,.34],[.53,.46],[.58,.82],[.93,.84],[.96,.46]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
-    {n:'the Little Dipper',t:'with Polaris at the tip',p:[[.04,.12],[.2,.22],[.36,.28],[.52,.42],[.6,.8],[.94,.84],[.9,.46]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
-    {n:'Corona Borealis',t:'the Northern Crown',p:[[.04,.18],[.14,.6],[.34,.9],[.6,.96],[.8,.82],[.92,.56],[.96,.22]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]}],
- 8:[{n:'Orion',t:'the Hunter',p:[[.5,.04],[.18,.22],[.84,.18],[.32,.5],[.5,.55],[.68,.6],[.26,.94],[.78,.9]],e:[[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]]},
-    {n:'the Teapot',t:'in Sagittarius',p:[[.04,.6],[.3,.38],[.3,.8],[.5,.1],[.64,.42],[.6,.86],[.94,.36],[.94,.8]],e:[[0,1],[0,2],[1,2],[1,3],[3,4],[1,4],[4,5],[2,5],[4,6],[6,7],[7,5]]},
-    {n:'Leo',t:'the Lion',p:[[.3,.94],[.24,.64],[.36,.44],[.3,.24],[.12,.06],[.72,.34],[.96,.62],[.7,.68]],e:[[0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[6,7],[7,0],[5,7]]}]};
-const skyName=c=>{const s=skyOfC(c);return s?(s.n[0].toUpperCase()+s.n.slice(1))+', '+s.t:''};
+const SKYLIB={"3":[{"n":"the Summer Triangle","t":"Vega, Deneb and Altair","p":[[0.6107,0.169],[0.0,0.0],[0.2181,1.0]],"e":[[0,1],[1,2],[2,0]]},{"n":"the Winter Triangle","t":"Betelgeuse, Procyon and Sirius","p":[[1.0,0.0],[0.0,0.0855],[0.5197,0.9322]],"e":[[0,1],[1,2],[2,0]]},{"n":"Orion's Belt","t":"Alnitak, Alnilam and Mintaka","p":[[0.0,0.7514],[0.5192,0.4126],[1.0,0.0]],"e":[[0,1],[1,2]]},{"n":"Triangulum","t":"the Triangle","p":[[0.9621,1.0],[0.302,0.0],[0.0,0.2072]],"e":[[0,1],[1,2],[2,0]],"a":{"f":"figures/triangulum.png","w":128,"h":128,"m":[0.01158,-0.00772,0.44092,0.00725,0.01147,-0.59776]}},{"n":"Aries","t":"the Ram","p":[[0.0,0.0],[0.6918,0.6381],[0.7566,1.0]],"e":[[0,1],[1,2]]},{"n":"Triangulum Australe","t":"the Southern Triangle","p":[[0.0,0.7474],[0.6062,0.0],[1.0,0.6902]],"e":[[0,1],[1,2],[2,0]],"a":{"f":"figures/triangulum-australe.png","w":128,"h":128,"m":[0.00511,-0.0083,0.57293,0.00824,0.00497,-0.27379]}},{"n":"Libra","t":"the Scales","p":[[0.4,0.4199],[0.0,0.0],[0.2015,1.0]],"e":[[0,1],[0,2]],"a":{"f":"figures/libra.png","w":256,"h":256,"m":[0.00295,-0.00422,-0.0068,0.0042,0.00289,-0.25029]}}],"4":[{"n":"Crux","t":"the Southern Cross","p":[[0.3468,0.0],[0.0,0.4422],[0.4369,1.0],[0.6944,0.2822]],"e":[[0,2],[1,3]],"a":{"f":"figures/crux.png","w":128,"h":128,"m":[0.00486,0.00627,-0.32966,-0.00639,0.00493,0.61187]}},{"n":"Corvus","t":"the Crow","p":[[0.627,0.1488],[0.1397,0.0],[0.0,1.0],[0.8097,0.8875]],"e":[[0,1],[1,2],[2,3],[3,0]],"a":{"f":"figures/corvus.png","w":256,"h":256,"m":[0.00554,-0.00117,-0.15126,0.00115,0.0056,-0.40539]}},{"n":"the Great Square of Pegasus","t":"the winged horse","p":[[0.1144,0.0],[0.9711,0.0587],[1.0,0.8375],[0.0,0.8372]],"e":[[0,1],[1,2],[2,3],[3,0]]},{"n":"Sagitta","t":"the Arrow","p":[[0.0,0.0],[0.6074,0.2225],[1.0,0.3388],[0.9496,0.4611]],"e":[[0,1],[1,2],[1,3]],"a":{"f":"figures/sagitta.png","w":256,"h":256,"m":[0.00372,0.00217,-0.38853,-0.0008,0.00325,-0.15519]}},{"n":"the Keystone of Hercules","t":"the hero","p":[[0.0,0.2551],[0.7939,0.0],[0.8637,0.9109],[0.3584,1.0]],"e":[[0,1],[1,2],[2,3],[3,0]]}],"5":[{"n":"Cassiopeia","t":"the queen on her throne","p":[[1.0,0.3657],[0.6949,0.6162],[0.5127,0.2888],[0.2246,0.3143],[0.0,0.0]],"e":[[0,1],[1,2],[2,3],[3,4]],"a":{"f":"figures/cassiopeia.png","w":512,"h":512,"m":[-0.00321,0.00019,1.18897,-0.00024,-0.00312,1.14217]}},{"n":"Cepheus","t":"the king","p":[[0.0,0.0],[0.3969,0.3818],[0.5159,0.756],[0.2217,1.0],[0.035,0.5911]],"e":[[0,1],[1,2],[2,3],[3,4],[4,0],[4,1]],"a":{"f":"figures/cepheus.png","w":512,"h":512,"m":[-0.00115,-0.00286,1.02596,0.00281,-0.00121,0.23553]}},{"n":"Delphinus","t":"the Dolphin","p":[[0.3496,0.0453],[0.0,0.0],[0.1585,0.2185],[0.4544,0.318],[0.677,1.0]],"e":[[0,1],[1,2],[2,3],[3,0],[3,4]],"a":{"f":"figures/delphinus.png","w":256,"h":256,"m":[0.00604,-0.00216,-0.28972,0.00213,0.00604,-0.31279]}},{"n":"Auriga","t":"the Charioteer","p":[[0.4686,0.0],[0.0362,0.0513],[0.0,0.4936],[0.3858,1.0],[0.7339,0.7199]],"e":[[0,1],[1,2],[2,3],[3,4],[4,0]],"a":{"f":"figures/auriga.png","w":512,"h":512,"m":[0.0019,0.00237,-0.82082,-0.00238,0.00192,0.59616]}}],"6":[{"n":"Lyra","t":"the lyre of Orpheus","p":[[0.6401,0.1231],[0.4315,0.0],[0.4223,0.297],[0.144,0.3976],[0.0,1.0],[0.2688,0.9069]],"e":[[0,1],[1,2],[2,0],[2,3],[3,4],[4,5],[5,2]],"a":{"f":"figures/lyra.png","w":256,"h":256,"m":[0.00664,-0.00203,-0.32488,0.0019,0.0066,-0.42531]}},{"n":"Cygnus","t":"the Swan, or the Northern Cross","p":[[0.1143,0.0],[0.3007,0.3046],[0.596,0.6021],[0.9435,1.0],[0.6913,0.0153],[0.0,0.6492]],"e":[[0,1],[1,2],[2,3],[4,1],[1,5]],"a":{"f":"figures/cygnus.png","w":512,"h":512,"m":[0.00378,0.00015,-0.89231,-0.00024,0.00371,-0.56957]}},{"n":"the Sickle of Leo","t":"the lion's mane","p":[[0.1905,1.0],[0.2097,0.6573],[0.0,0.4368],[0.059,0.1847],[0.4443,0.0],[0.5597,0.1558]],"e":[[0,1],[1,2],[2,3],[3,4],[4,5]]},{"n":"the Pleiades","t":"the Seven Sisters","p":[[0.3915,0.3703],[0.0,0.4218],[1.0,0.3616],[0.7779,0.102],[0.6617,0.5306],[0.9216,0.0]],"e":[[1,0],[0,4],[4,2],[2,3],[3,0],[3,5]]}],"7":[{"n":"the Big Dipper","t":"in Ursa Major","p":[[0.0,0.4795],[0.2049,0.2947],[0.3804,0.2813],[0.5943,0.247],[0.7259,0.3713],[1.0,0.2055],[0.9261,0.0]],"e":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],"a":{"f":"figures/ursa-major.png","w":512,"h":512,"m":[0.00251,0.00292,-0.28391,-0.00356,0.00306,0.34284]}},{"n":"the Little Dipper","t":"with Polaris at the tip","p":[[0.0964,0.0],[0.0276,0.2028],[0.0,0.4495],[0.1138,0.6879],[0.0059,0.789],[0.213,1.0],[0.3068,0.8579]],"e":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],"a":{"f":"figures/ursa-minor.png","w":256,"h":256,"m":[0.00337,-0.00187,0.08322,0.00186,0.00341,-0.09605]}},{"n":"Corona Borealis","t":"the Northern Crown","p":[[0.8406,0.0],[1.0,0.3039],[0.8012,0.636],[0.5556,0.6958],[0.3455,0.7259],[0.1031,0.6106],[0.0,0.2003]],"e":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],"a":{"f":"figures/corona-borealis.png","w":256,"h":256,"m":[0.00322,-0.00233,0.38208,0.00238,0.00323,-0.43845]}}],"8":[{"n":"Orion","t":"the Hunter","p":[[0.2532,0.0],[0.0,0.129],[0.3795,0.1841],[0.1823,0.6042],[0.2397,0.5668],[0.2928,0.5212],[0.0937,1.0],[0.5142,0.9251]],"e":[[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]],"a":{"f":"figures/orion.png","w":512,"h":512,"m":[0.00256,-0.0013,-0.12634,0.0014,0.00255,-0.67435]}},{"n":"the Teapot","t":"in Sagittarius","p":[[1.0,0.3914],[0.7553,0.333],[0.693,0.6728],[0.6497,0.0],[0.3526,0.1162],[0.0805,0.3411],[0.1906,0.068],[0.0,0.1795]],"e":[[0,1],[0,2],[1,2],[1,3],[3,4],[1,4],[4,5],[2,5],[4,6],[6,7],[7,5]],"a":{"f":"figures/sagittarius.png","w":512,"h":512,"m":[0.00407,-0.00169,-0.56869,0.00171,0.00418,-1.06163]}},{"n":"Leo","t":"the Lion","p":[[0.8927,0.515],[0.8944,0.3416],[0.7827,0.235],[0.8065,0.1061],[1.0,0.0],[0.3283,0.2045],[0.0,0.4002],[0.3178,0.3877]],"e":[[0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[6,7],[7,0],[5,7]],"a":{"f":"figures/leo.png","w":512,"h":512,"m":[0.00159,-0.00175,0.61007,0.00187,0.0021,-0.58998]}}]};
+const skyName=c=>{const s=skyOfC(c);return s?s.n+', '+s.t:''};
 const skyKey=s=>s.toLowerCase().replace(/^the /,'').replace(/[^a-z]/g,'');
 // which real constellation this one is drawn on tonight
 function skyOfC(c,day){const L=SKYLIB[c.s.length];if(!L)return null;if(c.sky){const k=skyKey(c.sky),f=L.find(s=>skyKey(s.n)===k);if(f)return f}
@@ -1483,12 +1466,17 @@ const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE
 
 /* ---------- figures: one shape per star count, turned and mirrored per syndrome so no two look alike ---------- */
 // s: which side each star's label sits on (l, r, t, b), set by hand so labels stay clear of the lines
-function figure(c,W,H,padX,padY,padB=padY){const sh=skyOfC(c),r=rng(strHash(c.c)),flip=false,ang=(r()-.5)*.24; // drawn the right way round, as on a chart, only tilted a little
- let pts=sh.p.map(([x,y])=>{x=(flip?1-x:x)-.5+(r()-.5)*.05;y=y-.5+(r()-.5)*.05;return [x*Math.cos(ang)-y*Math.sin(ang),x*Math.sin(ang)+y*Math.cos(ang)]});
+function figure(c,W,H,padX,padY,padB=padY){const sh=skyOfC(c),r=rng(strHash(c.c)),ang=(r()-.5)*.2,C=Math.cos(ang),Sn=Math.sin(ang); // as on a chart, tilted only a little
+ const rot=(x,y)=>[(x-.5)*C-(y-.5)*Sn,(x-.5)*Sn+(y-.5)*C];
+ let pts=sh.p.map(([x,y])=>rot(x,y));
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
  const s=Math.max(10,Math.min((W-2*padX)/(x1-x0||1),(H-padY-padB)/(y1-y0||1))),ox=(W-(x1-x0)*s)/2,oy=padY+(H-padY-padB-(y1-y0)*s)/2;
  pts=pts.map(([x,y])=>[ox+(x-x0)*s,oy+(y-y0)*s]);
- return {pts,e:sh.e,cx:W/2,cy:H/2,side:sidesOf(pts,sh.e,W,H)}}
+ // the figure drawing, carried by the same map as the stars, so it lands exactly on them
+ let art=null;if(sh.a){const [a,b,cc,d,e,f]=sh.a.m; // m: x = a u + b v + cc, y = d u + e v + f
+  const A=s*(C*a-Sn*d),B=s*(Sn*a+C*d),Cc=s*(C*b-Sn*e),D=s*(Sn*b+C*e),[rx,ry]=rot(cc,f);
+  art={href:sh.a.f,w:sh.a.w,h:sh.a.h,m:[A,B,Cc,D,ox+(rx-x0)*s,oy+(ry-y0)*s]}}
+ return {pts,e:sh.e,cx:W/2,cy:H/2,side:sidesOf(pts,sh.e,W,H),art}}
 // each star's label goes where it is clearest: away from the lines, the other stars and the labels already placed, and inside the sky.
 // Labels are wide, so left or right is tried first; a label that would run off a narrow screen goes above or below instead
 function sidesOf(pts,E,W,H){const narrow=W<560,lw=Math.min(narrow?118:170,W*.4),lh=narrow?36:22,placed=[],out=[];
@@ -1503,8 +1491,8 @@ function sidesOf(pts,E,W,H){const narrow=W<560,lw=Math.min(narrow?118:170,W*.4),
    if(s<bs){bs=s;best=k}}
   out.push(best);placed.push(boxOf(x,y,best))});return out}
 // draw a figure into an svg; m = lit stars, miss = reveal the unlit ones as missed
-function drawFigure(svg,c,f,m,opt={}){const n=c.s.length,lit=i=>m>>i&1,all=m===full(n);
- let h=`<defs><radialGradient id="halo${opt.id||''}"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".25" stop-color="#f3d993" stop-opacity=".35"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient></defs>`;
+function drawFigure(svg,c,f,m,opt={}){const n=c.s.length,lit=i=>m>>i&1,all=m===full(n);const art=all&&f.art?`<image href="${f.art.href}" width="${f.art.w}" height="${f.art.h}" transform="matrix(${f.art.m.map(v=>+v.toFixed(4)).join(' ')})" opacity=".3" preserveAspectRatio="none"/>`:'';
+ let h=`<defs><radialGradient id="halo${opt.id||''}"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".25" stop-color="#f3d993" stop-opacity=".35"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient></defs>`;h+=art;
  f.e.forEach(([a,b])=>{const [x1,y1]=f.pts[a],[x2,y2]=f.pts[b],on=lit(a)&&lit(b);
   h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?'#dcb560':'#a9b7d6'}" stroke-opacity="${on?(all?.95:.8):.16}" stroke-width="${on?(all?2:1.4):1}" ${on?'':'stroke-dasharray="2 7"'} stroke-linecap="round" class="${on&&opt.fresh===a+'-'+b?'drawn':''}"/>`});
  f.pts.forEach(([x,y],i)=>{const on=lit(i),big=opt.small?.6:1;
@@ -1541,6 +1529,8 @@ function buildWorld(){const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)r
  if(!SVG.isConnected)$('app').before(SVG);
  const k=WD.map.w/W;
  SVG.innerHTML=`<defs><radialGradient id="halo"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset=".22" stop-color="#f3d993" stop-opacity=".4"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient>
+  <radialGradient id="artfade" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <mask id="artmask" maskUnits="userSpaceOnUse" x="${-W*.1}" y="${-H*.06}" width="${W*1.2}" height="${H*1.12}"><rect x="${-W*.1}" y="${-H*.06}" width="${W*1.2}" height="${H*1.12}" fill="url(#artfade)"/></mask>
   <radialGradient id="spk"><stop offset="0" stop-color="#fffdf4"/><stop offset=".35" stop-color="#ffeec4" stop-opacity=".75"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient><radialGradient id="haloR"><stop offset="0" stop-color="#ffe0ec" stop-opacity=".6"/><stop offset="1" stop-color="#e0a3bf" stop-opacity="0"/></radialGradient></defs>`+
   cells.map((c,i)=>`<g id="fl${i}"><g class="cst" id="cg${i}" transform="translate(${c.ox} ${c.oy})"></g><text class="mapname" id="mn${i}" x="${c.ox+W/2}" y="${c.oy+H+16*k}" font-size="${(narrow?12:14)*k}" data-fs="${(narrow?12:14)*k}" text-anchor="middle"></text></g>`).join('');
  return true}
@@ -1589,6 +1579,8 @@ const spk=(L,w)=>`M0 ${-L}L${w} ${-w}L${L} 0L${w} ${w}L0 ${L}L${-w} ${w}L${-L} 0
 // draw one constellation into its cell. mode: lit (all stars on), ghost (dark sky), play (S.m), done (finished: lit stars and dim misses)
 function drawCst(i,mode,m=0,fresh=-1){const g=$('cg'+i);if(!g)return;const c=P[i],f=WD.cells[i].f,n=c.s.length,on=k=>mode==='lit'||(mode!=='ghost'&&(m>>k&1)),all=mode==='lit'||((mode==='play'||mode==='done')&&m===full(n));
  let h='';
+ // a completed constellation: its mythological figure appears behind it, a soft white tracing
+ if(all&&mode!=='ghost'&&f.art){const a=f.art;h+=`<image class="figart" href="${a.href}" width="${a.w}" height="${a.h}" transform="matrix(${a.m.map(v=>+v.toFixed(4)).join(' ')})" mask="url(#artmask)" preserveAspectRatio="none"/>`}
  f.e.forEach(([a,b],j)=>{const [x1,y1]=f.pts[a],[x2,y2]=f.pts[b],lit=on(a)&&on(b),nw=lit&&(fresh===a||fresh===b);
   h+=`<line class="ln${nw?' fresh':''}" data-a="${a}" data-b="${b}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" pathLength="1" vector-effect="non-scaling-stroke" stroke="${lit?'#e9c878':'#a9b7d6'}" stroke-opacity="${lit?(all?.78:.62):(mode==='ghost'?.07:.14)}" stroke-width="${lit?(all?2.2:1.6):1}" stroke-linecap="round"/>`});
  f.pts.forEach(([x,y],k)=>{const lit=on(k),miss=mode==='done'&&!lit;
@@ -1597,14 +1589,30 @@ function drawCst(i,mode,m=0,fresh=-1){const g=$('cg'+i);if(!g)return;const c=P[i
    :miss?`<circle r="12" fill="url(#haloR)"/><circle r="2.6" fill="#e0a3bf" fill-opacity=".8"/>`
    :`<circle r="9" fill="none" stroke="#7383a8" stroke-opacity="${mode==='ghost'?.25:.5}" stroke-width="1" vector-effect="non-scaling-stroke"/><circle class="dim" style="--d:${-((k*1.1+i)%4).toFixed(2)}s" r="2.2" fill="#a9b7d6" fill-opacity="${mode==='ghost'?.35:.7}"/>`)+`</g>`});
  g.innerHTML=h;g.classList.toggle('complete',all&&mode!=='lit');
- const mn=$('mn'+i);if(mn){const r=S.res[i];mn.textContent=r?c.c:'';mn.setAttribute('class','mapname'+(r&&r.m===full(r.n)?' done':''));fitName(i)}
+ const mn=$('mn'+i);if(mn){const r=S.res[i];mn.dataset.txt=r?c.c:'';mn.setAttribute('class','mapname'+(r&&r.m===full(r.n)?' done':''));fitName(i)}
  if(CAM)applyCam()}
 // a name in the sky never runs into its neighbour or off the edge: shrink it to fit, and cut it short only as a last resort
-function fitName(i){const t=$('mn'+i);if(!t||!t.textContent||!WD)return;const full0=P[i].c,fs=+t.dataset.fs,k=WD.map.w/WD.W,xi=+t.getAttribute('x'),yi=+t.getAttribute('y');
- let room=2*Math.min(xi-WD.map.x,WD.map.x+WD.map.w-xi)-16*k;
- WD.cells.forEach((c,j)=>{if(j===i)return;const xj=c.ox+WD.W/2,yj=c.oy+WD.H+16*k;if(Math.abs(yj-yi)<fs*1.6)room=Math.min(room,Math.abs(xj-xi)-14*k)});
- t.setAttribute('font-size',fs);t.textContent=full0;let w=t.getComputedTextLength();if(!w||w<=room)return;
- const f2=Math.max(fs*.68,fs*room/w);t.setAttribute('font-size',f2);let s=full0;while(t.getComputedTextLength()>room&&s.length>4){s=s.slice(0,-1);t.textContent=s.trimEnd()+'…'}}
+// a name in the sky sits just under its own stars and never runs into a neighbour or off the edge: it wraps onto a second line,
+// then shrinks, and is cut short only as a last resort
+function namePos(i){const c=WD.cells[i],ys=c.f.pts.map(p=>p[1]),xs=c.f.pts.map(p=>p[0]),k=WD.map.w/WD.W;
+ return [c.ox+(Math.min(...xs)+Math.max(...xs))/2,c.oy+Math.max(...ys)+22*k]}
+function fitName(i){const t=$('mn'+i);if(!t||!WD)return;const txt=t.dataset.txt||'';if(!txt){t.textContent='';return}
+ const fs=+t.dataset.fs,k=WD.map.w/WD.W,[xi,yi]=namePos(i);
+ // room: up to the nearest other constellation's stars or name beside it, and the edge of the map
+ let room=2*Math.min(xi-WD.map.x,WD.map.x+WD.map.w-xi)-12*k;
+ WD.cells.forEach((c,j)=>{if(j===i)return;const [xj,yj]=namePos(j);
+  if(Math.abs(yj-yi)<fs*3)room=Math.min(room,Math.abs(xj-xi)-10*k);
+  c.f.pts.forEach(([px,py])=>{const X=c.ox+px,Y=c.oy+py;if(Y>yi-fs*1.2&&Y<yi+fs*2.6)room=Math.min(room,2*Math.abs(X-xi)-16*k)})});
+ room=Math.max(room,fs*4);
+ const set=(lines,f)=>{t.setAttribute('font-size',f);t.textContent='';lines.forEach((l,n)=>{const s=document.createElementNS(NS,'tspan');s.setAttribute('x',xi);s.setAttribute('dy',n?f*1.08:0);s.textContent=l;t.appendChild(s)});
+  let w=0;t.querySelectorAll('tspan').forEach(s=>w=Math.max(w,s.getComputedTextLength()));return w};
+ t.setAttribute('x',xi);t.setAttribute('y',yi);
+ let w=set([txt],fs);if(!w||w<=room)return;
+ const words=txt.split(' ');let lines=[txt];
+ if(words.length>1){let best=null;for(let b=1;b<words.length;b++){const a=words.slice(0,b).join(' '),z=words.slice(b).join(' '),m=Math.max(a.length,z.length);if(!best||m<best[0])best=[m,[a,z]]}lines=best[1]}
+ w=set(lines,fs);if(w<=room)return;
+ const f2=Math.max(fs*.66,fs*room/w);w=set(lines,f2);if(w<=room)return;
+ const last=lines.length-1;let s=lines[last];while(w>room&&s.length>3){s=s.slice(0,-1);lines[last]=s.trimEnd()+'…';w=set(lines,f2)}}
 // redraw every constellation for where the night stands
 function drawAll(){P.forEach((c,i)=>{const r=S.res[i];if(r)drawCst(i,'done',r.m);else if(i===S.i&&(S.phase==='ask'||S.phase==='reveal'))drawCst(i,S.phase==='reveal'?'done':'play',S.m);else drawCst(i,S.phase==='open'&&S.opening==='lit'?'lit':'ghost')})}
 // labels: only while the camera rests on the constellation being played
@@ -1692,6 +1700,8 @@ function opening(){S.phase='open';document.documentElement.classList.remove('hom
     if(p>=1)o=0;
     if(p>.5&&!s._fell){s._fell=1;fell++;if(fell<=3||fell%3===0)sfx('dim',fell)}s._o=o;s.style.opacity=o.toFixed(3)});
    lines.forEach(l=>{const a=stars.find(s=>s.parentNode===l.parentNode&&s.dataset.k===l.dataset.a),b=stars.find(s=>s.parentNode===l.parentNode&&s.dataset.k===l.dataset.b);l.style.opacity=Math.min(a?a._o:0,b?b._o:0)});
+   // each figure's drawing fades with its own stars
+   SVG.querySelectorAll('.figart').forEach(im=>{const st=stars.filter(s=>s.parentNode===im.parentNode);im.style.animation='none';im.style.opacity=(.26*st.reduce((t,s)=>t+s._o,0)/(st.length||1)).toFixed(3)});
    if(stars.some(s=>s._o>0))requestAnimationFrame(step);
    else{setLife(.03,.05);narrate('The sky has gone dark.');S.opening='dark';drawAll();SVG.querySelectorAll('.cst').forEach(c=>c.classList.add('appear'));
     stars.forEach(s=>s.style.opacity='');setTimeout(()=>{if(!gone){narrate('Light it again, one constellation at a time.');setTimeout(zoomIn,1900)}},1500)}};
