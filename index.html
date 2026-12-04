@@ -49,7 +49,7 @@ button{cursor:pointer}
 html.playing .prompt,html.ending .prompt{flex:0 0 var(--ph,128px);overflow:visible}
 @media (max-width:760px){html.playing .prompt,html.ending .prompt{--ph:122px}.sub{font-size:13px}.skyname{font-size:12px;margin-top:3px}}
 @media (max-height:700px){html.playing .prompt,html.ending .prompt{--ph:114px}}
-.lbl{animation:lblin .6s ease-out}
+.lbl.new{animation:lblin .6s ease-out}
 @keyframes lblin{from{opacity:0}}
 .mapname{fill:#a9b7d6;font-family:var(--serif);font-style:italic;font-weight:600;opacity:0;transition:opacity .7s}
 .mapview .mapname{opacity:.9}.mapname.done{fill:#f3d993}
@@ -1616,14 +1616,21 @@ function fitName(i){const t=$('mn'+i);if(!t||!WD)return;const txt=t.dataset.txt|
 // redraw every constellation for where the night stands
 function drawAll(){P.forEach((c,i)=>{const r=S.res[i];if(r)drawCst(i,'done',r.m);else if(i===S.i&&(S.phase==='ask'||S.phase==='reveal'))drawCst(i,S.phase==='reveal'?'done':'play',S.m);else drawCst(i,S.phase==='open'&&S.opening==='lit'?'lit':'ghost')})}
 // labels: only while the camera rests on the constellation being played
-function labels(fresh){chart.querySelectorAll('.lbl').forEach(l=>l.remove());if((S.phase!=='ask'&&S.phase!=='reveal')||CAMA||CAMT!==S.i)return;
- const c=P[S.i],f=WD.cells[S.i].f,W=WD.W,miss=S.phase==='reveal'&&S.m!==full(c.s.length);
- f.pts.forEach(([x,y],i)=>{const on=S.m>>i&1,show=on||miss,l=document.createElement('div');
-  l.className='lbl'+(on?(fresh===i?' fresh':''):miss?' miss fresh':' off');l.innerHTML=`<b>${GREEK[i]}</b>${show?esc(c.s[i][0]):''}`;
+// the labels beside the stars are kept, not rebuilt: a label is made once and then only moved or updated, and it animates
+// only when its own state changes (lit, or revealed as missed), so a redraw never makes the answers blink
+function labels(fresh){const keep=(S.phase==='ask'||S.phase==='reveal')&&!CAMA&&CAMT===S.i;
+ chart.querySelectorAll('.lbl').forEach(l=>{if(!keep||+l.dataset.c!==S.i)l.remove()});if(!keep)return;
+ const c=P[S.i],f=WD.cells[S.i].f,miss=S.phase==='reveal'&&S.m!==full(c.s.length),cr=chart.getBoundingClientRect();
+ f.pts.forEach(([x,y],i)=>{const on=S.m>>i&1,show=on||miss,state=on?'on':miss?'miss':'off';
+  let l=chart.querySelector(`.lbl[data-c="${S.i}"][data-k="${i}"]`);const isNew=!l;
+  if(isNew){l=document.createElement('div');l.dataset.c=S.i;l.dataset.k=i;chart.appendChild(l)}
+  if(isNew||l.dataset.s!==state){const was=l.dataset.s;l.dataset.s=state;
+   l.className='lbl'+(state==='off'?' off':state==='miss'?' miss':'')+((was&&(state==='miss'||(state==='on'&&fresh===i)))||(isNew&&fresh===i)?' fresh':'')+(isNew&&!was&&state!=='miss'&&fresh!==i?' new':'');
+   l.innerHTML=`<b>${GREEK[i]}</b>${show?esc(c.s[i][0]):''}`}
   let side=f.side[i];if(!show)side=x<f.cx?'l':'r';
   const T={l:[-100,-50,-14,0,'right'],r:[0,-50,14,0,'left'],t:[-50,-100,0,-14,'center'],b:[-50,0,0,14,'center']}[side];
-  l.style.left=(x+T[2])+'px';l.style.top=(y+T[3])+'px';l.style.transform=`translate(${T[0]}%,${T[1]}%)`;l.style.textAlign=T[4];chart.appendChild(l);
-  const r=l.getBoundingClientRect(),cr=chart.getBoundingClientRect();let dx=0;if(r.left<cr.left)dx=cr.left-r.left;else if(r.right>cr.right)dx=cr.right-r.right;if(dx)l.style.left=(x+T[2]+dx)+'px'});
+  l.style.left=(x+T[2])+'px';l.style.top=(y+T[3])+'px';l.style.transform=`translate(${T[0]}%,${T[1]}%)`;l.style.textAlign=T[4];
+  const r=l.getBoundingClientRect();let dx=0;if(r.left<cr.left)dx=cr.left-r.left;else if(r.right>cr.right)dx=cr.right-r.right;if(dx)l.style.left=(x+T[2]+dx)+'px'});
  // once it is finished, lit or not, its mnemonic is written underneath (or its eponym, when it was completed and has no mnemonic)
  const it=mnKey(c.mn)||(!miss&&c.aka);
  if(S.phase==='reveal'&&it){let ins=chart.querySelector('.inscr');if(!ins){ins=document.createElement('div');ins.className='inscr';ins.textContent=it;const fit=WD.cells[S.i].ins;if(fit)ins.style.fontSize=fit.fs+'px';chart.appendChild(ins);requestAnimationFrame(()=>ins.classList.add('on'))}}}
