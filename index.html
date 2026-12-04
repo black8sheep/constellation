@@ -1376,13 +1376,13 @@ function makeSky(DG, SD, touch, BAND){
      knots=Math.pow(fbm(u*30+3,(vz-lc)*120,4),1.3)*2,
      rg=1-Math.abs(fbm(u*9+1.8*rx,vz*60+1.8*ry,4)*2-1),wisp=Math.pow(Math.max(0,rg-.6)/.4,1.5),
      lane=Math.min(.82,(Math.exp(-(((vz-lc)/lw)**2))*knots+.5*Math.exp(-(((vz-lc)/(lw*3))**2))*wisp)*(.25+.75*Math.exp(-au/.45)));
-    const k=j*G+i,I=(disc*.95+bu*2.3+halo*.5)*(1-lane)*(.92+.16*Math.random());
+    const k=j*G+i,I=(disc*.95+bu*1.15+halo*.35)*(1-lane)*(.92+.16*Math.random());
     dens[k]=(thin*1.2+thick*.3)*(.35+.65*radial)*tex*(1-.8*lane)+.5*halo;glowA[k]=I;coreA[k]=Math.min(1,bu*1.2+halo*.45);hueA[k]=ry;laneA[k]=lane}
   const glow=document.createElement('canvas');glow.width=glow.height=G;const gx=glow.getContext('2d'),img=gx.createImageData(G,G),d=img.data;
   for(let k=0;k<G*G;k++){const a=Math.min(1.5,glowA[k]),c=coreA[k],h=hueA[k],ln=laneA[k],o=k*4,wa=Math.min(1,a);
     // blue-white disc, warm cream bulge, brown where the dust thins the light, as in pictures of real spirals
     const r=168+70*wa-10*(h-.5),gg=186+50*wa+10*(h-.5),b=245;
-    d[o]=r+(255-r)*c+30*ln;d[o+1]=gg+(238-gg)*c-10*ln;d[o+2]=b+(190-b)*c-80*ln;d[o+3]=Math.min(255,a*(.52+.3*c)*255)}
+    d[o]=r+(255-r)*c+30*ln;d[o+1]=gg+(238-gg)*c-10*ln;d[o+2]=b+(190-b)*c-80*ln;d[o+3]=Math.min(255,a*(.5+.1*c)*255)}
   gx.putImageData(img,0,0);
   // ---- stars ----
   const SDc=Math.round(DG*SD),stars=document.createElement('canvas');stars.width=stars.height=SDc;const sx=stars.getContext('2d');sx.scale(SD,SD);
