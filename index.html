@@ -1335,56 +1335,15 @@ addEventListener('pagehide',()=>{try{AC&&AC.suspend()}catch(e){}});
 
 /* ---------- the sky: field stars, the Milky Way and a faint atlas grid. LIFE is how alive the sky is: 1 is a full sky,
    0 is the dead sky after the stars go out (near black, an ember glow on the horizon, ash drifting up). Lighting stars brings it back. ---------- */
-const sky=$('sky'),sx=sky.getContext('2d');let SW=0,SH=0,DPR=1,DG=0,FIELD=[],STARC=null,GLOW=null,PSF={},LIFE=1,LIFET=1,LSP=.04,SHOOT=null,ASH=[],BURSTS=[],SNE=[],FLASH=0;
+const sky=$('sky'),sx=sky.getContext('2d');let SW=0,SH=0,DPR=1,DG=0,FIELD=[],STARC=null,PSF={},LIFE=1,LIFET=1,LSP=.04,SHOOT=null,ASH=[],BURSTS=[],FLASH=0;
 // where the camera is, for the sky behind it: cx, cy in map widths from the middle of the ring, z how far in, rot the roll
 const VIEW={cx:0,cy:0,z:1,rot:0},VSM={cx:0,cy:0,z:1};
 const NEBC=[[255,70,170],[70,190,255],[150,90,255],[255,130,60],[60,240,190],[255,95,110],[120,140,255]];
 const BAND=.82; // the Milky Way's tilt: from the upper left down to the lower right
 const DEPTHS=[.12,.25,.45,.055]; // the last is the Milky Way's own depth, for the stars that make it up
-// The sky: a photographic Milky Way. The glow is computed per pixel from gradient noise (no blobs, no dithered
-// gradients); the band is mostly made of stars, as in a long exposure; dust only thins the stars and dims the glow a little.
+// The sky: a dense field of real-coloured stars, made once
 function makeSky(DG, SD, touch, BAND){
-  // ---- 2D gradient (Perlin) noise ----
-  const P=new Uint8Array(512);{let s=1234567;for(let i=0;i<256;i++)P[i]=i;for(let i=255;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);const t=P[i];P[i]=P[j];P[j]=t}for(let i=0;i<256;i++)P[i+256]=P[i]}
-  const GX=[],GY=[];for(let i=0;i<256;i++){const a=i/256*Math.PI*2;GX.push(Math.cos(a));GY.push(Math.sin(a))}
-  const q5=t=>t*t*t*(t*(t*6-15)+10);
-  const pn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,X=xi&255,Y=yi&255;
-    const g=(h,dx,dy)=>GX[h]*dx+GY[h]*dy;
-    const n00=g(P[P[X]+Y],xf,yf),n10=g(P[P[X+1]+Y],xf-1,yf),n01=g(P[P[X]+Y+1],xf,yf-1),n11=g(P[P[X+1]+Y+1],xf-1,yf-1),u=q5(xf),v=q5(yf);
-    return (n00+(n10-n00)*u+(n01-n00)*v+(n00-n10-n01+n11)*u*v)*.7+.5};                 // about 0..1
-  const fbm=(x,y,o)=>{let s=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){s+=a*pn(x*f+i*17.3,y*f-i*9.1);n+=a;f*=2.02;a*=.52}return s/n};
-  const ca=Math.cos(BAND),sa=Math.sin(BAND);
-  const band=(px,py)=>{const x=px/DG-.5,y=py/DG-.5;return [x*ca+y*sa,-x*sa+y*ca]};
-  // ---- density of the band: shape, billowing star clouds, dust filaments ----
-  // domain warping (noise fed through noise) gives the folded, filamentary look of a real long exposure
-  const warp=(x,y)=>{const qx=fbm(x,y,4),qy=fbm(x+5.2,y+1.3,4),rx=fbm(x+1.8*qx+1.7,y+1.8*qy+9.2,4),ry=fbm(x+1.8*qx+8.3,y+1.8*qy+2.8,4);return [fbm(x+1.8*rx,y+1.8*ry,6),rx,ry]};
-  const G=touch?520:980,dens=new Float32Array(G*G),glowA=new Float32Array(G*G),coreA=new Float32Array(G*G),hueA=new Float32Array(G*G),laneA=new Float32Array(G*G);
-  // an edge-on spiral galaxy: a thin, tapering disc of stars with a bright bulge at its centre and a ragged dust lane along its midplane
-  for(let j=0;j<G;j++)for(let i=0;i<G;i++){
-    const [u,v]=band((i+.5)/G*DG,(j+.5)/G*DG),au=Math.abs(u);
-    const warpv=.006*Math.sin(u*3.1+.6)+.004*(fbm(u*4,9.1,3)-.5);                     // the disc bows very slightly, as real ones do
-    const vz=v-warpv;
-    // disc: bright along the midplane, thinning and fading toward the ends; a faint thick disc around it
-    const h0=.022+.012*Math.min(1,au/.5),thin=1/Math.cosh(vz/h0)**2,thick=1/Math.cosh(vz/(h0*3.2))**2;
-    const radial=Math.exp(-au/.38);
-    const [f,rx,ry]=warp(u*3+11,vz*14+4);
-    const tex=.82+.36*f;                                                                // a soft mottle of star clouds, not billows
-    const disc=(thin*1.05+thick*.45)*radial*tex;
-    // bulge: a smooth, slightly flattened glow of old stars, brightest in the centre
-    const bu=Math.exp(-Math.pow((u/.1)**2+(vz/.058)**2,.62)*2.1),halo=Math.exp(-Math.sqrt((u/.26)**2+(vz/.11)**2)*2);   // the bar's end-on glow, wide and creamy
-    // dust lane: just off the midplane, dense and knotted near the centre, breaking into wisps toward the ends
-    const lc=.0035+.002*Math.sin(u*17+1.3),lw=.0045+.004*fbm(u*26,2,3),
-     knots=Math.pow(fbm(u*30+3,(vz-lc)*120,4),1.3)*2,
-     rg=1-Math.abs(fbm(u*9+1.8*rx,vz*60+1.8*ry,4)*2-1),wisp=Math.pow(Math.max(0,rg-.6)/.4,1.5),
-     lane=Math.min(.82,(Math.exp(-(((vz-lc)/lw)**2))*knots+.5*Math.exp(-(((vz-lc)/(lw*3))**2))*wisp)*(.25+.75*Math.exp(-au/.45)));
-    const k=j*G+i,I=(disc*.95+bu*1.15+halo*.35)*(1-lane)*(.92+.16*Math.random());
-    dens[k]=(thin*1.2+thick*.3)*(.35+.65*radial)*tex*(1-.8*lane)+.5*halo;glowA[k]=I;coreA[k]=Math.min(1,bu*1.2+halo*.45);hueA[k]=ry;laneA[k]=lane}
-  const glow=document.createElement('canvas');glow.width=glow.height=G;const gx=glow.getContext('2d'),img=gx.createImageData(G,G),d=img.data;
-  for(let k=0;k<G*G;k++){const a=Math.min(1.5,glowA[k]),c=coreA[k],h=hueA[k],ln=laneA[k],o=k*4,wa=Math.min(1,a);
-    // blue-white disc, warm cream bulge, brown where the dust thins the light, as in pictures of real spirals
-    const r=168+70*wa-10*(h-.5),gg=186+50*wa+10*(h-.5),b=245;
-    d[o]=r+(255-r)*c+30*ln;d[o+1]=gg+(238-gg)*c-10*ln;d[o+2]=b+(190-b)*c-80*ln;d[o+3]=Math.min(255,a*(.5+.1*c)*255)}
-  gx.putImageData(img,0,0);
+  const glow=null; // stars only: the galaxy glow was taken out
   // ---- stars ----
   const SDc=Math.round(DG*SD),stars=document.createElement('canvas');stars.width=stars.height=SDc;const sx=stars.getContext('2d');sx.scale(SD,SD);
   let seed=42;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -1393,9 +1352,7 @@ function makeSky(DG, SD, touch, BAND){
   const place=(x,y,m,band)=>{if(m>.87){bright.push({x,y,m,c:col(),ph:R()*6.28,sp:.6+R()*2});return}
     const c=col(),ci=COL.indexOf(c);buckets[ci].push(x,y,m,band?1:0)};
   const lum=()=>1-Math.pow(R(),.45);                                                     // many faint, a few bright
-  const nField=Math.round(DG*DG/(touch?150:95));for(let i=0;i<nField;i++)place(R()*DG,R()*DG,lum(),0);
-  const nBand=Math.round(DG*DG/(touch?16:10));
-  for(let i=0;i<nBand;i++){const x=R()*DG,y=R()*DG,gi=Math.min(G-1,x/DG*G|0),gj=Math.min(G-1,y/DG*G|0);if(R()<Math.min(1,dens[gj*G+gi]*.55))place(x,y,lum()*.97,1)}
+  const nField=Math.round(DG*DG/(touch?110:70));for(let i=0;i<nField;i++)place(R()*DG,R()*DG,lum(),0);
   // drawn grouped by colour; faint band stars are the finest dust of light, the field stars a touch larger
   COL.forEach((c,ci)=>{sx.fillStyle=`rgb(${c})`;const b=buckets[ci];for(let i=0;i<b.length;i+=4){const m=b[i+2],s=m<.3?.6:m<.6?.85:m<.78?1.2:1.6;sx.globalAlpha=Math.min(1,.3+m*.85);sx.fillRect(b[i],b[i+1],s,s)}});
   sx.globalAlpha=1;
@@ -1410,7 +1367,7 @@ function skySize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=M
  DG=Math.ceil(Math.hypot(SW,SH)*1.08);
  // the glow and the many thousands of faint stars are made once; only the brightest stars are drawn live,
  // so they can twinkle, drift with the camera and flare as a ring of light passes
- const K=makeSky(DG,Math.min(DPR,TOUCH?2:1.5),TOUCH,BAND),r=rng(7);STARC=K.stars;GLOW=K.glow;
+ const K=makeSky(DG,Math.min(DPR,TOUCH?2:1.5),TOUCH,BAND),r=rng(7);STARC=K.stars;
  FIELD=K.bright.map((b,i)=>({x:b.x,y:b.y,m:b.m,col:b.c,ph:b.ph,sp:b.sp,w:r()<.75,d:i%3})).sort((a,b)=>a.col<b.col?-1:a.col>b.col?1:0);
  PSF={};FIELD.forEach(s=>{if(!PSF[s.col])PSF[s.col]=psf(s.col)});
  ASH=[];const r3=rng(5);for(let i=0;i<Math.round(SW/18);i++)ASH.push({x:r3()*SW,y:r3()*SH,v:.15+r3()*.45,dx:(r3()-.5)*.25,s:.6+r3()*1.6,ph:r3()*6.28});
@@ -1434,15 +1391,7 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
  x.translate(hx+cb*sl,hy+sb*sl);
  const zf=Math.pow(V.z,.07),ox=-V.cx*DG*.06,oy=-V.cy*DG*.06,S0=DG*zf;
  x.globalCompositeOperation='lighter';
-  {const v=Math.min(1,Math.max(0,(L-.04)/.3));if(v>0){x.globalAlpha=v;x.imageSmoothingQuality='high';x.drawImage(GLOW,ox*1.3-S0/2,oy*1.3-S0/2,S0,S0);x.globalCompositeOperation='source-over';x.drawImage(STARC,ox*1.3-S0/2,oy*1.3-S0/2,S0,S0);x.globalCompositeOperation='lighter'}}
- // supernovas: now and then a far star blows up in color, then fades over a few seconds
- if(!still&&L>.7&&SNE.length<2&&Math.random()<dt/9000*L)SNE.push({x:(Math.random()<.5?-1:1)*SW*(.22+Math.random()*.25),y:(Math.random()-.5)*SH*.8,t0:t,life:6+Math.random()*3,R:40+Math.random()*70,c:NEBC[(Math.random()*NEBC.length)|0],c2:NEBC[(Math.random()*NEBC.length)|0]});
- for(let i=SNE.length-1;i>=0;i--){const n=SNE[i],a=(t-n.t0)/1000;if(a>n.life||a<0){SNE.splice(i,1);continue}x.globalAlpha=1;
-  const lit=Math.max(0,Math.min(1,(L-.45)/.3));if(!lit){SNE.splice(i,1);continue}x.globalAlpha=lit; // only in a living sky: as the lights go out they fade away
-  const px=n.x*zf+ox,py=n.y*zf+oy,fl=a<.4?a/.4:Math.exp(-(a-.4)*1.6),fade=1-a/n.life,rr=n.R*(1-Math.exp(-a*.9))+2;
-  const sh=x.createRadialGradient(px,py,rr*.45,px,py,rr);sh.addColorStop(0,`rgba(${n.c2},0)`);sh.addColorStop(.7,`rgba(${n.c2},${.18*fade})`);sh.addColorStop(.9,`rgba(${n.c},${.45*fade})`);sh.addColorStop(1,`rgba(${n.c},0)`);x.fillStyle=sh;x.fillRect(px-rr,py-rr,rr*2,rr*2);
-  const cr=6+26*fl,co=x.createRadialGradient(px,py,0,px,py,cr);co.addColorStop(0,`rgba(255,255,255,${.95*fl})`);co.addColorStop(.3,`rgba(${n.c},${.6*fl})`);co.addColorStop(1,`rgba(${n.c},0)`);x.fillStyle=co;x.fillRect(px-cr,py-cr,cr*2,cr*2);
-  x.fillStyle=`rgba(255,250,240,${.7*fl})`;const sp=34*fl;x.fillRect(px-sp,py-.6,sp*2,1.2);x.fillRect(px-.6,py-sp,1.2,sp*2)}
+  {const v=Math.min(1,Math.max(0,(L-.04)/.3));if(v>0){x.globalAlpha=v;x.globalCompositeOperation='source-over';x.drawImage(STARC,ox*1.3-S0/2,oy*1.3-S0/2,S0,S0);x.globalCompositeOperation='lighter'}}
  x.globalAlpha=1;x.globalCompositeOperation='source-over';
  // a faint atlas grid: declination arcs and hour lines
  x.strokeStyle=`rgba(120,150,210,${.03+.05*L})`;x.lineWidth=1;const gy=SH*1.1*zf+oy,R=Math.hypot(SW,SH)*1.2*zf;
