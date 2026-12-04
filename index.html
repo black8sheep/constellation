@@ -1334,45 +1334,30 @@ addEventListener('pagehide',()=>{try{AC&&AC.suspend()}catch(e){}});
 
 /* ---------- the sky: field stars, the Milky Way and a faint atlas grid. LIFE is how alive the sky is: 1 is a full sky,
    0 is the dead sky after the stars go out (near black, an ember glow on the horizon, ash drifting up). Lighting stars brings it back. ---------- */
-const sky=$('sky'),sx=sky.getContext('2d');let SW=0,SH=0,DPR=1,DG=0,FIELD=[],MW=null,NEB=null,LIFE=1,LIFET=1,LSP=.04,SHOOT=null,ASH=[],BURSTS=[],SNE=[],FLASH=0;
+const sky=$('sky'),sx=sky.getContext('2d');let SW=0,SH=0,DPR=1,DG=0,FIELD=[],STARC=null,LIFE=1,LIFET=1,LSP=.04,SHOOT=null,ASH=[],BURSTS=[],SNE=[],FLASH=0;
 // where the camera is, for the sky behind it: cx, cy in map widths from the middle of the ring, z how far in, rot the roll
 const VIEW={cx:0,cy:0,z:1,rot:0};
 const NEBC=[[255,70,170],[70,190,255],[150,90,255],[255,130,60],[60,240,190],[255,95,110],[120,140,255]];
+const BAND=.82; // the Milky Way's tilt: from the upper left down to the lower right
 const DEPTHS=[.12,.25,.45,.055]; // the last is the Milky Way's own depth, for the stars that make it up
 function skySize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=Math.max(innerHeight,Math.round(sky.getBoundingClientRect().height)||0);sky.width=SW*DPR;sky.height=SH*DPR;
  // the sky is a square tile a little bigger than the screen's diagonal, so it can turn and drift without showing an edge
  DG=Math.ceil(Math.hypot(SW,SH)*1.08);
- const r=rng(7),n=Math.round(DG*DG/(TOUCH?1250:950));FIELD=[];
- for(let i=0;i<n;i++){const m=r(),c=r();FIELD.push({x:r()*DG,y:r()*DG,m,s:m>.985?1.9:m>.9?1.2:.7,ph:r()*6.28,sp:.5+r()*2.4,w:r()<.55,d:i%3,
+ const r=rng(7),n=Math.round(DG*DG/(TOUCH?380:230));FIELD=[];
+ for(let i=0;i<n;i++){const m=r(),c=r();FIELD.push({x:r()*DG,y:r()*DG,m,s:m>.99?1.7:m>.93?1.2:.8,ph:r()*6.28,sp:.5+r()*2.4,w:r()<.55,d:i%3,
   col:c<.07?'255,186,150':c<.2?'255,238,205':c<.38?'188,212,255':'228,234,255'})}
  // the Milky Way resolved into stars, and star clusters you can pick out one by one: open clusters of young blue stars, globulars of old gold ones
- const MS=Math.min(SW,SH),rb=rng(31),ca=Math.cos(-.5),sa=Math.sin(-.5),put=(u,v,o)=>FIELD.push(Object.assign({x:((DG/2+u*ca-v*sa)%DG+DG)%DG,y:((DG/2+u*sa+v*ca)%DG+DG)%DG,ph:rb()*6.28,sp:.5+rb()*2.4,w:rb()<.6,d:3},o));
- for(let i=0,nb=Math.round(DG*MS/(TOUCH?520:420));i<nb;i++){const m=rb()*.9;put((rb()-.5)*DG*.98,(rb()+rb()+rb()-1.5)*MS*.2,{m,s:m>.86?1.15:.75,col:rb()<.3?'255,236,210':'225,232,255'})}
+ const MS=Math.min(SW,SH),rb=rng(31),ca=Math.cos(BAND),sa=Math.sin(BAND),put=(u,v,o)=>FIELD.push(Object.assign({x:((DG/2+u*ca-v*sa)%DG+DG)%DG,y:((DG/2+u*sa+v*ca)%DG+DG)%DG,ph:rb()*6.28,sp:.5+rb()*2.4,w:rb()<.6,d:3},o));
+ for(let i=0,nb=Math.round(DG*MS/(TOUCH?150:110));i<nb;i++){const m=rb()*.9;put((rb()-.5)*DG*.98,(rb()+rb()+rb()-1.5)*MS*.16,{m,s:m>.86?1:.75,col:rb()<.3?'255,236,210':'225,232,255'})}
  const CL=[];for(let k=0;k<(TOUCH?6:9);k++){const glob=k%4===3,u=(rb()-.5)*DG*.9,v=(rb()-.5)*(k<4?MS*.35:DG*.8),rad=(glob?13+rb()*8:24+rb()*24)*(TOUCH?.8:1);CL.push({u,v,rad,glob});
   for(let i=0,n=glob?120:26+(rb()*22|0);i<n;i++){const a=rb()*6.28,rr=rad*(glob?Math.pow(rb(),1.8):Math.sqrt(rb())),m=glob?.62+rb()*.3:.78+rb()*.22;
    put(u+Math.cos(a)*rr,v+Math.sin(a)*rr,{m,s:glob?(m>.88?1.2:.8):(m>.93?2:m>.86?1.5:1.1),col:glob?(rb()<.5?'255,226,170':'255,240,210'):(rb()<.75?'200,222,255':'240,246,255')})}}
  FIELD.sort((a,b)=>a.col<b.col?-1:a.col>b.col?1:0); // grouped by colour, so the fill colour changes only a few times a frame
+ // the thousands of faint stars are painted once into a layer of their own; only the brighter ones are drawn every frame
+ const SD=Math.min(DPR,TOUCH?2:1.5);STARC=document.createElement('canvas');STARC.width=STARC.height=Math.round(DG*SD);const sc=STARC.getContext('2d');sc.scale(SD,SD);let c0='';
+ FIELD=FIELD.filter(s=>{if(s.m>=.8||s.s>1.1)return true;if(c0!==s.col){c0=s.col;sc.fillStyle=`rgb(${c0})`}sc.globalAlpha=(.35+s.m*.65)*.85;sc.fillRect(s.x,s.y,s.s,s.s);return false});
  ASH=[];const r3=rng(5);for(let i=0;i<Math.round(SW/18);i++)ASH.push({x:r3()*SW,y:r3()*SH,v:.15+r3()*.45,dx:(r3()-.5)*.25,s:.6+r3()*1.6,ph:r3()*6.28});
- // the Milky Way: a soft diagonal band of haze and dust, drawn once at half size
- MW=document.createElement('canvas');MW.width=MW.height=Math.round(DG);const m=MW.getContext('2d'),W=MW.width/2,BH=Math.min(SW,SH)/2,r2=rng(11);
- m.translate(W,W);m.scale(2,2);m.rotate(-.5);
- for(let i=0;i<320;i++){const x=(r2()-.5)*W*1.4,y=(r2()+r2()+r2()-1.5)*BH*.3,rad=10+r2()*44,g=m.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,`rgba(${190+r2()*50|0},${185+r2()*30|0},255,${.05+r2()*.055})`);g.addColorStop(1,'rgba(180,190,255,0)');m.fillStyle=g;m.fillRect(x-rad,y-rad,rad*2,rad*2)}
- for(let i=0;i<40;i++){const x=(r2()-.5)*W*1.3,y=(r2()-.5)*BH*.08,rad=5+r2()*14,g=m.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,'rgba(8,16,40,.22)');g.addColorStop(1,'rgba(6,12,30,0)');m.fillStyle=g;m.fillRect(x-rad,y-rad,rad*2,rad*2)}
- CL.forEach(c=>{const x=(c.u*ca-c.v*sa)/2,y=(c.u*sa+c.v*ca)/2,rad=c.rad*(c.glob?1.3:1.1),gl=m.createRadialGradient(x,y,0,x,y,rad);gl.addColorStop(0,c.glob?'rgba(255,222,160,.3)':'rgba(170,200,255,.16)');gl.addColorStop(1,'rgba(170,200,255,0)');m.save();m.rotate(.5);m.fillStyle=gl;m.fillRect(x-rad,y-rad,rad*2,rad*2);m.restore()});
- // nebulas: a few colored clouds of glowing gas, with dark dust drifting across them, and two old supernova shells
- NEB=document.createElement('canvas');NEB.width=NEB.height=Math.round(2*DG/(TOUCH?2:2.5));const q=NEB.getContext('2d'),N=NEB.width/2,r4=rng(23);q.scale(2,2);q.globalCompositeOperation='lighter';
- for(let k=0;k<5;k++){const cx=N*(.1+r4()*.8),cy=N*(.1+r4()*.8),c1=NEBC[(r4()*NEBC.length)|0],c2=NEBC[(r4()*NEBC.length)|0],sz=N*(.1+r4()*.14),ang=r4()*6.28;
-  for(let i=0;i<110;i++){const c=r4()<.55?c1:c2,u=(r4()+r4()+r4()-1.5)*1.3,v=(r4()+r4()-1)*.6,x=cx+Math.cos(ang)*u*sz-Math.sin(ang)*v*sz,y=cy+Math.sin(ang)*u*sz+Math.cos(ang)*v*sz,rad=sz*(.08+r4()*.4),gr=q.createRadialGradient(x,y,0,x,y,rad);
-   gr.addColorStop(0,`rgba(${c},${.05+r4()*.08})`);gr.addColorStop(.45,`rgba(${c},${.02+r4()*.035})`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(x-rad,y-rad,rad*2,rad*2)}}
- for(let k=0;k<2;k++){const cx=N*(.15+r4()*.7),cy=N*(.15+r4()*.7),R=N*(.011+r4()*.012),c1=NEBC[(r4()*NEBC.length)|0],c2=NEBC[(r4()*NEBC.length)|0];
-  for(let i=0;i<90;i++){const a=r4()*6.28,rr=R*(.8+r4()*.35),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.9,rad=R*(.12+r4()*.25),c=r4()<.6?c1:c2,gr=q.createRadialGradient(x,y,0,x,y,rad);
-   gr.addColorStop(0,`rgba(${c},${.07+r4()*.09})`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(x-rad,y-rad,rad*2,rad*2)}
-  const gr=q.createRadialGradient(cx,cy,0,cx,cy,R*.5);gr.addColorStop(0,`rgba(${c2},.18)`);gr.addColorStop(1,`rgba(${c2},0)`);q.fillStyle=gr;q.fillRect(cx-R,cy-R,R*2,R*2)}
- q.globalCompositeOperation='source-over';
- for(let i=0;i<60;i++){const x=r4()*N,y=r4()*N,rad=N*(.01+r4()*.04),gr=q.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,'rgba(3,6,16,.3)');gr.addColorStop(1,'rgba(3,6,16,0)');q.fillStyle=gr;q.fillRect(x-rad,y-rad,rad*2,rad*2)}
- MW=soften(MW);NEB=soften(NEB);
  if(still)drawSky(0)}
-function soften(c){const t=document.createElement('canvas');t.width=c.width>>1;t.height=c.height>>1;const q=t.getContext('2d');q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(c,0,0,t.width,t.height);return t}
 const mixc=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
 // a star coming back to life: a flash, a ring of light running out through the sky, and sparks. big: a whole constellation
 function burst(x,y,big){if(still)return;const now=performance.now(),c=big?NEBC[(Math.random()*NEBC.length)|0]:[255,228,170],p=[];
@@ -1381,15 +1366,15 @@ function burst(x,y,big){if(still)return;const now=performance.now(),c=big?NEBC[(
 function starBurst(i,k,big){const el=$('cg'+i)?.querySelector(`.sg[data-k="${k}"]`);if(!el)return;const b=el.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,big)}
 function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
  LIFE+=(LIFET-LIFE)*LSP;FLASH*=.93;const L=LIFE,D=1-L,V=VIEW;
- const g=x.createLinearGradient(0,0,0,SH);g.addColorStop(0,mixc([4,5,10],[8,17,40],L));g.addColorStop(.6,mixc([9,7,12],[13,28,66],L));g.addColorStop(1,mixc([40,14,12],[22,41,90],L));x.fillStyle=g;x.fillRect(0,0,SW,SH);
+ const g=x.createLinearGradient(0,0,0,SH);g.addColorStop(0,mixc([4,5,10],[8,8,17],L));g.addColorStop(.6,mixc([9,7,12],[19,15,29],L));g.addColorStop(1,mixc([40,14,12],[33,23,37],L));x.fillStyle=g;x.fillRect(0,0,SW,SH);
  // the dead sky: an ember glow along the horizon
  if(D>.02){const e=x.createRadialGradient(SW*.5,SH*1.12,0,SW*.5,SH*1.12,SH*.9);e.addColorStop(0,`rgba(190,62,32,${.42*D})`);e.addColorStop(.55,`rgba(120,32,24,${.16*D})`);e.addColorStop(1,'rgba(90,20,20,0)');x.fillStyle=e;x.fillRect(0,0,SW,SH)}
  for(let i=BURSTS.length-1;i>=0;i--){const B=BURSTS[i],age=(t-B.t0)/1000;if(age>B.life||age<0&&!still){if(age>B.life)BURSTS.splice(i,1);continue}B.age=age;B.r=age*B.v;B.a=Math.pow(1-age/B.life,1.4)}
  // everything behind the constellations turns with the camera, and the farther a layer is the less it moves: that is the depth
  const hx=SW/2,hy=SH/2;x.save();x.translate(hx,hy);x.rotate(V.rot*.6+(still?0:t*.0000022));
  const zf=Math.pow(V.z,.07),ox=-V.cx*DG*.06,oy=-V.cy*DG*.06,S0=DG*zf;
- x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,L*(TOUCH?.55:.78)+FLASH*.25);x.drawImage(NEB,ox-S0/2,oy-S0/2,S0,S0);
- x.globalAlpha=Math.min(1,L*1.05);x.drawImage(MW,ox*1.3-S0/2,oy*1.3-S0/2,S0,S0);
+ x.globalCompositeOperation='lighter';
+  {const v=Math.min(1,Math.max(0,(L-.04)/.3));if(v>0){x.globalCompositeOperation='source-over';x.globalAlpha=v;x.drawImage(STARC,ox*1.3-S0/2,oy*1.3-S0/2,S0,S0);x.globalCompositeOperation='lighter'}}
  // supernovas: now and then a far star blows up in color, then fades over a few seconds
  if(!still&&L>.7&&SNE.length<2&&Math.random()<.0035*L)SNE.push({x:(Math.random()-.5)*DG*.75,y:(Math.random()-.5)*DG*.75,t0:t,life:6+Math.random()*3,R:40+Math.random()*70,c:NEBC[(Math.random()*NEBC.length)|0],c2:NEBC[(Math.random()*NEBC.length)|0]});
  for(let i=SNE.length-1;i>=0;i--){const n=SNE[i],a=(t-n.t0)/1000;if(a>n.life||a<0){SNE.splice(i,1);continue}x.globalAlpha=1;
@@ -1413,7 +1398,7 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
   if(!still&&s.m<cut+.035&&L<.97)tw*=Math.random()<.45?.15:1;
   // a ring of light running out from a star that was just lit wakes up every star it passes
   let b=0;for(const B of BS){const dd=Math.abs(Math.hypot(px+hx-B.x,py+hy-B.y)-B.r);if(dd<70)b+=(1-dd/70)*B.a*(B.big?1.2:.8)}
-  const a=Math.min(1,(.25+s.m*.75)*tw*(.4+.6*L)*vis+b+FLASH*.35*s.m),sz=s.s*Math.sqrt(zd)*(1+b*1.4);
+  const a=Math.min(1,(.35+s.m*.65)*tw*(.4+.6*L)*vis+b+FLASH*.35*s.m),sz=s.s*Math.sqrt(zd)*(1+b*1.4);
   if(s.col!==cc){cc=s.col;x.fillStyle=`rgb(${cc})`}x.globalAlpha=a;x.fillRect(px,py,sz,sz);
   if(s.s>1.5||b>.35){const k=(s.s>1.5?1:0)+b,l=(2.2+2.6*k)*Math.sqrt(zd);x.globalAlpha=a*.28;x.fillRect(px-l+sz/2,py+sz/2-.5,l*2,1);x.fillRect(px+sz/2-.5,py-l+sz/2,1,l*2)}}
  x.globalAlpha=1;
