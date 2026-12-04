@@ -47,8 +47,8 @@ button{cursor:pointer}
 @keyframes appear{from{opacity:0}}
 /* while playing, the top area keeps one height whatever it shows (narrative, title, caption), so the sky below never resizes mid-move */
 html.playing .prompt,html.ending .prompt{flex:0 0 var(--ph,128px);overflow:visible}
-@media (max-width:760px){html.playing .prompt,html.ending .prompt{--ph:108px}}
-@media (max-height:700px){html.playing .prompt,html.ending .prompt{--ph:92px}}
+@media (max-width:760px){html.playing .prompt,html.ending .prompt{--ph:122px}.sub{font-size:13px}.skyname{font-size:12px;margin-top:3px}}
+@media (max-height:700px){html.playing .prompt,html.ending .prompt{--ph:114px}}
 .lbl{animation:lblin .6s ease-out}
 @keyframes lblin{from{opacity:0}}
 .mapname{fill:#a9b7d6;font-family:var(--serif);font-style:italic;font-weight:600;opacity:0;transition:opacity .7s}
@@ -72,6 +72,7 @@ html.playing .prompt,html.ending .prompt{flex:0 0 var(--ph,128px);overflow:visib
 .cst.complete .halo{animation:breathe 2.6s ease-in-out infinite alternate}
 @keyframes breathe{to{opacity:.6}}
 .captbox{text-align:center;padding:8px 0 0}
+.skyname{margin:4px 0 0;color:var(--gilt);font:600 13px/1.2 var(--serif);letter-spacing:.06em;opacity:.85}
 .shards{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.shards span{position:absolute;white-space:pre;will-change:transform,opacity;text-shadow:0 0 6px rgba(255,214,140,.5)}.shards i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff8e6;box-shadow:0 0 5px #f3d993;will-change:transform,opacity}.shards img{position:absolute;will-change:transform,opacity}
 /* text over the brighter sky keeps a soft dark edge so it stays readable on any nebula */
 .intro,.prompt .sub,.prompt .syn{text-shadow:0 1px 10px rgba(5,9,24,.9),0 0 3px rgba(5,9,24,.7)}.intro .night,.intro .lede,.intro .links,.intro .foot{text-shadow:0 0 6px rgba(5,9,24,.95),0 0 14px rgba(5,9,24,.8),0 1px 2px rgba(5,9,24,.9)}.intro button,.intro .primary,.intro .begin,.intro .ghost{text-shadow:none}.intro .night{color:#c9d3ec}
@@ -105,7 +106,8 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 @keyframes bump{40%{transform:translateX(4px)}}
 
 .prompt{padding:10px 0 0;min-height:0}
-.syn{font:italic 600 clamp(30px,5.4vw,54px)/1.04 var(--serif);margin:0;color:var(--star);text-wrap:balance;max-width:22ch;transition:color .6s}
+.syn{font:italic 600 clamp(30px,5.4vw,54px)/1.04 var(--serif);margin:0;color:var(--star);text-wrap:balance;transition:color .6s}
+.syn.fit{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .syn.lit{color:var(--gilt-hi)}
 .sub{color:var(--mist);margin:8px 0 0;font-size:15px}
 .sub b{color:var(--star);font-weight:400}
@@ -232,7 +234,7 @@ html.home .top .mark{visibility:hidden}
 .box{margin-top:18px;border:1px solid var(--line);border-radius:8px;padding:16px;background:rgba(9,19,44,.72);max-width:460px}
 .box h3{margin:0 0 4px;font:italic 600 24px var(--serif);color:var(--gilt-hi)}
 .box p{margin:0 0 12px;color:var(--mist);font-size:15px}
-.vsform{display:flex;gap:8px}
+.vsform{display:flex;flex-wrap:wrap;gap:8px}.vsform input{flex:1 1 150px}.vsform button{flex:1 0 auto}
 .vsform input{flex:1;min-width:0;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
 .vsform button{white-space:nowrap}
 .vsmsg{margin:10px 0 0!important;color:var(--mist);font-size:14px;min-height:1em}
@@ -275,7 +277,7 @@ html.home .top .mark{visibility:hidden}
 .coffee-big{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:var(--star);background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
 .coffee-big:hover{border-color:var(--gilt)}
 .coffee-big .cup{font-size:40px;line-height:1}
-.coffee-big b{font:italic 600 26px var(--serif);color:var(--gilt-hi)}
+.coffee-big b{font:600 22px/1.1 var(--serif);color:var(--gilt-hi);letter-spacing:.04em}
 .coffee-big span{color:var(--mist);font-size:15px;max-width:32ch}
 .coffee-big i{font-style:normal;margin-top:6px;background:var(--gilt);color:#1d1606;font-weight:700;border-radius:6px;padding:10px 20px}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:20px;align-items:stretch}
@@ -287,8 +289,8 @@ html.home .top .mark{visibility:hidden}
 .q4 .box{margin:0 0 14px;max-width:none;border:0;background:none;padding:0}
 .q4 .coffee-big{flex:1;margin-top:0;flex-direction:row;justify-content:center;gap:18px;text-align:left;padding:20px;background:rgba(9,19,44,.6)}
 .q4 .coffee-big .cup{font-size:48px}.q4 .coffee-big .ct{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
-.q4 .coffee-big b{font-size:30px}.q4 .coffee-big .ct span{font-size:18px;line-height:1.4}.q4 .coffee-big i{margin:0;padding:8px 14px;flex:none;font-size:18px}
-@media (max-width:700px){.q4 .coffee-big{gap:12px;padding:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:24px}.q4 .coffee-big .ct span{font-size:15px}.q4 .coffee-big i{font-size:16px}}
+.q4 .coffee-big{align-items:center}.q4 .coffee-big b{font-size:24px}.q4 .coffee-big .ct span{font-size:17px;line-height:1.3}.q4 .coffee-big i{margin:0;padding:9px 20px;flex:none;font-size:17px;border-radius:999px;font-family:var(--serif);font-weight:600;letter-spacing:.06em}
+@media (max-width:700px){.q4 .coffee-big{gap:12px;padding:14px 16px}.q4 .coffee-big .cup{font-size:30px}.q4 .coffee-big b{font-size:18px}.q4 .coffee-big .ct{gap:3px}.q4 .coffee-big .ct span{font-size:14px}.q4 .coffee-big i{font-size:14px;padding:8px 16px}}
 .sibrow{display:flex;justify-content:center;margin-top:22px}
 .sibrow .sib{display:inline-flex;margin:0}
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
@@ -418,6 +420,14 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 #             and in the results. Leave it out when there is no widely taught one
 #   PEARL:    one or two sentences, high-yield clinical teaching point, shown in the results
 #   DATE:     optional YYYY-MM-DD. Pins the constellation to that night and hides it until then
+#   SKY:      optional. The real constellation the figure is drawn on, by name, from the game's list for that star count:
+#             3 stars: Summer Triangle, Winter Triangle, Orion's Belt, Triangulum, Aries
+#             4 stars: Crux, Corvus, Great Square of Pegasus, Sagitta, Keystone of Hercules
+#             5 stars: Cassiopeia, Cepheus, Delphinus, Auriga
+#             6 stars: Lyra, Cygnus, Sickle of Leo, Pleiades
+#             7 stars: Big Dipper, Little Dipper, Corona Borealis
+#             8 stars: Orion, Teapot, Leo
+#             Without it, the figure changes every two nights. The name is shown under the title as a tidbit
 #   * Star | % of players expected to name it | aliases, comma separated
 #     3 to 8 stars, in canonical order. The order sets where each star sits in the figure.
 #   ~ Near miss | aliases, comma separated | note
@@ -1148,8 +1158,8 @@ addEventListener('click',e=>{if(e.target.closest?.('.sib'))sibBleat()});
 /* ---------- the bank: plain text in the #bank block above ---------- */
 function parseBank(txt){const out=[];let cur=null;
  for(const raw of txt.split('\n')){const line=raw.trim();if(!line||line[0]==='#')continue;
-  const m=line.match(/^(C|AKA|FOCUS|MNEMONIC|PEARL|DATE)\s*:\s*(.*)$/i);
-  if(m){const k=m[1].toUpperCase();if(k==='C'){cur={c:m[2],aka:'',focus:'',mn:'',pearl:'',date:'',s:[],d:[]};out.push(cur)}else if(cur)cur[{AKA:'aka',FOCUS:'focus',MNEMONIC:'mn',PEARL:'pearl',DATE:'date'}[k]]=m[2];continue}
+  const m=line.match(/^(C|AKA|FOCUS|MNEMONIC|PEARL|DATE|SKY)\s*:\s*(.*)$/i);
+  if(m){const k=m[1].toUpperCase();if(k==='C'){cur={c:m[2],aka:'',focus:'',mn:'',pearl:'',date:'',sky:'',s:[],d:[]};out.push(cur)}else if(cur)cur[{AKA:'aka',FOCUS:'focus',MNEMONIC:'mn',PEARL:'pearl',DATE:'date',SKY:'sky'}[k]]=m[2];continue}
   if(!cur)continue;
   if(line[0]==='*'){const [n,p,al]=line.slice(1).split('|').map(s=>(s||'').trim()),pct=parseFloat(p);if(n)cur.s.push([n,pct>=0?pct:50,(al||'').split(',').map(s=>s.trim()).filter(Boolean)])}
   else if(line[0]==='~'){const [n,al,note]=line.slice(1).split('|').map(s=>(s||'').trim());if(n)cur.d.push([n,0,(al||'').split(',').map(s=>s.trim()).filter(Boolean),note||''])}}
@@ -1171,6 +1181,41 @@ function pickNight(bank,day){
  // a size with nothing to give borrows from the nearest size that has
  for(let z=0;z<NSIZE;z++)if(!slot[z])for(const d of [1,-1,2,-2,3,-3,4,-4]){const y=z+d;if(y>=0&&y<NSIZE){const c=from(y);if(c){slot[z]=c;break}}}
  return slot.filter(Boolean).slice(0,PER_NIGHT).sort((a,b)=>a.s.length-b.s.length||strHash(a.c)-strHash(b.c))}
+
+/* ---------- the real constellations each figure is drawn on ----------
+   p: the stars as on a sky chart (x right, y down, 0..1), in the order the bank lists a constellation's stars; e: the lines.
+   A constellation is drawn on one of these with its star count: the bank's SKY line names one, or else the choice turns every
+   two nights, so the shapes keep changing. The name is shown under the title as a tidbit. */
+const SKYLIB={
+ 3:[{n:'the Summer Triangle',t:'Vega, Deneb and Altair',p:[[.12,.78],[.5,.12],[.88,.7]],e:[[0,1],[1,2],[2,0]]},
+    {n:'the Winter Triangle',t:'Betelgeuse, Procyon and Sirius',p:[[.18,.12],[.92,.32],[.46,.92]],e:[[0,1],[1,2],[2,0]]},
+    {n:"Orion's Belt",t:'Alnitak, Alnilam and Mintaka',p:[[.06,.78],[.5,.52],[.94,.26]],e:[[0,1],[1,2]]},
+    {n:'Triangulum',t:'the Triangle',p:[[.06,.66],[.86,.14],[.96,.52]],e:[[0,1],[1,2],[2,0]]},
+    {n:'Aries',t:'the Ram',p:[[.94,.22],[.4,.56],[.06,.88]],e:[[0,1],[1,2]]}],
+ 4:[{n:'Crux',t:'the Southern Cross',p:[[.5,.04],[.88,.42],[.54,.96],[.14,.36]],e:[[0,2],[3,1]]},
+    {n:'Corvus',t:'the Crow',p:[[.16,.16],[.84,.06],[.92,.84],[.1,.74]],e:[[0,1],[1,2],[2,3],[3,0]]},
+    {n:'the Great Square of Pegasus',t:'the winged horse',p:[[.1,.12],[.88,.06],[.94,.88],[.06,.92]],e:[[0,1],[1,2],[2,3],[3,0]]},
+    {n:'Sagitta',t:'the Arrow',p:[[.96,.18],[.6,.44],[.06,.46],[.1,.78]],e:[[0,1],[1,2],[1,3]]},
+    {n:'the Keystone of Hercules',t:'the hero',p:[[.28,.06],[.74,.12],[.92,.9],[.08,.86]],e:[[0,1],[1,2],[2,3],[3,0]]}],
+ 5:[{n:'Cassiopeia',t:'the queen on her throne',p:[[.04,.28],[.27,.76],[.5,.38],[.73,.82],[.96,.24]],e:[[0,1],[1,2],[2,3],[3,4]]},
+    {n:'Cepheus',t:'the king',p:[[.5,.04],[.86,.42],[.8,.94],[.2,.92],[.14,.4]],e:[[0,1],[1,2],[2,3],[3,4],[4,0],[4,1]]},
+    {n:'Delphinus',t:'the Dolphin',p:[[.6,.06],[.94,.3],[.66,.52],[.36,.3],[.04,.92]],e:[[0,1],[1,2],[2,3],[3,0],[2,4]]},
+    {n:'Auriga',t:'the Charioteer',p:[[.36,.04],[.86,.2],[.92,.68],[.5,.96],[.06,.52]],e:[[0,1],[1,2],[2,3],[3,4],[4,0]]}],
+ 6:[{n:'Lyra',t:'the lyre of Orpheus',p:[[.22,.06],[.62,.04],[.46,.36],[.86,.46],[.74,.94],[.36,.84]],e:[[0,1],[1,2],[2,0],[2,3],[3,4],[4,5],[5,2]]},
+    {n:'Cygnus',t:'the Swan, or the Northern Cross',p:[[.5,.04],[.5,.36],[.52,.66],[.54,.96],[.08,.5],[.92,.2]],e:[[0,1],[1,2],[2,3],[4,1],[1,5]]},
+    {n:'the Sickle of Leo',t:"the lion's mane",p:[[.62,.96],[.56,.68],[.7,.44],[.62,.2],[.38,.04],[.12,.16]],e:[[0,1],[1,2],[2,3],[3,4],[4,5]]},
+    {n:'the Pleiades',t:'the Seven Sisters',p:[[.06,.54],[.3,.44],[.46,.22],[.72,.14],[.92,.36],[.64,.5]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,2]]}],
+ 7:[{n:'the Big Dipper',t:'in Ursa Major',p:[[.03,.2],[.2,.3],[.37,.34],[.53,.46],[.58,.82],[.93,.84],[.96,.46]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+    {n:'the Little Dipper',t:'with Polaris at the tip',p:[[.04,.12],[.2,.22],[.36,.28],[.52,.42],[.6,.8],[.94,.84],[.9,.46]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+    {n:'Corona Borealis',t:'the Northern Crown',p:[[.04,.18],[.14,.6],[.34,.9],[.6,.96],[.8,.82],[.92,.56],[.96,.22]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]}],
+ 8:[{n:'Orion',t:'the Hunter',p:[[.5,.04],[.18,.22],[.84,.18],[.32,.5],[.5,.55],[.68,.6],[.26,.94],[.78,.9]],e:[[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]]},
+    {n:'the Teapot',t:'in Sagittarius',p:[[.04,.6],[.3,.38],[.3,.8],[.5,.1],[.64,.42],[.6,.86],[.94,.36],[.94,.8]],e:[[0,1],[0,2],[1,2],[1,3],[3,4],[1,4],[4,5],[2,5],[4,6],[6,7],[7,5]]},
+    {n:'Leo',t:'the Lion',p:[[.3,.94],[.24,.64],[.36,.44],[.3,.24],[.12,.06],[.72,.34],[.96,.62],[.7,.68]],e:[[0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[6,7],[7,0],[5,7]]}]};
+const skyName=c=>{const s=skyOfC(c);return s?(s.n[0].toUpperCase()+s.n.slice(1))+', '+s.t:''};
+const skyKey=s=>s.toLowerCase().replace(/^the /,'').replace(/[^a-z]/g,'');
+// which real constellation this one is drawn on tonight
+function skyOfC(c,day){const L=SKYLIB[c.s.length];if(!L)return null;if(c.sky){const k=skyKey(c.sky),f=L.find(s=>skyKey(s.n)===k);if(f)return f}
+ return L[(Math.floor((dayNum(day||NIGHT)-1)/2)+strHash(c.c))%L.length]}
 
 /* ---------- 1v1: the whole challenge travels inside the link, no server ----------
    ?vs=<base64url JSON {d: night, h: fingerprint of the 5 constellations, p: [{i: id, n: name, r: [[stars lit as bits, tenths of a second, stars], ...]}]}>
@@ -1438,19 +1483,25 @@ const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE
 
 /* ---------- figures: one shape per star count, turned and mirrored per syndrome so no two look alike ---------- */
 // s: which side each star's label sits on (l, r, t, b), set by hand so labels stay clear of the lines
-const SHAPES={
- 3:{p:[[.12,.78],[.5,.12],[.88,.7]],e:[[0,1],[1,2],[2,0]],s:'ltr'},                                                   // a triangle, like the Summer Triangle
- 4:{p:[[.5,.06],[.86,.42],[.54,.94],[.16,.48]],e:[[0,1],[1,2],[2,3],[3,0]],s:'trbl'},                                  // a kite, like Crux
- 5:{p:[[.04,.28],[.27,.76],[.5,.38],[.73,.82],[.96,.24]],e:[[0,1],[1,2],[2,3],[3,4]],s:'lbtbr'},                        // a W, like Cassiopeia
- 6:{p:[[.06,.16],[.3,.3],[.52,.48],[.86,.4],[.92,.8],[.58,.86]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,2]],s:'ltbrrb'},     // a small dipper
- 7:{p:[[.03,.2],[.2,.3],[.37,.34],[.53,.46],[.58,.82],[.93,.84],[.96,.46]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],s:'tbtblrr'}, // the Big Dipper
- 8:{p:[[.5,.04],[.18,.22],[.84,.18],[.32,.5],[.5,.55],[.68,.6],[.26,.94],[.78,.9]],e:[[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]],s:'tlrlbrlr'}}; // Orion
-function figure(c,W,H,padX,padY,padB=padY){const sh=SHAPES[c.s.length],r=rng(strHash(c.c)),flip=r()<.5,ang=(r()-.5)*.6;
+function figure(c,W,H,padX,padY,padB=padY){const sh=skyOfC(c),r=rng(strHash(c.c)),flip=false,ang=(r()-.5)*.24; // drawn the right way round, as on a chart, only tilted a little
  let pts=sh.p.map(([x,y])=>{x=(flip?1-x:x)-.5+(r()-.5)*.05;y=y-.5+(r()-.5)*.05;return [x*Math.cos(ang)-y*Math.sin(ang),x*Math.sin(ang)+y*Math.cos(ang)]});
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
  const s=Math.max(10,Math.min((W-2*padX)/(x1-x0||1),(H-padY-padB)/(y1-y0||1))),ox=(W-(x1-x0)*s)/2,oy=padY+(H-padY-padB-(y1-y0)*s)/2;
  pts=pts.map(([x,y])=>[ox+(x-x0)*s,oy+(y-y0)*s]);
- return {pts,e:sh.e,cx:W/2,cy:H/2,side:[...sh.s].map(c=>flip&&c==='l'?'r':flip&&c==='r'?'l':c)}}
+ return {pts,e:sh.e,cx:W/2,cy:H/2,side:sidesOf(pts,sh.e,W,H)}}
+// each star's label goes where it is clearest: away from the lines, the other stars and the labels already placed, and inside the sky.
+// Labels are wide, so left or right is tried first; a label that would run off a narrow screen goes above or below instead
+function sidesOf(pts,E,W,H){const narrow=W<560,lw=Math.min(narrow?118:170,W*.4),lh=narrow?36:22,placed=[],out=[];
+ const boxOf=(x,y,k)=>k==='l'?[x-14-lw,y-lh/2,x-14,y+lh/2]:k==='r'?[x+14,y-lh/2,x+14+lw,y+lh/2]:k==='t'?[x-lw/2,y-14-lh,x+lw/2,y-14]:[x-lw/2,y+14,x+lw/2,y+14+lh];
+ const inB=(b,x,y)=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3];
+ pts.forEach(([x,y],i)=>{let best='r',bs=1e9;
+  for(const k of 'rltb'){const b=boxOf(x,y,k);let s=(k==='t'||k==='b')?.8:0;
+   if(b[0]<-6)s+=(-6-b[0])/8;if(b[2]>W+6)s+=(b[2]-W-6)/8;if(b[1]<-10)s+=6;if(b[3]>H+10)s+=6;
+   E.forEach(([a,c])=>{const [x1,y1]=pts[a],[x2,y2]=pts[c];for(let q=1;q<12;q++){const u=q/12;if(inB(b,x1+(x2-x1)*u,y1+(y2-y1)*u))s+=.5}});
+   pts.forEach(([ox,oy],j)=>{if(j!==i&&inB([b[0]-6,b[1]-6,b[2]+6,b[3]+6],ox,oy))s+=5});
+   placed.forEach(p=>{const ix=Math.min(b[2],p[2])-Math.max(b[0],p[0]),iy=Math.min(b[3],p[3])-Math.max(b[1],p[1]);if(ix>0&&iy>0)s+=4+ix*iy/(lw*lh)*8});
+   if(s<bs){bs=s;best=k}}
+  out.push(best);placed.push(boxOf(x,y,best))});return out}
 // draw a figure into an svg; m = lit stars, miss = reveal the unlit ones as missed
 function drawFigure(svg,c,f,m,opt={}){const n=c.s.length,lit=i=>m>>i&1,all=m===full(n);
  let h=`<defs><radialGradient id="halo${opt.id||''}"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".25" stop-color="#f3d993" stop-opacity=".35"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient></defs>`;
@@ -1561,7 +1612,7 @@ function labels(fresh){chart.querySelectorAll('.lbl').forEach(l=>l.remove());if(
  const c=P[S.i],f=WD.cells[S.i].f,W=WD.W,miss=S.phase==='reveal'&&S.m!==full(c.s.length);
  f.pts.forEach(([x,y],i)=>{const on=S.m>>i&1,show=on||miss,l=document.createElement('div');
   l.className='lbl'+(on?(fresh===i?' fresh':''):miss?' miss fresh':' off');l.innerHTML=`<b>${GREEK[i]}</b>${show?esc(c.s[i][0]):''}`;
-  let side=f.side[i];if(WD.narrow&&((side==='l'&&x<130)||(side==='r'&&W-x<130)))side=y<f.cy?'t':'b';if(!show)side=x<f.cx?'l':'r';
+  let side=f.side[i];if(!show)side=x<f.cx?'l':'r';
   const T={l:[-100,-50,-14,0,'right'],r:[0,-50,14,0,'left'],t:[-50,-100,0,-14,'center'],b:[-50,0,0,14,'center']}[side];
   l.style.left=(x+T[2])+'px';l.style.top=(y+T[3])+'px';l.style.transform=`translate(${T[0]}%,${T[1]}%)`;l.style.textAlign=T[4];chart.appendChild(l);
   const r=l.getBoundingClientRect(),cr=chart.getBoundingClientRect();let dx=0;if(r.left<cr.left)dx=cr.left-r.left;else if(r.right>cr.right)dx=cr.right-r.right;if(dx)l.style.left=(x+T[2]+dx)+'px'});
@@ -1574,7 +1625,9 @@ new ResizeObserver(()=>{if(!WD||chart.hidden)return;const W=chart.clientWidth,H=
  buildWorld();drawAll();if(!CAMA)camSnap(CAMT);else CAM={...camRect(CAMT)};labels()}).observe(chart);
 function header(c){const n=c.s.length;
  const lead=[c.aka&&`<b>${esc(c.aka)}</b>`,c.focus&&esc(c.focus[0].toUpperCase()+c.focus.slice(1))].filter(Boolean).join(', ');
- prompt.innerHTML=`<h1 class="syn" id="syn">${esc(c.c)}</h1><p class="sub">${lead?lead+'. ':''}${n} stars, ${S.i+1} of ${P.length}</p>`}
+ prompt.innerHTML=`<h1 class="syn" id="syn">${esc(c.c)}</h1><p class="sub">${lead?lead+'. ':''}${n} stars, ${S.i+1} of ${P.length}</p><p class="skyname">✦ Drawn on ${skyName(c)}</p>`;fitSyn()}
+// the title stays on one line: long names are set a little smaller rather than wrapping into the sky
+function fitSyn(){const el=$('syn');if(!el)return;el.classList.add('fit');el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&fs>16){fs-=1;el.style.fontSize=fs+'px'}}
 // the opening's narrative: centered over the sky, the line itself large; a new line fades in
 let NAR=0;
 function narrate(main){const cur=prompt.querySelector('.captbox .main');if(cur&&cur.textContent===main)return;const tok=++NAR;
@@ -1828,7 +1881,7 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
 </div>
  <div class="panel q q3"><p class="qh">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
   <div class="row"><button class="primary" id="cp">Copy result</button><button class="ghost" id="again">${VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p></div>
- <div class="panel q q4">${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b><span>Constellation is free. Tips keep new constellations coming every week.</span></span><i>Buy a coffee</i></a></div>
+ <div class="panel q q4">${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b><span>Keeps the sky free</span></span><i>Tip</i></a></div>
  </div>
  <div class="sibrow">${SIB}</div>
  <section class="review"><h2>Every constellation</h2>${P.map((c,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span><span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span></summary><div class="rvb" data-i="${i}"></div></details>`}).join('')}</section>`;

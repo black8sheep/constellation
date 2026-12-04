@@ -4,13 +4,14 @@ const bank=html.split('<script type="text/plain" id="bank">')[1].split('</script
 const js=html.split('<script>\n')[1].split('</script>')[0];
 const cut=(a,b)=>{const i=js.indexOf(a),j=js.indexOf(b,i);if(i<0||j<0)throw new Error('marker '+a);return js.slice(i,j)};
 const src=cut('const PER_NIGHT','const skyOf')+cut('function parseBank','/* ---------- 1v1')+cut('const norm=','const esc=')+
- ';module.exports={parseBank,pickNight,match,suggest,dayNum,SIZE}';
-const m={exports:{}};new Function('module',src)(m);const {parseBank,pickNight,match,suggest,SIZE}=m.exports;
+ ';module.exports={parseBank,pickNight,match,suggest,dayNum,SIZE,SKYLIB,skyKey}';
+const m={exports:{}};new Function('module',src)(m);const {parseBank,pickNight,match,suggest,SIZE,SKYLIB,skyKey}=m.exports;
 const B=parseBank(bank);let bad=0;const err=(c,t)=>{bad++;console.log('✗',c,'::',t)};
 const seen=new Set();
 for(const c of B){
  if(seen.has(c.c.toLowerCase()))err(c.c,'duplicate C');seen.add(c.c.toLowerCase());
  if(!c.pearl)err(c.c,'no PEARL');
+ if(c.sky&&!(SKYLIB[c.s.length]||[]).some(s=>skyKey(s.n)===skyKey(c.sky)))err(c.c,`SKY "${c.sky}" is not a ${c.s.length}-star constellation in the game's list`);
  if(c.s.length<3||c.s.length>8)err(c.c,'star count '+c.s.length);
  if(c.date&&!/^\d{4}-\d\d-\d\d$/.test(c.date))err(c.c,'bad DATE');
  c.s.forEach(([n,p,al],i)=>{if(!(p>=0&&p<=100))err(c.c,'pct '+n);
