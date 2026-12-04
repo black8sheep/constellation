@@ -1356,20 +1356,27 @@ function makeSky(DG, SD, touch, BAND){
   const fbm=(x,y,o)=>{let s=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){s+=a*pn(x*f+i*17.3,y*f-i*9.1);n+=a;f*=2.02;a*=.52}return s/n};
   const ca=Math.cos(BAND),sa=Math.sin(BAND);
   const band=(px,py)=>{const x=px/DG-.5,y=py/DG-.5;return [x*ca+y*sa,-x*sa+y*ca]};
-  // ---- density of the band: shape, clouds, dust ----
-  const G=touch?400:700,dens=new Float32Array(G*G),glowA=new Float32Array(G*G),coreA=new Float32Array(G*G);
+  // ---- density of the band: shape, billowing star clouds, dust filaments ----
+  // domain warping (noise fed through noise) gives the folded, filamentary look of a real long exposure
+  const warp=(x,y)=>{const qx=fbm(x,y,4),qy=fbm(x+5.2,y+1.3,4),rx=fbm(x+1.8*qx+1.7,y+1.8*qy+9.2,4),ry=fbm(x+1.8*qx+8.3,y+1.8*qy+2.8,4);return [fbm(x+1.8*rx,y+1.8*ry,6),rx,ry]};
+  const G=touch?520:980,dens=new Float32Array(G*G),glowA=new Float32Array(G*G),coreA=new Float32Array(G*G),hueA=new Float32Array(G*G);
   for(let j=0;j<G;j++)for(let i=0;i<G;i++){
     const [u,v]=band((i+.5)/G*DG,(j+.5)/G*DG);
-    const core=Math.exp(-(((u-.05)/.5)**2));                    // a broad, gentle brightening toward the middle
-    const w=.09+.02*fbm(u*2.6+5,.7,3)+.02*core,off=.03*(fbm(u*2.1,3.3,3)-.5),vv=(v-off)/w;
-    const B=Math.exp(-(vv*vv)*.85);
-    const cl=fbm(u*7+3,v*7+11,5),clouds=.78+.44*cl;                                     // soft star clouds, never holes
-    const dust=Math.max(0,fbm(u*3.2+1,(v-off)*13+2,5)-.56)*1.6*Math.exp(-((vv*.8)**2));    // faint lanes along the middle
-    const abs=1-Math.min(.22,dust);
-    const k=j*G+i;dens[k]=B*(.55+.9*cl)*abs;glowA[k]=B*clouds*abs;coreA[k]=core*B}
-  // the faint glow of stars too small to see one by one, kept low
+    const core=Math.exp(-(((u-.12)/.2)**2));                                       // the bright galactic centre, low on the band
+    const w=.075+.03*fbm(u*2.6+5,.7,3)+.06*core,off=.03*(fbm(u*2.1,3.3,3)-.5),vv=(v-off)/w;
+    const B=Math.exp(-(vv*vv)*.75);
+    const [f,rx,ry]=warp(u*2.2+11,(v-off)*6.5+4);
+    const cloud=.5+1.4*Math.pow(Math.max(0,f-.3)/.7,1.2);                             // bright billows with soft dark between
+    // dust: thin warped ridges, dense along the rift through the middle and around the core
+    const rg=1-Math.abs(fbm(u*5+1.8*rx,(v-off)*18+1.8*ry,5)*2-1),fil=Math.pow(Math.max(0,rg-.55)/.45,1.6);
+    const rift=Math.exp(-(((v-off+.012*Math.sin(u*9))/(w*.35))**2));
+    const abs=1-Math.min(.7,fil*(.4+.45*rift)*(.6+.6*core)+.25*rift*Math.max(0,.55-f));
+    const k=j*G+i,I=B*cloud*abs*(.6+1.2*core)*(.88+.24*Math.random());
+    dens[k]=B*(.4+.9*cloud)*abs;glowA[k]=I;coreA[k]=core*B;hueA[k]=ry}
   const glow=document.createElement('canvas');glow.width=glow.height=G;const gx=glow.getContext('2d'),img=gx.createImageData(G,G),d=img.data;
-  for(let k=0;k<G*G;k++){const a=glowA[k],c=coreA[k],o=k*4;const e=Math.min(1,a);d[o]=150+55*e+50*c;d[o+1]=150+25*e-5*c;d[o+2]=235-10*e-15*c;d[o+3]=Math.min(255,a*(.24+.08*c)*255)}
+  for(let k=0;k<G*G;k++){const a=Math.min(1.4,glowA[k]),c=coreA[k],h=hueA[k],o=k*4;
+    // colour: warm pink-white where it is brightest and in the core, violet and blue toward the edges, a touch of teal in places
+    const wa=Math.min(1,a);d[o]=135+90*wa+30*c-20*(h-.5);d[o+1]=140+70*wa+5*c+25*(h-.5);d[o+2]=225+10*wa-25*c;d[o+3]=Math.min(255,a*.55*255)}
   gx.putImageData(img,0,0);
   // ---- stars ----
   const SDc=Math.round(DG*SD),stars=document.createElement('canvas');stars.width=stars.height=SDc;const sx=stars.getContext('2d');sx.scale(SD,SD);
@@ -1381,7 +1388,7 @@ function makeSky(DG, SD, touch, BAND){
   const lum=()=>1-Math.pow(R(),.45);                                                     // many faint, a few bright
   const nField=Math.round(DG*DG/(touch?150:95));for(let i=0;i<nField;i++)place(R()*DG,R()*DG,lum(),0);
   const nBand=Math.round(DG*DG/(touch?16:10));
-  for(let i=0;i<nBand;i++){const x=R()*DG,y=R()*DG,gi=Math.min(G-1,x/DG*G|0),gj=Math.min(G-1,y/DG*G|0);if(R()<Math.min(1,dens[gj*G+gi]*.5))place(x,y,lum()*.97,1)}
+  for(let i=0;i<nBand;i++){const x=R()*DG,y=R()*DG,gi=Math.min(G-1,x/DG*G|0),gj=Math.min(G-1,y/DG*G|0);if(R()<Math.min(1,dens[gj*G+gi]*.55))place(x,y,lum()*.97,1)}
   // drawn grouped by colour; faint band stars are the finest dust of light, the field stars a touch larger
   COL.forEach((c,ci)=>{sx.fillStyle=`rgb(${c})`;const b=buckets[ci];for(let i=0;i<b.length;i+=4){const m=b[i+2],s=m<.3?.6:m<.6?.85:m<.78?1.2:1.6;sx.globalAlpha=Math.min(1,.3+m*.85);sx.fillRect(b[i],b[i+1],s,s)}});
   sx.globalAlpha=1;
