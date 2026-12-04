@@ -18,6 +18,7 @@
 <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Cormorant Garamond (Cormorant Project), SIL Open Font License 1.1, see fonts/OFL-cormorant-garamond.txt: the engraved-atlas lettering */
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cinzel-600.woff2) format("woff2")}
 @font-face{font-family:"Pixelify Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-600.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-600.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-500-italic.woff2) format("woff2")}
@@ -87,7 +88,7 @@ html.playing .app{position:fixed;top:var(--vvT,0px);left:0;right:0}
 html.ending .world{position:absolute;left:0;top:0;width:100%;height:var(--appH,100dvh)}
 html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
-.mark{font:italic 600 25px/1 var(--serif);color:var(--gilt);margin:0;letter-spacing:.01em;background:none;border:0;padding:0;text-decoration:none}
+.mark{font:600 19px/1 "Cinzel","Cormorant Garamond",Georgia,serif;color:var(--gilt);margin:0;letter-spacing:.08em;background:none;border:0;padding:0;text-decoration:none}
 .hud{display:flex;align-items:center;gap:16px}
 .pips{display:flex;gap:4px;align-items:center;font-size:19px;line-height:1}
 .pips span{opacity:.55;filter:grayscale(.3)}
@@ -219,7 +220,7 @@ html.home .top .mark{visibility:hidden}
 .scorp{display:block;width:min(clamp(190px,52vw,290px),30vh);height:auto;margin:0 auto 6px;overflow:visible}
 /* the logo sits in the sky like any constellation: fine, faint lines and stars that glow rather than dots */
 .scorp g[stroke],.scorp g[fill="none"]{opacity:.55}.scorp line,.scorp polyline{stroke-width:1}.scorp{filter:drop-shadow(0 0 2px rgba(255,244,220,.55)) drop-shadow(0 0 7px rgba(255,236,200,.25))}
-.title{font:italic 600 clamp(46px,13vw,112px)/.95 var(--serif);color:var(--gilt-hi);margin:0;letter-spacing:-.01em}
+.title{font:600 clamp(26px,8.2vw,78px)/1.05 "Cinzel","Cormorant Garamond",Georgia,serif;letter-spacing:.08em;color:var(--gilt-hi);margin:0 -.08em 0 0}
 .night{color:var(--mist);margin:14px 0 0;font-size:16px}
 .lede{font:italic 500 clamp(21px,3vw,27px)/1.3 var(--serif);margin:10px auto 24px;color:var(--star);max-width:24ch;text-wrap:balance}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -361,7 +362,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .rvb{grid-template-columns:minmax(0,1fr)}
  .mini{max-width:360px}
  .top{padding-top:10px}
- .mark{font-size:21px}
+ .mark{font-size:17px}
  .score{font-size:23px}
  .hud{gap:10px}
  .lbl{font-size:13px;max-width:9.5em}
@@ -371,9 +372,9 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .form input{font-size:17px;padding:11px 12px}
  .panel{padding:18px}
 }
-@media (max-width:380px){.mark{font-size:18px}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
+@media (max-width:380px){.mark{font-size:15px}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
 @media (max-height:700px){.scorp{width:min(150px,24vh)}.intro>.coffee{margin-top:8px}.sib img{width:44px}.night{margin-top:8px}.lede{margin-bottom:16px}.foot{margin-top:18px}}
-@media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(30px + env(safe-area-inset-top));left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:44px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
+@media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(30px + env(safe-area-inset-top));left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:30px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
