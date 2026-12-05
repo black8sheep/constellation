@@ -1946,7 +1946,9 @@ function finish(){if(S.phase!=='ask')return;cancelAnimationFrame(raf);clearInter
  const last=S.i>=P.length-1;
  dockIdle(last?'Press Enter to see the sky':'Press Enter to continue',last?'The sky':'Next');
  // after the last constellation there is nothing more to type: the box fades away (a phone keyboard closes) and the sky follows
- if(last){dock.classList.add('away');if(TOUCH)$('ans').blur()}
+ // on a phone the keyboard closes as soon as a constellation is done, so the whole reveal can be seen
+ if(TOUCH)$('ans').blur();
+ if(last)dock.classList.add('away');
  fb(done?`Relit. +${pop(r.m)*STAR_PTS} for stars, +${DONE_PTS} bonus.`:`${pop(r.m)} of ${n} stars. ${n-pop(r.m)===1?'The missing star is':'The missing stars are'} shown in rose.`,done?'ok':'note');
  const go=()=>{if(S.phase!=='reveal'||S.adv!==go)return;S.adv=null;travel()};S.adv=go;
  setTimeout(go,done?(still?3200:3600):(still?6500:7000))} // the missed stars stay up a little longer, so they can be read
