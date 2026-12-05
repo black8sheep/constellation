@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
 <meta name="theme-color" content="#0a1530">
 <meta name="description" content="A daily medical trivia game. Each constellation is a syndrome; light its stars by naming its classic features before the timer runs out.">
-<link rel="preload" href="fonts/cormorant-600-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Two typefaces only. Cinzel (Natanael Gama), SIL Open Font License 1.1, see fonts/OFL-cinzel.txt: classical Roman capitals for every
@@ -387,6 +387,33 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 /* keyboard up on a phone: the sky stays as it is under the keyboard; the answer box lifts to sit just above it */
 html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--kbH,0px)))}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- terms ---------- */
+.dlgbox.terms{display:flex;flex-direction:column;padding:0;overflow:hidden;max-height:min(90vh,90dvh);max-width:560px;width:min(560px,100%);box-sizing:border-box;text-align:left}
+.terms .tbody{overflow:auto;padding:22px 24px 10px;overscroll-behavior:contain;outline:none}
+.terms h2{margin-bottom:2px}.terms .fine{margin-bottom:16px}
+.terms h3{font:600 16px/1.3 var(--serif);letter-spacing:.05em;color:var(--gilt-hi);margin:18px 0 6px}
+.terms p{font-size:16px;line-height:1.55}
+.terms .tnote{border:1px solid var(--gilt);border-radius:8px;padding:12px 14px 2px;background:rgba(220,181,96,.08)}
+.terms .tnote h3{margin-top:0;font-size:18px}
+.terms a{color:var(--star);text-decoration-color:var(--gilt);overflow-wrap:anywhere}
+.terms .tfoot{flex:none;display:flex;justify-content:center;padding:12px 24px 16px;border-top:1px solid var(--line);background:var(--plate)}
+@media (max-width:420px){.terms .tbody{padding:18px 18px 8px}.terms p{font-size:15px}}
+/* ---------- the duel button, beside Begin ---------- */
+.duel{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px 14px;border-radius:999px;border:1px solid #f6d3e2;
+ background:linear-gradient(#f2c3d7,#d993b2 55%,#b9708f);color:#2b0f1c;font:600 24px/1 var(--serif);letter-spacing:.07em;cursor:pointer;white-space:nowrap;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,60,.25),0 5px 0 #7f3f5a,0 9px 22px rgba(0,0,0,.45),0 0 28px rgba(224,163,191,.2);
+ transition:transform .12s ease,box-shadow .12s ease,filter .2s ease;text-shadow:0 1px 0 rgba(255,236,244,.5)}
+.duel:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.duel:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(110,30,60,.25),0 1px 0 #7f3f5a,0 3px 10px rgba(0,0,0,.45)}
+.duel .sw{font-size:.9em;line-height:1}
+.intro .row.pair{flex-wrap:nowrap;gap:12px;align-items:stretch}
+.intro .row.pair .begin{min-width:0}
+@media (max-height:600px){.duel{font-size:21px;padding:10px 20px 11px}}
+@media (max-width:560px){.intro .row.pair .begin{padding:12px 16px 13px;gap:8px;font-size:20px}.intro .row.pair .begin .bst4{width:17px;height:17px}.duel{padding:12px 16px 13px;font-size:20px}}
+@media (max-width:440px){.intro .row.pair .begin{padding:11px 13px 12px;gap:6px;font-size:18px;letter-spacing:.05em}.intro .row.pair .begin .bst4{width:15px;height:15px}.duel{padding:11px 14px 12px;gap:6px;font-size:18px;letter-spacing:.05em}}
+@media (max-width:360px){.intro .row.pair{gap:8px}.intro .row.pair .begin{padding:11px 11px 12px;gap:5px;font-size:16px;letter-spacing:.04em}.intro .row.pair .begin .bst4{width:13px;height:13px}.duel{padding:11px 12px 12px;gap:5px;font-size:16px;letter-spacing:.04em}}
+@media (prefers-reduced-motion:reduce){.duel{transition:none}}
 </style>
 </head>
 <body>
@@ -415,6 +442,38 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
  </ul>
  <p class="fine">Missed stars and a pearl for each constellation are on the results page.</p>
  <div class="row"><button class="primary" id="howX">Got it</button></div>
+</div></div>
+<div class="dlg" id="terms" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="dlgbox terms">
+ <div class="tbody" tabindex="0">
+ <h2 id="termsH">Terms &amp; privacy</h2>
+ <p class="fine">Last updated December 5, 2026</p>
+ <section class="tnote"><h3>Not medical advice</h3>
+ <p>Constellation is a free trivia game for study and fun. Nothing in it is medical advice, a diagnosis or a treatment recommendation. It does not replace clinical judgment, supervision, official board materials, or care from a qualified professional. Never use it to make a decision about a patient or your own health. In an emergency, call your local emergency number.</p></section>
+ <h3>No guarantees</h3>
+ <p>The content is written with care, but it can contain errors, simplify things, or fall out of date. Any percentages or estimates in the game are estimates. The game is provided as is, without warranties of any kind. It may change or go offline at any time.</p>
+ <h3>Not affiliated</h3>
+ <p>Constellation is an independent project. It is not affiliated with or endorsed by the NBME, USMLE, FSMB, any medical school or any test-prep company. Other names belong to their owners and appear only to identify them.</p>
+ <h3>Fair play</h3>
+ <p>The game is for personal, non-commercial use. Please don't disrupt the site, and don't copy the question bank to republish or sell it.</p>
+ <h3>Ownership</h3>
+ <p>The game, its art and its question bank are &copy; 2026 blacksheep. The constellation figure drawings are adapted from Johan Meuris's illustrations for Stellarium and are shared under the Free Art License. Star positions come from the Hipparcos catalogue. Fonts are used under the SIL Open Font License.</p>
+ <h3>Liability</h3>
+ <p>To the fullest extent the law allows, the creator is not liable for any loss or harm from using the game or relying on its content.</p>
+ <h3>Links and tips</h3>
+ <p>Links to other sites, such as Black Sheep or the tip page, are there for convenience. Those sites have their own terms. Tips are voluntary and unlock nothing.</p>
+ <h3>Privacy</h3>
+ <p>There are no accounts, ads, tracking cookies or third-party analytics. Fonts and images are served from this site.</p>
+ <p>Your browser keeps three small items for this site: a random player ID made on your first visit, the name you type for a duel, and whether sound is on or off. The game does not save your answers on your device.</p>
+ <p>When you finish tonight's constellations, your total score and your random player ID go to the server to build the nightly score curve. Each night's scores are deleted 60 days later.</p>
+ <p>In a live duel, the server receives your random player ID, your duel name, and the stars you light and the time you take on each constellation, so your friend can follow along. A duel room deletes itself two days after it is made. A duel link you send to a friend carries your name, your random player ID and your results inside the link itself. It is not stored on the server.</p>
+ <p>The site runs on Cloudflare, which handles standard request data such as IP addresses. Clearing this site's data in your browser removes everything stored on your device.</p>
+ <p>Constellation is meant for adults in medical training. It is not directed at children under 13.</p>
+ <h3>Changes and law</h3>
+ <p>These terms may change, and the date at the top will change with them. Playing after an update means you accept the new version. These terms are governed by the laws of the State of New Jersey, USA.</p>
+ <h3>Contact</h3>
+ <p>Open an issue at <a href="https://github.com/black8sheep/constellation/issues" target="_blank" rel="noopener">github.com/black8sheep/constellation/issues</a>.</p>
+ </div>
+ <div class="tfoot"><button class="primary" id="termsX">Close</button></div>
 </div></div>
 <script type="text/plain" id="bank">
 # CONSTELLATION BANK
@@ -1975,19 +2034,19 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
  prompt.innerHTML=`<div class="intro" id="intro">
   <h1 class="title">${TITLEFIG}Constellation</h1>
   <p class="lede">Relight the night sky.</p>
-  <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a 1v1':''}</p>
+  <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a duel':''}</p>
   ${vsIntro()}
-  <div class="row">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>Begin the night</span><svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></button>`}</div>
+  <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>Begin the night</span><svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
-  <div class="links"><button class="linkbtn" id="how">How to play</button>${VS?'':'<button class="linkbtn" id="vsStart" aria-expanded="false">Play a friend live</button>'}</div>
+  <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
   <div class="footrow"><p class="foot">Five new constellations every night. Not medical advice.</p><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
   ${VS?'':SIBC}</div>`;
- $('how').onclick=howOpen;
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;
  if(!VS){const bx=$('vsStartBox'),shut=()=>{bx.hidden=true;$('vsStart').setAttribute('aria-expanded','false');$('vsStart').focus({preventScroll:true})};
   $('vsStart').onclick=()=>{bx.hidden=false;$('vsStart').setAttribute('aria-expanded','true');sfx('blip');if(!TOUCH)$('vsName').focus({preventScroll:true})};
   $('vsX').onclick=shut;bx.addEventListener('click',e=>{if(e.target===bx)shut()});bx.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});vsWire('live')}
- if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Constellation 1v1: play tonight, then send me your result ✨':'How many constellations can you complete? ✨',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
+ if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Constellation duel: play tonight, then send me your result ✨':'How many constellations can you complete? ✨',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=begin;if(!TOUCH)$('play').focus({preventScroll:true})}
 // the start page breaks into its letters, and they fly off every which way
 let SHARDS=[];
@@ -2014,6 +2073,9 @@ function shatter(){const root=$('intro');if(still||!root)return 0;const box=docu
   if(live)requestAnimationFrame(step);else{box.remove();SHARDS=[];root.style.visibility=''}};
  requestAnimationFrame(step);return 900}
 function begin(){audio();padStart();sfx('blip');S.i=0;S.res=[];const t=shatter();setTimeout(()=>{opening();fitApp()},t)}
+function termsOpen(){$('terms').hidden=false;sfx('blip');$('terms').querySelector('.tbody').scrollTop=0;$('termsX').focus({preventScroll:true})}
+function termsClose(){$('terms').hidden=true;$('termsL')?.focus({preventScroll:true})}
+$('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 function howOpen(){$('howto').hidden=false;sfx('blip');$('howX').focus()}
 function howClose(){$('howto').hidden=true;$('play')?.focus({preventScroll:true})}
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
@@ -2069,7 +2131,7 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  const R=$('results');R.hidden=false;hud();
  const K=skyOf(share()),dn=doneOf(S.res),allStars=P.reduce((t,c)=>t+c.s.length,0);
  caption(dn===P.length?'The sky is whole again.':`${K.p}% of the sky relit.`,`${dn} of ${P.length} constellations, ${starsOf(S.res)} of ${allStars} stars shining.`);
- dock.innerHTML=`<button class="more" id="more">${VS||LIVE?'Your 1v1':'Your night'} <i aria-hidden="true">▾</i></button>`;$('more').onclick=()=>R.scrollIntoView({behavior:'smooth'});dock.classList.remove('away');
+ dock.innerHTML=`<button class="more" id="more">${VS||LIVE?'Your duel':'Your night'} <i aria-hidden="true">▾</i></button>`;$('more').onclick=()=>R.scrollIntoView({behavior:'smooth'});dock.classList.remove('away');
  const tot=total(),ch=VS&&VS.mode==='challenge';
  const mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0]),me:false}:null;
  const side=LIVE?'':ch?vsBox('back'):VS?(VS.mode==='invite'?vsBox('reply'):''):vsBox('new');
@@ -2122,15 +2184,15 @@ function vsCard(A,B){const o=vsOutcome(A,B),W=o.out>0?A:B;
  const pl=(X,d,s,win)=>`<div class="vsp${win>0?' win':''}"><span class="who">${vsName(X)}</span><span class="big">${d}</span><span class="sm">constellations, ${s} stars</span></div>`;
  const cell=r=>`<span class="d">${'★'.repeat(pop(r.m))}${'☆'.repeat(r.n-pop(r.m))}</span>`;
  const rows=A.res.map((r,i)=>{const q=B.res[i],wa=ptsOf(r)>ptsOf(q),wb=ptsOf(q)>ptsOf(r);return `<div class="vsrow"><span class="a${wa?' w':''}">${cell(r)}</span><span class="c">${VSSAME||LIVE||!VS?esc(P[i]?.c||''):'Constellation '+(i+1)}</span><span class="b${wb?' w':''}">${cell(q)}</span></div>`}).join('');
- return `<div class="vs" role="group" aria-label="1v1 result"><div class="rhead"><b>Shared sky, night ${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
+ return `<div class="vs" role="group" aria-label="Duel result"><div class="rhead"><b>Shared sky, night ${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
  <div class="vshead">${pl(A,o.da,o.sa,o.out)}<span class="vsmid">vs</span>${pl(B,o.db,o.sb,-o.out)}</div>
  <p class="vsres">${head}</p><p class="vssub">${o.sub}</p>${rows}
  ${VS&&!VSSAME&&!LIVE?'<p class="vssub" style="margin-top:12px">The constellations changed after this challenge was made, so only the counts are compared.</p>':''}</div>`}
 function vsIntro(){if(!VS)return '';const who=esc(VS.p[0].n||'A friend');
- if(VS.mode==='mineinv')return `<div class="vsin"><p class="t">This is your 1v1 invite</p><p class="s">Send it to a friend. They play first and send their night back; then you play it and you both see who won.</p></div>`;
- if(VS.mode==='invite')return `<div class="vsin"><p class="t">${who} invited you to a 1v1</p><p class="s">You go first. Play the 5 constellations${NIGHT<TODAY?` from night ${DAYN}`:''}, then send your night back.</p></div>`;
- if(VS.mode==='mine')return `<div class="vsin"><p class="t">This is your 1v1 link</p><p class="s">Send it to a friend. They play the same 5 constellations, then send their result back to you.</p></div>`;
- if(VS.mode==='challenge')return `<div class="vsin"><p class="t">${who} challenged you to a 1v1</p><p class="s">Same 5 constellations${NIGHT<TODAY?` from night ${DAYN}`:''}. Most constellations completed wins; stars break a tie. Their score stays hidden until you finish.</p></div>`;
+ if(VS.mode==='mineinv')return `<div class="vsin"><p class="t">This is your duel invite</p><p class="s">Send it to a friend. They play first and send their night back; then you play it and you both see who won.</p></div>`;
+ if(VS.mode==='invite')return `<div class="vsin"><p class="t">${who} invited you to a duel</p><p class="s">You go first. Play the 5 constellations${NIGHT<TODAY?` from night ${DAYN}`:''}, then send your night back.</p></div>`;
+ if(VS.mode==='mine')return `<div class="vsin"><p class="t">This is your duel link</p><p class="s">Send it to a friend. They play the same 5 constellations, then send their result back to you.</p></div>`;
+ if(VS.mode==='challenge')return `<div class="vsin"><p class="t">${who} challenged you to a duel</p><p class="s">Same 5 constellations${NIGHT<TODAY?` from night ${DAYN}`:''}. Most constellations completed wins; stars break a tie. Their score stays hidden until you finish.</p></div>`;
  return ''}
 const VSBOX={new:['Share the sky','Send tonight to a friend. They play the same 5 constellations, then you both see who completed more.','Challenge a friend'],
  invite:['Share the sky',"Your friend plays tonight's constellations first and sends you their night. You play it next.",'Send invite'],
@@ -2143,12 +2205,12 @@ function vsWire(kind){if(!kind)return;const inp=$('vsName'),go=$('vsGo'),msg=$('
  inp.addEventListener('input',()=>{MYNAME=cleanName(inp.value);store.set('cn-name',MYNAME)});
  go.onclick=()=>{MYNAME=cleanName(inp.value);store.set('cn-name',MYNAME);const tot=total(),d=doneOf(S.res);
   if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}`;return}
-  if(kind==='invite')return vsShare(`${MYNAME?MYNAME+' invited you':"You're invited"} to a Constellation 1v1 (night ${DAYN}). Play it, then send me your result ✨`,vsLink([{i:ME,n:MYNAME,r:[]}]),go,msg);
+  if(kind==='invite')return vsShare(`${MYNAME?MYNAME+' invited you':"You're invited"} to a Constellation duel (night ${DAYN}). Play it, then send me your result ✨`,vsLink([{i:ME,n:MYNAME,r:[]}]),go,msg);
   if(kind==='reply')return vsShare(`Your turn! I completed ${d} of ${P.length} constellations (${tot} pts) on Constellation #${DAYN}. Can you beat it? ✨`,vsLink([meP()]),go,msg);
   if(kind==='new')return vsShare(`I completed ${d} of ${P.length} constellations (${tot} pts) on Constellation #${DAYN}. Can you beat it? ✨`,vsLink([meP()]),go,msg);
-  vsShare(`I took your Constellation 1v1 (night ${DAYN}). See who won ✨`,vsLink([VS.p[0],meP()]),go,msg)}}
+  vsShare(`I took your Constellation duel (night ${DAYN}). See who won ✨`,vsLink([VS.p[0],meP()]),go,msg)}}
 async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
- if(navigator.share&&TOUCH){try{await navigator.share({title:'Constellation 1v1',text,url});say('Sent. Their result comes back as a link.');return}catch(e){if(e&&e.name==='AbortError')return}}
+ if(navigator.share&&TOUCH){try{await navigator.share({title:'Constellation duel',text,url});say('Sent. Their result comes back as a link.');return}catch(e){if(e&&e.name==='AbortError')return}}
  const all=`${text}\n${url}`;let ok=false;try{await navigator.clipboard.writeText(all);ok=true}catch(e){}
  if(!ok){try{const ta=document.createElement('textarea');ta.value=all;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
  if(ok){const o=btn.textContent;btn.textContent='Link copied';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
@@ -2184,7 +2246,7 @@ function liveState(){const m=LV.st,me=liveMe();if(!me)return;
  liveOppBar();if(S.phase==='end')liveEnd()}
 function liveLobby(){const me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;
  const seat=(X)=>X?`<div class="seat${X.ready?' rdy':''}"><b>${X.you?'You':esc(X.n||'Friend')}</b><span>${X.ready?'Ready':X.on?'Not ready':'Away'}</span></div>`:`<div class="seat empty"><b>Waiting</b><span>Send the link</span></div>`;
- const html=`<div class="intro"><h1 class="title">${TITLEFIG}Constellation</h1><p class="night">Live 1v1, night ${DAYN}, room ${ROOM.c}</p>
+ const html=`<div class="intro"><h1 class="title">${TITLEFIG}Constellation</h1><p class="night">Live duel, night ${DAYN}, room ${ROOM.c}</p>
  <div class="lobby">${seat(me||{you:true,on:true})}<span class="vsmid">vs</span>${seat(op)}</div>
  <p class="lede" style="font-size:22px">${!LV.st?'Connecting…':!both?'Send this link to a friend. You start when you both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press ready.`:op.ready?`${esc(op.n||'Your friend')} is ready.`:'Press ready when you are both here.'}</p>
  <div class="row"><button id="lvGo" class="primary" ${both?'':'disabled'}>${meR?'Cancel':both?"I'm ready":'Waiting for a friend'}</button></div>
@@ -2194,7 +2256,7 @@ function liveLobby(){const me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;
  prompt.innerHTML=html;if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}
  let nt=0;$('vsName').addEventListener('input',e=>{MYNAME=cleanName(e.target.value);store.set('cn-name',MYNAME);clearTimeout(nt);nt=setTimeout(()=>liveSend({t:'name',n:MYNAME}),400)});
  $('lvGo').onclick=()=>{audio();sfx('blip');liveSend({t:'ready',on:!meR})};
- $('lvShare').onclick=()=>vsShare('Constellation live 1v1 ✨',liveURL(),$('lvShare'),$('vsMsg2'));
+ $('lvShare').onclick=()=>vsShare('Constellation live duel ✨',liveURL(),$('lvShare'),$('vsMsg2'));
  $('lvSolo').onclick=()=>location.href=location.pathname}
 function liveCountdown(at){if(LV.cd)return;S.phase='count';prompt.innerHTML='';chart.hidden=false;padStart();
  const el=document.createElement('div');el.className='count';chart.appendChild(el);let lastN=0;
