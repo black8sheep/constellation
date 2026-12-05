@@ -1753,8 +1753,8 @@ function drawCst(i,mode,m=0,fresh=-1){const g=$('cg'+i);if(!g)return;const c=P[i
  let h='';
  // its mythological figure, a soft white tracing behind the stars: out while none is lit, coming up a little with each star,
  // full once every star is lit. It eases from where it was, so lighting a star brightens it rather than redrawing it
- const lv=mode==='ghost'?0:all?1:Math.pow([...Array(n)].filter((_,k)=>m>>k&1).length/n,1.25),old=g.querySelector('.figart'),was=old&&!old.style.animation?+getComputedStyle(old).opacity/.52:g.dataset.fa!=null?+g.dataset.fa:lv;g.dataset.fa=lv;
- if(f.art&&(lv>0||was>0)){const a=f.art;h+=`<image class="figart" href="${a.href}" width="${a.w}" height="${a.h}" transform="matrix(${a.m.map(v=>+v.toFixed(4)).join(' ')})" mask="url(#artmask)" preserveAspectRatio="none" style="opacity:${(.52*was).toFixed(3)}" data-to="${(.52*lv).toFixed(3)}"/>`}
+ const lv=mode==='ghost'?0:all?1:Math.pow([...Array(n)].filter((_,k)=>m>>k&1).length/n,1.25),old=mode==='ghost'?null:g.querySelector('.figart'),was=old?+getComputedStyle(old).opacity/.52:mode==='play'?0:lv;
+ if(f.art&&mode!=='ghost'&&(lv>0||was>0)){const a=f.art;h+=`<image class="figart" href="${a.href}" width="${a.w}" height="${a.h}" transform="matrix(${a.m.map(v=>+v.toFixed(4)).join(' ')})" mask="url(#artmask)" preserveAspectRatio="none" style="opacity:${(.52*was).toFixed(3)}" data-to="${(.52*lv).toFixed(3)}"/>`}
  f.e.forEach(([a,b],j)=>{const [x1,y1]=f.pts[a],[x2,y2]=f.pts[b],lit=on(a)&&on(b),nw=lit&&(fresh===a||fresh===b);
   h+=`<line class="ln${nw?' fresh':''}" data-a="${a}" data-b="${b}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" pathLength="1" vector-effect="non-scaling-stroke" stroke="${lit?'#e9c878':'#a9b7d6'}" stroke-opacity="${lit?(all?.78:.62):(mode==='ghost'?.07:.14)}" stroke-width="${lit?(all?2.2:1.6):1}" stroke-linecap="round"/>`});
  f.pts.forEach(([x,y],k)=>{const lit=on(k),miss=mode==='done'&&!lit;
