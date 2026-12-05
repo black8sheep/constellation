@@ -131,7 +131,7 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .dock{padding:6px 0 calc(14px + env(safe-area-inset-bottom))}
 @media (max-width:760px) and (pointer:coarse){html.playing .dock{padding-bottom:calc(4px + env(safe-area-inset-bottom))}html.playing .timer{margin-top:8px}html.playing .fb{margin-top:4px}}
 /* hidden but still holding its height, so the sky above never resizes; a phone keyboard that is open stays open */
-.dock{transition:opacity .5s ease}
+.dock{transition:opacity .5s ease,transform .24s cubic-bezier(.2,.7,.3,1)}
 .dock.away{opacity:0;pointer-events:none;transition:opacity .35s ease}
 .form{display:flex;gap:10px}
 /* on a phone the dock button is a compact labelled pill, so the answer box keeps most of the width */
@@ -1480,8 +1480,9 @@ const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=v
  const o=Math.round(innerWidth);FULLH[o]=Math.max(FULLH[o]||0,h); // keyed by width: the keyboard never changes it, turning the phone does
  // keyboard up: the sky keeps its full size (the keyboard simply covers its lower part, and nothing is redrawn);
  // only the answer box rises to sit just above the keyboard. The title at the top stays where it is
- const kb=play&&h<FULLH[o]*.8;de.classList.toggle('kb',kb);
- de.style.setProperty('--appH',Math.round(kb?FULLH[o]:h)+'px');de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
+ const kb=play&&h<FULLH[o]*.8&&document.activeElement===$('ans');de.classList.toggle('kb',kb); /* only while the answer box has the keyboard */
+ de.style.setProperty('--appH',Math.round(play&&h<FULLH[o]*.8?FULLH[o]:h)+'px'); /* while a keyboard is on screen, opening or closing, the sky keeps its full size */
+ de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
  if(play&&(scrollX||scrollY))scrollTo(0,0)};
 // the keyboard animates in and out for about a third of a second, and iOS reports its size late: settle a few times
 const settle=()=>{fitApp();layout();[60,180,350,600].forEach(t=>setTimeout(()=>{fitApp();layout()},t))};
@@ -1827,6 +1828,8 @@ function buildDock(){if($('f'))return;
  // a quick way to start over: the x in the box, or Escape. Neither moves focus, so a phone keyboard stays open
  ['pointerdown','mousedown'].forEach(t=>$('clr').addEventListener(t,e=>e.preventDefault()));$('clr').addEventListener('click',()=>clearAns());
  inp.addEventListener('keydown',e=>{if(e.key==='Escape'&&inp.value){e.preventDefault();e.stopPropagation();clearAns()}});
+ // the moment the answer box lets go of the keyboard, the box drops back down with it, without waiting for the screen to report its new size
+ inp.addEventListener('blur',()=>{if(TOUCH)fitApp()});inp.addEventListener('focus',()=>{if(TOUCH)settle()});
  inp.addEventListener('input',()=>{if(pend>=0&&S.phase==='ask'){pend=-1;inp.classList.remove('pend');goLabel('Light')}});
  // one input for the whole night, so a phone keyboard stays open between constellations
  ['pointerdown','mousedown'].forEach(t=>$('skip').addEventListener(t,e=>e.preventDefault()));$('skip').addEventListener('click',()=>{if(S.phase==='ask'&&!S.look)finish()});
