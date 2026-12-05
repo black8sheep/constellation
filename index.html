@@ -245,13 +245,6 @@ html.home .top .mark{visibility:hidden}
 .vsform button{white-space:nowrap}
 .vsmsg{margin:10px 0 0!important;color:var(--mist);font-size:14px;min-height:1em}
 .vsmsg .bubble{margin-top:6px}
-.lobby{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:14px auto 22px;max-width:460px}
-.seat{border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center;background:rgba(9,19,44,.6)}
-.seat b{display:block;font:italic 600 22px var(--serif)}
-.seat span{font-size:14px;color:var(--mist)}
-.seat.rdy{border-color:var(--gilt)}.seat.rdy span{color:var(--gilt-hi)}
-.seat.empty b{color:var(--dim)}
-.vsmid{font:italic 600 22px var(--serif);color:var(--dim)}
 .count{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:3;pointer-events:none}
 .count b{font:italic 600 120px/1 var(--serif);color:var(--gilt-hi)}
 .count span{color:var(--mist)}
@@ -358,11 +351,15 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 .vsp.win .big{color:var(--gilt-hi)}
 .vsres{font:italic 600 30px var(--serif);text-align:center;margin:0}
 .vssub{color:var(--mist);text-align:center;font-size:15px;margin:4px 0 14px}
-.vsrow{display:grid;grid-template-columns:1fr minmax(0,2fr) 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(42,62,108,.6);font-size:15px}
+.vsrow{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'c c' 'a b';gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid rgba(42,62,108,.6);font-size:15px}
+.vsrow .c{grid-area:c}.vsrow .a{grid-area:a}.vsrow .b{grid-area:b}
 .vsrow .c{text-align:center;color:var(--mist);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vsrow .a{text-align:left}.vsrow .b{text-align:right}
 .vsrow .w{color:var(--gilt-hi)}
-.vsrow .d{letter-spacing:2px}
+.vsrow .d{letter-spacing:1px;font-size:14px;white-space:nowrap}
+.vsmid{font:italic 600 22px var(--serif);color:var(--dim)}
+.vsp .zod.vz{display:block;width:52px;height:52px;margin:0 auto 4px}.zod.vz line{stroke-width:2.4;stroke-opacity:.6}.zod.vz circle{fill:var(--gilt-hi)}
+@media (min-width:700px){.vsrow{grid-template-columns:1fr minmax(0,1.3fr) 1fr;grid-template-areas:'a c b'}}
 .vswait{color:var(--mist);text-align:center}
 
 @media (max-width:760px){
@@ -380,7 +377,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .form input{font-size:17px;padding:11px 12px}
  .panel{padding:18px}
 }
-@media (max-width:380px){.mark{font-size:14px;letter-spacing:.02em}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}.lobby{gap:6px}.seat{padding:10px 6px}}
+@media (max-width:380px){.mark{font-size:14px;letter-spacing:.02em}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}}
 @media (max-height:700px){.scorp{width:min(150px,24vh)}.intro .footrow{padding-top:18px}.sib img{width:44px}.night{margin-top:22px;margin-bottom:10px}.links{margin-top:18px}}
 @media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(30px + env(safe-area-inset-top));left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:36px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
@@ -414,6 +411,35 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @media (max-width:440px){.intro .row.pair .begin{padding:11px 13px 12px;gap:6px;font-size:18px;letter-spacing:.05em}.intro .row.pair .begin .bst4{width:15px;height:15px}.duel{padding:11px 14px 12px;gap:6px;font-size:18px;letter-spacing:.05em}}
 @media (max-width:360px){.intro .row.pair{gap:8px}.intro .row.pair .begin{padding:11px 11px 12px;gap:5px;font-size:16px;letter-spacing:.04em}.intro .row.pair .begin .bst4{width:13px;height:13px}.duel{padding:11px 12px 12px;gap:5px;font-size:16px;letter-spacing:.04em}}
 @media (prefers-reduced-motion:reduce){.duel{transition:none}}
+
+/* ---------- duel room ---------- */
+.duelroom{max-width:440px;padding-top:min(6vh,40px);gap:0}
+.dhead{font:600 clamp(34px,9vw,46px)/1 var(--serif);letter-spacing:.12em;color:var(--gilt-hi);margin:0}
+.dsub{margin:8px 0 0;color:var(--mist);font-size:15px}
+.seats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0}
+.seat{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:12px;padding:12px 8px 14px;background:rgba(9,19,44,.66);min-width:0;transition:border-color .3s,box-shadow .3s}
+.seat .zod{width:min(108px,26vw);height:auto;margin-bottom:4px}
+.seat .zn{font:600 13px/1.2 var(--serif);letter-spacing:.08em;color:var(--gilt)}
+.seat b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 18px/1.3 var(--sans);color:var(--star);margin-top:4px}
+.seat .st{font-size:14px;color:var(--mist)}
+.seat.rdy{border-color:var(--gilt);box-shadow:0 0 22px rgba(220,181,96,.18)}.seat.rdy .st{color:var(--gilt-hi)}
+.seat.empty{border-style:dashed;background:rgba(9,19,44,.35)}.seat.empty .zod{opacity:.35}.seat.empty b{color:var(--dim)}
+.zod line{stroke:#a9b7d6;stroke-opacity:.45;stroke-width:1.1;stroke-linecap:round}
+.zod circle{fill:var(--star)}
+.seat.rdy .zod line{stroke:var(--gilt);stroke-opacity:.85}.seat.rdy .zod circle{fill:var(--gilt-hi);filter:drop-shadow(0 0 2px rgba(243,217,147,.9))}
+.dsay{margin:18px 0 0;font-size:16px;line-height:1.45;color:var(--star);min-height:2.9em}
+.dname{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:12px 0 0;text-align:left;font-size:14px;color:var(--mist)}
+.dname input{background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-size:17px;color:var(--star)}
+.dgo{display:flex;justify-content:center;margin-top:16px}.dgo .primary{width:100%}
+.duelroom .vsmsg{min-height:1.4em;margin:8px 0 0}
+.duelroom .links{margin-top:6px}
+@media (max-height:640px){.duelroom{padding-top:4px}.dhead{font-size:32px}.seats{margin-top:12px}.seat{padding:8px 6px 10px}.seat .zod{width:min(76px,22vw)}.dsay{margin-top:10px;font-size:15px}.dname{margin-top:8px}.dgo{margin-top:10px}}
+.opp{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;min-width:0}
+.opp .ot{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.opp b{flex:none;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.opp .dot{flex:none}
+.zod.mini{width:22px;height:22px;flex:none}.zod.mini line{stroke-width:3;stroke-opacity:.7}.zod.mini circle{fill:var(--gilt-hi)}
+@media (max-width:430px){.hud{gap:8px}.pips{gap:2px;font-size:16px}.score{font-size:21px}.mark{font-size:14px;letter-spacing:.03em}.snd{padding:3px 7px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -1783,7 +1809,7 @@ function camTo(t,ms,done){const from={...CAM},to=camRect(t);CAMT=t;if(still||ms<
  const T0={...TILT},zin=to.w<from.w,dx=Math.sign((to.x+to.w/2)-(from.x+from.w/2))||1,roll=(ROLL=-ROLL)*(9+Math.random()*5),tum=zin&&typeof t==='number'?tumbler(t):null;
  // the path bows out to one side instead of running straight, and the zoom overshoots a touch before it settles
  const fx0=from.x+from.w/2,fy0=from.y+from.h/2,tx0=to.x+to.w/2,ty0=to.y+to.h/2,dl=Math.hypot(tx0-fx0,ty0-fy0)||1,px=-(ty0-fy0)/dl,py=(tx0-fx0)/dl,bow=dl*.24*Math.sign(roll);
- const step=now=>{if(CAMA!==A)return;const u=Math.min(1,(now-t0)/ms),e=ease(u),to2=camRect(t),r=to2.w/from.w;
+ const step=now=>{if(CAMA!==A)return;const u=Math.max(0,Math.min(1,(now-t0)/ms)),e=ease(u),to2=camRect(t),r=to2.w/from.w;
   let x,y,w,h;
   if(Math.abs(r-1)>.02){
    // zoom about the fixed point F: the world point that sits at the same place on screen before and after
@@ -1801,7 +1827,7 @@ function tumbler(i){const g=$('cg'+i);if(!g||!WD)return null;const f=WD.cells[i]
  A=sg()*(30+Math.random()*8)*d2r,B=sg()*(48+Math.random()*10)*d2r,C=sg()*(14+Math.random()*8)*d2r;
  const proj=(x,y,a,b,c)=>{const X=x-cx,Y=y-cy,x1=X*Math.cos(c)-Y*Math.sin(c),y1=X*Math.sin(c)+Y*Math.cos(c),x2=x1*Math.cos(b),z2=-x1*Math.sin(b),y3=y1*Math.cos(a)-z2*Math.sin(a),z3=y1*Math.sin(a)+z2*Math.cos(a),p=F/(F+z3);return [cx+x2*p,cy+y3*p,p]};
  // like coming in on a ship: from flat it banks into a steep angle and straightens out as you arrive, in one smooth swing
- return u=>{if(!g.isConnected)return;const e=Math.min(1,u),s=Math.pow(Math.sin(Math.PI*e),1.4),a=A*s,b=B*s,c=C*s;
+ return u=>{if(!g.isConnected)return;const e=Math.max(0,Math.min(1,u)),s=Math.pow(Math.sin(Math.PI*e),1.4),a=A*s,b=B*s,c=C*s;
   const P2=f.pts.map(([x,y])=>proj(x,y,a,b,c));
   SG.forEach(s=>{const p=P2[+s.dataset.k];if(!p)return;if(u>=1){s.dataset.x=f.pts[+s.dataset.k][0];s.dataset.y=f.pts[+s.dataset.k][1];delete s.dataset.p}else{s.dataset.x=p[0].toFixed(1);s.dataset.y=p[1].toFixed(1);s.dataset.p=p[2].toFixed(3)}});
   LN.forEach(l=>{const pa=u>=1?f.pts[+l.dataset.a]:P2[+l.dataset.a],pb=u>=1?f.pts[+l.dataset.b]:P2[+l.dataset.b];if(!pa||!pb)return;l.setAttribute('x1',pa[0]);l.setAttribute('y1',pa[1]);l.setAttribute('x2',pb[0]);l.setAttribute('y2',pb[1])})}}
@@ -2123,7 +2149,7 @@ async function flock(tot,share){const c=$('flC');if(!c)return;
 const starRow=(r)=>'★'.repeat(pop(r.m))+'☆'.repeat(r.n-pop(r.m))+(r.m===full(r.n)?' ✨':'');
 function shareText(){const tot=total(),k=skyOf(tot/NIGHTMAX);
  return `Constellation #${DAYN}\n${k.p}% of the sky relit\n${doneOf(S.res)}/${P.length} constellations, ${starsOf(S.res)} stars, ${tot} pts\n${S.res.map(starRow).join('\n')}\n${SITE}`}
-function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=null;S.adv=null;
+function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=null;S.adv=null;$('opp')?.remove();
  const de=document.documentElement,dh=dock.getBoundingClientRect().height;dock.style.minHeight=dh+'px'; // the sky keeps exactly its size as the screen changes over
  de.classList.remove('playing','home');de.classList.add('ending');$('app').hidden=false;
  // the relit sky stays on the first screen, like the morning in Black Sheep; your night waits below it
@@ -2181,10 +2207,10 @@ function vsOutcome(A,B){const da=doneOf(A.res),db=doneOf(B.res),sa=starsOf(A.res
  return {out,sub,da,db,sa,sb}}
 function vsCard(A,B){const o=vsOutcome(A,B),W=o.out>0?A:B;
  const head=o.out===0?'Dead even':W.me?'You win':`${vsName(W)} wins`;
- const pl=(X,d,s,win)=>`<div class="vsp${win>0?' win':''}"><span class="who">${vsName(X)}</span><span class="big">${d}</span><span class="sm">constellations, ${s} stars</span></div>`;
+ const pl=(X,d,s,win)=>`<div class="vsp${win>0?' win':''}">${LIVE&&LV.st?zsvg(signOf(X.me?liveMe():liveOpp()),'vz'):''}<span class="who">${vsName(X)}</span><span class="big">${d}</span><span class="sm">constellations, ${s} stars</span></div>`;
  const cell=r=>`<span class="d">${'★'.repeat(pop(r.m))}${'☆'.repeat(r.n-pop(r.m))}</span>`;
  const rows=A.res.map((r,i)=>{const q=B.res[i],wa=ptsOf(r)>ptsOf(q),wb=ptsOf(q)>ptsOf(r);return `<div class="vsrow"><span class="a${wa?' w':''}">${cell(r)}</span><span class="c">${VSSAME||LIVE||!VS?esc(P[i]?.c||''):'Constellation '+(i+1)}</span><span class="b${wb?' w':''}">${cell(q)}</span></div>`}).join('');
- return `<div class="vs" role="group" aria-label="Duel result"><div class="rhead"><b>Shared sky, night ${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
+ return `<div class="vs" role="group" aria-label="Duel result"><div class="rhead"><b>Duel, night ${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
  <div class="vshead">${pl(A,o.da,o.sa,o.out)}<span class="vsmid">vs</span>${pl(B,o.db,o.sb,-o.out)}</div>
  <p class="vsres">${head}</p><p class="vssub">${o.sub}</p>${rows}
  ${VS&&!VSSAME&&!LIVE?'<p class="vssub" style="margin-top:12px">The constellations changed after this challenge was made, so only the counts are compared.</p>':''}</div>`}
@@ -2222,6 +2248,15 @@ function matchView(){resetScreen();S.phase='match';const pl=VS.p,mi=pl.findIndex
  R.innerHTML=`<div class="top"><a class="mark" href="./">Constellation</a></div><div style="max-width:620px">${vsCard(A,B)}<div class="row"><button class="primary" id="vsHome">Play tonight</button></div><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Enjoyed it? Buy me a coffee</a></div>`;
  $('vsHome').onclick=()=>location.href=location.pathname}
 
+// duel profiles: each player is one of the twelve zodiac constellations (Stellarium line figures, true star positions).
+// Picked from the room code and the order the two joined, so both players see the same pair and never the same sign.
+const ZODIAC=[{"n":"Aries","t":"the Ram","p":[[0.0,0.179,3.6],[0.747,0.501,2.0],[0.976,0.704,2.6],[1.0,0.821,3.9]],"e":[[0,1],[1,2],[2,3]]},{"n":"Taurus","t":"the Bull","p":[[0.106,0.192,1.6],[0.407,0.391,4.3],[0.503,0.507,3.5],[0.45,0.588,0.9],[0.0,0.419,3.0],[0.568,0.615,3.6],[0.544,0.557,3.8],[0.712,0.709,3.4],[1.0,0.808,3.6],[0.503,0.608,3.4],[0.526,0.545,4.3],[0.78,0.349,3.6]],"e":[[0,1],[1,2],[2,3],[2,10],[3,4],[3,9],[5,6],[5,7],[5,9],[6,10],[6,11],[7,8]]},{"n":"Gemini","t":"the Twins","p":[[0.672,0.801,1.9],[0.398,0.623,4.0],[0.238,0.559,3.5],[0.251,0.796,3.6],[0.597,0.958,3.4],[0.092,0.338,4.1],[0.0,0.441,3.6],[0.004,0.282,1.2],[0.193,0.305,3.8],[0.335,0.204,4.4],[0.119,0.121,1.6],[0.505,0.042,3.6],[0.596,0.424,3.1],[0.755,0.631,4.1],[0.81,0.528,2.9],[0.892,0.522,3.3],[1.0,0.48,4.2]],"e":[[0,1],[1,2],[2,3],[2,5],[3,4],[5,6],[5,7],[5,8],[8,9],[9,10],[9,11],[9,12],[12,13],[12,14],[14,15],[15,16]]},{"n":"Cancer","t":"the Crab","p":[[0.393,0.0,4.0],[0.429,0.374,4.7],[0.695,0.077,5.1],[0.411,0.542,3.9],[0.765,1.0,3.5],[0.235,0.861,4.3]],"e":[[0,1],[1,2],[1,3],[3,4],[3,5]]},{"n":"Leo","t":"the Lion","p":[[0.0,0.627,2.1],[0.301,0.617,3.3],[0.838,0.74,1.4],[0.841,0.578,3.5],[0.738,0.477,2.0],[0.312,0.445,2.6],[0.761,0.357,3.4],[0.941,0.26,3.9],[1.0,0.332,3.0]],"e":[[0,1],[0,5],[1,2],[1,5],[2,3],[3,4],[4,5],[4,6],[6,7],[7,8]]},{"n":"Virgo","t":"the Maiden","p":[[1.0,0.347,4.0],[0.793,0.514,3.9],[0.671,0.53,2.7],[0.44,0.735,1.0],[0.189,0.72,4.2],[0.171,0.628,4.1],[0.02,0.624,3.9],[0.39,0.512,3.4],[0.248,0.467,4.2],[0.0,0.457,3.7],[0.596,0.427,3.4],[0.561,0.265,2.9]],"e":[[0,1],[1,2],[2,3],[2,10],[3,4],[3,7],[4,5],[5,6],[7,8],[7,10],[8,9],[10,11]]},{"n":"Libra","t":"the Scales","p":[[0.027,0.47,4.1],[0.301,0.341,3.9],[0.581,0.0,2.6],[0.973,0.425,2.8],[0.762,1.0,3.2]],"e":[[0,1],[1,2],[1,4],[2,3],[3,4]]},{"n":"Scorpius","t":"the Scorpion","p":[[0.117,0.744,1.6],[0.052,0.836,2.4],[0.016,0.889,3.0],[0.115,1.0,1.9],[0.313,0.99,3.3],[0.454,0.947,4.7],[0.47,0.764,3.0],[0.484,0.606,2.3],[0.618,0.352,2.8],[0.682,0.278,1.1],[0.984,0.13,2.3],[0.979,0.285,2.9],[0.947,0.0,2.6]],"e":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[9,11],[9,12]]},{"n":"Sagittarius","t":"the Archer","p":[[0.743,0.453,2.7],[0.702,0.304,2.8],[0.747,0.686,3.1],[0.709,0.602,1.8],[0.851,0.484,3.0],[1.0,0.415,4.5],[0.445,0.445,2.6],[0.568,0.351,3.2],[0.823,0.165,3.8],[0.413,0.373,3.3],[0.498,0.327,2.0],[0.48,0.155,3.5],[0.427,0.176,3.8],[0.323,0.084,4.9],[0.289,0.047,3.9],[0.192,0.285,5.6],[0.0,0.405,4.4],[0.057,0.655,4.4],[0.116,0.875,4.1],[0.313,0.808,4.0],[0.326,0.953,4.3]],"e":[[0,1],[0,3],[0,4],[0,7],[1,7],[1,8],[2,3],[3,4],[3,6],[4,5],[6,7],[6,9],[7,10],[9,10],[9,15],[10,11],[11,12],[12,13],[13,14],[15,16],[16,17],[17,18],[18,19],[18,20]]},{"n":"Capricornus","t":"the Sea-Goat","p":[[1.0,0.175,3.6],[0.959,0.278,3.0],[0.457,0.379,4.1],[0.278,0.363,4.3],[0.08,0.361,3.7],[0.0,0.34,2.9],[0.237,0.62,3.8],[0.664,0.75,4.1],[0.603,0.825,4.1]],"e":[[0,1],[1,2],[1,7],[2,3],[2,6],[2,8],[3,4],[3,6],[4,5]]},{"n":"Aquarius","t":"the Water-Bearer","p":[[0.697,0.373,2.9],[0.478,0.235,3.0],[0.377,0.262,3.9],[0.331,0.227,3.6],[0.289,0.229,4.0],[0.182,0.42,3.7],[0.035,0.462,4.2],[0.0,0.751,4.0],[0.406,0.424,4.2],[0.469,0.579,4.3],[0.32,0.497,4.8],[0.204,0.572,4.0],[0.173,0.629,3.3],[0.085,0.773,3.7],[1.0,0.492,3.8]],"e":[[0,1],[0,14],[1,2],[1,8],[2,3],[3,4],[4,5],[5,6],[6,7],[8,9],[8,10],[10,11],[11,12],[12,13]]},{"n":"Pisces","t":"the Fish","p":[[0.379,0.131,5.5],[0.315,0.315,4.7],[0.285,0.244,4.7],[0.206,0.534,3.6],[0.116,0.677,4.3],[0.0,0.83,3.8],[0.056,0.821,4.6],[0.136,0.766,4.5],[0.206,0.753,4.8],[0.368,0.715,4.3],[0.452,0.729,5.9],[0.611,0.708,5.4],[0.735,0.737,4.0],[0.853,0.764,4.1],[0.815,0.816,5.0],[0.844,0.857,4.5],[0.939,0.869,5.0],[1.0,0.818,3.7],[0.976,0.766,5.0],[0.926,0.744,4.3]],"e":[[0,1],[0,2],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[13,19],[14,15],[15,16],[16,17],[17,18],[18,19]]}];
+function signsOf(code){const h=strHash('z'+code),a=h%12;return [a,(a+1+(h>>>5)%11)%12]}
+// seat 0 joined first; a player not in the room yet takes whichever seat is free
+function seatOf(p){const ps=LV.st?.players||[];const i=ps.indexOf(p);if(i>=0)return i;const me=ps.findIndex(x=>x.you);return p&&p.you?(me<0?0:me):(me<0?1:1-me)}
+const signOf=p=>ZODIAC[signsOf(ROOM.c)[seatOf(p)]];
+function zsvg(z,cls=''){const P=z.p.map(([x,y,m])=>[10+x*80,10+y*80,Math.max(1.3,3.7-.62*m)]);
+ return `<svg class="zod ${cls}" viewBox="0 0 100 100" aria-hidden="true">${z.e.map(([a,b])=>`<line x1="${P[a][0].toFixed(1)}" y1="${P[a][1].toFixed(1)}" x2="${P[b][0].toFixed(1)}" y2="${P[b][1].toFixed(1)}"/>`).join('')}${P.map(([x,y,r])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`).join('')}</svg>`}
 /* ---------- live 1v1: a room on the server, both players at once ---------- */
 const LV={ws:null,st:null,off:0,tries:0,got:false,dead:false,cd:0,ping:0,last:''};
 const liveURL=()=>`${SITE}?room=${ROOM.c}`;
@@ -2245,17 +2280,23 @@ function liveState(){const m=LV.st,me=liveMe();if(!me)return;
  if(S.phase==='lobby')liveLobby();
  liveOppBar();if(S.phase==='end')liveEnd()}
 function liveLobby(){const me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;
- const seat=(X)=>X?`<div class="seat${X.ready?' rdy':''}"><b>${X.you?'You':esc(X.n||'Friend')}</b><span>${X.ready?'Ready':X.on?'Not ready':'Away'}</span></div>`:`<div class="seat empty"><b>Waiting</b><span>Send the link</span></div>`;
- const html=`<div class="intro"><h1 class="title">${TITLEFIG}Constellation</h1><p class="night">Live duel, night ${DAYN}, room ${ROOM.c}</p>
- <div class="lobby">${seat(me||{you:true,on:true})}<span class="vsmid">vs</span>${seat(op)}</div>
- <p class="lede" style="font-size:22px">${!LV.st?'Connecting…':!both?'Send this link to a friend. You start when you both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press ready.`:op.ready?`${esc(op.n||'Your friend')} is ready.`:'Press ready when you are both here.'}</p>
- <div class="row"><button id="lvGo" class="primary" ${both?'':'disabled'}>${meR?'Cancel':both?"I'm ready":'Waiting for a friend'}</button></div>
- <div class="box"><div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="lvShare" class="ghost">${both?'Copy room link':'Send link'}</button></div><p class="vsmsg" id="vsMsg2" aria-live="polite"></p></div>
- <div class="links"><button class="linkbtn" id="lvSolo">Play solo instead</button></div></div>`;
- if(html===LV.last)return;LV.last=html;const focus=document.activeElement?.id==='vsName',val=$('vsName')?.value;
- prompt.innerHTML=html;if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}
- let nt=0;$('vsName').addEventListener('input',e=>{MYNAME=cleanName(e.target.value);store.set('cn-name',MYNAME);clearTimeout(nt);nt=setTimeout(()=>liveSend({t:'name',n:MYNAME}),400)});
- $('lvGo').onclick=()=>{audio();sfx('blip');liveSend({t:'ready',on:!meR})};
+ const card=(X,you)=>{const z=signOf(X||{you});
+  if(!X)return `<div class="seat empty">${zsvg(z)}<span class="zn">${z.n}</span><b>Your friend</b><span class="st">Waiting to join</span></div>`;
+  const st=X.ready?'Ready':X.on?'Not ready yet':'Away';
+  return `<div class="seat${X.ready?' rdy':''}">${zsvg(z)}<span class="zn">${z.n}</span><b>${you?(esc(MYNAME)||'You'):esc(X.n||'Your friend')}</b><span class="st">${st}</span></div>`};
+ const say=!LV.st?'Connecting to the room…':!both?'Send your friend the link. The duel starts when you are both ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to get ready.`:op.ready?`${esc(op.n||'Your friend')} is ready. Are you?`:'You are both here. Press ready to start.';
+ const html=`<div class="intro duelroom">
+ <h1 class="dhead">Duel</h1><p class="dsub">Night ${DAYN}, room ${ROOM.c}</p>
+ <div class="seats">${card(me||{you:true,on:true},true)}${card(op,false)}</div>
+ <p class="dsay" aria-live="polite">${say}</p>
+ <label class="dname"><span>Your name</span><input id="vsName" maxlength="16" placeholder="Type your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
+ <div class="dgo">${both?`<button id="lvGo" class="primary">${meR?'Cancel ready':"I'm ready"}</button>`:`<button id="lvShare" class="primary">Copy invite link</button>`}</div>
+ <p class="vsmsg" id="vsMsg2" aria-live="polite"></p>
+ <div class="links">${both?'<button class="linkbtn" id="lvShare">Copy room link</button>':''}<button class="linkbtn" id="lvSolo">Play solo instead</button></div></div>`;
+ if(html===LV.last)return;LV.last=html;const focus=document.activeElement?.id==='vsName',val=$('vsName')?.value,msg=$('vsMsg2')?.textContent||'';
+ prompt.innerHTML=html;if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}$('vsMsg2').textContent=msg;
+ let nt=0;$('vsName').addEventListener('input',e=>{MYNAME=cleanName(e.target.value);store.set('cn-name',MYNAME);clearTimeout(nt);nt=setTimeout(()=>{liveSend({t:'name',n:MYNAME});const b=prompt.querySelector('.seat:not(.empty) b');if(b&&document.activeElement?.id==='vsName')b.textContent=MYNAME||'You'},400)});
+ if($('lvGo'))$('lvGo').onclick=()=>{audio();sfx('blip');liveSend({t:'ready',on:!meR})};
  $('lvShare').onclick=()=>vsShare('Constellation live duel ✨',liveURL(),$('lvShare'),$('vsMsg2'));
  $('lvSolo').onclick=()=>location.href=location.pathname}
 function liveCountdown(at){if(LV.cd)return;S.phase='count';prompt.innerHTML='';chart.hidden=false;padStart();
@@ -2269,7 +2310,7 @@ function liveOppBar(){const op=liveOpp();let el=$('opp');if(!op||!LV.st?.start||
  if(!el.isConnected)prompt.before(el);
  const res=resOf({r:op.r}),cs=op.c&&op.c[0]===op.r.length?pop(op.c[1]):0,d=doneOf(res),st=starsOf(res)+cs;
  const key=`${d}:${st}:${op.on}`;if(el.dataset.k===key)return;const bump=!!el.dataset.k;el.dataset.k=key;
- el.innerHTML=`<span class="dot${op.on?' on':''}"></span><b>${esc(op.n||'Friend')}</b><span>${d} complete, ${st} stars, on ${Math.min(PER_NIGHT,op.r.length+1)} of ${PER_NIGHT}</span>`;
+ el.innerHTML=`${zsvg(signOf(op),'mini')}<b>${esc(op.n||'Friend')}</b><span class="dot${op.on?' on':''}" title="${op.on?'Online':'Away'}"></span><span class="ot">${op.r.length>=PER_NIGHT?'finished':`on ${op.r.length+1} of ${PER_NIGHT}`}, ${d} complete, ${st} ★</span>`;
  if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
 function liveFull(){resetScreen();document.documentElement.classList.add('home');S.phase='full';prompt.innerHTML=`<div class="intro"><h1 class="title">${TITLEFIG}Constellation</h1><p class="lede">This room is full. Two players are already in this match.</p><div class="row"><button id="lvSolo" class="primary">Play solo</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
 function liveDown(){LV.dead=true;if(S.phase!=='lobby')return;document.documentElement.classList.add('home');prompt.innerHTML=`<div class="intro"><h1 class="title">${TITLEFIG}Constellation</h1><p class="lede">The live room couldn't connect right now.</p><p class="night">You can still play tonight solo, then challenge a friend from your results.</p><div class="row" style="margin-top:20px"><button id="lvSolo" class="primary">Play solo</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
@@ -2278,7 +2319,7 @@ function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
  const A={n:MYNAME,res:S.res,me:true},B={n:op.n,res:resOf({r:op.r}),me:false};
  if(op.r.length>=PER_NIGHT){box.innerHTML=vsCard(A,B);if(was&&+was.split(':')[0]<PER_NIGHT){sfx(vsOutcome(A,B).out>=0?'done':'end');box.scrollIntoView({behavior:'smooth',block:'start'})}return}
  const nm=esc(op.n||'Your friend'),d=doneOf(B.res),st=starsOf(B.res)+(op.c&&op.c[0]===op.r.length?pop(op.c[1]):0);
- box.innerHTML=`<div class="vs"><div class="rhead"><b>Shared sky live, night ${DAYN}</b><span>room ${ROOM.c}</span></div>
+ box.innerHTML=`<div class="vs"><div class="rhead"><b>Live duel, night ${DAYN}</b><span>room ${ROOM.c}</span></div>
  <p class="vsres" style="margin-top:14px">Waiting for ${nm}</p><p class="vssub">${op.on?`${nm} is on constellation ${Math.min(PER_NIGHT,op.r.length+1)} of ${PER_NIGHT}: ${d} complete, ${st} stars so far. This fills in as they play.`:`${nm} stepped away. Their night will show up when they're back.`}</p>
  <p class="vswait">You: ${doneOf(S.res)} complete, ${starsOf(S.res)} stars</p></div>`}
 
