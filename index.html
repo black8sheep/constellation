@@ -134,6 +134,10 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .dock{transition:opacity .5s ease}
 .dock.away{opacity:0;pointer-events:none;transition:opacity .35s ease}
 .form{display:flex;gap:10px}
+/* on a phone the Light button is a small round gold star, so the answer box gets the width */
+@media (max-width:600px){.form{gap:8px}.form #go[data-ic="✦"],.form #go[data-ic="✓"]{flex:none;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;align-self:center}
+ .form #go[data-ic="✦"] .gl,.form #go[data-ic="✓"] .gl{display:none}.form #go[data-ic="✦"]::before,.form #go[data-ic="✓"]::before{content:attr(data-ic);font:600 22px/1 var(--serif);color:#2a1d06}
+ .form #go:not([data-ic="✦"]):not([data-ic="✓"]){padding:9px 16px 10px;font-size:16px}}
 .field{position:relative;flex:1;min-width:0;display:flex}
 .form input{flex:1;min-width:0;width:100%;background:rgba(9,19,44,.72);border:1px solid var(--line);border-bottom:2px solid var(--gilt);border-radius:6px 6px 0 0;padding:13px 14px;font-size:18px;color:var(--star)}
 .form input::placeholder{color:var(--dim)}
@@ -379,6 +383,15 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 @media (max-height:700px){.scorp{width:min(150px,24vh)}.intro .footrow{padding-top:18px}.sib img{width:44px}.night{margin-top:22px;margin-bottom:10px}.links{margin-top:18px}}
 @media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(30px + env(safe-area-inset-top));left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:36px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
+/* keyboard up on a phone: only what is needed to answer stays, so the box is never hidden under the keyboard */
+html.kb .top{display:none}
+html.kb.playing .prompt{--ph:auto;flex:0 0 auto;padding-top:6px}
+html.kb .prompt .sub,html.kb .prompt .skyname{display:none}
+html.kb .syn{font-size:22px!important}
+html.kb .chart{min-height:56px;margin:2px 0}
+html.kb .timer{margin-top:4px;min-height:22px}
+html.kb .fb{min-height:1.2em;margin-top:2px;font-size:13px}
+html.kb .dock{padding-top:2px;padding-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -403,7 +416,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  <p>Each constellation is a syndrome. Each star is one of its classic features.</p>
  <ul>
   <li>Study the name for 5 seconds, then type features and press Enter.</li>
-  <li>Each star you light: <b>10 points</b> and 10 more seconds. You start with 20.</li>
+  <li>Each star you light: <b>10 points</b> and 10 more seconds. You start with 30.</li>
   <li>Light every star: <b>30 bonus points</b>.</li>
  </ul>
  <p class="fine">Missed stars and a pearl for each constellation are on the results page.</p>
@@ -1297,7 +1310,7 @@ SKY: Lyra
 <script>
 {
 /* ---------- rules ---------- */
-const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,START_S=20,BONUS_S=10,LOOK_S=5; // 20 s for the first star; each star lit adds 10 s
+const PER_NIGHT=5,STAR_PTS=10,DONE_PTS=30,START_S=30,BONUS_S=10,LOOK_S=5; // 30 s for the first star; each star lit adds 10 s
 const GREEK='αβγδεζηθ';
 const LAUNCH='2026-12-03'; // Constellation #1
 // the night's result in plain words: how much of tonight's sky you relit (points as a share of the night's maximum)
@@ -1469,7 +1482,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&
 // the game screen always fills exactly what is visible. A phone keyboard shrinks that; iOS also pans the page up to
 // show the answer box and can leave it panned after the keyboard closes. While playing, the screen is pinned to the
 // visible area (its top follows any pan) and the page is held at the top, so the sky never slides out of view.
+// the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up
+const FULLH={};
 const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=vv?vv.height:innerHeight,play=de.classList.contains('playing');
+ const o=Math.round(innerWidth);FULLH[o]=Math.max(FULLH[o]||0,h); // keyed by width: the keyboard never changes it, turning the phone does
+ // keyboard up: the game folds into a compact layout so the answer box stays above the keyboard
+ de.classList.toggle('kb',play&&h<FULLH[o]*.8);
  de.style.setProperty('--appH',Math.round(h)+'px');de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
  if(play&&(scrollX||scrollY))scrollTo(0,0)};
 // the keyboard animates in and out for about a third of a second, and iOS reports its size late: settle a few times
@@ -1809,20 +1827,22 @@ function narrate(main){const cur=prompt.querySelector('.captbox .main');if(cur&&
 function caption(big,small){prompt.innerHTML=`<h1 class="syn capt">${big}</h1><p class="sub">${small}</p>`}
 
 function buildDock(){if($('f'))return;
- dock.innerHTML=`<form class="form" id="f" autocomplete="off"><span class="field"><input id="ans" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name a feature"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></span><button class="primary" id="go">Light</button></form>
+ dock.innerHTML=`<form class="form" id="f" autocomplete="off"><span class="field"><input id="ans" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name a feature"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></span><button class="primary" id="go" aria-label="Light" data-ic="✦"><span class="gl">Light</span></button></form>
  <div class="timer" id="tm"><div class="bar"><i id="tb"></i></div><span class="tleft" id="tl"></span><button type="button" class="skip" id="skip" tabindex="-1">Skip</button></div><p class="fb" id="fb" aria-live="polite"></p>`;
  const inp=$('ans');
  ['pointerdown','mousedown'].forEach(t=>$('go').addEventListener(t,e=>e.preventDefault()));$('go').addEventListener('click',()=>{if(!TOUCH)inp.focus({preventScroll:true})});
  // a quick way to start over: the x in the box, or Escape. Neither moves focus, so a phone keyboard stays open
  ['pointerdown','mousedown'].forEach(t=>$('clr').addEventListener(t,e=>e.preventDefault()));$('clr').addEventListener('click',()=>clearAns());
  inp.addEventListener('keydown',e=>{if(e.key==='Escape'&&inp.value){e.preventDefault();e.stopPropagation();clearAns()}});
- inp.addEventListener('input',()=>{if(pend>=0&&S.phase==='ask'){pend=-1;inp.classList.remove('pend');$('go').textContent='Light'}});
+ inp.addEventListener('input',()=>{if(pend>=0&&S.phase==='ask'){pend=-1;inp.classList.remove('pend');goLabel('Light')}});
  // one input for the whole night, so a phone keyboard stays open between constellations
  ['pointerdown','mousedown'].forEach(t=>$('skip').addEventListener(t,e=>e.preventDefault()));$('skip').addEventListener('click',()=>{if(S.phase==='ask'&&!S.look)finish()});
  $('f').onsubmit=e=>{e.preventDefault();if(S.phase==='reveal'||S.phase==='open')S.adv&&S.adv();else if(S.phase==='ask')submit(inp.value)}}
 // the dock between constellations: the input stays (and keeps the keyboard), the timer hides
-function clearAns(){const inp=$('ans');if(!inp||S.look)return;inp.value='';inp.classList.remove('pend','bad');if(pend>=0&&S.phase==='ask'){pend=-1;$('go').textContent='Light'}if(!TOUCH||document.activeElement===inp)inp.focus({preventScroll:true})}
-function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder=ph||' ';$('go').textContent=btn;$('go').disabled=!btn;$('go').style.visibility=btn?'':'hidden';$('tm').style.visibility='hidden'}
+// the dock's main button: on a phone, Light and Confirm become a small round icon
+function goLabel(t){const b=$('go');if(!b)return;b.innerHTML=`<span class="gl">${t}</span>`;b.setAttribute('aria-label',t);b.dataset.ic=t==='Light'?'✦':t==='Confirm'?'✓':''}
+function clearAns(){const inp=$('ans');if(!inp||S.look)return;inp.value='';inp.classList.remove('pend','bad');if(pend>=0&&S.phase==='ask'){pend=-1;goLabel('Light')}if(!TOUCH||document.activeElement===inp)inp.focus({preventScroll:true})}
+function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder=ph||' ';goLabel(btn);$('go').disabled=!btn;$('go').style.visibility=btn?'':'hidden';$('tm').style.visibility='hidden'}
 
 /* the night opens on the whole ring, every star burning; then they flicker out one by one until the sky is dead */
 // tonight's constellations drop into the sky one by one, each from its own corner or side: from close up and turned,
@@ -1879,7 +1899,7 @@ function ask(){document.documentElement.classList.remove('home');const c=P[S.i];
  header(c);chart.hidden=false;buildDock();dock.classList.remove('away');if(!WD)buildWorld();if(CAMT!==S.i)camSnap(S.i);hud();
  const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder='Name a feature'; // anything typed ahead is kept
  inp.setAttribute('aria-label',`Name a feature of ${c.c}${c.focus?', '+c.focus:''}`);
- $('go').textContent='Light';$('go').disabled=false;$('go').style.visibility='';$('tm').style.visibility='';fb('');
+ goLabel('Light');$('go').disabled=false;$('go').style.visibility='';$('tm').style.visibility='';fb('');
  layout();
  // a few seconds to read the name and see the shape before the box opens and the clock starts
  S.look=true;inp.readOnly=true;dock.classList.add('away');$('tm').style.visibility='hidden';
@@ -1901,7 +1921,7 @@ function ask(){document.documentElement.classList.remove('home');const c=P[S.i];
  cancelAnimationFrame(raf);clearInterval(tick);tickLook()}
 const fb=(t,cls='')=>{const f=$('fb');if(f){f.className='fb '+cls;f.innerHTML=t}};
 function submit(v){if(S.phase!=='ask'||S.look)return;const c=P[S.i],inp=$('ans');v=v.trim();if(!v)return;
- if(pend>=0&&norm(v)===norm(c.s[pend][0])){const k=pend;pend=-1;inp.classList.remove('pend');$('go').textContent='Light';return light(k)}
+ if(pend>=0&&norm(v)===norm(c.s[pend][0])){const k=pend;pend=-1;inp.classList.remove('pend');goLabel('Light');return light(k)}
  const ex=c.d.findIndex(([n,,al])=>[n,...al].some(a=>norm(a)===norm(v))); // an exact near miss wins over a looser star match
  if(ex>=0){fb(`<b>${esc(c.d[ex][0])}.</b> ${esc(c.d[ex][3])}`,'note');inp.value='';sfx('blip');return}
  const k=match(v,c.s);
@@ -1909,7 +1929,7 @@ function submit(v){if(S.phase!=='ask'||S.look)return;const c=P[S.i],inp=$('ans')
  const d=c.d.length?match(v,c.d):-1;
  if(d>=0){fb(`<b>${esc(c.d[d][0])}.</b> ${esc(c.d[d][3])}`,'note');inp.value='';sfx('blip');return}
  const g=suggest(v,c.s);
- if(g>=0&&!(S.m>>g&1)){pend=g;inp.value=c.s[g][0];inp.classList.add('pend');$('go').textContent='Confirm';fb(`Did you mean <b>${esc(c.s[g][0])}</b>? Press <kbd>Enter</kbd> to light it, or edit it.`);sfx('blip');return}
+ if(g>=0&&!(S.m>>g&1)){pend=g;inp.value=c.s[g][0];inp.classList.add('pend');goLabel('Confirm');fb(`Did you mean <b>${esc(c.s[g][0])}</b>? Press <kbd>Enter</kbd> to light it, or edit it.`);sfx('blip');return}
  inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');if(!TOUCH)inp.select(); /* on a computer the next keystroke replaces it */fb(`"${esc(v)}" is not a star in this constellation.`,'no');sfx('nope')}
 function light(k){const c=P[S.i],inp=$('ans');S.m|=1<<k;inp.value='';sfx('star',k);
  if(S.m!==full(c.s.length)){const now=performance.now();S.dead=Math.max(S.dead,now)+BONUS_S*1000;S.span=Math.max(S.span,S.dead-now);lastTick=0}
