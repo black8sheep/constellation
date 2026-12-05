@@ -134,10 +134,9 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .dock{transition:opacity .5s ease}
 .dock.away{opacity:0;pointer-events:none;transition:opacity .35s ease}
 .form{display:flex;gap:10px}
-/* on a phone the Light button is a small round gold star, so the answer box gets the width */
-@media (max-width:600px){.form{gap:8px}.form #go[data-ic="✦"],.form #go[data-ic="✓"]{flex:none;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;align-self:center}
- .form #go[data-ic="✦"] .gl,.form #go[data-ic="✓"] .gl{display:none}.form #go[data-ic="✦"]::before,.form #go[data-ic="✓"]::before{content:attr(data-ic);font:600 22px/1 var(--serif);color:#2a1d06}
- .form #go:not([data-ic="✦"]):not([data-ic="✓"]){padding:9px 16px 10px;font-size:16px}}
+/* on a phone the dock button is a compact labelled pill, so the answer box keeps most of the width */
+@media (max-width:600px){.form{gap:8px}.form #go{flex:none;align-self:center;height:44px;padding:0 13px;font-size:15px;letter-spacing:.04em;display:flex;align-items:center;gap:5px}
+ .form #go[data-ic]:not([data-ic=""])::before{content:attr(data-ic);font:600 13px/1 var(--serif)}}
 .field{position:relative;flex:1;min-width:0;display:flex}
 .form input{flex:1;min-width:0;width:100%;background:rgba(9,19,44,.72);border:1px solid var(--line);border-bottom:2px solid var(--gilt);border-radius:6px 6px 0 0;padding:13px 14px;font-size:18px;color:var(--star)}
 .form input::placeholder{color:var(--dim)}
