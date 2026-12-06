@@ -1568,7 +1568,7 @@ const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=v
  // keyboard up: the sky keeps its full size (the keyboard simply covers its lower part, and nothing is redrawn);
  // only the answer box rises to sit just above the keyboard. The title at the top stays where it is
  const kb=play&&h<FULLH[o]*.8&&document.activeElement===$('ans');de.classList.toggle('kb',kb); /* only while the answer box has the keyboard */
- de.style.setProperty('--appH',Math.round(play&&h<FULLH[o]*.8?FULLH[o]:h)+'px'); /* while a keyboard is on screen, opening or closing, the sky keeps its full size */
+ de.style.setProperty('--appH',Math.round(h<FULLH[o]*.8?FULLH[o]:h)+'px'); /* while a keyboard is on screen, on any page (a name box too), the page keeps its full size and the keyboard covers its lower part */
  de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
  if(play&&(scrollX||scrollY))scrollTo(0,0)};
 // the keyboard animates in and out for about a third of a second, and iOS reports its size late: settle a few times
