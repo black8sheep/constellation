@@ -3,7 +3,7 @@ const fs=require('fs');const html=fs.readFileSync(process.argv[2],'utf8');
 const bank=html.split('<script type="text/plain" id="bank">')[1].split('</script>')[0];
 const js=html.split('<script>\n')[1].split('</script>')[0];
 const cut=(a,b)=>{const i=js.indexOf(a),j=js.indexOf(b,i);if(i<0||j<0)throw new Error('marker '+a);return js.slice(i,j)};
-const src=cut('const PER_NIGHT','const skyOf')+cut('function parseBank','/* ---------- 1v1')+cut('const norm=','const esc=')+
+const src=cut('const PER_NIGHT','const skyOf')+cut('function parseBank','/* ---------- duel')+cut('const norm=','const esc=')+
  ';module.exports={parseBank,pickNight,match,suggest,dayNum,SIZE,SKYLIB,skyKey}';
 const m={exports:{}};new Function('module',src)(m);const {parseBank,pickNight,match,suggest,SIZE,SKYLIB,skyKey}=m.exports;
 const B=parseBank(bank);let bad=0;const err=(c,t)=>{bad++;console.log('✗',c,'::',t)};

@@ -1,4 +1,4 @@
-// Constellation live 1v1 rooms and nightly score curve.
+// Constellation live duel rooms and nightly score curve.
 // Static files are served straight from the assets; only /api/room/<CODE> and /api/scores/<DATE> reach this script.
 // Each room is one Durable Object: two players connect over WebSockets, the room keeps who joined,
 // when the night starts, every finished constellation and the one in progress, and sends the whole state to both players on each change.

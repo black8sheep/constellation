@@ -343,7 +343,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 .pearl{margin:0}
 .mn{font:italic 600 20px var(--serif);color:var(--gilt-hi);margin:0}
 
-/* ---------- 1v1 ---------- */
+/* ---------- duel ---------- */
 .vs{background:rgba(9,19,44,.86);border:1px solid var(--gilt);border-radius:10px;padding:22px;margin-bottom:20px}
 .vshead{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}
 .vsp{text-align:center}
@@ -1614,7 +1614,7 @@ const skyKey=s=>s.toLowerCase().replace(/^the /,'').replace(/[^a-z]/g,'');
 function skyOfC(c,day){const L=SKYLIB[c.s.length];if(!L)return null;if(c.sky){const k=skyKey(c.sky),f=L.find(s=>skyKey(s.n)===k);if(f)return f}
  return L[(Math.floor((dayNum(day||NIGHT)-1)/2)+strHash(c.c))%L.length]}
 
-/* ---------- 1v1: the whole challenge travels inside the link, no server ----------
+/* ---------- duel: the whole challenge travels inside the link, no server ----------
    ?vs=<base64url JSON {d: night, h: fingerprint of the 5 constellations, p: [{i: id, n: name, r: [[stars lit as bits, tenths of a second, stars], ...]}]}>
    one player = a challenge to play; two players = a finished match to look at */
 const b64e=x=>btoa(unescape(encodeURIComponent(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -1630,7 +1630,7 @@ const VS=(()=>{try{const q=QS.get('vs');if(!q||QS.get('room'))return null;const 
  const p=o.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,12),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).slice(0,PER_NIGHT).filter(okRes)}));
  if(p.some(x=>x.r.length!==PER_NIGHT&&!(p.length===1&&x.r.length===0)))return null;
  const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode}}catch(e){return null}})();
-// live 1v1: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
+// live duel: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
 const ROOM=(()=>{const c=(QS.get('room')||'').toUpperCase(),d=QS.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&/^\d{4}-\d\d-\d\d$/.test(d)?{c,d}:null})(),LIVE=!!ROOM;
 const NIGHT=ROOM?ROOM.d:VS?VS.d:TODAY,DAYN=dayNum(NIGHT);
 const BANK=parseBank(document.getElementById('bank')?.textContent||'');
@@ -2402,7 +2402,7 @@ async function copyText(txt,btn,msg,box,label){let ok=false;
  if(ok){btn.textContent='Copied';sfx('blip');msg.textContent='Paste it into your group chat.';setTimeout(()=>btn.textContent=label,2000)}
  else if(box){const r=document.createRange();r.selectNodeContents(box);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);msg.textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}}
 
-/* ---------- 1v1 ---------- */
+/* ---------- duel ---------- */
 const meP=()=>({i:ME,n:MYNAME,r:S.res.map(r=>[r.m,r.t,r.n])});
 const vsLink=pl=>`${SITE}?vs=${b64e(JSON.stringify({v:1,d:NIGHT,h:PH,p:pl}))}`;
 const resOf=pl=>pl.r.map(([m,t,n])=>({m,t,n}));
@@ -2464,7 +2464,7 @@ function seatOf(p){const ps=LV.st?.players||[];const i=ps.indexOf(p);if(i>=0)ret
 const signOf=p=>ZODIAC[signsOf(ROOM.c)[seatOf(p)]];
 function zsvg(z,cls=''){const P=z.p.map(([x,y,m])=>[10+x*80,10+y*80,Math.max(1.3,3.7-.62*m)]);
  return `<svg class="zod ${cls}" viewBox="0 0 100 100" aria-hidden="true">${z.e.map(([a,b])=>`<line x1="${P[a][0].toFixed(1)}" y1="${P[a][1].toFixed(1)}" x2="${P[b][0].toFixed(1)}" y2="${P[b][1].toFixed(1)}"/>`).join('')}${P.map(([x,y,r])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`).join('')}</svg>`}
-/* ---------- live 1v1: a room on the server, both players at once ---------- */
+/* ---------- live duel: a room on the server, both players at once ---------- */
 const LV={ws:null,st:null,off:0,tries:0,got:false,dead:false,cd:0,ping:0,last:''};
 const liveURL=()=>`${SITE}?room=${ROOM.c}`;
 function liveSend(m){try{if(LV.ws&&LV.ws.readyState===1)LV.ws.send(JSON.stringify(m))}catch(e){}}
