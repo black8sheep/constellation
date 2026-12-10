@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=6">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png?v=6">
 <link rel="apple-touch-icon" href="icons/favicon-180.png?v=6">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://medconstellation.org/">
 <meta property="og:url" content="https://medconstellation.org/">
 <meta property="og:title" content="Constellation">
@@ -604,6 +605,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @keyframes figglow{0%,100%{opacity:.62}50%{opacity:.85}}
 @media (prefers-reduced-motion:reduce){.skyfig .scorp{animation:none}}
 
+.cb{text-align:center;margin:14px 0 0}.cb-l{margin:0}.cb-h{margin:8px 0 0;opacity:.75;font-size:.9em}.cb-i{margin-top:10px}
 </style>
 </head>
 <body>
@@ -636,7 +638,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 <div class="dlg" id="terms" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="dlgbox terms">
  <div class="tbody" tabindex="0">
  <h2 id="termsH">Terms &amp; privacy</h2>
- <p class="fine">Last updated December 5, 2026</p>
+ <p class="fine">Last updated December 10, 2026</p>
  <section class="tnote"><h3>Not medical advice</h3>
  <p>Constellation is a free trivia game for study and fun. Nothing in it is medical advice, a diagnosis or a treatment recommendation. It does not replace clinical judgment, supervision, official board materials, or care from a qualified professional. Never use it to make a decision about a patient or your own health. In an emergency, call your local emergency number.</p></section>
  <h3>No guarantees</h3>
@@ -653,8 +655,8 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
  <p>Links to other sites, such as Black Sheep or the tip page, are there for convenience. Those sites have their own terms. Tips are voluntary and unlock nothing.</p>
  <h3>Privacy</h3>
  <p>There are no accounts, ads, tracking cookies or third-party analytics. Fonts and images are served from this site.</p>
- <p>Your browser keeps three small items for this site: a random player ID made on your first visit, the name you type for a duel, and whether sound is on or off. The game does not save your answers on your device.</p>
- <p>When you finish tonight's constellations, your total score and your random player ID go to the server to build the nightly score curve. Each night's scores are deleted 60 days later.</p>
+ <p>Your browser keeps a few small items for this site: a random player ID made on your first visit, the name you type for a duel, whether sound is on or off, your nightly streak, and the tag of the link you first arrived from (such as a newsletter), if any. The game does not save your answers on your device.</p>
+ <p>When you finish tonight's constellations, your total score, your link tag and your random player ID go to the server to build the nightly score curve and count which links bring players. Each night's scores are deleted 60 days later.</p>
  <p>In a live duel, the server receives your random player ID, your duel name, and the stars you light and the time you take on each constellation, so your friend can follow along. A duel room deletes itself two days after it is made. A duel link you send to a friend carries your name, your random player ID and your results inside the link itself. It is not stored on the server.</p>
  <p>The site runs on Cloudflare, which handles standard request data such as IP addresses. Clearing this site's data in your browser removes everything stored on your device.</p>
  <p>Constellation is meant for adults in medical training. It is not directed at children under 13.</p>
@@ -2318,13 +2320,32 @@ function drawFlock(c,h,s){const wr=c.parentNode;if(wr&&wr.classList.contains('fw
  x.save();x.translate(px,py);x.fillStyle='#fff8e6';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?5:16;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.restore();
  x.font='700 31px "Atkinson Hyperlegible",system-ui,sans-serif';x.fillStyle='#f3d993';x.textBaseline='bottom';x.textAlign=px<70?'left':px>W-70?'right':'center';x.fillText('You',px<70?px-2:px>W-70?px+2:px,Tp-8);
  x.font='34px "Atkinson Hyperlegible",system-ui,sans-serif';x.fillStyle='rgba(169,183,214,.85)';x.textBaseline='top';x.textAlign='left';x.fillText(lo+' pts',0,H-B+10);x.textAlign='right';x.fillText(hi+' pts',W,H-B+10)}
+// ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
+const gget=k=>{try{return localStorage.getItem('cn-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('cn-'+k,v)}catch(e){}};
+// the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
+const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||'direct';gset('ref',v)}return v})();
+const dayBefore=d=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()-1);return `${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}`};
+const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
+// finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again
+function recordStreak(){if(NIGHT!==TODAY)return;let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}
+ if(s&&s.d===TODAY)return;const n=s&&s.d===dayBefore(TODAY)?(s.n||0)+1:1;gset('streak',JSON.stringify({d:TODAY,n,b:Math.max(n,s&&s.b||0)}))}
+const untilNext=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,m-n),hh=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return hh?`${hh}h ${mm}m`:`${mm}m`};
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let INSTALL=null,CBT=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack()});
+function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
+ el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}Tomorrow's sky in <b id="cbT">${untilNext()}</b></p>`+
+  (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">Add to home screen</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'');
+ const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
+ clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return 0;
   t.innerHTML=`A brighter sky than <b>${Math.min(99,p)}%</b> of stargazers tonight`;
   s.textContent=real?`${n.toLocaleString()} people played tonight's constellations.`:`Estimated from how often each star is lit${n?`, with ${n} players so far`:''}.`;
   drawFlock(c,h,tot);return p};
  show(flockEst(),false,0);
- let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
+ let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
  if(!d||!Array.isArray(d.h)||!$('flC'))return;
  const h=d.h.slice(0,MAXPTS+1);while(h.length<=MAXPTS)h.push(0);const others=d.n-(NIGHT===TODAY?1:0);
  if(NIGHT===TODAY&&h[tot]>0)h[tot]--;
@@ -2356,7 +2377,7 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
   <div class="tally"><div><b>${tot}</b><span>points</span></div><div><b>${doneOf(S.res)}/${P.length}</b><span>constellations</span></div><div><b>${starsOf(S.res)}</b><span>of ${P.reduce((t,c)=>t+c.s.length,0)} stars</span></div></div>
   <div class="rows">${S.res.map((r,i)=>`<div class="srow${r.m===full(r.n)?' done':''}"><span class="st">${'★'.repeat(pop(r.m))}<i>${'☆'.repeat(r.n-pop(r.m))}</i></span><span class="nm">${esc(P[i].c)}</span></div>`).join('')}</div>
  </div>
- <div class="panel q q2"><div class="flock"><p class="ft" id="flT">&nbsp;</p><div class="fw"><canvas id="flC" width="1000" height="380" aria-hidden="true"></canvas></div><p class="fs" id="flS">&nbsp;</p></div>
+ <div class="panel q q2"><div class="flock"><p class="ft" id="flT">&nbsp;</p><div class="fw"><canvas id="flC" width="1000" height="380" aria-hidden="true"></canvas></div><p class="fs" id="flS">&nbsp;</p></div><div class="cb" id="cb"></div>
 </div>
  <div class="panel q q3"><p class="qh">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
   <div class="row"><button class="primary" id="cp">Copy result</button><button class="ghost" id="again">${VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p></div>
@@ -2365,7 +2386,7 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  <div class="sibrow">${SIB}</div>
  <section class="review"><h2>Every constellation</h2>${P.map((c,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span><span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span></summary><div class="rvb" data-i="${i}"></div></details>`}).join('')}</section>`;
  R.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i)}));
- flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});
+ flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();comeBack();
  vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new');if(LIVE)liveEnd();
  $('cp').onclick=()=>copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');
  $('again').onclick=()=>{if(VS||LIVE||newDay())location.href=location.pathname;else{S.i=0;S.res=[];intro();scrollTo(0,0)}};
