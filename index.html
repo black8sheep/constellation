@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=6">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png?v=6">
 <link rel="apple-touch-icon" href="icons/favicon-180.png?v=6">
+<link rel="canonical" href="https://medconstellation.org/">
+<meta property="og:url" content="https://medconstellation.org/">
 <meta property="og:title" content="Constellation">
 <meta property="og:description" content="A daily medical trivia game. Each constellation is a syndrome; light its stars by naming its classic features.">
 <meta property="og:image" content="icons/constellation-512.png?v=6">
@@ -1615,7 +1617,7 @@ const BANK=parseBank(document.getElementById('bank')?.textContent||'');
 const P=pickNight(BANK,NIGHT);
 const PH=strHash(P.map(c=>c.c).join('|')).toString(36),VSSAME=!!VS&&VS.h===PH;
 const NIGHTMAX=P.reduce((t,c)=>t+c.s.length*STAR_PTS+DONE_PTS,0)||1;
-const SITE=location.origin+location.pathname.replace(/index\.html$/,'');
+const SITE='https://medconstellation.org/';
 
 /* ---------- the answer matcher (same as Black Sheep) ---------- */
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
