@@ -482,6 +482,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .title{letter-spacing:.03em;text-shadow:0 4px 0 rgba(5,9,24,.7)}
 .intro .row.pair{width:100%;max-width:380px;margin-left:auto;margin-right:auto}.intro .row.pair>.begin,.intro .row.pair>.duel{flex:1 1 0;min-width:0;padding-left:16px;padding-right:16px}
 .title{text-transform:uppercase;font-size:clamp(30px,9.6vw,92px)}@media (max-height:600px){.title{font-size:clamp(28px,8vw,60px)}}
+.begin{gap:9px}.begin .bst4,.intro .row.pair .begin .bst4{width:19px;height:19px;fill:#1b1405;opacity:.9}
 </style>
 </head>
 <body>
@@ -2107,7 +2108,7 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <p class="lede">Relight the night sky.</p>
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a duel':''}</p>
   ${vsIntro()}
-  <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span>Start</span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
+  <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>Start</span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
   <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
