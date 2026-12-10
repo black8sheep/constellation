@@ -888,7 +888,7 @@ function vsWire(kind){if(!kind)return;const inp=$('vsName'),go=$('vsGo'),msg=$('
   if(kind==='new')return vsShare(`I completed ${d} of ${P.length} constellations (${tot} pts) on Constellation #${DAYN}. Can you beat it? ✨`,vsLink([meP()]),go,msg);
   vsShare(`I took your Constellation duel (night ${DAYN}). See who won ✨`,vsLink([VS.p[0],meP()]),go,msg)}}
 async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
- if(navigator.share&&TOUCH){try{await navigator.share({title:'Constellation duel',text,url});say('Sent. Their result comes back as a link.');return}catch(e){if(e&&e.name==='AbortError')return}}
+ if(navigator.share&&(TOUCH||navigator.maxTouchPoints>0)){try{navigator.clipboard.writeText(`${text}\n${url}`).catch(()=>{})}catch(e){} /* copy as a backup, without waiting, so the share sheet still opens from the tap */ try{await navigator.share({title:'Constellation duel',text,url});say('Sent. Their result comes back as a link.');return}catch(e){if(e&&e.name==='AbortError'){say('Link copied. Paste it to your friend.');return}}}
  const all=`${text}\n${url}`;let ok=false;try{await navigator.clipboard.writeText(all);ok=true}catch(e){}
  if(!ok){try{const ta=document.createElement('textarea');ta.value=all;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
  if(ok){const o=btn.textContent;btn.textContent='Link copied';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
