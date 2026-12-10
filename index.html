@@ -584,8 +584,16 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .duelroom .dsay{min-height:1.4em}
 .duelroom .vsmsg{min-height:0}
 @media (max-height:700px){.duelroom .seat .zod{width:min(26vw,11vh)}}
-@media (max-height:600px){.duelroom{--sceneH:140px}.duelroom .seat .zod{width:min(22vw,9vh)}.duelroom .dhead{font-size:28px}.duelroom .seat b{font-size:16px}}
+@media (max-height:600px){.duelroom .seat .zod{width:min(22vw,9vh)}.duelroom .dhead{font-size:28px}.duelroom .seat b{font-size:16px}}
 @media (min-width:900px){.duelroom .seat .zod{width:min(30vw,11vh,170px)}.duelroom{padding-top:calc(clamp(10px,2.5vh,30px) + env(safe-area-inset-top))}}
+
+/* duel room: the scenery is never cropped at the top (its height always covers the drawing's aspect at this width),
+   and everything else shrinks to fit the space left above it */
+.duelroom{--sceneH:max(20.9vw,clamp(140px,26vh,250px));--sceneH:min(max(20.9vw,clamp(140px,26vh,250px)),46vh);--avail:calc(var(--appH,100dvh) - var(--sceneH))}
+.duelroom .seat .zod{width:clamp(40px,min(30vw,calc((var(--avail) - 250px)*.5)),170px)}
+.duelroom .dhead{font-size:clamp(26px,min(8vw,calc(var(--avail)*.09)),52px)}
+.duelroom{padding-top:calc(clamp(8px,calc(var(--avail)*.05),40px) + env(safe-area-inset-top))}
+@media (max-height:450px){.duelroom{--sceneH:30vh}}
 </style>
 </head>
 <body>
