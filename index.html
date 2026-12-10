@@ -14,13 +14,13 @@
 <meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
 <meta name="theme-color" content="#0a1530">
 <meta name="description" content="A daily medical trivia game. Each constellation is a syndrome; light its stars by naming its classic features before the timer runs out.">
-<link rel="preload" href="fonts/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pixelify-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* One typeface: Atkinson Hyperlegible (Braille Institute), SIL Open Font License 1.1, see fonts/OFL-atkinson-hyperlegible.txt.
-   "Atkinson Display" is the same face set a little smaller, for titles and headings, so they keep their old visual size */
-@font-face{font-family:"Atkinson Display";font-weight:400;font-display:swap;size-adjust:88%;src:url(fonts/atkinson-400.woff2) format("woff2")}
-@font-face{font-family:"Atkinson Display";font-weight:600 700;font-display:swap;size-adjust:88%;src:url(fonts/atkinson-700.woff2) format("woff2")}
+/* Two typefaces. Pixelify Sans (Black Sheep's face), SIL Open Font License 1.1, see fonts/OFL-pixelify-sans.txt: titles, headings,
+   labels, numbers and buttons. Atkinson Hyperlegible, SIL OFL 1.1, see fonts/OFL-atkinson-hyperlegible.txt: everything that must be read
+   closely, the question, star answers, explanations, pearls and body text */
+@font-face{font-family:"Pixelify Sans";font-weight:400;font-display:swap;src:url(fonts/pixelify-sans-400.woff2) format("woff2")}@font-face{font-family:"Pixelify Sans";font-weight:500;font-display:swap;src:url(fonts/pixelify-sans-500.woff2) format("woff2")}@font-face{font-family:"Pixelify Sans";font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-600.woff2) format("woff2")}
 /* Atkinson Hyperlegible (Braille Institute), SIL Open Font License 1.1, see fonts/OFL-atkinson-hyperlegible.txt: everything players read quickly */
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-400.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-700.woff2) format("woff2")}
@@ -28,7 +28,7 @@
 /* An engraved celestial atlas: Prussian-blue plate, gilt figures, warm starlight. Gilt marks what you lit; rose marks what you missed. */
 html{font-synthesis-style:none}
 :root{--ink:#0a1530;--plate:#0f1d40;--line:#2a3e6c;--star:#f7f1de;--gilt:#dcb560;--gilt-hi:#f3d993;--rose:#e0a3bf;--mist:#a9b7d6;--dim:#7383a8;--err:#f09a84;
- --serif:"Atkinson Display","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+ --serif:"Pixelify Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;font-feature-settings:"lnum"}
 html{color-scheme:dark;-webkit-text-size-adjust:100%;background:#081128}
 html{overflow-x:clip}
@@ -473,6 +473,13 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 /* ---------- one modern face throughout: headings in the sans, upright, with modest tracking ---------- */
 .title,h1,h2,h3,.syn,.dhead,.mark,.lede,.zn,.mininame,.skyname,.qh,.rhead,.coffee-big b,.mapname,.lbl,svg text{font-style:normal!important}
 .title{letter-spacing:.04em;font-size:clamp(34px,11vw,100px)}@media (max-height:600px){.title{font-size:clamp(30px,9vw,64px)}}.dhead{letter-spacing:.03em}.lede{letter-spacing:.03em}.mark{letter-spacing:.04em}
+
+/* ---------- the pixel face for display, the hyperlegible face for reading ---------- */
+.syn,.lbl b,.slist li b,.captbox .main,.mn,.inscr{font-family:var(--sans)!important}
+.syn{font-weight:700;letter-spacing:0}
+.primary,.begin,.duel,.ghost,.more,.skip,.form #go,.coffee-big i,.q4 .coffee-big i,.form #go[data-ic]:not([data-ic=""])::before{font-family:var(--serif)!important;font-weight:600}
+.primary,.begin,.ghost,.more{letter-spacing:.03em}
+.title{letter-spacing:.03em;text-shadow:0 4px 0 rgba(5,9,24,.7)}
 </style>
 </head>
 <body>
