@@ -511,7 +511,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 /* ---------- home scenery along the bottom ---------- */
 .scenebox{position:fixed;left:0;right:0;bottom:0;height:clamp(250px,46vh,420px);z-index:0;pointer-events:none}
 .scenery{display:block;width:100%;height:100%;image-rendering:pixelated}
-.intro>*:not(.scenebox):not(.sib):not(.moonbox){position:relative;z-index:1}.intro .sib.corner{z-index:3}
+.intro>*:not(.scenebox):not(.sib):not(.moonbox):not(.dlg){position:relative;z-index:1}.intro>.dlg{z-index:20}.intro .sib.corner{z-index:3}
 .scene{min-height:40px}
 .scenery .tw{animation:stw 3.6s ease-in-out infinite}
 @keyframes stw{0%,100%{opacity:1}45%{opacity:.25}55%{opacity:.2}}
