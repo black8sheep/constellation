@@ -1719,7 +1719,7 @@ addEventListener('pagehide',()=>{try{AC&&AC.suspend()}catch(e){}});
 
 /* ---------- the sky: field stars, the Milky Way and a faint atlas grid. LIFE is how alive the sky is: 1 is a full sky,
    0 is the dead sky after the stars go out (near black, an ember glow on the horizon, ash drifting up). Lighting stars brings it back. ---------- */
-let PANY=0; // while Start tips the view up, the whole sky is drawn this many pixels lower (it slides down into place)
+let PANY=0,LOOKEND=0; // while Start tips the view up, the whole sky is drawn this many pixels lower (it slides down into place)
 const sky=$('sky'),sx=sky.getContext('2d');let SW=0,SH=0,DPR=1,DG=0,FIELD=[],STARC=null,PSF={},LIFE=1,LIFET=1,LSP=.04,SHOOT=null,ASH=[],BURSTS=[],FLASH=0;
 // where the camera is, for the sky behind it: cx, cy in map widths from the middle of the ring, z how far in, rot the roll
 const VIEW={cx:0,cy:0,z:1,rot:0},VSM={cx:0,cy:0,z:1};
@@ -2044,7 +2044,9 @@ function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=false;inp.classList.re
 function fallIn(){}
 function opening(){S.phase='open';document.documentElement.classList.remove('home');document.documentElement.classList.add('playing');$('hud').hidden=false;
  chart.hidden=false;chart.innerHTML='';SVG?.remove();SVG=null;WD=null;buildDock();dockIdle('Type when you are ready','Skip');if(!TOUCH)$('ans').focus({preventScroll:true});pips();$('pts').textContent=total();
- narrate('Five constellations shine tonight.');
+ // the first line waits until the sky has finished sliding into place after Start
+ const wait=Math.max(0,LOOKEND-performance.now());
+ if(wait>0){narrate('');setTimeout(()=>{if(S.phase==='open'&&!S.opening?.startsWith?.('d'))narrate('Five constellations shine tonight.')},wait+150)}else narrate('Five constellations shine tonight.');
  requestAnimationFrame(()=>{if(!buildWorld())return;
   const resume=S.res.length>0; // back in a live room after a reload: no blackout, straight to where you were
   S.opening=resume?'dark':'lit';setLife(resume?.03+share():1,.2);drawAll();camSnap('intro');
@@ -2059,7 +2061,7 @@ function opening(){S.phase='open';document.documentElement.classList.remove('hom
   // every star gets its own moment to die, with a stutter just before it goes
   // each star's fate is kept by its place in the sky (constellation and star), not by the element, so if the sky is
   // redrawn mid-scene (a phone keyboard opening) the scene carries on exactly where it was
-  const key=el=>el.parentNode.id+':'+el.dataset.k,FATE=new Map(),stars=[...SVG.querySelectorAll('.sg')].map(el=>{const f={key:key(el)};FATE.set(f.key,f);return f}),r=rng(strHash(NIGHT+'out')),T0=performance.now()+(swing?3900:1400),SPAN=6200;
+  const key=el=>el.parentNode.id+':'+el.dataset.k,FATE=new Map(),stars=[...SVG.querySelectorAll('.sg')].map(el=>{const f={key:key(el)};FATE.set(f.key,f);return f}),r=rng(strHash(NIGHT+'out')),T0=performance.now()+(swing?3900+wait*.7:1400),SPAN=6200;
   // shuffle, then space the starts so the gaps shrink: a lone star first, then another, then more and more at once.
   // Every star dims softly over a second or three, shimmering as it goes; the first ones take longest.
   for(let i=stars.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[stars[i],stars[j]]=[stars[j],stars[i]]}
@@ -2214,7 +2216,7 @@ function lookUp(){const root=$('intro');if(still||!root)return 0;const r=root.ge
  const cl=root.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));cl.querySelectorAll('.dlg').forEach(e=>e.remove());
  cl.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0`;ov.appendChild(cl);
  root.style.visibility='hidden';sfx('whoosh');
- const T=performance.now(),dur=2100,D=innerHeight*1.9;PANY=-D;
+ const T=performance.now(),dur=2100,D=innerHeight*1.9;PANY=-D;LOOKEND=T+dur;
  const step=now=>{const u=Math.max(0,Math.min(1,(now-T)/dur)),e=u<.35?.35*Math.pow(u/.35,2.2):.35+.65*(1-Math.pow(1-(u-.35)/.65,3)); // gathers speed, then eases into place
   const y=e*D;ov.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;if(y>innerHeight*1.05&&ov.isConnected)ov.remove();
   PANY=y-D;const wd=SVG;if(wd)wd.style.translate=u<1?`0 ${PANY.toFixed(1)}px`:'';
