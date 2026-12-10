@@ -1714,7 +1714,10 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
    x.strokeStyle=gr;x.lineWidth=1.6;x.lineCap='round';x.beginPath();x.moveTo(hx2,hy2);x.lineTo(hx2-s.vx/m*tl,hy2-s.vy/m*tl);x.stroke();
    x.fillStyle=`rgba(255,255,255,${f})`;x.beginPath();x.arc(hx2,hy2,1.3,0,6.283);x.fill();if(u>=1)SHOOT=null}}}
 let skyRAF=0,lastF=0;const TILT={x:0,y:0,z:0};
-function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-lastF<(TOUCH&&!CAMA?33:12))return;lastF=t;drawSky(t)}
+// while the page is being scrolled (the results page), the sky holds its last frame: redrawing a full-screen canvas under
+// moving content is what made scrolling stutter. It picks up again a moment after the scrolling stops
+let SCROLLT=-1e9;addEventListener('scroll',()=>{SCROLLT=performance.now()},{passive:true,capture:true});
+function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;if(t-lastF<(TOUCH&&!CAMA||S.phase==='end'?33:12))return;lastF=t;drawSky(t)}
 skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(skySize,150)});
 if(still){LIFE=LIFET;drawSky(0)}else requestAnimationFrame(skyLoop); // the first frame waits until the whole script has run
 const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE=LIFET;drawSky(0)}};
