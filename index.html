@@ -440,6 +440,35 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .opp .dot{flex:none}
 .zod.mini{width:22px;height:22px;flex:none}.zod.mini line{stroke-width:3;stroke-opacity:.7}.zod.mini circle{fill:var(--gilt-hi)}
 @media (max-width:430px){.hud{gap:8px}.pips{gap:2px;font-size:16px}.score{font-size:21px}.mark{font-size:14px;letter-spacing:.03em}.snd{padding:3px 7px;font-size:12px}}
+
+/* ---------- buttons: flat and clean. One shape for every button: a soft rounded rectangle, a solid or tinted fill,
+   the sans at bold weight, no bevel, no pressed-key shadow. Gold is the main action, rose the duel, navy the rest ---------- */
+.primary,.begin,.duel,.ghost{font:700 17px/1.15 var(--sans);letter-spacing:.01em;border-radius:14px;padding:13px 24px;text-shadow:none!important;filter:none;
+ transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .2s ease,transform .1s ease}
+.primary,.begin{background:#ecc874;color:#1b1405;border:1px solid rgba(255,240,200,.5);box-shadow:0 10px 28px -12px rgba(236,200,116,.6)}
+.primary:hover,.begin:hover{background:#f4d690;transform:none;filter:none;box-shadow:0 12px 32px -10px rgba(236,200,116,.7)}
+.primary:active,.begin:active{background:#e0b95f;transform:scale(.98);box-shadow:0 4px 14px -8px rgba(236,200,116,.6)}
+.primary:disabled{background:rgba(42,62,108,.5);border-color:transparent;color:var(--dim);box-shadow:none;transform:none}
+.ghost{background:rgba(12,22,48,.62);border:1px solid rgba(169,183,214,.3);color:var(--star);box-shadow:none}
+.ghost:hover{border-color:rgba(236,200,116,.75);color:#f6dfa3;transform:none}
+.ghost:active{transform:scale(.98);box-shadow:none}
+.duel{background:rgba(231,166,195,.13);border:1px solid rgba(231,166,195,.62);color:#f7d2e2;box-shadow:none;letter-spacing:.08em}
+.duel:hover{background:rgba(231,166,195,.23);border-color:#eab3cb;transform:none;filter:none}
+.duel:active{transform:scale(.98);box-shadow:none}
+.begin{font-size:19px;padding:15px 34px;min-width:min(250px,80vw)}
+.duel{font-size:19px;padding:15px 26px}
+.intro .row.pair{gap:10px}
+:is(.primary,.begin,.duel,.ghost):focus-visible{outline:2px solid rgba(246,223,163,.55);outline-offset:3px}
+@media (max-height:600px){.begin,.duel{font-size:17px;padding:12px 24px}}
+@media (max-width:440px){.intro .row.pair .begin,.duel{font-size:17px;padding:13px 18px;letter-spacing:.01em}.duel{letter-spacing:.06em}}
+@media (max-width:360px){.intro .row.pair .begin,.duel{font-size:16px;padding:12px 14px}.intro .row.pair{gap:8px}}
+.skip{font:700 13px/1 var(--sans);letter-spacing:.02em;border-radius:8px;padding:5px 11px;border-color:rgba(169,183,214,.3)}
+.form #go{font-family:var(--sans);font-weight:700;letter-spacing:.01em;border-radius:12px}
+@media (max-width:600px){.form #go{font-size:15px;letter-spacing:.01em;padding:0 14px}.form #go[data-ic]:not([data-ic=""])::before{font:700 13px/1 var(--sans)}}
+.coffee-big i,.q4 .coffee-big i{font-family:var(--sans);font-weight:700;letter-spacing:.01em;border-radius:10px;background:#ecc874;color:#1b1405}
+.snd{border-radius:8px;border-color:rgba(169,183,214,.3)}
+.more{font:700 17px/1.15 var(--sans);letter-spacing:.01em;border-radius:14px;padding:12px 22px;background:rgba(12,22,48,.7);border:1px solid rgba(236,200,116,.55);color:#f6dfa3;box-shadow:none;text-shadow:none!important;transition:background-color .15s ease,border-color .15s ease}
+.more:hover{background:rgba(236,200,116,.12);border-color:#ecc874;transform:none}.more:active{transform:scale(.98)}.more i{font-size:13px}
 </style>
 </head>
 <body>
@@ -2065,7 +2094,7 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <p class="lede">Relight the night sky.</p>
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a duel':''}</p>
   ${vsIntro()}
-  <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>Begin the night</span><svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
+  <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span>Begin the night</span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
   <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
