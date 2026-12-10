@@ -450,7 +450,10 @@ function tumbler(i){const g=$('cg'+i);if(!g||!WD)return null;const f=WD.cells[i]
 const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 const spk=(L,w)=>`M0 ${-L}L${w} ${-w}L${L} 0L${w} ${w}L0 ${L}L${-w} ${w}L${-L} 0L${-w} ${-w}Z`;
 // draw one constellation into its cell. mode: lit (all stars on), ghost (dark sky), play (S.m), done (finished: lit stars and dim misses)
-function drawCst(i,mode,m=0,fresh=-1){const g=$('cg'+i);if(!g)return;const c=P[i],f=WD.cells[i].f,n=c.s.length,on=k=>mode==='lit'||(mode!=='ghost'&&(m>>k&1)),all=mode==='lit'||((mode==='play'||mode==='done')&&m===full(n));
+function drawCst(i,mode,m=0,fresh=-1){const g=$('cg'+i);if(!g)return;const c=P[i],f=WD.cells[i].f,n=c.s.length;
+ // a redraw that would look identical is skipped: rewriting the stars restarts their twinkle and the figure blinks
+ const sig=`${mode}|${m}|${S.res[i]?S.res[i].m:''}`;if(fresh===-1&&g._sig===sig&&g._f===f){if(CAM)applyCam();return}g._sig=sig;g._f=f;
+ const on=k=>mode==='lit'||(mode!=='ghost'&&(m>>k&1)),all=mode==='lit'||((mode==='play'||mode==='done')&&m===full(n));
  let h='';
  // its mythological figure, a soft white tracing behind the stars: out while none is lit, coming up a little with each star,
  // full once every star is lit. It eases from where it was, so lighting a star brightens it rather than redrawing it
@@ -937,7 +940,7 @@ function liveLobby(){const me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;if
   const st=X.ready?'Ready':X.on?'Not ready yet':'Away';
   return `<div class="seat${X.ready?' rdy':''}">${zsvg(z)}<span class="zn">${z.n}</span><b>${you?(esc(MYNAME)||'You'):esc(X.n||'Your friend')}</b><span class="st">${st}</span></div>`};
  const say=!LV.st?'Connecting to the room…':!both?'Send your friend the link. The duel starts when you are both ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to get ready.`:op.ready?`${esc(op.n||'Your friend')} is ready. Are you?`:'You are both here. Press ready to start.';
- const html=`<div class="intro duelroom">
+ const html=`<div class="intro duelroom" id="intro">
  <h1 class="dhead">Duel</h1><p class="dsub">Night ${DAYN}, room ${ROOM.c}</p>
  <div class="seats">${card(me||{you:true,on:true},true)}${card(op,false)}</div>
  <p class="dsay" aria-live="polite">${say}</p>
@@ -953,9 +956,9 @@ function liveLobby(){const me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;if
  if($('lvGo'))$('lvGo').onclick=()=>{audio();sfx('blip');liveSend({t:'ready',on:!meR})};
  $('lvShare').onclick=()=>vsShare('Constellation live duel ✨',liveURL(),$('lvShare'),$('vsMsg2'));
  $('lvSolo').onclick=()=>location.href=location.pathname}
-function liveCountdown(at){if(LV.cd)return;S.phase='count';prompt.innerHTML='';chart.hidden=false;padStart();
- const el=document.createElement('div');el.className='count';chart.appendChild(el);let lastN=0;
- const step=()=>{const left=at-Date.now();if(left<=0){clearInterval(LV.cd);el.remove();opening();liveOppBar();return}
+function liveCountdown(at){if(LV.cd)return;S.phase='count';prompt.style.pointerEvents='none';padStart(); /* the room stays on screen so the view can rush up from it, like solo play */
+ const el=document.createElement('div');el.className='count';el.style.cssText='position:fixed;z-index:60';document.body.appendChild(el);let lastN=0;
+ const step=()=>{const left=at-Date.now();if(left<=0){clearInterval(LV.cd);el.remove();prompt.style.pointerEvents='';lookUp();opening();liveOppBar();return}
   const n=Math.ceil(left/1000);if(n!==lastN){lastN=n;el.innerHTML=`<b>${Math.min(3,n)}</b><span>${n<=1?'Same 5 constellations. Go!':'Get ready'}</span>`;sfx('blip')}};
  LV.cd=setInterval(step,100);step()}
 // the friend, under the header: their constellations and stars, live
