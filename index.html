@@ -594,6 +594,16 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .duelroom .dhead{font-size:clamp(26px,min(8vw,calc(var(--avail)*.09)),52px)}
 .duelroom{padding-top:calc(clamp(8px,calc(var(--avail)*.05),40px) + env(safe-area-inset-top))}
 @media (max-height:450px){.duelroom{--sceneH:30vh}}
+
+/* home: the title sits high and wide like Black Sheep's; the logo is a faint constellation among the stars */
+.intro:not(.duelroom){padding-top:calc(clamp(52px,11vh,112px) + env(safe-area-inset-top))}
+.intro .title{font-size:clamp(32px,min(10.1vw,calc(var(--appH,100dvh)*.085)),72px)}
+.scenebox{overflow:visible}.skyfig{position:absolute;z-index:0;pointer-events:none;left:max(9vw,calc(50% - 600px));bottom:calc(100% - 30px);transform:rotate(-14deg);transform-origin:50% 100%}
+.skyfig .scorp{display:block;width:clamp(64px,min(17vw,13vh),150px);margin:0;opacity:.5;filter:drop-shadow(0 0 3px rgba(255,244,220,.6)) drop-shadow(0 0 8px rgba(255,236,200,.25));animation:figglow 7s ease-in-out infinite}
+.skyfig .scorp line,.skyfig .scorp polyline{stroke-width:1.2}
+@keyframes figglow{0%,100%{opacity:.62}50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.skyfig .scorp{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2219,14 +2229,13 @@ function resetScreen(){dock.style.minHeight='';VIEW.cx=VIEW.cy=VIEW.rot=0;VIEW.z
 function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentElement.classList.add('home');
  const mineV=VS&&/^mine/.test(VS.mode);
  prompt.innerHTML=`<div class="intro" id="intro">
-  <div class="skylogo">${TITLEFIG}</div>
   <h1 class="title">Constellation</h1>
   <p class="lede">Relight the night sky.</p>
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a duel':''}</p>
   ${vsIntro()}
   <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
-  <div class="scene"></div><div class="scenebox">${SCENERY}</div><div class="moonbox">${MOONSVG}</div>
+  <div class="scene"></div><div class="scenebox">${SCENERY}<div class="skyfig" aria-hidden="true">${TITLEFIG}</div></div><div class="moonbox">${MOONSVG}</div>
   <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
   <div class="footrow"><p class="foot">Five new constellations every night. Not medical advice.</p><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
