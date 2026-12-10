@@ -491,6 +491,22 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .begin:active{background:rgba(236,200,116,.34)}
 .begin .bst4,.intro .row.pair .begin .bst4{fill:#f3d993}
 .begin{letter-spacing:.06em}
+
+/* ---------- home page laid out like Black Sheep's: title, tagline, night and buttons at the top; the constellation
+   fills the middle like a scene; links, note and tip at the bottom ---------- */
+.intro{min-height:100%;box-sizing:border-box;padding-top:calc(clamp(84px,13vh,120px) + env(safe-area-inset-top))}
+.intro>:first-child{margin-top:0}.intro>:last-child{margin-bottom:0}
+.intro .title{margin-top:0}
+.intro .lede{margin-top:10px;font-size:clamp(17px,2.4vw,24px);color:#f3d993;letter-spacing:.03em}
+.intro .night{margin:12px 0 14px}
+.intro .vsmsg{margin:6px 0 0;min-height:0}
+.scene{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:110px;padding:8px 0}
+.scene .scorp{width:min(76vw,40vh,400px);margin:0}
+.intro .links{margin-top:0}
+.intro .footrow{margin-top:10px;padding-top:0;flex-direction:column;align-items:center;gap:8px}
+@media (min-width:700px){.intro{padding-top:calc(9vh + env(safe-area-inset-top))}}
+@media (max-height:700px){.intro{padding-top:calc(78px + env(safe-area-inset-top))}.intro .night{margin:8px 0 12px}.scene .scorp{width:min(70vw,34vh)}}
+@media (max-height:600px){.intro{padding-top:calc(70px + env(safe-area-inset-top))}.intro .lede{margin-top:6px;font-size:16px}.scene{min-height:80px}.intro .footrow{gap:4px}}
 </style>
 </head>
 <body>
@@ -2112,12 +2128,13 @@ function resetScreen(){dock.style.minHeight='';VIEW.cx=VIEW.cy=VIEW.rot=0;VIEW.z
 function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentElement.classList.add('home');
  const mineV=VS&&/^mine/.test(VS.mode);
  prompt.innerHTML=`<div class="intro" id="intro">
-  <h1 class="title">${TITLEFIG}Constellation</h1>
+  <h1 class="title">Constellation</h1>
   <p class="lede">Relight the night sky.</p>
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a duel':''}</p>
   ${vsIntro()}
   <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
+  <div class="scene">${TITLEFIG}</div>
   <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
   <div class="footrow"><p class="foot">Five new constellations every night. Not medical advice.</p><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
