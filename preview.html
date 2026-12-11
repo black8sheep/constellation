@@ -324,6 +324,14 @@ html.home .top .mark{visibility:hidden}
 .q4foot .sib img{width:84px;filter:drop-shadow(0 6px 12px rgba(120,130,255,.35))}
 .q4foot .sib .bst{color:#f3d68e}
 @media (prefers-reduced-motion:reduce){.q4foot>a{transition:none}.q4foot>a:hover{transform:none}}
+/* layout: one centered column; name box sits over the coffee tile, button over the sheep tile */
+.q4{justify-content:center;gap:20px}
+.q4 .box{text-align:center}.q4 .box p{margin-left:auto;margin-right:auto;max-width:34ch}
+.q4 .vsform{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.q4 .vsform input{width:100%;box-sizing:border-box;text-align:center}.q4 .vsform button{width:100%}
+.q4 .box p:empty{display:none}
+.q4foot{margin-top:0;padding-top:0}
+
 
 
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
