@@ -54,7 +54,7 @@ button{cursor:pointer}
 @keyframes appear{from{opacity:0}}
 /* while playing, the top area keeps one height whatever it shows (narrative, title, caption), so the sky below never resizes mid-move */
 html.playing .prompt,html.ending .prompt{flex:0 0 var(--ph,128px);overflow:visible}
-@media (max-width:760px){html.playing .prompt,html.ending .prompt{--ph:122px}.skyname{font-size:12px;margin-top:3px}}
+@media (max-width:760px){html.playing .prompt,html.ending .prompt{--ph:122px}.sub{font-size:13px}.skyname{font-size:12px;margin-top:3px}}
 @media (max-height:700px){html.playing .prompt,html.ending .prompt{--ph:114px}}
 .lbl.new{animation:lblin .6s ease-out}
 @keyframes lblin{from{opacity:0}}
@@ -98,7 +98,7 @@ html.playing .app{position:fixed;top:var(--vvT,0px);left:0;right:0}
 html.ending .world{position:absolute;left:0;top:0;width:100%;height:var(--appH,100dvh)}
 html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;gap:12px;padding:14px 0 6px}
-.mark{font:600 19px/1 var(--serif);color:var(--gilt);margin:0;background:none;border:0;padding:0;text-decoration:none}
+.mark{font:600 19px/1 var(--serif);color:var(--gilt);margin:0;letter-spacing:.08em;background:none;border:0;padding:0;text-decoration:none}
 .hud{display:flex;align-items:center;gap:16px;min-width:0}
 .pips{display:flex;gap:4px;align-items:center;font-size:19px;line-height:1}
 .pips span{opacity:.55;filter:grayscale(.3)}
@@ -107,7 +107,7 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 @keyframes moon{to{filter:drop-shadow(0 0 1px rgba(243,217,147,.3))}}
 .score{display:flex;align-items:baseline;gap:5px;font:600 27px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
 .score small{font:14px var(--sans);color:var(--mist)}
-.snd{white-space:nowrap;background:none;border:1px solid var(--line);padding:4px 9px;font-size:13px;color:var(--mist)}
+.snd{white-space:nowrap;background:none;border:1px solid var(--line);border-radius:4px;padding:4px 9px;font-size:13px;color:var(--mist)}
 .snd[aria-pressed=false]{opacity:.6}
 .opp{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mist);margin:2px 0 0}
 .opp b{color:var(--star)}
@@ -123,6 +123,7 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .sub b{color:var(--star);font-weight:400}
 
 .chart{position:relative;flex:1;min-height:150px;margin:4px 0}
+.prompt:has(.intro){flex:1;display:flex;align-items:center}
 .dock:empty{display:none}
 .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lbl{position:absolute;font-size:15px;line-height:1.2;color:var(--star);pointer-events:none;width:max-content;max-width:12em;text-shadow:0 0 6px var(--ink),0 0 2px var(--ink)}
@@ -141,8 +142,8 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .dock.away{opacity:0;pointer-events:none;transition:opacity .35s ease}
 .form{display:flex;gap:10px}
 /* on a phone the dock button is a compact labelled pill, so the answer box keeps most of the width */
-@media (max-width:600px){.form{gap:8px}.form #go{flex:none;align-self:center;height:44px;display:flex;align-items:center;gap:5px}
- .form #go[data-ic]:not([data-ic=""])::before{content:attr(data-ic)}}
+@media (max-width:600px){.form{gap:8px}.form #go{flex:none;align-self:center;height:44px;padding:0 13px;font-size:15px;letter-spacing:.04em;display:flex;align-items:center;gap:5px}
+ .form #go[data-ic]:not([data-ic=""])::before{content:attr(data-ic);font:600 13px/1 var(--serif)}}
 .field{position:relative;flex:1;min-width:0;display:flex}
 .form input{flex:1;min-width:0;width:100%;background:rgba(9,19,44,.72);border:1px solid var(--line);border-bottom:2px solid var(--gilt);border-radius:6px 6px 0 0;padding:13px 14px;font-size:18px;color:var(--star)}
 .form input::placeholder{color:var(--dim)}
@@ -160,9 +161,11 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
  text-shadow:0 1px 0 rgba(255,244,210,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(120,80,10,.25),0 4px 0 #8f6a22,0 7px 16px rgba(0,0,0,.4);transition:transform .12s ease,box-shadow .12s ease,filter .2s ease}
 .primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .primary:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(120,80,10,.25),0 1px 0 #8f6a22,0 2px 8px rgba(0,0,0,.4)}
-.primary:disabled{cursor:default;text-shadow:none;filter:none}
+.primary:disabled{background:var(--line);border-color:var(--line);color:var(--dim);cursor:default;box-shadow:0 4px 0 #1b2a50;text-shadow:none;filter:none;transform:none}
 /* the start button: a raised gold key with a star at each end, set in upright the serif */
-.begin{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font:600 24px/1 var(--serif);cursor:pointer;
+.begin{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(290px,86vw);padding:13px 26px 14px;border-radius:999px;border:1px solid #f9e6b3;
+ background:linear-gradient(#f6dc9c,#e0b95f 55%,#c99a42);color:#2a1d06;font:600 24px/1 var(--serif);letter-spacing:.07em;cursor:pointer;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,80,10,.25),0 5px 0 #8f6a22,0 9px 22px rgba(0,0,0,.45),0 0 28px rgba(243,217,147,.22);
  transition:transform .12s ease,box-shadow .12s ease,filter .2s ease;text-shadow:0 1px 0 rgba(255,244,210,.55)}
 .begin span{padding-top:1px}
 .begin .bst4{width:22px;height:22px;flex:none;fill:#2a1d06;opacity:.88;overflow:visible}
@@ -172,11 +175,14 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .begin:hover .bst4 .big{animation:spin 1.2s ease-in-out}
 .begin:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(120,80,10,.25),0 1px 0 #8f6a22,0 3px 10px rgba(0,0,0,.45),0 0 20px rgba(243,217,147,.2)}
 .begin .bst4 .big{transform-origin:12px 12px;animation:twk 3.4s ease-in-out infinite}
+.begin .bst4.r .big{animation-delay:1.7s}
 @keyframes twk{0%,100%{transform:scale(1)}50%{transform:scale(.8)}}
 @keyframes spin{from{transform:rotate(0) scale(1)}to{transform:rotate(180deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.begin .bst4 .big{animation:none!important}.begin{transition:none}}
-@media (max-height:600px){.begin .bst4{width:18px;height:18px}}
-.ghost{border-radius:999px;padding:11px 22px 12px;font:600 20px/1.1 var(--serif);letter-spacing:.05em;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,border-color .2s}
+@media (max-height:600px){.begin{font-size:21px;padding:10px 22px 11px;min-width:240px}.begin .bst4{width:18px;height:18px}}
+.ghost{background:rgba(9,19,44,.55);border:1px solid var(--line);border-radius:999px;padding:11px 22px 12px;color:var(--star);font:600 20px/1.1 var(--serif);letter-spacing:.05em;cursor:pointer;box-shadow:0 4px 0 #14214a,0 7px 14px rgba(0,0,0,.3);transition:transform .12s ease,box-shadow .12s ease,border-color .2s}
+.ghost:hover{border-color:var(--gilt);color:var(--gilt-hi);transform:translateY(-1px)}
+.ghost:active{transform:translateY(3px);box-shadow:0 1px 0 #14214a}
 @media (prefers-reduced-motion:reduce){.primary,.ghost{transition:none}}
 .linkbtn{background:none;border:0;padding:4px 0;color:var(--mist);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .linkbtn:hover{color:var(--star);text-decoration-color:var(--gilt)}
@@ -184,7 +190,7 @@ html.ending .dock{display:flex;justify-content:center;padding-bottom:calc(22px +
 .bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gilt);transform-origin:left;will-change:transform}
 .timer.low .bar i{background:var(--err)}
-.skip{flex:none;background:none;border:1px solid var(--line);color:var(--mist);cursor:pointer}.skip:hover{border-color:var(--gilt);color:var(--gilt-hi)}
+.skip{flex:none;background:none;border:1px solid var(--line);border-radius:999px;color:var(--mist);font:600 15px/1 var(--serif);letter-spacing:.06em;padding:4px 13px 5px;cursor:pointer}.skip:hover{border-color:var(--gilt);color:var(--gilt-hi)}
 .tleft{font-size:14px;color:var(--mist);font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
 .timer.low .tleft{color:var(--err)}
 .fb{min-height:1.5em;margin:6px 0 0;font-size:15px;color:var(--mist)}
@@ -197,7 +203,9 @@ html.home .top .mark{visibility:hidden}
 .intro{max-width:620px;width:100%;margin:0 auto;padding:4px 0 calc(14px + env(safe-area-inset-bottom));text-align:center;display:flex;flex-direction:column}
 /* the start page: everything centered in the screen, the coffee link alone at the very bottom */
 .prompt:has(.intro){align-items:stretch}
-.intro .footrow{display:flex;flex-wrap:wrap;justify-content:center}
+.intro>:first-child{margin-top:auto}
+.intro>:last-child{margin-bottom:auto}
+.intro .footrow{margin-top:auto;padding-top:30px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 22px}
 .intro .footrow .foot,.intro .footrow .coffee{margin:0;max-width:none}
 /* the sibling game: Black Sheep's sheep, kept at its pixel size, hops a little and bleats on hover */
 .sib{display:inline-flex;align-items:center;gap:12px;color:var(--mist);font-size:15px;text-decoration:none}
@@ -225,9 +233,9 @@ html.home .top .mark{visibility:hidden}
 .scorp{display:block;width:min(clamp(190px,52vw,290px),30vh);height:auto;margin:0 auto 6px;overflow:visible}
 /* the logo sits in the sky like any constellation: fine, faint lines and stars that glow rather than dots */
 .scorp g[stroke],.scorp g[fill="none"]{opacity:.55}.scorp line,.scorp polyline{stroke-width:1}.scorp{filter:drop-shadow(0 0 2px rgba(255,244,220,.55)) drop-shadow(0 0 7px rgba(255,236,200,.25))}
-.title{font:600 clamp(26px,8.2vw,78px)/1.05 var(--serif);color:var(--gilt-hi);margin:0 -.08em 0 0}
+.title{font:600 clamp(26px,8.2vw,78px)/1.05 var(--serif);letter-spacing:.08em;color:var(--gilt-hi);margin:0 -.08em 0 0}
 .night{color:var(--mist);margin:clamp(30px,6vh,56px) 0 14px;font-size:15px;letter-spacing:.02em}
-.lede{font:400 clamp(15px,1.9vw,19px)/1.3 var(--serif);margin:14px auto 0;color:#d9dcec;max-width:none;text-wrap:balance}
+.lede{font:400 clamp(15px,1.9vw,19px)/1.3 var(--serif);letter-spacing:.14em;margin:14px auto 0;color:#d9dcec;max-width:none;text-wrap:balance}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .intro .row,.intro .links{justify-content:center}
 .links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px}
@@ -239,7 +247,7 @@ html.home .top .mark{visibility:hidden}
 .box{margin-top:18px;border:1px solid var(--line);border-radius:8px;padding:16px;background:rgba(9,19,44,.72);max-width:460px}
 .box h3{margin:0 0 4px;font:italic 600 24px var(--serif);color:var(--gilt-hi)}
 .box p{margin:0 0 12px;color:var(--mist);font-size:15px}
-.vsform{display:flex;flex-wrap:wrap;gap:8px}.vsform button{flex:1 0 auto}
+.vsform{display:flex;flex-wrap:wrap;gap:8px}.vsform input{flex:1 1 150px}.vsform button{flex:1 0 auto}
 .vsform input{flex:1;min-width:0;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
 .vsform button{white-space:nowrap}
 .vsmsg{margin:10px 0 0!important;color:var(--mist);font-size:14px;min-height:1em}
@@ -267,7 +275,7 @@ html.home .top .mark{visibility:hidden}
 
 /* ---------- results ---------- */
 .results{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 16px 70px}
-.more{display:flex;align-items:center;align-self:center;margin:0 auto;gap:10px;cursor:pointer}
+.more{display:flex;align-items:center;align-self:center;margin:0 auto;gap:10px;background:rgba(9,19,44,.6);border:1px solid var(--gilt);color:var(--gilt-hi);border-radius:999px;padding:6px 18px 7px;font:600 21px/1.1 var(--serif);letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 0 #6f5320,0 5px 12px rgba(0,0,0,.4)}
 .more i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
 .coffee{display:inline-block;margin-top:18px;color:var(--gilt);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(220,181,96,.35);padding-bottom:2px}
@@ -316,7 +324,8 @@ html.home .top .mark{visibility:hidden}
 .side .box{margin:0;max-width:none}
 .review{margin-top:28px}
 .review h2{font:italic 600 32px var(--serif);margin:0 0 12px;color:var(--star)}
-/* the real constellation's name, small, in the corner of each figure on the results page */.mininame{position:absolute;left:8px;top:6px;z-index:1;color:var(--gilt);font:600 11px/1.2 var(--serif);letter-spacing:.06em;opacity:.85;pointer-events:none}
+/* the real constellation's name, small, in the corner of each figure on the results page */
+.mini{position:relative}.mininame{position:absolute;left:8px;top:6px;z-index:1;color:var(--gilt);font:600 11px/1.2 var(--serif);letter-spacing:.06em;opacity:.85;pointer-events:none}
 details.rv{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
 details.rv summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 16px}
 details.rv summary::-webkit-details-marker{display:none}
@@ -365,7 +374,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .rvb{grid-template-columns:minmax(0,1fr)}
  .mini{max-width:360px}
  .top{padding-top:10px}
- .mark{font-size:16px}
+ .mark{font-size:16px;letter-spacing:.04em}
  .score{font-size:23px}
  .hud{gap:10px}
  .lbl{font-size:13px;max-width:9.5em}
@@ -375,9 +384,9 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .form input{font-size:17px;padding:11px 12px}
  .panel{padding:18px}
 }
-@media (max-width:380px){.mark{font-size:14px}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}}
-@media (max-height:700px){.scorp{width:min(150px,24vh)}.sib img{width:44px}.night{margin-top:22px;margin-bottom:10px}.links{margin-top:18px}}
-@media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
+@media (max-width:380px){.mark{font-size:14px;letter-spacing:.02em}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}}
+@media (max-height:700px){.scorp{width:min(150px,24vh)}.intro .footrow{padding-top:18px}.sib img{width:44px}.night{margin-top:22px;margin-bottom:10px}.links{margin-top:18px}}
+@media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(30px + env(safe-area-inset-top));left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:36px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 /* keyboard up on a phone: the sky stays as it is under the keyboard; the answer box lifts to sit just above it */
 html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--kbH,0px)))}
@@ -395,20 +404,24 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .terms .tfoot{flex:none;display:flex;justify-content:center;padding:12px 24px 16px;border-top:1px solid var(--line);background:var(--plate)}
 @media (max-width:420px){.terms .tbody{padding:18px 18px 8px}.terms p{font-size:15px}}
 /* ---------- the duel button, beside Begin ---------- */
-.duel{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font:600 24px/1 var(--serif);cursor:pointer;white-space:nowrap;
+.duel{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px 14px;border-radius:999px;border:1px solid #f6d3e2;
+ background:linear-gradient(#f2c3d7,#d993b2 55%,#b9708f);color:#2b0f1c;font:600 24px/1 var(--serif);letter-spacing:.07em;cursor:pointer;white-space:nowrap;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,60,.25),0 5px 0 #7f3f5a,0 9px 22px rgba(0,0,0,.45),0 0 28px rgba(224,163,191,.2);
  transition:transform .12s ease,box-shadow .12s ease,filter .2s ease;text-shadow:0 1px 0 rgba(255,236,244,.5)}
+.duel:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.duel:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(110,30,60,.25),0 1px 0 #7f3f5a,0 3px 10px rgba(0,0,0,.45)}
 .duel .sw{font-size:.9em;line-height:1}
-.intro .row.pair{flex-wrap:nowrap;align-items:stretch}
+.intro .row.pair{flex-wrap:nowrap;gap:12px;align-items:stretch}
 .intro .row.pair .begin{min-width:0}
-@media (max-height:600px){}
-@media (max-width:560px){.intro .row.pair .begin{padding:12px 16px 13px;gap:8px;font-size:20px}.intro .row.pair .begin .bst4{width:17px;height:17px}}
-@media (max-width:440px){.intro .row.pair .begin{padding:11px 13px 12px;gap:6px;font-size:18px;letter-spacing:.05em}.intro .row.pair .begin .bst4{width:15px;height:15px}.duel{gap:6px}}
-@media (max-width:360px){.intro .row.pair .begin{padding:11px 11px 12px;gap:5px;font-size:16px;letter-spacing:.04em}.intro .row.pair .begin .bst4{width:13px;height:13px}.duel{gap:5px}}
+@media (max-height:600px){.duel{font-size:21px;padding:10px 20px 11px}}
+@media (max-width:560px){.intro .row.pair .begin{padding:12px 16px 13px;gap:8px;font-size:20px}.intro .row.pair .begin .bst4{width:17px;height:17px}.duel{padding:12px 16px 13px;font-size:20px}}
+@media (max-width:440px){.intro .row.pair .begin{padding:11px 13px 12px;gap:6px;font-size:18px;letter-spacing:.05em}.intro .row.pair .begin .bst4{width:15px;height:15px}.duel{padding:11px 14px 12px;gap:6px;font-size:18px;letter-spacing:.05em}}
+@media (max-width:360px){.intro .row.pair{gap:8px}.intro .row.pair .begin{padding:11px 11px 12px;gap:5px;font-size:16px;letter-spacing:.04em}.intro .row.pair .begin .bst4{width:13px;height:13px}.duel{padding:11px 12px 12px;gap:5px;font-size:16px;letter-spacing:.04em}}
 @media (prefers-reduced-motion:reduce){.duel{transition:none}}
 
 /* ---------- duel room ---------- */
-.duelroom{padding-top:min(6vh,40px);gap:0}
-.dhead{font:600 clamp(34px,9vw,46px)/1 var(--serif);color:var(--gilt-hi);margin:0}
+.duelroom{max-width:440px;padding-top:min(6vh,40px);gap:0}
+.dhead{font:600 clamp(34px,9vw,46px)/1 var(--serif);letter-spacing:.12em;color:var(--gilt-hi);margin:0}
 .dsub{margin:8px 0 0;color:var(--mist);font-size:15px}
 .seats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0}
 .seat{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:12px;padding:12px 8px 14px;background:rgba(9,19,44,.66);min-width:0;transition:border-color .3s,box-shadow .3s}
@@ -425,14 +438,15 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .dname{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:12px 0 0;text-align:left;font-size:14px;color:var(--mist)}
 .dname input{background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-size:17px;color:var(--star)}
 .dgo{display:flex;justify-content:center;margin-top:16px}.dgo .primary{width:100%}
-.duelroom .vsmsg{margin:8px 0 0}
+.duelroom .vsmsg{min-height:1.4em;margin:8px 0 0}
+.duelroom .links{margin-top:6px}
 @media (max-height:640px){.duelroom{padding-top:4px}.dhead{font-size:32px}.seats{margin-top:12px}.seat{padding:8px 6px 10px}.seat .zod{width:min(76px,22vw)}.dsay{margin-top:10px;font-size:15px}.dname{margin-top:8px}.dgo{margin-top:10px}}
 .opp{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;min-width:0}
 .opp .ot{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .opp b{flex:none;max-width:9em;overflow:hidden;text-overflow:ellipsis}
 .opp .dot{flex:none}
 .zod.mini{width:22px;height:22px;flex:none}.zod.mini line{stroke-width:3;stroke-opacity:.7}.zod.mini circle{fill:var(--gilt-hi)}
-@media (max-width:430px){.hud{gap:8px}.pips{gap:2px;font-size:16px}.score{font-size:21px}.mark{font-size:14px}.snd{padding:3px 7px;font-size:12px}}
+@media (max-width:430px){.hud{gap:8px}.pips{gap:2px;font-size:16px}.score{font-size:21px}.mark{font-size:14px;letter-spacing:.03em}.snd{padding:3px 7px;font-size:12px}}
 
 /* ---------- buttons: flat and clean. One shape for every button: a soft rounded rectangle, a solid or tinted fill,
    the sans at bold weight, no bevel, no pressed-key shadow. Gold is the main action, rose the duel, navy the rest ---------- */
@@ -465,7 +479,8 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .more:hover{background:rgba(236,200,116,.12);border-color:#ecc874;transform:none}.more:active{transform:scale(.98)}.more i{font-size:13px}
 
 /* ---------- one modern face throughout: headings in the sans, upright, with modest tracking ---------- */
-.title,h1,h2,h3,.syn,.dhead,.mark,.lede,.zn,.mininame,.skyname,.qh,.rhead,.coffee-big b,.mapname,.lbl,svg text{font-style:normal!important}@media (max-height:600px){}.dhead{letter-spacing:.03em}.lede{letter-spacing:.03em}.mark{letter-spacing:.04em}
+.title,h1,h2,h3,.syn,.dhead,.mark,.lede,.zn,.mininame,.skyname,.qh,.rhead,.coffee-big b,.mapname,.lbl,svg text{font-style:normal!important}
+.title{letter-spacing:.04em;font-size:clamp(34px,11vw,100px)}@media (max-height:600px){.title{font-size:clamp(30px,9vw,64px)}}.dhead{letter-spacing:.03em}.lede{letter-spacing:.03em}.mark{letter-spacing:.04em}
 
 /* ---------- the pixel face for display, the hyperlegible face for reading ---------- */
 .syn,.lbl b,.slist li b,.captbox .main,.mn,.inscr{font-family:var(--sans)!important}
@@ -475,7 +490,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .title{letter-spacing:.03em;text-shadow:0 4px 0 rgba(5,9,24,.7)}
 .intro .row.pair{width:100%;max-width:380px;margin-left:auto;margin-right:auto}.intro .row.pair>.begin,.intro .row.pair>.duel{flex:1 1 0;min-width:0;padding-left:16px;padding-right:16px}
 .title{text-transform:uppercase;font-size:clamp(30px,9.6vw,92px)}@media (max-height:600px){.title{font-size:clamp(28px,8vw,60px)}}
-.begin{gap:9px}.begin .bst4,.intro .row.pair .begin .bst4{width:19px;height:19px;opacity:.9}
+.begin{gap:9px}.begin .bst4,.intro .row.pair .begin .bst4{width:19px;height:19px;fill:#1b1405;opacity:.9}
 /* star and word centred together, the same way as Duel's icon and word */
 .begin .bw{display:inline-flex;align-items:center;gap:9px}
 /* Start matches Duel: a see-through tint with a bright edge, gold instead of rose */
@@ -493,13 +508,13 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .intro .lede{margin-top:10px;font-size:clamp(17px,2.4vw,24px);color:#f3d993;letter-spacing:.03em}
 .intro .night{margin:12px 0 14px}
 .intro .vsmsg{margin:6px 0 0;min-height:0}
-.scene{flex:1 1 auto;display:flex;justify-content:center;padding:8px 0}
-.scene .scorp{margin:0}
+.scene{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:110px;padding:8px 0}
+.scene .scorp{width:min(76vw,40vh,400px);margin:0}
 .intro .links{margin-top:0}
 .intro .footrow{margin-top:10px;padding-top:0;flex-direction:column;align-items:center;gap:8px}
 @media (min-width:700px){.intro{padding-top:calc(9vh + env(safe-area-inset-top))}}
-@media (max-height:700px){.intro{padding-top:calc(78px + env(safe-area-inset-top))}.intro .night{margin:8px 0 12px}}
-@media (max-height:600px){.intro{padding-top:calc(70px + env(safe-area-inset-top))}.intro .lede{margin-top:6px;font-size:16px}.intro .footrow{gap:4px}}
+@media (max-height:700px){.intro{padding-top:calc(78px + env(safe-area-inset-top))}.intro .night{margin:8px 0 12px}.scene .scorp{width:min(70vw,34vh)}}
+@media (max-height:600px){.intro{padding-top:calc(70px + env(safe-area-inset-top))}.intro .lede{margin-top:6px;font-size:16px}.scene{min-height:80px}.intro .footrow{gap:4px}}
 
 /* ---------- home scenery along the bottom ---------- */
 .scenebox{position:fixed;left:0;right:0;bottom:0;height:clamp(250px,46vh,420px);z-index:0;pointer-events:none}
@@ -541,23 +556,28 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 /* ---------- duel room: the home page's night (logo, moon, Black Sheep link, hills and observatory), the two players
    shown as their zodiac constellations alone, no boxes, large enough to fill the sky ---------- */
 .duelroom{max-width:560px}
-.duelroom .dhead{text-transform:uppercase;letter-spacing:.06em;text-shadow:0 4px 0 rgba(5,9,24,.7)}
+.duelroom .dhead{text-transform:uppercase;font-size:clamp(34px,10vw,56px);letter-spacing:.06em;text-shadow:0 4px 0 rgba(5,9,24,.7)}
 .duelroom .seats{gap:8px;margin-top:clamp(10px,3vh,30px)}
 .duelroom .seat,.duelroom .seat.rdy,.duelroom .seat.empty{border:0;background:none;box-shadow:none;padding:0}
-.duelroom .seat .zod{margin-bottom:2px}
+.duelroom .seat .zod{width:min(40vw,22vh,200px);margin-bottom:2px}
 .duelroom .seat .zod line{stroke-width:1.4;stroke-opacity:.6}
+.duelroom .seat .zn{font-size:15px}
+.duelroom .seat b{font-size:20px}
 .duelroom .seat.empty .zod{opacity:.4}
 .duelroom .dname{max-width:380px;width:100%;margin-left:auto;margin-right:auto}
 .duelroom .dgo{max-width:380px;width:100%;margin-left:auto;margin-right:auto}
 .duelroom .links{margin-top:0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
-@media (max-height:700px){}
+@media (max-height:700px){.duelroom .seat .zod{width:min(34vw,17vh)}.duelroom .dsay{margin-top:8px}}
 /* the room's controls need the sky: its hills sit lower, the logo and signs are a little smaller */
+.duelroom .scenebox{height:clamp(170px,28vh,300px)}
 .duelroom .skylogo .scorp{width:min(22vw,9vh,140px)}
+.duelroom .dhead{font-size:clamp(30px,8vw,52px)}
 .duelroom .dsub{margin-top:4px}
+.duelroom .seat .zod{width:min(30vw,13vh,170px)}
 .duelroom .seat b{font-size:18px;margin-top:0}.duelroom .seat .zn{font-size:13px}
-.duelroom .dsay{margin-top:8px}
+.duelroom .dsay{margin-top:8px;min-height:0}
 .duelroom .dname{margin-top:8px}.duelroom .dgo{margin-top:10px}
-@media (max-height:700px){.duelroom .skylogo .scorp{width:min(18vw,8vh)}.duelroom .dname input{padding:9px 12px}}
+@media (max-height:700px){.duelroom .seat .zod{width:min(26vw,11vh)}.duelroom .skylogo .scorp{width:min(18vw,8vh)}.duelroom .dname input{padding:9px 12px}}
 @media (max-height:600px){.duelroom .skylogo{display:none}}
 /* duel room, laid out so nothing sits on the scenery: every control lives in the sky above the hills, spaced evenly,
    and only the two small links sit down on the dark ground */
@@ -566,11 +586,12 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .duelroom .scene{display:none}
 .duelroom>*{margin-top:0!important;margin-bottom:0!important}
 .duelroom .links{position:fixed!important;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));justify-content:center;z-index:2!important;padding:0}
+.duelroom .seat .zod{width:min(30vw,14vh,170px)}
 .duelroom .dsay{min-height:1.4em}
 .duelroom .vsmsg{min-height:0}
-@media (max-height:700px){}
-@media (max-height:600px){.duelroom .seat b{font-size:16px}}
-@media (min-width:900px){.duelroom{padding-top:calc(clamp(10px,2.5vh,30px) + env(safe-area-inset-top))}}
+@media (max-height:700px){.duelroom .seat .zod{width:min(26vw,11vh)}}
+@media (max-height:600px){.duelroom .seat .zod{width:min(22vw,9vh)}.duelroom .dhead{font-size:28px}.duelroom .seat b{font-size:16px}}
+@media (min-width:900px){.duelroom .seat .zod{width:min(30vw,11vh,170px)}.duelroom{padding-top:calc(clamp(10px,2.5vh,30px) + env(safe-area-inset-top))}}
 
 /* duel room: the scenery is never cropped at the top (its height always covers the drawing's aspect at this width),
    and everything else shrinks to fit the space left above it */
@@ -847,51 +868,30 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 setInterval(()=>{if(newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()});
-/* ---------- screen size: the one place that measures the window and lays the game out ----------
-   The game screen always fills exactly what is visible. A phone keyboard shrinks that; iOS also pans the page up to show
-   the answer box and can leave it panned after the keyboard closes. While playing, the screen is pinned to the visible
-   area (its top follows any pan) and the page is held at the top, so the sky never slides out of view. One pass, measure(),
-   does it all; every resize, turn, scroll or focus change asks for another. Phones settle a new size late and in pieces,
-   so after a change the pass repeats for about a second (settle()); after a turn the sky is also redrawn at its new size. */
-const SCREEN=(()=>{const de=document.documentElement,vv=window.visualViewport;
- const angle=()=>screen.orientation?screen.orientation.angle:(window.orientation||0),typing=()=>document.activeElement===$('ans');
- // Chrome, Edge and Firefox on iPhone and iPad (WebKit bug 238152, not Safari) keep the page at the old width when the
- // device turns, and "device-width" keeps the old value. In those browsers, once the page is seen stuck, the viewport tag
- // is given the true width for the way the screen is held (iPad screen sizes are always reported portrait) on every turn.
- // Each new width is first set with the zoom held at 1 for half a second, so the browser drops the zoom it kept from the
- // old width; then zooming is allowed again
- const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'',IOS3P=!!VPM&&IOS&&/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
- const SMIN=Math.min(screen.width,screen.height),SMAX=Math.max(screen.width,screen.height),wantW=()=>Math.abs(angle())===90?SMAX:SMIN;
- let pinned=false,vpW=0,vpT=0;
- const fixWidth=()=>{if(!IOS3P||typing())return;const want=wantW(),other=want===SMAX?SMIN:SMAX;
-  const stuck=pinned||Math.abs(de.clientHeight-innerHeight)>100||(Math.abs(innerWidth-other)<=2&&Math.abs(innerWidth-want)>50);
-  if(!stuck||want===vpW)return;pinned=true;vpW=want;const c=VPC.replace('width=device-width','width='+want);
-  VPM.content=c+',minimum-scale=1,maximum-scale=1';clearTimeout(vpT);vpT=setTimeout(()=>{VPM.content=c;settle(true)},500);settle(true)};
- // the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up.
- // Keyed by width: the keyboard never changes it, turning the phone does. After a turn it is learned afresh for a moment,
- // since phones report width and height at different moments and a stale mix must not stick
- const FULLH={};let relearn=0;
- function measure(first){fixWidth();const h=vv?vv.height:innerHeight,play=de.classList.contains('playing'),o=Math.round(innerWidth);
-  FULLH[o]=performance.now()<relearn&&!typing()?h:Math.max(FULLH[o]||0,h);
-  // keyboard up: the sky keeps its full size (the keyboard covers its lower part and nothing is redrawn); only the answer
-  // box rises to sit just above the keyboard. While a keyboard is on screen on any page (a name box too), the page keeps its full size
-  const low=h<FULLH[o]*.8,kb=play&&low&&typing();de.classList.toggle('kb',kb);
-  de.style.setProperty('--appH',Math.round(low?FULLH[o]:h)+'px');de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');
-  de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
-  if(play&&(scrollX||scrollY))scrollTo(0,0);if(!first)layout()}
- let raf=0,timers=[];const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;measure()})};
- function settle(turned){queue();timers.forEach(clearTimeout);timers=[60,180,350,600,1000].map(t=>setTimeout(()=>{measure();if(turned)skySize()},t))}
- let seen='';const onSize=()=>{const k=innerWidth+'x'+innerHeight+'@'+angle();if(k===seen){queue();return}
-  const turned=!!seen&&(seen.split('@')[1]!==String(angle())||Math.abs(+seen.split('x')[0]-innerWidth)>40);seen=k;if(turned)relearn=performance.now()+1300;
-  settle(turned);clearTimeout(onSize.t);onSize.t=setTimeout(skySize,150)};
- addEventListener('resize',onSize);addEventListener('orientationchange',onSize);screen.orientation?.addEventListener?.('change',onSize);
- if(vv){vv.addEventListener('resize',()=>settle());vv.addEventListener('scroll',queue)}
- addEventListener('scroll',()=>{if(de.classList.contains('playing'))queue()},{passive:true});
- addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListener('focusout',e=>{if(e.target.id==='ans')settle()});
- // backstop: some browsers (iPad Chrome) send no event at all after a turn, so look at the window size twice a second
- setInterval(onSize,500);seen=innerWidth+'x'+innerHeight+'@'+angle();measure(true); // the first pass runs before the sky exists
- return {measure:queue,settle}})();
-const fitApp=()=>SCREEN.measure(),settle=()=>SCREEN.settle();
+// phones: keep the game exactly inside the visible area, above the keyboard
+// the game screen always fills exactly what is visible. A phone keyboard shrinks that; iOS also pans the page up to
+// show the answer box and can leave it panned after the keyboard closes. While playing, the screen is pinned to the
+// visible area (its top follows any pan) and the page is held at the top, so the sky never slides out of view.
+// the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up
+const FULLH={};
+let RELEARN=0; // after a turn of the device, the full height is learned afresh: phones report width and height at different moments, and a stale mix must not stick
+const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=vv?vv.height:innerHeight,play=de.classList.contains('playing');
+ const o=Math.round(innerWidth);FULLH[o]=performance.now()<RELEARN&&document.activeElement!==$('ans')?h:Math.max(FULLH[o]||0,h); // keyed by width: the keyboard never changes it, turning the phone does
+ // keyboard up: the sky keeps its full size (the keyboard simply covers its lower part, and nothing is redrawn);
+ // only the answer box rises to sit just above the keyboard. The title at the top stays where it is
+ const kb=play&&h<FULLH[o]*.8&&document.activeElement===$('ans');de.classList.toggle('kb',kb); /* only while the answer box has the keyboard */
+ de.style.setProperty('--appH',Math.round(h<FULLH[o]*.8?FULLH[o]:h)+'px'); /* while a keyboard is on screen, on any page (a name box too), the page keeps its full size and the keyboard covers its lower part */
+ de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
+ if(play&&(scrollX||scrollY))scrollTo(0,0)};
+// the keyboard animates in and out for about a third of a second, and iOS reports its size late: settle a few times
+const settle=()=>{fitApp();layout();[60,180,350,600].forEach(t=>setTimeout(()=>{fitApp();layout()},t))};
+// turning the device: re-measure for a full second and redraw the sky at once, since phones settle their new size late
+let lastW=innerWidth;const rotated=()=>{RELEARN=performance.now()+1300;settle();[0,120,300,600,1000,1300].forEach(t=>setTimeout(()=>{fitApp();layout();if(typeof skySize==='function')skySize()},t))};
+addEventListener('orientationchange',rotated);screen.orientation?.addEventListener?.('change',rotated);
+addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)>40){lastW=innerWidth;rotated()}});
+fitApp();window.visualViewport?.addEventListener('resize',settle);window.visualViewport?.addEventListener('scroll',fitApp);addEventListener('resize',settle);
+addEventListener('scroll',()=>{if(document.documentElement.classList.contains('playing'))fitApp()},{passive:true});
+addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListener('focusout',e=>{if(e.target.id==='ans')settle()});
 
 /* ---------- sound: glass chimes in a pentatonic scale, and a quiet ambient pad ---------- */
 let AC=null,BUS=null,PAD=null;
@@ -1036,7 +1036,7 @@ let skyRAF=0,lastF=0;const TILT={x:0,y:0,z:0};
 // moving content is what made scrolling stutter. It picks up again a moment after the scrolling stops
 let SCROLLT=-1e9;addEventListener('scroll',()=>{SCROLLT=performance.now()},{passive:true,capture:true});
 function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;if(t-lastF<(TOUCH&&!CAMA||S.phase==='end'?33:12))return;lastF=t;drawSky(t)}
-skySize(); // SCREEN redraws it at a new size
+skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(skySize,150)});
 if(still){LIFE=LIFET;drawSky(0)}else requestAnimationFrame(skyLoop); // the first frame waits until the whole script has run
 const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE=LIFET;drawSky(0)}};
 

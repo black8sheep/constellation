@@ -170,51 +170,30 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 setInterval(()=>{if(newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()});
-/* ---------- screen size: the one place that measures the window and lays the game out ----------
-   The game screen always fills exactly what is visible. A phone keyboard shrinks that; iOS also pans the page up to show
-   the answer box and can leave it panned after the keyboard closes. While playing, the screen is pinned to the visible
-   area (its top follows any pan) and the page is held at the top, so the sky never slides out of view. One pass, measure(),
-   does it all; every resize, turn, scroll or focus change asks for another. Phones settle a new size late and in pieces,
-   so after a change the pass repeats for about a second (settle()); after a turn the sky is also redrawn at its new size. */
-const SCREEN=(()=>{const de=document.documentElement,vv=window.visualViewport;
- const angle=()=>screen.orientation?screen.orientation.angle:(window.orientation||0),typing=()=>document.activeElement===$('ans');
- // Chrome, Edge and Firefox on iPhone and iPad (WebKit bug 238152, not Safari) keep the page at the old width when the
- // device turns, and "device-width" keeps the old value. In those browsers, once the page is seen stuck, the viewport tag
- // is given the true width for the way the screen is held (iPad screen sizes are always reported portrait) on every turn.
- // Each new width is first set with the zoom held at 1 for half a second, so the browser drops the zoom it kept from the
- // old width; then zooming is allowed again
- const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'',IOS3P=!!VPM&&IOS&&/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
- const SMIN=Math.min(screen.width,screen.height),SMAX=Math.max(screen.width,screen.height),wantW=()=>Math.abs(angle())===90?SMAX:SMIN;
- let pinned=false,vpW=0,vpT=0;
- const fixWidth=()=>{if(!IOS3P||typing())return;const want=wantW(),other=want===SMAX?SMIN:SMAX;
-  const stuck=pinned||Math.abs(de.clientHeight-innerHeight)>100||(Math.abs(innerWidth-other)<=2&&Math.abs(innerWidth-want)>50);
-  if(!stuck||want===vpW)return;pinned=true;vpW=want;const c=VPC.replace('width=device-width','width='+want);
-  VPM.content=c+',minimum-scale=1,maximum-scale=1';clearTimeout(vpT);vpT=setTimeout(()=>{VPM.content=c;settle(true)},500);settle(true)};
- // the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up.
- // Keyed by width: the keyboard never changes it, turning the phone does. After a turn it is learned afresh for a moment,
- // since phones report width and height at different moments and a stale mix must not stick
- const FULLH={};let relearn=0;
- function measure(first){fixWidth();const h=vv?vv.height:innerHeight,play=de.classList.contains('playing'),o=Math.round(innerWidth);
-  FULLH[o]=performance.now()<relearn&&!typing()?h:Math.max(FULLH[o]||0,h);
-  // keyboard up: the sky keeps its full size (the keyboard covers its lower part and nothing is redrawn); only the answer
-  // box rises to sit just above the keyboard. While a keyboard is on screen on any page (a name box too), the page keeps its full size
-  const low=h<FULLH[o]*.8,kb=play&&low&&typing();de.classList.toggle('kb',kb);
-  de.style.setProperty('--appH',Math.round(low?FULLH[o]:h)+'px');de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');
-  de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
-  if(play&&(scrollX||scrollY))scrollTo(0,0);if(!first)layout()}
- let raf=0,timers=[];const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;measure()})};
- function settle(turned){queue();timers.forEach(clearTimeout);timers=[60,180,350,600,1000].map(t=>setTimeout(()=>{measure();if(turned)skySize()},t))}
- let seen='';const onSize=()=>{const k=innerWidth+'x'+innerHeight+'@'+angle();if(k===seen){queue();return}
-  const turned=!!seen&&(seen.split('@')[1]!==String(angle())||Math.abs(+seen.split('x')[0]-innerWidth)>40);seen=k;if(turned)relearn=performance.now()+1300;
-  settle(turned);clearTimeout(onSize.t);onSize.t=setTimeout(skySize,150)};
- addEventListener('resize',onSize);addEventListener('orientationchange',onSize);screen.orientation?.addEventListener?.('change',onSize);
- if(vv){vv.addEventListener('resize',()=>settle());vv.addEventListener('scroll',queue)}
- addEventListener('scroll',()=>{if(de.classList.contains('playing'))queue()},{passive:true});
- addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListener('focusout',e=>{if(e.target.id==='ans')settle()});
- // backstop: some browsers (iPad Chrome) send no event at all after a turn, so look at the window size twice a second
- setInterval(onSize,500);seen=innerWidth+'x'+innerHeight+'@'+angle();measure(true); // the first pass runs before the sky exists
- return {measure:queue,settle}})();
-const fitApp=()=>SCREEN.measure(),settle=()=>SCREEN.settle();
+// phones: keep the game exactly inside the visible area, above the keyboard
+// the game screen always fills exactly what is visible. A phone keyboard shrinks that; iOS also pans the page up to
+// show the answer box and can leave it panned after the keyboard closes. While playing, the screen is pinned to the
+// visible area (its top follows any pan) and the page is held at the top, so the sky never slides out of view.
+// the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up
+const FULLH={};
+let RELEARN=0; // after a turn of the device, the full height is learned afresh: phones report width and height at different moments, and a stale mix must not stick
+const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=vv?vv.height:innerHeight,play=de.classList.contains('playing');
+ const o=Math.round(innerWidth);FULLH[o]=performance.now()<RELEARN&&document.activeElement!==$('ans')?h:Math.max(FULLH[o]||0,h); // keyed by width: the keyboard never changes it, turning the phone does
+ // keyboard up: the sky keeps its full size (the keyboard simply covers its lower part, and nothing is redrawn);
+ // only the answer box rises to sit just above the keyboard. The title at the top stays where it is
+ const kb=play&&h<FULLH[o]*.8&&document.activeElement===$('ans');de.classList.toggle('kb',kb); /* only while the answer box has the keyboard */
+ de.style.setProperty('--appH',Math.round(h<FULLH[o]*.8?FULLH[o]:h)+'px'); /* while a keyboard is on screen, on any page (a name box too), the page keeps its full size and the keyboard covers its lower part */
+ de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
+ if(play&&(scrollX||scrollY))scrollTo(0,0)};
+// the keyboard animates in and out for about a third of a second, and iOS reports its size late: settle a few times
+const settle=()=>{fitApp();layout();[60,180,350,600].forEach(t=>setTimeout(()=>{fitApp();layout()},t))};
+// turning the device: re-measure for a full second and redraw the sky at once, since phones settle their new size late
+let lastW=innerWidth;const rotated=()=>{RELEARN=performance.now()+1300;settle();[0,120,300,600,1000,1300].forEach(t=>setTimeout(()=>{fitApp();layout();if(typeof skySize==='function')skySize()},t))};
+addEventListener('orientationchange',rotated);screen.orientation?.addEventListener?.('change',rotated);
+addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)>40){lastW=innerWidth;rotated()}});
+fitApp();window.visualViewport?.addEventListener('resize',settle);window.visualViewport?.addEventListener('scroll',fitApp);addEventListener('resize',settle);
+addEventListener('scroll',()=>{if(document.documentElement.classList.contains('playing'))fitApp()},{passive:true});
+addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListener('focusout',e=>{if(e.target.id==='ans')settle()});
 
 /* ---------- sound: glass chimes in a pentatonic scale, and a quiet ambient pad ---------- */
 let AC=null,BUS=null,PAD=null;
@@ -359,7 +338,7 @@ let skyRAF=0,lastF=0;const TILT={x:0,y:0,z:0};
 // moving content is what made scrolling stutter. It picks up again a moment after the scrolling stops
 let SCROLLT=-1e9;addEventListener('scroll',()=>{SCROLLT=performance.now()},{passive:true,capture:true});
 function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;if(t-lastF<(TOUCH&&!CAMA||S.phase==='end'?33:12))return;lastF=t;drawSky(t)}
-skySize(); // SCREEN redraws it at a new size
+skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(skySize,150)});
 if(still){LIFE=LIFET;drawSky(0)}else requestAnimationFrame(skyLoop); // the first frame waits until the whole script has run
 const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE=LIFET;drawSky(0)}};
 
