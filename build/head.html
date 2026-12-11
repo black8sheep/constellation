@@ -612,7 +612,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 
 
 
-.pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
+.dlgbox.pastbox{display:flex;flex-direction:column;overflow:hidden}.pastbox>h2,.pastbox>p,.pastbox>.row{flex:none}.pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
 .pastlist a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--star,#fff);text-decoration:none;font:500 16px/1.2 var(--serif)}
 .pastlist a:hover,.pastlist a:focus-visible{border-color:var(--gilt);background:rgba(220,181,96,.08)}
 .pastlist a.now{border-color:var(--gilt-hi)}
