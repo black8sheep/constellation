@@ -313,6 +313,18 @@ html.home .top .mark{visibility:hidden}
 .q4 .q4foot .sib{margin:0}
 .q4foot .sib{gap:8px;font-size:14px;line-height:1.3}.q4foot .sib img{width:72px}
 .q4foot .sib>span{display:flex;flex-direction:column;align-items:center}.q4foot .sib .bst,.q4foot .sib b{font-size:18px}
+/* themed tiles: a warm coffee card and a night-sky sheep card */
+.q4foot{border-top:0;padding-top:18px;gap:16px}
+.q4foot>a{border-radius:14px;padding:20px 14px;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.q4foot>a:hover,.q4foot>a:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 1px rgba(236,200,116,.35),0 0 24px rgba(236,200,116,.18)}
+.q4 .q4foot .coffee-big{background:radial-gradient(120% 90% at 50% 0%,rgba(236,200,116,.22),transparent 60%),linear-gradient(165deg,#3b2a16 0%,#21170b 100%);border:1px solid rgba(236,200,116,.55)}
+.q4 .q4foot .coffee-big .cup{font-size:40px;filter:drop-shadow(0 4px 10px rgba(236,200,116,.35))}
+.q4 .q4foot .coffee-big b{color:#f3d68e}.q4 .q4foot .coffee-big .ct span{color:#d8c39a}
+.q4 .q4foot .sib{background:radial-gradient(2px 2px at 18% 22%,#fff8,transparent),radial-gradient(1.5px 1.5px at 78% 30%,#fff7,transparent),radial-gradient(1.5px 1.5px at 62% 80%,#fff6,transparent),radial-gradient(120% 90% at 50% 0%,rgba(150,160,255,.22),transparent 60%),linear-gradient(165deg,#1d2458 0%,#0b1030 100%);border:1px solid rgba(160,170,240,.45);color:#c9d0f2}
+.q4foot .sib img{width:84px;filter:drop-shadow(0 6px 12px rgba(120,130,255,.35))}
+.q4foot .sib .bst{color:#f3d68e}
+@media (prefers-reduced-motion:reduce){.q4foot>a{transition:none}.q4foot>a:hover{transform:none}}
+
 
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--mist);font-size:15px}
