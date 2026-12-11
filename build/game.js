@@ -178,11 +178,23 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&
    so after a change the pass repeats for about a second (settle()); after a turn the sky is also redrawn at its new size. */
 const SCREEN=(()=>{const de=document.documentElement,vv=window.visualViewport;
  const angle=()=>screen.orientation?screen.orientation.angle:(window.orientation||0),typing=()=>document.activeElement===$('ans');
+ // Chrome, Edge and Firefox on iPhone and iPad (WebKit bug 238152, not Safari) keep the page at the old width when the
+ // device turns, and "device-width" keeps the old value. In those browsers, once the page is seen stuck, the viewport tag
+ // is given the true width for the way the screen is held (iPad screen sizes are always reported portrait) on every turn.
+ // Each new width is first set with the zoom held at 1 for half a second, so the browser drops the zoom it kept from the
+ // old width; then zooming is allowed again
+ const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'',IOS3P=!!VPM&&IOS&&/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+ const SMIN=Math.min(screen.width,screen.height),SMAX=Math.max(screen.width,screen.height),wantW=()=>Math.abs(angle())===90?SMAX:SMIN;
+ let pinned=false,vpW=0,vpT=0;
+ const fixWidth=()=>{if(!IOS3P||typing())return;const want=wantW(),other=want===SMAX?SMIN:SMAX;
+  const stuck=pinned||Math.abs(de.clientHeight-innerHeight)>100||(Math.abs(innerWidth-other)<=2&&Math.abs(innerWidth-want)>50);
+  if(!stuck||want===vpW)return;pinned=true;vpW=want;const c=VPC.replace('width=device-width','width='+want);
+  VPM.content=c+',minimum-scale=1,maximum-scale=1';clearTimeout(vpT);vpT=setTimeout(()=>{VPM.content=c;settle(true)},500);settle(true)};
  // the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up.
  // Keyed by width: the keyboard never changes it, turning the phone does. After a turn it is learned afresh for a moment,
  // since phones report width and height at different moments and a stale mix must not stick
  const FULLH={};let relearn=0;
- function measure(first){const h=vv?vv.height:innerHeight,play=de.classList.contains('playing'),o=Math.round(innerWidth);
+ function measure(first){fixWidth();const h=vv?vv.height:innerHeight,play=de.classList.contains('playing'),o=Math.round(innerWidth);
   FULLH[o]=performance.now()<relearn&&!typing()?h:Math.max(FULLH[o]||0,h);
   // keyboard up: the sky keeps its full size (the keyboard covers its lower part and nothing is redrawn); only the answer
   // box rises to sit just above the keyboard. While a keyboard is on screen on any page (a name box too), the page keeps its full size
