@@ -86,8 +86,8 @@ paint(mid,'b','be','bl')
 RIV=[]
 for i in range(0,4001):
     t=i/4000
-    x=650-40*t+58*math.sin(3.6*math.pi*t+.3)*(0.25+0.75*t)
-    yfar=mid[650]+2
+    x=582-40*t+36*math.sin(3.4*math.pi*t+.3)*(0.3+0.7*t)
+    yfar=mid[582]+2
     y=yfar+(H+6-yfar)*t**2.1
     hw=0.4+7.5*t**1.5
     RIV.append((x,y,hw))
@@ -300,8 +300,8 @@ def plant(tx,shape,prof):
     for j,r in enumerate(shape):
         for i,ch in enumerate(r):
             if ch!='.': put(tx+i,gy-len(shape)+1+j,ch)
-for tx,sh in ((112,PINE),(124,PINE_S),(176,ROUND),(262,PINE_S),(404,ROUND),(470,PINE),(482,PINE_S),(540,ROUND)): plant(tx,sh,front)
-for tx,sh in ((48,PINE_S),(560,PINE_S),(612,PINE_S)): plant(tx,sh,mid)
+for tx,sh in ((130,PINE),(142,PINE_S),(176,ROUND),(262,PINE_S),(404,ROUND),(470,PINE),(482,PINE_S),(626,ROUND)): plant(tx,sh,front)
+for tx,sh in ((100,PINE_S),(205,PINE_S),(496,PINE_S)): plant(tx,sh,mid)
 COL={'c':'#1d2554','cd':'#151c44','cg1':'#7a5a3e','cg2':'#5f4632','cb1':'#3a5a8c','cb2':'#2c4674','cc':'#3a4a78','cp':'#3f8f7a','f':'#18214a','fe':'#2b3870','b':'#111a3a','be':'#24305e','g':'#0b1229','e':'#26315c','v':'#203860','l':'#35578a','k':'#3a2a22','fl':'#1e2856','bl':'#172249','gl':'#101935','Rv0':'#2a4378','Rv1':'#3d64a8','Rv2':'#b9d0f5','Rv3':'#5a82c4',
  'W0':'#3f476c','W1':'#535c87','W2':'#6c76a3','Wl':'#2f365a','Y':'#f3d993','K':'#141a36','St':'#4a5378',
  'Rl':'#8a94bd','Rd':'#3a4268','D0':'#8790b8','D1':'#adb6d8','D2':'#d2d9f0','Dr':'#6d77a1','S':'#151b3a',
