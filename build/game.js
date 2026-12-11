@@ -688,12 +688,12 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
  prompt.innerHTML=`<div class="intro" id="intro">
   <h1 class="title">Constellation</h1>
   <p class="lede">Relight the night sky.</p>
-  <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a duel':ARCH?', a past night':''}</p>
+  <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${ARCH?', '+NIGHT.slice(0,4):''}${VS?', a duel':''}</p>
   ${vsIntro()}
   <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
-  <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
+  <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${VS?'':`<button class="archlink" id="pastL">${ARCH?'✦ Back to tonight':'✦ Past skies'}</button>`}
   <div class="scene"></div><div class="scenebox">${SCENERY}<div class="skyfig" aria-hidden="true">${TITLEFIG}</div></div><div class="moonbox">${MOONSVG}</div>
-  <div class="links"><button class="linkbtn" id="how">How to play</button>${VS?'':'<button class="linkbtn" id="pastL">Past nights</button>'}<button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
+  <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
   <div class="footrow"><p class="foot">Five new constellations every night. Not medical advice.</p><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
   ${VS?'':SIBC}</div>`;
@@ -800,7 +800,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}Tomorrow's sky in <b id="cbT">${untilNext()}</b></p>`+
   (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">Add to home screen</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'')+
-  (VS||LIVE?'':'<p class="cb-p"><button class="linkbtn" id="cbP">Play a past night</button></p>');
+  (VS||LIVE?'':'<p class="cb-p"><button class="linkbtn" id="cbP">✦ Past skies</button></p>');
  const pb=$('cbP');if(pb)pb.onclick=pastOpen;const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 async function flock(tot,share){const c=$('flC');if(!c)return;

@@ -239,7 +239,6 @@ html.home .top .mark{visibility:hidden}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .intro .row,.intro .links{justify-content:center}
 .links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px}
-@media(max-width:620px){.links{gap:6px 18px}}
 .foot{color:var(--dim);font-size:14px;margin:30px auto 0;max-width:40ch}
 .vsin{border-top:1px solid var(--gilt);border-bottom:1px solid var(--line);padding:10px 0;margin:0 auto 22px;max-width:44ch}
 .vsin p{margin:0}.vsin .t{font-weight:700}.vsin .s{color:var(--mist);font-size:15px;margin-top:4px}
@@ -610,6 +609,8 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @keyframes figglow{0%,100%{opacity:.62}50%{opacity:.85}}
 @media (prefers-reduced-motion:reduce){.skyfig .scorp{animation:none}}
 
+.archlink{display:block;margin:12px auto 0;background:none;border:0;padding:4px 6px;font:700 17px/1.2 var(--sans);letter-spacing:.01em;color:var(--gilt-hi);text-decoration:underline;text-decoration-color:rgba(220,181,96,.5);text-underline-offset:4px;text-shadow:0 0 6px rgba(5,9,24,.95),0 0 14px rgba(5,9,24,.8);white-space:nowrap;cursor:pointer;position:relative;z-index:2}
+.archlink:hover,.archlink:focus-visible{color:var(--star,#fff)}
 .pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
 .pastlist a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--star,#fff);text-decoration:none;font:500 16px/1.2 var(--serif)}
 .pastlist a:hover,.pastlist a:focus-visible{border-color:var(--gilt);background:rgba(220,181,96,.08)}
@@ -647,8 +648,8 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
  <div class="row" style="justify-content:center"><button class="primary" id="howX">Got it</button></div>
 </div></div>
 <div class="dlg" id="past" hidden role="dialog" aria-modal="true" aria-labelledby="pastH"><div class="dlgbox pastbox">
-  <h2 id="pastH">Past nights</h2>
-  <p>Replay any night you missed. Past nights don't count toward your streak.</p>
+  <h2 id="pastH">Old light</h2>
+  <p>Starlight is old light. Replay any sky you missed. These don't count toward your streak.</p>
   <div class="pastlist" id="pastList"></div>
   <div class="row"><button class="primary" id="pastX">Close</button></div>
 </div></div>
