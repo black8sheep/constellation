@@ -299,7 +299,7 @@ html.home .top .mark{visibility:hidden}
 @media (max-width:700px){.q4 .coffee-big{gap:12px;padding:14px 16px}.q4 .coffee-big .cup{font-size:30px}.q4 .coffee-big b{font-size:18px}.q4 .coffee-big .ct{gap:3px}.q4 .coffee-big .ct span{font-size:14px}.q4 .coffee-big i{font-size:14px;padding:8px 16px}}
 .sibrow{display:flex;justify-content:center;margin-top:22px}
 /* the coffee link is a short row, like Black Sheep's, not a box that fills the quadrant */
-.q4 .coffee-big{flex:none;padding:14px 18px;gap:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:20px}.q4 .coffee-big .ct span{font-size:15px}.q4 .coffee-big i{font-size:15px;padding:8px 16px}
+.q4 .sibrow{margin-top:18px}.q4 .coffee-big{flex:none;padding:14px 18px;gap:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:20px}.q4 .coffee-big .ct span{font-size:15px}.q4 .coffee-big i{font-size:15px;padding:8px 16px}
 .sibrow .sib{display:inline-flex;margin:0}
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--mist);font-size:15px}
@@ -1738,9 +1738,8 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
 </div>
  <div class="panel q q3"><p class="qh">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
   <div class="row"><button class="primary" id="cp">Copy result</button><button class="ghost" id="again">${VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p></div>
- <div class="panel q q4">${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b><span>Keeps the sky free</span></span><i>Tip</i></a></div>
+ <div class="panel q q4">${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b><span>Keeps the sky free</span></span><i>Tip</i></a><div class="sibrow">${SIB}</div></div>
  </div>
- <div class="sibrow">${SIB}</div>
  <section class="review"><h2>Every constellation</h2>${P.map((c,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span><span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span></summary><div class="rvb" data-i="${i}"></div></details>`}).join('')}</section>`;
  R.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i)}));
  flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}comeBack();
