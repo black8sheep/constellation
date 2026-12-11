@@ -415,7 +415,8 @@ function buildWorld(){const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)r
   cells.map((c,i)=>`<g id="fl${i}"><g class="cst" id="cg${i}" transform="translate(${c.ox} ${c.oy})"></g><text class="mapname" id="mn${i}" x="${c.ox+W/2}" y="${c.oy+H+16*k}" font-size="${(narrow?12:14)*k}" data-fs="${(narrow?12:14)*k}" text-anchor="middle"></text></g>`).join('');
  return true}
 function fitAspect(r,W,H){const a=W/H;if(r.w/r.h>a){const h=r.w/a;return {x:r.x,y:r.y-(h-r.h)/2,w:r.w,h}}const w=r.h*a;return {x:r.x-(w-r.w)/2,y:r.y,w,h:r.h}}
-const camRect=t=>t==='map'?WD.map:t==='intro'?(m=>({x:m.x-m.w*.11,y:m.y-m.h*.2,w:m.w*1.22,h:m.h*1.22}))(WD.map):{x:WD.cells[t].ox,y:WD.cells[t].oy,w:WD.W,h:WD.H};
+// the opening shot keeps a thin margin above the five constellations so they sit high on the screen
+const camRect=t=>t==='map'?WD.map:t==='intro'?(m=>({x:m.x-m.w*.11,y:m.y-m.h*.07,w:m.w*1.22,h:m.h*1.22}))(WD.map):{x:WD.cells[t].ox,y:WD.cells[t].oy,w:WD.W,h:WD.H};
 // stars keep a readable size on screen at any zoom: each star is scaled by how far out the camera is
 function svgBox(){const tr=SVG.style.transform;if(!tr)return SVG.getBoundingClientRect();SVG.style.transform='none';const r=SVG.getBoundingClientRect();SVG.style.transform=tr;return r}
 function tilt(rx,ry,rz){TILT.x=rx;TILT.y=ry;TILT.z=rz;if(!SVG)return;if(!rx&&!ry&&!rz){SVG.style.transform='';return}
