@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
-<title>Constellation</title>
+<title>Constellation: daily medical syndrome trivia game</title>
 <link rel="icon" href="favicon.ico?v=6" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=6">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png?v=6">
 <link rel="apple-touch-icon" href="icons/favicon-180.png?v=6">
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Constellation", "url": "https://medconstellation.org/", "description": "A free daily medical trivia game for medical students. Each constellation is a syndrome; light its stars by naming its classic features.", "applicationCategory": "GameApplication", "genre": "Trivia", "operatingSystem": "Any", "isAccessibleForFree": true, "audience": {"@type": "EducationalAudience", "educationalRole": "medical student"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="canonical" href="https://medconstellation.org/">
 <meta property="og:url" content="https://medconstellation.org/">
 <meta property="og:title" content="Constellation">
 <meta property="og:description" content="A daily medical trivia game. Each constellation is a syndrome; light its stars by naming its classic features.">
-<meta property="og:image" content="icons/constellation-512.png?v=6">
-<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:image" content="https://medconstellation.org/icons/share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1530">
 <meta name="description" content="A daily medical trivia game. Each constellation is a syndrome; light its stars by naming its classic features before the timer runs out.">
 <link rel="preload" href="fonts/pixelify-sans-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -235,6 +239,7 @@ html.home .top .mark{visibility:hidden}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .intro .row,.intro .links{justify-content:center}
 .links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px}
+@media(max-width:620px){.links{gap:6px 18px}}
 .foot{color:var(--dim);font-size:14px;margin:30px auto 0;max-width:40ch}
 .vsin{border-top:1px solid var(--gilt);border-bottom:1px solid var(--line);padding:10px 0;margin:0 auto 22px;max-width:44ch}
 .vsin p{margin:0}.vsin .t{font-weight:700}.vsin .s{color:var(--mist);font-size:15px;margin-top:4px}
