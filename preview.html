@@ -670,6 +670,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @media (orientation:landscape) and (min-width:700px){.intro:not(.duelroom){padding-top:calc(clamp(4px,1.2vh,14px) + env(safe-area-inset-top))}.intro:not(.duelroom) .night{margin:4px 0 8px}.intro:not(.duelroom) .lede{margin-top:2px}.ghost.archlink{margin-top:8px}}
 @media (orientation:landscape) and (max-height:520px){.intro:not(.duelroom) .scenebox{height:20.9vw}.intro:not(.duelroom){padding-top:calc(8px + env(safe-area-inset-top))}.intro:not(.duelroom) .title{font-size:clamp(26px,9vh,40px)}.intro:not(.duelroom) .lede{margin-top:2px;font-size:14px}.intro:not(.duelroom) .night{margin:4px 0 8px;font-size:13px}.intro:not(.duelroom) .row.pair .begin,.intro:not(.duelroom) .duel{padding-top:9px;padding-bottom:9px;font-size:15px}.ghost.archlink{margin-top:8px;padding:7px 20px;font-size:14px}}
 @media (orientation:landscape) and (max-height:520px){html.home .top{padding:0;height:0;overflow:hidden}.intro:not(.duelroom) .links{position:fixed!important;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));justify-content:center;z-index:2!important;margin:0}.intro:not(.duelroom) .footrow{position:fixed!important;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));flex-direction:row;justify-content:center;gap:4px 16px;z-index:2!important;margin:0}.intro:not(.duelroom) .footrow .foot{font-size:12px;margin:0}.intro:not(.duelroom) .footrow .coffee{font-size:13px}}
+@media (min-width:1000px) and (min-height:760px){.intro:not(.duelroom){max-width:760px;padding-top:calc(clamp(40px,8vh,90px) + env(safe-area-inset-top))}.intro:not(.duelroom) .title{font-size:clamp(64px,6vw,88px)}.intro:not(.duelroom) .lede{margin-top:clamp(14px,2vh,22px);font-size:clamp(22px,1.9vw,28px)}.intro:not(.duelroom) .night{margin:clamp(14px,2vh,22px) 0 clamp(22px,3.4vh,34px);font-size:17px}.intro:not(.duelroom) .row.pair{gap:18px}.intro:not(.duelroom) .row.pair .begin,.intro:not(.duelroom) .duel{font-size:23px;padding:19px 40px}.intro:not(.duelroom) .row.pair .begin{min-width:300px}.ghost.archlink{margin-top:clamp(18px,2.6vh,28px);padding:12px 30px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -1017,7 +1018,7 @@ const ROOM=(()=>{const c=(QS.get('room')||'').toUpperCase(),d=QS.get('d')||TODAY
 const ARCH=(()=>{const d=QS.get('d')||'';return !QS.get('room')&&!QS.get('vs')&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>=LAUNCH&&d<TODAY?d:null})();
 const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT);
 const BANK=parseBank(document.getElementById('bank')?.textContent||'');
-var P=pickNight(BANK,NIGHT);
+const P=pickNight(BANK,NIGHT);
 const PH=strHash(P.map(c=>c.c).join('|')).toString(36),VSSAME=!!VS&&VS.h===PH;
 const NIGHTMAX=P.reduce((t,c)=>t+c.s.length*STAR_PTS+DONE_PTS,0)||1;
 const SITE='https://medconstellation.org/';
@@ -1100,7 +1101,7 @@ const timeOf=res=>res.reduce((t,r)=>t+r.t,0);
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
 const newDay=()=>ymd(new Date())!==TODAY;
-var S={i:0,res:[],phase:'start',m:0,t0:0,dead:0};
+const S={i:0,res:[],phase:'start',m:0,t0:0,dead:0};
 const total=()=>totOf(S.res)+pop(S.m)*STAR_PTS*(S.phase==='ask'?1:0);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1942,5 +1943,5 @@ else if(VS&&VS.mode==='match')matchView();
 else intro();
 }
 </script>
-<script>setTimeout(()=>{try{S.res=P.map(c=>({m:((1<<c.s.length)-1)^1,t:300,n:c.s.length}));S.i=P.length;end();setTimeout(()=>{document.querySelector('.coffee-big').scrollIntoView({block:'center'})},900)}catch(e){document.body.insertAdjacentHTML('afterbegin','<pre style="position:fixed;top:0;z-index:99999;color:#f66;background:#000">'+e+'</pre>')}},2000)</script></body>
+</body>
 </html>
