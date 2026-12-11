@@ -84,11 +84,12 @@ CITYMID=(CX+xs)//2
 paint(mid,'b','be','bl')
 # ---- a winding river, far off in the valley on the right, widening as it comes toward us ----
 RIV=[]
-for i in range(0,3001):
-    t=i/3000
-    x=712-205*t+30*math.sin(3.3*math.pi*t)*(0.5+0.5*t)
-    y=mid[min(W-1,int(round(712)))]+2+15*t**1.15
-    hw=0.4+2.6*t
+for i in range(0,4001):
+    t=i/4000
+    x=650-40*t+58*math.sin(3.6*math.pi*t+.3)*(0.25+0.75*t)
+    yfar=mid[650]+2
+    y=yfar+(H+6-yfar)*t**2.1
+    hw=0.4+7.5*t**1.5
     RIV.append((x,y,hw))
 def river(skip_front):
     for x,y,hw in RIV:
@@ -98,12 +99,13 @@ def river(skip_front):
         for dx in range(int(-hw-1),int(hw+2)):
             X=int(round(x+dx));d=abs(x+dx-x)
             if d>hw+.3: continue
-            put(X,yy,'Rv0' if d>hw-.8 else 'Rv1')
+            put(X,yy,'Rv0' if d>hw-.8 else ('Rv3' if hw>1.6 and -hw*.15<dx<hw*.45 else 'Rv1'))
 river(True)
 paint(front,'g','e','gl')
+river(False)
 random.seed(11)
 for x,y,hw in RIV[::9]:
-    if mid[int(round(x))]+2<y<front[int(round(x))]-1 and random.random()<.35:
+    if y>mid[int(round(x))]+2 and random.random()<.3:
         put(x+random.uniform(-hw*.6,hw*.6),y,'Rv2')
 G=min(front[OX-34:OX+35])  # level pad for the building
 for x in range(OX-44,OX+45):
@@ -298,9 +300,9 @@ def plant(tx,shape,prof):
     for j,r in enumerate(shape):
         for i,ch in enumerate(r):
             if ch!='.': put(tx+i,gy-len(shape)+1+j,ch)
-for tx,sh in ((112,PINE),(124,PINE_S),(176,ROUND),(262,PINE_S),(404,ROUND),(470,PINE),(482,PINE_S),(700,ROUND)): plant(tx,sh,front)
+for tx,sh in ((112,PINE),(124,PINE_S),(176,ROUND),(262,PINE_S),(404,ROUND),(470,PINE),(482,PINE_S),(540,ROUND)): plant(tx,sh,front)
 for tx,sh in ((48,PINE_S),(560,PINE_S),(612,PINE_S)): plant(tx,sh,mid)
-COL={'c':'#1d2554','cd':'#151c44','cg1':'#7a5a3e','cg2':'#5f4632','cb1':'#3a5a8c','cb2':'#2c4674','cc':'#3a4a78','cp':'#3f8f7a','f':'#18214a','fe':'#2b3870','b':'#111a3a','be':'#24305e','g':'#0b1229','e':'#26315c','v':'#203860','l':'#35578a','k':'#3a2a22','fl':'#1e2856','bl':'#172249','gl':'#101935','Rv0':'#2a4378','Rv1':'#3d64a8','Rv2':'#b9d0f5',
+COL={'c':'#1d2554','cd':'#151c44','cg1':'#7a5a3e','cg2':'#5f4632','cb1':'#3a5a8c','cb2':'#2c4674','cc':'#3a4a78','cp':'#3f8f7a','f':'#18214a','fe':'#2b3870','b':'#111a3a','be':'#24305e','g':'#0b1229','e':'#26315c','v':'#203860','l':'#35578a','k':'#3a2a22','fl':'#1e2856','bl':'#172249','gl':'#101935','Rv0':'#2a4378','Rv1':'#3d64a8','Rv2':'#b9d0f5','Rv3':'#5a82c4',
  'W0':'#3f476c','W1':'#535c87','W2':'#6c76a3','Wl':'#2f365a','Y':'#f3d993','K':'#141a36','St':'#4a5378',
  'Rl':'#8a94bd','Rd':'#3a4268','D0':'#8790b8','D1':'#adb6d8','D2':'#d2d9f0','Dr':'#6d77a1','S':'#151b3a',
  'T':'#e6e9f5','t':'#aab3d4','Tk':'#6f79a3','Tr':'#6a74a0','Trd':'#3f476c','Ds':'#8b95bd','Dl':'#dfe5f7','Di':'#4a5380'}
