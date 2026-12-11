@@ -619,6 +619,9 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .pastlist .pn{color:var(--gilt-hi);min-width:3.4em}.pastlist .pd{flex:1;color:var(--mist);font:400 15px/1.2 var(--sans)}.pastlist .pp{color:var(--gilt);font-size:14px}
 .pastbox .row button{flex:1}.cb-p{margin:8px 0 0}
 .cb{text-align:center;margin:14px 0 0}.cb-l{margin:0}.cb-h{margin:8px 0 0;opacity:.75;font-size:.9em}.cb-i{margin-top:10px}
+
+/* landscape: lift the menu so it clears the observatory */
+@media (orientation:landscape) and (min-width:700px){.intro:not(.duelroom){padding-top:calc(clamp(14px,3.5vh,44px) + env(safe-area-inset-top))}.intro:not(.duelroom) .night{margin:8px 0 12px}.intro:not(.duelroom) .lede{margin-top:6px}.ghost.archlink{margin-top:12px}}
 </style>
 </head>
 <body>
