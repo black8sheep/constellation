@@ -11,14 +11,25 @@ def layer(base,humps):
     return [int(round(base-max([hump(x,c,w,a) for c,w,a in humps]+[0]))) for x in range(W)]
 OX=344  # observatory centre: the observatory and dish together sit in the middle of the scene
 DX=OX+96  # the radio dish stands off on its own
-far=layer(84,[(20,70,22),(140,85,30),(250,60,20),(330,95,34),(470,80,28),(560,70,24),(660,90,32),(740,60,20)])
-mid=layer(94,[(-10,80,18),(90,70,22),(200,90,26),(420,75,20),(520,95,28),(640,70,18)])
-front=layer(104,[(OX+10,130,30),(OX+98,40,26),(110,90,16),(600,110,20),(-20,70,12),(760,80,14)])
-def paint(prof,fill,rim):
+def roll(base,waves,bumps=()):
+    out=[]
+    for x in range(W):
+        y=base-sum(a*math.sin(2*math.pi*x/L+p) for a,L,p in waves)
+        y-=sum(a*math.exp(-((x-c)/w)**2) for c,w,a in bumps)
+        out.append(int(round(y)))
+    return out
+# natural rolling hills: long, overlapping swells instead of round bumps
+far=roll(80,[(8,310,0.4),(5,170,2.0),(2.5,88,4.1)])
+mid=roll(95,[(6,250,1.3),(3.5,136,3.3),(1.8,72,0.5)])
+front=roll(108,[(2.6,210,1.0),(1.4,96,2.2)],[(OX+14,118,33),(DX,44,6),(90,120,6)])
+def paint(prof,fill,rim,lit=None):
     for x in range(W):
         for y in range(prof[x],H): put(x,y,fill)
+        if lit:   # slopes turned toward the moon (upper right) catch a little light under the rim
+            sl=prof[min(W-1,x+4)]-prof[max(0,x-4)]
+            for k in range(1,4 if sl<-1 else (2 if sl<=1 else 1)): put(x,prof[x]+k,lit)
         put(x,prof[x],rim)
-paint(far,'f','fe')
+paint(far,'f','fe','fl')
 # a far-off city on the horizon, like Lower Manhattan from across the water: a tall tapered tower with a spire, glass
 # towers lit gold, a domed top, green copper pyramids, slanted roofs and a crowd of lower blocks, windows in small coloured points
 random.seed(5)
@@ -70,7 +81,32 @@ for p in plan:
     w,h,face,st=p;b0=basey(xs,w);body(xs,w,h,b0,face);top(xs,w,b0-h,st);xs+=w
 for x,y,c in WIN: put(x,y,c)
 CITYMID=(CX+xs)//2
-paint(mid,'b','be');paint(front,'g','e')
+paint(mid,'b','be','bl')
+# ---- a winding river, far off in the valley on the right, widening as it comes toward us ----
+RIV=[]
+for i in range(0,2001):
+    t=i/2000
+    x=652-118*t+24*math.sin(2.7*math.pi*t)*(0.35+0.65*t)
+    yfar=mid[int(round(652))]+2
+    y=yfar+(H+4-yfar)*t**1.6
+    hw=0.5+5.5*t**1.3
+    RIV.append((x,y,hw))
+def river(skip_front):
+    for x,y,hw in RIV:
+        yy=int(round(y))
+        if yy<mid[int(round(x))]+1: continue
+        if skip_front and yy>=front[max(0,min(W-1,int(round(x))))]: continue
+        for dx in range(int(-hw-1),int(hw+2)):
+            X=int(round(x+dx));d=abs(x+dx-x)
+            if d>hw+.3: continue
+            put(X,yy,'Rv0' if d>hw-.8 else 'Rv1')
+river(True)
+paint(front,'g','e','gl')
+river(False)
+random.seed(11)
+for x,y,hw in RIV[::9]:
+    if y>mid[int(round(x))]+2 and random.random()<.35:
+        put(x+random.uniform(-hw*.6,hw*.6),y,'Rv2')
 G=min(front[OX-34:OX+35])  # level pad for the building
 for x in range(OX-44,OX+45):
     for y in range(G,G+3): put(x,y,'g')
@@ -255,13 +291,18 @@ for u in (-11,11):
     for t in range(0,24):
         a=t/23;X=(cx+u*ca)*(1-a)+fx*a;Y=(cy+u*sa)*(1-a)+fy*a
         put(X,Y,'Tr')
-# ---- pines ----
-tree=["..v..",".vvv.",".vvv.","vvvvv",".vvv.","vvvvv","vvvvv","..k.."]
-for tx in (270,281,402,452,470,120,132,560,575,40,660,250,486):
-    for j,r in enumerate(tree):
+# ---- a few trees, spread thin: dark pines and round broadleaf trees, lit on the moon side ----
+PINE=["...v...","..vvl..","..vvl..",".vvvvl.","..vvl..",".vvvvl.","vvvvvll",".vvvvl.","vvvvvll","...k...","...k..."]
+PINE_S=["..v..",".vvl.",".vvl.","vvvvl",".vvl.","vvvvl","..k.."]
+ROUND=["..vvl..",".vvvvl.","vvvvvll","vvvvvll","vvvvvvl",".vvvvl.","...k...","...k..."]
+def plant(tx,shape,prof):
+    gy=prof[tx+len(shape[0])//2]
+    for j,r in enumerate(shape):
         for i,ch in enumerate(r):
-            if ch!='.': put(tx+i,front[tx+2]-len(tree)+1+j,ch)
-COL={'c':'#1d2554','cd':'#151c44','cg1':'#7a5a3e','cg2':'#5f4632','cb1':'#3a5a8c','cb2':'#2c4674','cc':'#3a4a78','cp':'#3f8f7a','f':'#18214a','fe':'#2b3870','b':'#111a3a','be':'#24305e','g':'#0b1229','e':'#26315c','v':'#1b2a4a','k':'#3a2a22',
+            if ch!='.': put(tx+i,gy-len(shape)+1+j,ch)
+for tx,sh in ((112,PINE),(124,PINE_S),(176,ROUND),(262,PINE_S),(404,ROUND),(470,PINE),(482,PINE_S),(700,ROUND)): plant(tx,sh,front)
+for tx,sh in ((48,PINE_S),(560,PINE_S),(612,PINE_S)): plant(tx,sh,mid)
+COL={'c':'#1d2554','cd':'#151c44','cg1':'#7a5a3e','cg2':'#5f4632','cb1':'#3a5a8c','cb2':'#2c4674','cc':'#3a4a78','cp':'#3f8f7a','f':'#18214a','fe':'#2b3870','b':'#111a3a','be':'#24305e','g':'#0b1229','e':'#26315c','v':'#1d3152','l':'#2f4c78','k':'#3a2a22','fl':'#1e2856','bl':'#172249','gl':'#101935','Rv0':'#2a4378','Rv1':'#3d64a8','Rv2':'#b9d0f5',
  'W0':'#3f476c','W1':'#535c87','W2':'#6c76a3','Wl':'#2f365a','Y':'#f3d993','K':'#141a36','St':'#4a5378',
  'Rl':'#8a94bd','Rd':'#3a4268','D0':'#8790b8','D1':'#adb6d8','D2':'#d2d9f0','Dr':'#6d77a1','S':'#151b3a',
  'T':'#e6e9f5','t':'#aab3d4','Tk':'#6f79a3','Tr':'#6a74a0','Trd':'#3f476c','Ds':'#8b95bd','Dl':'#dfe5f7','Di':'#4a5380'}
