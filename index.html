@@ -692,889 +692,8 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
  <div class="tfoot"><button class="primary" id="termsX">Close</button></div>
 </div></div>
 <script type="text/plain" id="bank">
-# CONSTELLATION BANK
-# Each constellation is either a named syndrome (Down syndrome, Horner syndrome, Wallenberg syndrome) or a condition whose
-# features have a definitive mnemonic or a named triad, tetrad or pentad (multiple myeloma: CRAB; mania: DIGFAST;
-# Beck's triad; Reynolds' pentad). Never a general disease without a fixed, named feature set (narcolepsy, Meniere disease).
-# Each star is one of its classic features.
-#   C:        the syndrome, shown to the player as the title and in the sky. Keep it short (24 characters or fewer)
-#   FOCUS:    optional qualifier shown under the title, e.g. "end-organ damage", "exam findings". Use it rather than a long title
-#   AKA:      optional eponym shown under it in the game (e.g. Beck's triad). Never a mnemonic that spells out the stars
-#   MNEMONIC: the standard mnemonic whenever one exists, always followed by what each letter or phrase stands for
-#             ("CRAB: Calcium high, Renal failure, Anemia, Bone lesions"). Shown once the constellation is finished, lit or not,
-#             and in the results. Leave it out when there is no widely taught one
-#   PEARL:    one or two sentences, high-yield clinical teaching point, shown in the results
-#   DATE:     optional YYYY-MM-DD. Pins the constellation to that night and hides it until then
-#   SKY:      optional. The real constellation the figure is drawn on, by name, from the game's list for that star count:
-#             3 stars: Triangulum*, Triangulum Australe*, Libra*, Summer Triangle, Winter Triangle, Orion's Belt, Aries
-#             4 stars: Crux*, Corvus*, Sagitta*, Great Square of Pegasus, Keystone of Hercules
-#             5 stars: Cassiopeia*, Cepheus*, Delphinus*, Auriga*
-#             6 stars: Lyra*, Cygnus*, Sickle of Leo, Pleiades
-#             7 stars: Big Dipper*, Little Dipper*, Corona Borealis*
-#             8 stars: Orion*, Teapot*, Leo*
-#             * carries its mythological figure, traced in white behind the stars once every star is lit. Prefer these.
-#             Without SKY, the shape changes every two nights. The name is shown under the title as a tidbit
-#   * Star | % of players expected to name it | aliases, comma separated
-#     3 to 8 stars, in canonical order. The order sets where each star sits in the figure.
-#   ~ Near miss | aliases, comma separated | note
-#     Optional. A true, related finding that is not one of the stars. Typing it shows the note and costs nothing.
-# Each night serves 5, climbing in size: one each of 3, 4, 5 and 6 stars, then one of 7 or 8.
-# A constellation dated tonight takes its own size's slot; a rotation within each size fills the rest. Lines starting with # are ignored.
 
-C: Horner syndrome
-MNEMONIC: PAM is horny: Ptosis, Anhidrosis, Miosis
-PEARL: Horner syndrome is interrupted sympathetic supply to the eye. A new painful Horner syndrome with neck pain suggests carotid dissection; with shoulder pain and a lung apex mass, think Pancoast tumor.
-* Ptosis | 92 | droopy eyelid, eyelid droop, lid droop, drooping eyelid, partial ptosis, droopy lid
-* Miosis | 90 | constricted pupil, small pupil, pinpoint pupil, pupillary constriction, meiosis
-* Anhidrosis | 82 | hypohidrosis, no sweating, decreased sweating, loss of sweating, absent sweating, anhydrosis, lack of sweating
-~ Enophthalmos | sunken eye | Apparent enophthalmos is sometimes described, but the classic triad is ptosis, miosis and anhidrosis.
-
-C: Wernicke encephalopathy
-FOCUS: Wernicke-Korsakoff syndrome, the classic triad
-PEARL: Give IV thiamine before glucose in any malnourished or alcohol-using patient. Untreated, it can progress to Korsakoff syndrome with anterograde amnesia and confabulation.
-* Confusion | 88 | altered mental status, ams, delirium, confused, disorientation, mental status change, global confusion
-* Ophthalmoplegia | 80 | nystagmus, cn vi palsy, abducens palsy, lateral rectus palsy, gaze palsy, eye movement abnormality, ophthalmoparesis, opthalmoplegia, ocular palsy, conjugate gaze palsy
-* Ataxia | 90 | gait ataxia, wide based gait, unsteady gait, truncal ataxia, ataxic gait, broad based gait
-~ Confabulation | confabulating | That points to Korsakoff syndrome, the chronic amnestic stage, not the Wernicke triad.
-
-C: Reiter syndrome
-MNEMONIC: Can't see (conjunctivitis), can't pee (urethritis), can't climb a tree (arthritis)
-PEARL: Now called reactive arthritis. It follows chlamydial urethritis or enteric infection (Shigella, Salmonella, Campylobacter, Yersinia) and is linked to HLA-B27. Treat the arthritis with NSAIDs; treat chlamydia if present.
-SKY: Triangulum Australe
-* Arthritis | 90 | asymmetric oligoarthritis, oligoarthritis, joint pain, knee arthritis, can't climb a tree, arthralgia, joint swelling
-* Urethritis | 84 | dysuria, cervicitis, urethral discharge, can't pee, painful urination, burning urination, urethral inflammation, sterile pyuria, pyuria
-* Conjunctivitis | 86 | uveitis, red eye, can't see, anterior uveitis, eye inflammation, pink eye, conjunctival injection, red eyes, eye redness, iritis, ocular inflammation
-~ Keratoderma blennorrhagicum | keratoderma | True, but a skin finding outside the classic triad.
-~ Circinate balanitis | balanitis | True, but outside the classic triad.
-~ Enthesitis | achilles tendinitis, dactylitis, sausage digits | True in reactive arthritis, but outside the classic triad.
-
-C: HUS
-FOCUS: hemolytic uremic syndrome
-PEARL: Classic HUS follows bloody diarrhea from Shiga toxin-producing E. coli (O157:H7) in a young child. Care is supportive; antibiotics may worsen it.
-SKY: Triangulum
-* Microangiopathic hemolytic anemia | 86 | maha, hemolytic anemia, schistocytes, anemia, hemolysis, microangiopathic anemia, helmet cells, microangiopathic hemolytic anaemia, schistocytosis, fragmented red cells, fragmented rbcs, low haptoglobin, coombs negative hemolytic anemia
-* Thrombocytopenia | 92 | low platelets, low platelet count, decreased platelets, thrombocytopaenia, low plt, low plts, platelets low, thrombocytopenic, decreased platelet count, thrombopenia
-* Acute kidney injury | 92 | aki, renal failure, acute renal failure, kidney failure, renal injury, uremia, renal insufficiency, kidney injury, azotemia, acute renal injury, renal impairment, oliguria, anuria, high creatinine, elevated creatinine, acute kidney failure
-~ Fever | fevers | Fever and neurologic signs point toward TTP's pentad; HUS is the renal-dominant triad.
-~ Bloody diarrhea | bloody stool, hematochezia, diarrhea | The usual trigger (Shiga toxin E. coli), not one of the triad.
-
-C: Brown-Sequard syndrome
-FOCUS: spinal cord hemisection
-PEARL: The crossing points explain it: corticospinal and dorsal column fibers are still ipsilateral in the cord, while spinothalamic fibers cross within one or two levels of entry. Penetrating trauma is the classic cause.
-* Ipsilateral weakness | 74 | ipsilateral paralysis, ipsilateral hemiparesis, ipsilateral motor loss, ipsilateral upper motor neuron signs, weakness, paralysis, motor loss, ipsilateral spastic paralysis, same side weakness, ipsilateral paresis
-* Ipsilateral loss of vibration and proprioception | 66 | ipsilateral proprioception loss, ipsilateral vibration loss, ipsilateral dorsal column loss, loss of proprioception, loss of vibration, proprioception, vibration, dorsal column, ipsilateral position sense loss, ipsilateral fine touch loss
-* Contralateral loss of pain and temperature | 70 | contralateral pain loss, contralateral temperature loss, contralateral spinothalamic loss, pain and temperature, loss of pain and temperature, spinothalamic, contralateral loss of pain, contralateral loss of temperature
-
-C: Nephrotic syndrome
-PEARL: Loss of antithrombin III makes nephrotic patients hypercoagulable, so renal vein thrombosis is a classic complication (especially in membranous nephropathy). Minimal change disease in children responds to steroids.
-* Proteinuria over 3.5 g a day | 92 | proteinuria, heavy proteinuria, nephrotic range proteinuria, protein in urine, massive proteinuria, albuminuria, foamy urine
-* Hypoalbuminemia | 88 | low albumin, hypoalbuminaemia, hypoproteinemia, low serum albumin
-* Edema | 90 | swelling, periorbital edema, anasarca, generalized edema, oedema, peripheral edema, pitting edema
-* Hyperlipidemia | 82 | hypercholesterolemia, high cholesterol, dyslipidemia, hyperlipidaemia, high lipids, hypertriglyceridemia
-~ Lipiduria | oval fat bodies, fatty casts, maltese cross | True, but outside the classic four.
-~ Hematuria | rbc casts, blood in urine | That points to nephritic syndrome.
-
-C: MEN 2B
-FOCUS: multiple endocrine neoplasia type 2B
-PEARL: MEN 2B is a RET mutation. Medullary thyroid carcinoma arises early and aggressively, so prophylactic thyroidectomy is advised in the first year of life.
-SKY: Crux
-* Medullary thyroid carcinoma | 90 | mtc, medullary thyroid cancer, thyroid cancer, medullary carcinoma, medullary thyroid ca, thyroid carcinoma, c cell carcinoma, parafollicular cell carcinoma, high calcitonin, calcitonin
-* Pheochromocytoma | 88 | pheo, phaeochromocytoma, pheochromocytomas, catecholamine secreting tumor, adrenal medullary tumor, adrenal pheochromocytoma
-* Mucosal neuromas | 74 | neuromas, mucosal neuroma, oral neuromas, lip neuromas, tongue neuromas, ganglioneuromas, mucosal ganglioneuromas, intestinal ganglioneuromatosis, bumpy lips, neuromas of lips and tongue
-* Marfanoid habitus | 72 | marfanoid, marfan habitus, tall thin, long limbs, marfanoid body habitus, tall and thin, long arms, long fingers, arachnodactyly, tall stature
-~ Parathyroid hyperplasia | hyperparathyroidism, parathyroid | That belongs to MEN 2A, not 2B.
-
-C: Gerstmann syndrome
-PEARL: Gerstmann syndrome localizes to the dominant (usually left) angular gyrus of the parietal lobe.
-* Agraphia | 82 | dysgraphia, inability to write, cannot write
-* Acalculia | 82 | dyscalculia, inability to calculate, cannot calculate
-* Finger agnosia | 84 | finger agnosia, cannot name fingers
-* Left-right disorientation | 80 | left right confusion, right left disorientation, left right disorientation, right left confusion
-~ Alexia | dyslexia | Alexia can accompany it, but the tetrad is agraphia, acalculia, finger agnosia and left-right disorientation.
-
-C: Carcinoid syndrome
-MNEMONIC: B FDR: Bronchospasm, Flushing, Diarrhea, Right-sided valve disease
-PEARL: Carcinoid syndrome usually means liver metastases, since the liver otherwise clears serotonin. Check urine 5-HIAA, treat with octreotide, and watch for niacin deficiency.
-* Flushing | 92 | facial flushing, cutaneous flushing, flush
-* Diarrhea | 90 | secretory diarrhea, diarrhoea, watery diarrhea
-* Wheezing | 82 | bronchospasm, wheeze, asthma like symptoms, shortness of breath
-* Right-sided valve disease | 70 | tricuspid regurgitation, pulmonic stenosis, right heart failure, carcinoid heart disease, tricuspid valve disease, valvular heart disease, right sided heart disease, tricuspid insufficiency
-~ Pellagra | niacin deficiency | A complication from tryptophan diversion, not one of the four classic features.
-
-C: Kartagener syndrome
-PEARL: A form of primary ciliary dyskinesia: a dynein arm defect impairs ciliary and sperm motility. Nasal nitric oxide is low.
-SKY: Crux
-* Situs inversus | 88 | dextrocardia, mirror image organs, reversed organs, situs inversus totalis, mirror image, transposed viscera, organ reversal, laterality defect
-* Chronic sinusitis | 82 | sinusitis, rhinosinusitis, recurrent sinusitis, nasal polyps, chronic rhinosinusitis, sinus infections, recurrent sinus infections, chronic rhinitis
-* Bronchiectasis | 86 | recurrent pneumonia, chronic cough, recurrent lung infections, bronchiectatic, dilated airways, chronic productive cough, recurrent respiratory infections, bronchiectases
-* Infertility | 80 | male infertility, immotile sperm, subfertility, ectopic pregnancy, infertile, sperm immotility, reduced fertility
-~ Recurrent otitis media | otitis media, ear infections | Common in primary ciliary dyskinesia, but not one of the four stars.
-
-C: Conn syndrome
-FOCUS: primary hyperaldosteronism
-PEARL: Screen with the plasma aldosterone-to-renin ratio. Adrenal venous sampling separates an adenoma (surgery) from bilateral hyperplasia (spironolactone or eplerenone).
-SKY: Sagitta
-* Hypertension | 92 | high blood pressure, resistant hypertension, high bp, htn, elevated blood pressure, hypertensive, refractory hypertension, difficult to control hypertension
-* Hypokalemia | 90 | low potassium, hypokalaemia, low k, hypokalemic, low serum potassium, potassium low, decreased potassium
-* Metabolic alkalosis | 82 | alkalosis, hypokalemic metabolic alkalosis, met alk, high bicarbonate, high bicarb, elevated bicarbonate, alkalemia, metabolic alkalemia
-* Low renin | 76 | suppressed renin, low plasma renin, low renin activity, high aldosterone to renin ratio, renin suppression, high aldosterone, elevated aldosterone, aldosterone renin ratio, high arr
-~ Edema | swelling | Edema is typically absent, thanks to aldosterone escape.
-~ Muscle weakness | cramps, muscle cramps | From the hypokalemia; name the hypokalemia instead.
-
-C: Cauda equina syndrome
-PEARL: Get an emergent MRI. Surgical decompression, ideally within 48 hours, gives the best chance of saving bladder and leg function.
-* Saddle anesthesia | 92 | saddle anaesthesia, perineal numbness, saddle numbness, perianal numbness
-* Urinary retention | 88 | bladder dysfunction, overflow incontinence, urinary incontinence, retention
-* Fecal incontinence | 80 | decreased rectal tone, loss of rectal tone, bowel incontinence, bowel dysfunction, poor anal tone
-* Bilateral leg weakness | 76 | leg weakness, lower extremity weakness, bilateral sciatica, sciatica, radicular pain, weakness
-~ Hyperreflexia | babinski, upper motor neuron signs | Cauda equina causes lower motor neuron signs. Hyperreflexia suggests conus or cord.
-
-C: NMS
-MNEMONIC: FEVER: Fever, Encephalopathy, Vitals unstable, Enzymes up (CK), Rigidity
-FOCUS: neuroleptic malignant syndrome
-PEARL: NMS develops over days after starting or raising a dopamine blocker. Stop the drug, cool and hydrate; dantrolene or bromocriptine for severe cases. Rigidity and slow onset separate it from serotonin syndrome.
-SKY: Cassiopeia
-* Fever | 92 | hyperthermia, high temperature, pyrexia, febrile, hyperpyrexia, high fever
-* Altered mental status | 84 | confusion, encephalopathy, delirium, ams, mental status change, altered consciousness, mental status changes, stupor, obtundation, coma
-* Autonomic instability | 82 | labile blood pressure, tachycardia, diaphoresis, autonomic dysfunction, dysautonomia, vital sign instability, labile vitals, autonomic dysregulation
-* Elevated CK | 82 | rhabdomyolysis, high ck, elevated creatine kinase, ck, cpk, elevated cpk, high creatine kinase, raised ck, ck elevation, high cpk, creatine kinase
-* Lead-pipe rigidity | 92 | rigidity, muscle rigidity, lead pipe rigidity, lead pipe, rigid, generalized rigidity, muscle stiffness, stiffness
-~ Clonus | myoclonus, hyperreflexia | Clonus and hyperreflexia point to serotonin syndrome.
-
-C: DiGeorge syndrome
-FOCUS: 22q11.2 deletion
-MNEMONIC: CATCH-22: Cardiac defects, Abnormal facies, Thymic hypoplasia, Cleft palate, Hypocalcemia, 22q11 deletion
-PEARL: A failure of the third and fourth pharyngeal pouches. Conotruncal heart defects are common, and adults carry a high risk of schizophrenia.
-* Cardiac defects | 88 | conotruncal defects, tetralogy of fallot, truncus arteriosus, interrupted aortic arch, heart defects, congenital heart disease
-* Abnormal facies | 76 | dysmorphic facies, facial dysmorphism, abnormal face, low set ears, facial abnormalities
-* Thymic hypoplasia | 90 | thymic aplasia, absent thymus, t cell deficiency, immunodeficiency, recurrent infections, thymic absence
-* Cleft palate | 84 | palatal defects, velopharyngeal insufficiency, cleft lip, cleft
-* Hypocalcemia | 90 | hypoparathyroidism, low calcium, tetany, hypocalcaemia
-
-C: Kluver-Bucy syndrome
-FOCUS: bilateral amygdala damage
-PEARL: Kluver-Bucy syndrome comes from bilateral anterior temporal lobe (amygdala) damage. In humans, HSV encephalitis is a classic cause.
-* Hyperorality | 86 | oral exploration, putting objects in mouth, hyperphagia, mouthing objects
-* Hypersexuality | 88 | disinhibited sexual behavior, increased sexual behavior, sexual disinhibition
-* Docility | 72 | placidity, emotional blunting, lack of fear, decreased fear, tameness, apathy
-* Visual agnosia | 64 | psychic blindness, agnosia, inability to recognize objects
-* Hypermetamorphosis | 54 | compulsive attention to stimuli, distractibility, hypermetamorphosis
-~ Amnesia | memory loss | Memory loss can occur, but it is outside the classic five.
-
-C: Kawasaki disease
-MNEMONIC: CRASH and burn: Conjunctivitis, Rash, Adenopathy, Strawberry tongue, Hands and feet changes, burn (fever 5+ days)
-FOCUS: mucocutaneous lymph node syndrome
-PEARL: Give IVIG and high-dose aspirin, ideally within 10 days of fever onset, and get an echocardiogram for coronary artery aneurysms. This is one of the few times aspirin is given to a child.
-SKY: Lyra
-* Fever for 5 or more days | 92 | fever, persistent fever, prolonged fever, high fever, fevers, febrile, fever over 5 days, pyrexia, burn
-* Conjunctivitis | 84 | conjunctival injection, red eyes, bilateral conjunctivitis, nonexudative conjunctivitis, limbic sparing conjunctivitis, red eye, bilateral conjunctival injection, pink eye, eye redness, nonpurulent conjunctivitis
-* Rash | 84 | polymorphous rash, truncal rash, maculopapular rash, erythematous rash, polymorphic rash, exanthem, skin rash, morbilliform rash
-* Cervical lymphadenopathy | 82 | lymphadenopathy, swollen lymph nodes, adenopathy, cervical adenopathy, neck lymph node, neck lymphadenopathy, lymph node enlargement, unilateral cervical lymphadenopathy, enlarged neck nodes
-* Mucosal changes | 82 | strawberry tongue, cracked lips, red lips, fissured lips, oral changes, oral mucosal changes, mucositis, lip cracking, oral erythema, red tongue
-* Extremity changes | 78 | hand and foot swelling, swollen hands and feet, desquamation, peeling fingers, palmar erythema, edema of hands and feet, peeling skin, periungual desquamation, hand swelling, extremity edema
-~ Coronary artery aneurysm | coronary aneurysm, aneurysm | The complication to screen for, not a diagnostic feature.
-
-C: Turner syndrome
-PEARL: Turner syndrome (45,X) is the most common cause of primary amenorrhea from gonadal dysgenesis: high FSH, streak ovaries. Image the aorta and heart lifelong for coarctation, bicuspid valve and dissection risk.
-SKY: Leo
-* Short stature | 92 | short height, growth failure, small stature, low height, growth retardation, short for age
-* Webbed neck | 88 | neck webbing, pterygium colli, cystic hygroma, webbing of neck, pterygium, web neck, redundant neck skin
-* Shield chest | 78 | broad chest, widely spaced nipples, wide spaced nipples, barrel chest, broad shield chest, wide chest, shield shaped chest
-* Coarctation of the aorta | 86 | coarctation, aortic coarctation, coarct, coa, narrowing of aorta, aortic narrowing, preductal coarctation
-* Bicuspid aortic valve | 82 | bicuspid valve, bicuspid, bicuspid aortic, bav, two leaflet aortic valve, bicommissural aortic valve, bicuspid aortic valve disease
-* Primary ovarian insufficiency | 88 | streak ovaries, primary amenorrhea, ovarian failure, gonadal dysgenesis, infertility, delayed puberty, ovarian dysgenesis, amenorrhea
-* Horseshoe kidney | 76 | renal anomalies, kidney anomalies, horse shoe kidney, fused kidneys, renal fusion, kidney malformation, renal malformation
-* Lymphedema | 72 | hand and foot edema, puffy hands, swollen feet, lymphoedema, edema of hands and feet, swollen hands and feet, congenital lymphedema, puffy hands and feet, pedal edema, dorsal hand edema, swelling of hands and feet
-~ Low posterior hairline | low hairline | True, but not one of the eight stars.
-~ Cubitus valgus | wide carrying angle | True, but not one of the eight stars.
-
-C: Anticholinergic syndrome
-MNEMONIC: Hot as a hare (hyperthermia), dry as a bone (dry skin), red as a beet (flushing), blind as a bat (mydriasis), mad as a hatter (delirium), full as a flask (urinary retention)
-FOCUS: anticholinergic toxicity
-PEARL: Dry skin and axillae separate anticholinergic toxicity from sympathomimetic toxicity, which is sweaty. Physostigmine reverses central and peripheral effects.
-SKY: Corona Borealis
-* Hyperthermia | 88 | fever, hot as a hare, hot, high temperature, hyperpyrexia, febrile, elevated temperature
-* Mydriasis | 90 | dilated pupils, blind as a bat, blurred vision, large pupils, dilated pupil, mydriatic, fixed dilated pupils, cycloplegia
-* Dry skin | 88 | dry as a bone, dry mouth, dry mucous membranes, anhidrosis, decreased sweating, dryness, dry axillae, dry mucosa, no sweating, xerostomia
-* Flushing | 84 | red as a beet, red skin, flushed skin, erythema, flushed, red face, facial flushing, flushed face
-* Delirium | 88 | mad as a hatter, confusion, agitation, hallucinations, altered mental status, psychosis, delirious, disorientation, visual hallucinations, agitated delirium
-* Urinary retention | 84 | full as a flask, retention, bladder distension, urinary hesitancy, inability to urinate, cant urinate, distended bladder
-* Tachycardia | 84 | fast heart rate, sinus tachycardia, rapid heart rate, tachycardic, racing heart, heart racing
-~ Decreased bowel sounds | ileus, constipation | True, but not one of tonight's seven stars.
-
-C: Cholinergic syndrome
-FOCUS: organophosphate poisoning, muscarinic signs
-MNEMONIC: DUMBBELSS: Diarrhea, Urination, Miosis, Bronchorrhea, Bradycardia, Emesis, Lacrimation, Salivation, Sweating
-PEARL: Give atropine for the muscarinic effects, titrated to dry secretions, and pralidoxime early, before the enzyme ages. Nicotinic effects (fasciculations, weakness) do not respond to atropine.
-* Diarrhea | 88 | diarrhoea, vomiting, emesis, gi upset, abdominal cramps, nausea
-* Urination | 84 | urinary incontinence, urinary frequency, polyuria
-* Miosis | 88 | pinpoint pupils, constricted pupils, small pupils
-* Bronchorrhea | 82 | bronchospasm, wheezing, bronchial secretions, respiratory secretions
-* Bradycardia | 86 | slow heart rate, low heart rate
-* Lacrimation | 84 | tearing, tears, watery eyes
-* Salivation | 88 | drooling, hypersalivation, sialorrhea
-* Sweating | 80 | diaphoresis, sweats, perspiration
-~ Fasciculations | fasciculation, muscle twitching | True, but nicotinic, not one of the muscarinic stars.
-
-C: Serotonin syndrome
-PEARL: Serotonin syndrome comes on within hours of a serotonergic drug change. Clonus and hyperreflexia (worse in the legs) separate it from NMS. Stop the drugs, give benzodiazepines, and use cyproheptadine if needed.
-SKY: Little Dipper
-* Clonus | 86 | inducible clonus, ocular clonus, myoclonus, ankle clonus, spontaneous clonus, myoclonic jerks, clonic
-* Hyperreflexia | 86 | increased reflexes, brisk reflexes, hyperreflexic, exaggerated reflexes, hyperactive reflexes, high reflexes
-* Tremor | 80 | tremors, shaking, tremulousness, shakes, trembling, shaky
-* Agitation | 82 | altered mental status, confusion, restlessness, anxiety, delirium, agitated, restless, hypervigilance
-* Hyperthermia | 84 | fever, high temperature, high fever, febrile, hyperpyrexia, elevated temperature
-* Diaphoresis | 80 | sweating, sweats, sweaty, excessive sweating, perspiration, diaphoretic, hyperhidrosis
-* Diarrhea | 74 | diarrhoea, hyperactive bowel sounds, loose stools, increased bowel sounds, gi hyperactivity, watery stools
-~ Mydriasis | dilated pupils | True, but not one of tonight's seven stars.
-~ Tachycardia | fast heart rate | True, but not one of tonight's seven stars.
-~ Rigidity | lead pipe rigidity | Generalized rigidity points to NMS, though severe serotonin syndrome can have it in the legs.
-
-C: Marfan syndrome
-PEARL: Marfan syndrome is a fibrillin-1 mutation inherited as autosomal dominant. Aortic root dilation and dissection cause most deaths, so follow the root with echo and use beta blockers or ARBs.
-* Tall stature with long limbs | 88 | arachnodactyly, long fingers, tall, long limbs, tall stature, increased arm span
-* Ectopia lentis | 84 | lens dislocation, lens subluxation, upward lens dislocation
-* Aortic root dilation | 88 | aortic dissection, aortic aneurysm, aortic root aneurysm, aortic dilation, aortic root dilatation
-* Mitral valve prolapse | 82 | mvp, mitral prolapse
-* Pectus deformity | 74 | pectus excavatum, pectus carinatum
-* Joint hypermobility | 78 | hypermobility, hyperextensible joints, joint laxity, flexible joints
-~ Downward lens dislocation | inferior lens dislocation | That is homocystinuria. Marfan lenses go up and out.
-
-C: Neurofibromatosis type 1
-PEARL: NF1 is autosomal dominant on chromosome 17. Two or more diagnostic features make the diagnosis; also watch for pheochromocytoma, scoliosis and learning problems.
-SKY: Lyra
-* Cafe-au-lait macules | 92 | cafe au lait spots, cafe au lait, coast of california spots, cal spots, cafe au lait macules, calms, coffee colored spots, cafe au lait patches
-* Neurofibromas | 90 | plexiform neurofibroma, cutaneous neurofibromas, neurofibroma, neurofibromata, plexiform neurofibromas, dermal neurofibromas, nerve sheath tumors, fibromas
-* Axillary freckling | 80 | inguinal freckling, crowe sign, freckling, axillary freckles, inguinal freckles, skinfold freckling, intertriginous freckling, freckles
-* Optic glioma | 76 | optic nerve glioma, optic pathway glioma, optic gliomas, optic pathway gliomas, glioma, optic nerve tumor
-* Lisch nodules | 84 | iris hamartomas, lisch nodule, iris hamartoma, iris nodules, lisch, pigmented iris hamartomas
-* Bone lesions | 62 | sphenoid dysplasia, tibial pseudarthrosis, bowing of the tibia, osseous lesions, long bone dysplasia, bony lesions, skeletal dysplasia, pseudarthrosis, pseudoarthrosis, tibial bowing, sphenoid wing dysplasia
-~ Bilateral acoustic neuromas | vestibular schwannomas, acoustic neuroma | That is NF2.
-~ Scoliosis | kyphoscoliosis | Common in NF1, but the diagnostic bone lesions are sphenoid dysplasia and tibial bowing or pseudarthrosis.
-~ Learning disability | intellectual disability, adhd | Common, but not a diagnostic criterion.
-
-C: Wallenberg syndrome
-FOCUS: lateral medullary syndrome
-PEARL: Lateral medullary syndrome is a PICA or vertebral artery stroke. Dysphagia and hoarseness (nucleus ambiguus) place it in the medulla rather than the lateral pons.
-* Ipsilateral facial pain and temperature loss | 76 | ipsilateral face numbness, facial numbness, loss of facial pain and temperature, ipsilateral facial sensory loss, face pain and temperature loss
-* Contralateral body pain and temperature loss | 76 | contralateral body numbness, contralateral pain and temperature loss, loss of pain and temperature in body, body pain and temperature
-* Dysphagia and hoarseness | 82 | dysphagia, hoarseness, dysarthria, difficulty swallowing, nucleus ambiguus
-* Ipsilateral Horner syndrome | 78 | horner, horners, horner syndrome, ptosis, miosis
-* Vertigo | 84 | nystagmus, dizziness, nausea, vomiting
-* Ipsilateral ataxia | 80 | ataxia, limb ataxia, gait ataxia, falling to the side of the lesion
-~ Hiccups | singultus | True and classic, but not one of tonight's six stars.
-
-C: Fragile X syndrome
-PEARL: Fragile X is a CGG trinucleotide repeat expansion in FMR1 on the X chromosome and the most common inherited cause of intellectual disability. Female premutation carriers are at risk of primary ovarian insufficiency.
-SKY: Cepheus
-* Intellectual disability | 90 | developmental delay, cognitive impairment, learning disability, low iq, mental retardation, id, intellectual impairment, cognitive disability
-* Long face | 80 | elongated face, long narrow face, long thin face, elongated narrow face, long and narrow face, long facies, narrow face
-* Large ears | 82 | prominent ears, big ears, protruding ears, large protruding ears, large prominent ears, everted ears, big protruding ears
-* Macroorchidism | 86 | large testes, enlarged testes, big testicles, large testicles, macro orchidism, testicular enlargement
-* Joint hypermobility | 66 | hypermobile joints, hyperextensible joints, flexible joints, joint laxity, lax joints, hyperextensible fingers, double jointed, joint hyperextensibility
-~ Autism | autism spectrum disorder, asd, autistic features | Common in fragile X, but not one of tonight's five stars.
-~ Mitral valve prolapse | mvp | Associated, but not one of tonight's five stars.
-
-C: CREST syndrome
-FOCUS: limited cutaneous systemic sclerosis
-MNEMONIC: CREST: Calcinosis, Raynaud phenomenon, Esophageal dysmotility, Sclerodactyly, Telangiectasia
-PEARL: Anti-centromere antibodies mark the limited form; diffuse disease carries anti-Scl-70 (topoisomerase I) and more renal crisis and interstitial lung disease. Screen limited disease for pulmonary arterial hypertension.
-* Calcinosis | 82 | calcinosis cutis, calcium deposits, subcutaneous calcifications, calcinosis cutis
-* Raynaud phenomenon | 92 | raynaud, raynauds, raynauds phenomenon, raynaud syndrome
-* Esophageal dysmotility | 84 | esophageal dysfunction, dysphagia, gerd, reflux, esophageal hypomotility, oesophageal dysmotility
-* Sclerodactyly | 88 | tight skin on fingers, skin thickening of fingers, finger skin thickening, sclerodactylia
-* Telangiectasia | 86 | telangiectasias, spider veins
-~ Anticentromere antibody | anticentromere, centromere antibody, anti centromere | The classic antibody, but a lab test, not one of the five clinical stars.
-~ Pulmonary hypertension | pah, pulmonary arterial hypertension | The feared late complication, not one of the five stars.
-
-C: Tumor lysis syndrome
-PEARL: Tumor lysis follows chemotherapy for bulky, fast-growing cancers such as Burkitt lymphoma and acute lymphoblastic leukemia. Prevent it with aggressive IV fluids plus allopurinol, or rasburicase when the risk is high.
-SKY: Auriga
-* Hyperkalemia | 92 | high potassium, hyperkalaemia, elevated potassium, high k, elevated k, hyperkalemic, potassium high
-* Hyperphosphatemia | 86 | high phosphate, high phosphorus, hyperphosphataemia, elevated phosphate, high phos, elevated phos, hyperphosphatemic, high po4, phosphate high
-* Hyperuricemia | 90 | high uric acid, elevated uric acid, hyperuricaemia, uric acid, high urate, elevated urate, urate
-* Hypocalcemia | 84 | low calcium, hypocalcaemia, low ca, hypocalcemic, calcium low, low serum calcium
-* Acute kidney injury | 82 | aki, renal failure, acute renal failure, kidney injury, uric acid nephropathy, kidney failure, renal injury, high creatinine, elevated creatinine, oliguria, renal insufficiency
-~ Arrhythmia | arrhythmias, cardiac arrhythmia | A consequence of the hyperkalemia, not one of tonight's five stars.
-~ Hypercalcemia | high calcium | Backwards: calcium binds the released phosphate, so it falls.
-
-C: Klinefelter syndrome
-PEARL: 47,XXY causes primary hypogonadism: high FSH and LH with low testosterone. Testosterone replacement helps virilization and bone density but does not restore fertility.
-* Tall stature | 84 | tall, long legs, eunuchoid body habitus, long limbs
-* Gynecomastia | 90 | breast enlargement, breast development, gynaecomastia
-* Small firm testes | 88 | small testes, testicular atrophy, small testicles, hypogonadism
-* Infertility | 86 | azoospermia, low sperm count, oligospermia, sterility
-* Decreased body hair | 70 | sparse body hair, reduced facial hair, little facial hair, decreased facial hair, sparse hair
-~ Learning disability | language delay, learning problems | Common, but not one of tonight's five stars.
-
-C: Cushing syndrome
-FOCUS: exam findings
-PEARL: The most common cause is exogenous glucocorticoids. Screen for endogenous disease with a 24-hour urine free cortisol, late-night salivary cortisol or 1 mg overnight dexamethasone suppression test, then use ACTH to separate ACTH-dependent from adrenal causes.
-* Central obesity | 90 | truncal obesity, abdominal obesity, weight gain, centripetal obesity
-* Moon facies | 90 | round face, moon face, facial plethora, moon shaped face
-* Buffalo hump | 88 | dorsocervical fat pad, dorsal fat pad, interscapular fat pad
-* Purple striae | 88 | violaceous striae, abdominal striae, wide purple striae, stretch marks, striae
-* Proximal muscle weakness | 76 | proximal myopathy, muscle weakness, proximal weakness, steroid myopathy
-~ Hypertension | high blood pressure | True, but tonight's stars are exam findings.
-~ Easy bruising | bruising, thin skin | True, but not one of tonight's five stars.
-~ Hyperglycemia | diabetes | True, but tonight's stars are exam findings.
-
-C: Behcet syndrome
-PEARL: Behcet disease is a variable-vessel vasculitis most common along the old Silk Road (Turkey, the Middle East, East Asia) and linked to HLA-B51. Recurrent oral ulcers plus two of the other features make the classic diagnosis.
-* Oral ulcers | 92 | recurrent oral ulcers, aphthous ulcers, mouth ulcers, canker sores, oral aphthae
-* Genital ulcers | 88 | genital sores, scrotal ulcers, vulvar ulcers
-* Uveitis | 84 | eye inflammation, anterior uveitis, posterior uveitis, hypopyon, retinal vasculitis
-* Skin lesions | 70 | erythema nodosum, pseudofolliculitis, acneiform lesions, papulopustular lesions
-* Positive pathergy test | 66 | pathergy, pathergy test
-~ Vascular thrombosis | dvt, thrombosis | Vascular disease is part of Behcet, but not one of tonight's five classic criteria.
-
-C: Alcohol withdrawal
-FOCUS: alcohol withdrawal syndrome, DSM-5-TR signs
-PEARL: Withdrawal seizures peak at 12 to 48 hours after the last drink and delirium tremens at 48 to 96 hours. Treat with symptom-triggered benzodiazepines guided by the CIWA-Ar, and give thiamine.
-SKY: Orion
-* Autonomic hyperactivity | 84 | tachycardia, sweating, diaphoresis, autonomic instability, high heart rate, pulse over 100, autonomic hyperarousal, sympathetic hyperactivity, hypertension, high blood pressure, palpitations, tachycardic
-* Hand tremor | 92 | tremor, tremors, shakes, the shakes, tremulousness, tremulous, shaky hands, shaking, shaky, tremor of hands
-* Insomnia | 76 | trouble sleeping, sleeplessness, difficulty sleeping, poor sleep, cant sleep, sleep disturbance, sleep problems
-* Nausea or vomiting | 78 | nausea, vomiting, emesis, nauseous, throwing up, n v, nausea and vomiting, retching, dry heaves
-* Transient hallucinations | 82 | hallucinations, visual hallucinations, tactile hallucinations, alcoholic hallucinosis, formication, tactile, auditory hallucinations, illusions, perceptual disturbances, seeing bugs, bugs crawling, hallucinosis
-* Psychomotor agitation | 78 | agitation, restlessness, agitated, restless, psychomotor restlessness, pacing
-* Anxiety | 84 | anxious, nervousness, anxiousness, nervous, jittery, panic, on edge, apprehension
-* Generalized tonic-clonic seizures | 86 | seizures, seizure, withdrawal seizures, rum fits, tonic clonic seizures, grand mal seizures, convulsions, fits, gtc seizures, withdrawal seizure, tonic clonic
-~ Delirium tremens | dts, delirium | A severe complication, not one of the eight DSM signs.
-
-C: Plummer-Vinson syndrome
-PEARL: Plummer-Vinson syndrome (postcricoid esophageal webs with iron deficiency) raises the risk of squamous cell carcinoma of the esophagus and hypopharynx. Treat with iron replacement and dilation of the web.
-* Dysphagia | 90 | esophageal webs, esophageal web, difficulty swallowing, upper esophageal web, trouble swallowing
-* Iron deficiency anemia | 90 | iron deficiency, anemia, microcytic anemia, low iron, iron deficiency anaemia
-* Glossitis | 78 | atrophic glossitis, smooth tongue, beefy red tongue, sore tongue
-~ Angular cheilitis | cheilitis, cracked corners of mouth | Often present, but the classic triad is dysphagia, iron deficiency anemia and glossitis.
-
-C: Felty syndrome
-PEARL: Felty syndrome is long-standing, seropositive (often nodular) rheumatoid arthritis with splenomegaly and neutropenia. Infections from the neutropenia are the main danger.
-* Rheumatoid arthritis | 90 | ra, seropositive rheumatoid arthritis, arthritis, rheumatoid
-* Splenomegaly | 88 | enlarged spleen, big spleen
-* Neutropenia | 86 | low neutrophils, low white count, leukopenia, granulocytopenia
-~ Recurrent infections | infections | The consequence of the neutropenia, not one of the three stars.
-
-C: Pancoast syndrome
-FOCUS: superior sulcus (lung apex) tumor
-PEARL: A Pancoast tumor sits in the superior sulcus at the lung apex, usually a non-small cell lung cancer. It invades the lower brachial plexus (C8 to T1) and the sympathetic chain, and can compress the subclavian vessels.
-* Shoulder pain | 86 | arm pain, shoulder and arm pain, pain radiating down the arm, brachial plexopathy, ulnar arm pain
-* Horner syndrome | 88 | horner, horners, ptosis, miosis, anhidrosis
-* Hand muscle weakness | 72 | hand weakness, hand muscle atrophy, intrinsic hand muscle wasting, weakness of the hand, atrophy of hand muscles
-
-C: Fat embolism syndrome
-PEARL: Fat embolism follows long-bone (especially femur) or pelvic fractures, typically 24 to 72 hours after injury. Care is supportive; early fixation of fractures lowers the risk.
-SKY: Triangulum
-* Respiratory distress | 90 | hypoxemia, hypoxia, dyspnea, shortness of breath, respiratory failure, ards, tachypnea
-* Neurologic changes | 84 | confusion, altered mental status, ams, delirium, encephalopathy, neurologic dysfunction, altered consciousness, decreased consciousness, coma, neurologic symptoms, neuro changes
-* Petechial rash | 84 | petechiae, axillary petechiae, conjunctival petechiae, rash, petechial, petechia, pinpoint rash, chest petechiae, skin petechiae
-~ Fat globules in urine | lipiduria, fat in urine | Supports the diagnosis, but outside the classic triad.
-~ Thrombocytopenia | low platelets | A minor Gurd criterion, but outside the classic triad.
-
-C: Lofgren syndrome
-FOCUS: acute sarcoidosis
-PEARL: Lofgren syndrome is an acute form of sarcoidosis with an excellent prognosis; most cases resolve on their own within 1 to 2 years. Treat symptoms with NSAIDs.
-* Erythema nodosum | 88 | tender nodules on shins, red nodules on shins, painful shin nodules
-* Bilateral hilar lymphadenopathy | 90 | hilar lymphadenopathy, bhl, hilar adenopathy, bilateral hilar adenopathy
-* Arthritis | 78 | ankle arthritis, polyarthralgia, arthralgia, joint pain, periarticular ankle inflammation
-~ Fever | fevers | Often present, but not one of the three classic stars.
-
-C: MEN 1
-FOCUS: multiple endocrine neoplasia type 1
-MNEMONIC: The 3 P's: Pituitary, Parathyroid, Pancreas
-PEARL: MEN 1 is an autosomal dominant MEN1 (menin) mutation. Hyperparathyroidism is usually the first and most common feature; gastrinomas cause recurrent peptic ulcers (Zollinger-Ellison syndrome).
-* Pituitary adenoma | 88 | pituitary tumor, prolactinoma, pituitary, pituitary tumour
-* Parathyroid hyperplasia | 90 | hyperparathyroidism, parathyroid, parathyroid adenoma, primary hyperparathyroidism, hypercalcemia
-* Pancreatic endocrine tumors | 86 | pancreatic tumor, gastrinoma, insulinoma, pancreas, pancreatic neuroendocrine tumor, zollinger ellison, vipoma, glucagonoma
-
-C: MEN 2A
-FOCUS: multiple endocrine neoplasia type 2A
-PEARL: MEN 2A is a RET proto-oncogene mutation. Screen for and remove a pheochromocytoma before thyroid surgery; prophylactic thyroidectomy is advised in childhood.
-SKY: Libra
-* Medullary thyroid carcinoma | 90 | mtc, medullary thyroid cancer, thyroid cancer, medullary carcinoma, medullary thyroid ca, thyroid carcinoma, c cell carcinoma, parafollicular cell carcinoma, high calcitonin, calcitonin
-* Pheochromocytoma | 88 | pheo, phaeochromocytoma, pheochromocytomas, catecholamine secreting tumor, adrenal medullary tumor, adrenal pheochromocytoma
-* Parathyroid hyperplasia | 84 | hyperparathyroidism, parathyroid, primary hyperparathyroidism, hypercalcemia, parathyroid adenoma, high pth, elevated pth, hypercalcaemia, high calcium
-~ Mucosal neuromas | neuromas, marfanoid habitus, marfanoid | Those belong to MEN 2B.
-~ Pituitary adenoma | pituitary tumor, pancreatic tumor, gastrinoma, insulinoma | Those belong to MEN 1.
-
-C: Meigs syndrome
-PEARL: Meigs syndrome resolves once the benign ovarian tumor (usually a fibroma) is removed. A pelvic mass with ascites, an effusion and a raised CA-125 can mimic ovarian cancer.
-SKY: Libra
-* Benign ovarian tumor | 84 | ovarian fibroma, ovarian mass, fibroma, ovarian tumor, ovarian tumour, thecoma, ovarian neoplasm, adnexal mass, pelvic mass, benign ovarian mass
-* Ascites | 88 | abdominal fluid, peritoneal fluid, fluid in abdomen, ascitic fluid, peritoneal effusion, acites, assites, abdominal ascites
-* Pleural effusion | 88 | right pleural effusion, hydrothorax, effusion, fluid around lung, pleural fluid, fluid in lung, plural effusion, right sided pleural effusion
-~ Elevated CA-125 | ca 125, ca125 | Can be raised and mimic ovarian cancer, but not one of the triad.
-
-C: Wiskott-Aldrich syndrome
-MNEMONIC: WATER: Wiskott-Aldrich, Thrombocytopenia, Eczema, Recurrent infections
-PEARL: Wiskott-Aldrich is an X-linked WAS gene mutation, so it affects boys. Platelets are small; patients are at risk of autoimmunity and lymphoma, and stem cell transplant is curative.
-* Thrombocytopenia | 88 | low platelets, small platelets, bleeding, petechiae
-* Eczema | 88 | atopic dermatitis, dermatitis
-* Recurrent infections | 88 | immunodeficiency, infections, recurrent pyogenic infections, frequent infections
-
-C: Boerhaave syndrome
-AKA: Mackler triad
-PEARL: Boerhaave syndrome is a full-thickness rupture of the distal esophagus, usually after forceful vomiting. Confirm with a water-soluble contrast esophagram or CT; it is a surgical emergency.
-* Vomiting | 88 | retching, forceful vomiting, emesis, repeated vomiting
-* Chest pain | 90 | retrosternal chest pain, severe chest pain, lower chest pain
-* Subcutaneous emphysema | 84 | crepitus, subcutaneous air, surgical emphysema, pneumomediastinum, hamman sign
-
-C: SIRS
-FOCUS: systemic inflammatory response syndrome
-PEARL: Two or more SIRS criteria were the old basis for sepsis; Sepsis-3 now defines sepsis as infection with organ dysfunction (a SOFA rise of 2 or more). SIRS is still a common screen.
-* Abnormal temperature | 90 | fever, hypothermia, temperature over 38, temperature under 36
-* Tachycardia | 92 | heart rate over 90, fast heart rate, high heart rate
-* Tachypnea | 88 | respiratory rate over 20, high respiratory rate, rapid breathing, low paco2, paco2 under 32
-* Abnormal white count | 86 | leukocytosis, leukopenia, wbc over 12000, high white count, bandemia, high wbc, low wbc, bands
-
-C: SVC syndrome
-FOCUS: superior vena cava syndrome
-PEARL: SVC syndrome is most often from cancer, mainly lung cancer and lymphoma, and increasingly from catheters and devices. Get a tissue diagnosis before treating unless the airway or brain is threatened.
-SKY: Corvus
-* Facial swelling | 90 | face swelling, facial edema, facial plethora, facial fullness, puffy face, face edema, facial puffiness, periorbital edema, head and neck swelling, neck swelling, plethora
-* Arm swelling | 82 | upper extremity swelling, arm edema, upper limb edema, swollen arms, upper limb swelling, upper extremity edema, bilateral arm swelling
-* Distended neck and chest veins | 84 | dilated chest veins, distended neck veins, jvd, venous collaterals, dilated veins, neck vein distension, distended chest veins, dilated neck veins, engorged veins, collateral veins, jugular venous distension, elevated jvp
-* Dyspnea | 84 | shortness of breath, breathlessness, cough, stridor, sob, dyspnoea, orthopnea, difficulty breathing
-~ Pemberton sign | pemberton | Facial plethora on raising both arms: a test for it, not one of the stars.
-~ Headache | headaches | Common from raised venous pressure in the head, but not one of the four stars.
-
-C: Sheehan syndrome
-FOCUS: postpartum pituitary necrosis
-PEARL: Sheehan syndrome is ischemic necrosis of the pituitary after severe postpartum hemorrhage; the gland is enlarged and vulnerable in pregnancy. Replace cortisol before thyroid hormone.
-SKY: Sagitta
-* Failure to lactate | 90 | agalactia, no milk, inability to breastfeed, lactation failure, absent lactation, no breast milk, unable to breastfeed, poor lactation, no lactation, low prolactin
-* Amenorrhea | 86 | no periods, absent menses, oligomenorrhea, amenorrhoea, loss of menses, no menses, absent periods, secondary amenorrhea, missed periods
-* Hypothyroidism | 78 | central hypothyroidism, cold intolerance, low thyroid, low tsh, low t4, secondary hypothyroidism, hypothyroid, tsh deficiency
-* Adrenal insufficiency | 78 | hypotension, hyponatremia, low cortisol, secondary adrenal insufficiency, acth deficiency, hypocortisolism, low acth, cortisol deficiency
-~ Fatigue | tiredness | True, but it comes from the hormone losses. Name the deficiency instead.
-~ Postpartum hemorrhage | pph, hemorrhage | The cause, not a feature.
-~ Diabetes insipidus | di | Rare, since the posterior pituitary is usually spared.
-
-C: Lambert-Eaton syndrome
-FOCUS: Lambert-Eaton myasthenic syndrome
-PEARL: Lambert-Eaton is caused by antibodies to presynaptic voltage-gated calcium channels and is linked to small cell lung cancer, so look for one. Repetitive nerve stimulation at high frequency shows an incremental response.
-* Proximal muscle weakness | 90 | proximal weakness, leg weakness, muscle weakness, weakness
-* Weakness improves with repeated use | 80 | improvement with exercise, facilitation, strength improves with activity, post exercise facilitation, incremental response
-* Hyporeflexia | 80 | areflexia, decreased reflexes, absent reflexes, diminished reflexes
-* Autonomic dysfunction | 78 | dry mouth, constipation, erectile dysfunction, impotence, orthostatic hypotension
-
-C: Sturge-Weber syndrome
-MNEMONIC: STURGE: Sporadic port-wine Stain, Tram-track calcifications, Unilateral, Retardation (intellectual disability), Glaucoma, Epilepsy
-PEARL: Sturge-Weber is a sporadic GNAQ mutation, not inherited. The port-wine stain follows the ophthalmic (V1) distribution, and imaging can show tram-track calcifications.
-* Port-wine stain | 92 | port wine stain, facial port wine stain, nevus flammeus, facial birthmark
-* Leptomeningeal angioma | 80 | leptomeningeal angiomatosis, pial angioma, tram track calcifications, intracranial calcifications
-* Seizures | 88 | epilepsy, seizure
-* Glaucoma | 80 | increased intraocular pressure, buphthalmos
-* Intellectual disability | 74 | developmental delay, learning disability, cognitive impairment
-~ Hemiparesis | hemiplegia | Can occur, but not one of tonight's five stars.
-
-C: Angelman syndrome
-PEARL: Angelman syndrome is loss of the maternal UBE3A on chromosome 15q11-13, usually a maternal deletion. The same deletion on the paternal copy causes Prader-Willi syndrome.
-* Severe intellectual disability | 88 | intellectual disability, developmental delay, cognitive impairment
-* Absent speech | 84 | no speech, minimal speech, speech impairment, nonverbal, lack of speech
-* Ataxia | 84 | ataxic gait, puppet like gait, unsteady gait, jerky movements
-* Happy demeanor | 88 | inappropriate laughter, frequent laughter, happy puppet, laughing, smiling, excitable
-* Seizures | 82 | epilepsy, seizure
-~ Microcephaly | small head | Common, but not one of tonight's five stars.
-
-C: Chediak-Higashi syndrome
-MNEMONIC: PLAIN: Progressive neurodegeneration, Lymphohistiocytosis, Albinism (partial), recurrent pyogenic Infections, peripheral Neuropathy
-PEARL: Chediak-Higashi is an autosomal recessive LYST mutation that impairs phagolysosome formation. Neutrophils carry giant granules; stem cell transplant is the only cure.
-* Progressive neurodegeneration | 66 | neurodegeneration, neurologic deterioration, neurological decline
-* Lymphohistiocytosis | 58 | hlh, hemophagocytic lymphohistiocytosis, accelerated phase
-* Partial albinism | 88 | albinism, oculocutaneous albinism, silvery hair, hypopigmentation
-* Recurrent pyogenic infections | 88 | infections, recurrent infections, staph infections, strep infections
-* Peripheral neuropathy | 76 | neuropathy
-~ Giant granules | giant lysosomes, giant granules in neutrophils | The lab hallmark, not one of the five clinical stars.
-
-C: Job syndrome
-FOCUS: STAT3 deficiency
-MNEMONIC: FATED: coarse Facies, cold staphylococcal Abscesses, retained primary Teeth, high IgE, Dermatologic problems (eczema)
-PEARL: Job syndrome (autosomal dominant hyper-IgE syndrome) is a STAT3 mutation that blocks Th17 cells, so neutrophils are not recruited and abscesses are "cold". Expect recurrent staph skin and lung infections.
-* Coarse facies | 76 | coarse face, coarse facial features, broad nose
-* Cold staphylococcal abscesses | 88 | cold abscesses, staph abscesses, abscesses, skin abscesses, recurrent abscesses
-* Retained primary teeth | 82 | retained baby teeth, retained deciduous teeth, retained teeth
-* High IgE | 90 | elevated ige, increased ige, hyper ige, ige
-* Eczema | 86 | dermatitis, eczematoid rash, atopic dermatitis
-
-C: Rett syndrome
-PEARL: Rett syndrome is a de novo MECP2 mutation on the X chromosome and occurs almost only in girls. Development is normal for 6 to 18 months, then regresses.
-* Developmental regression | 88 | regression, loss of milestones, loss of skills
-* Stereotyped hand-wringing | 90 | hand wringing, hand washing movements, loss of purposeful hand use, stereotyped hand movements
-* Loss of speech | 82 | loss of language, speech regression
-* Gait abnormality | 74 | ataxia, apraxic gait, gait apraxia, abnormal gait
-* Acquired microcephaly | 80 | microcephaly, slowing head growth, deceleration of head growth
-~ Breathing irregularities | hyperventilation, breath holding | A supportive feature, not one of the five stars.
-
-C: Metabolic syndrome
-FOCUS: ATP III criteria
-PEARL: Three of the five criteria make the diagnosis. First-line treatment is weight loss and exercise.
-* Central obesity | 92 | abdominal obesity, large waist circumference, waist circumference, obesity, truncal obesity
-* High triglycerides | 88 | hypertriglyceridemia, elevated triglycerides, triglycerides
-* Low HDL | 86 | low hdl cholesterol, decreased hdl, hdl
-* Hypertension | 92 | high blood pressure, elevated blood pressure, high bp
-* High fasting glucose | 88 | hyperglycemia, insulin resistance, impaired fasting glucose, diabetes, high blood sugar, elevated glucose
-
-C: Toxic shock syndrome
-PEARL: Staphylococcal toxic shock is driven by TSST-1, a superantigen, classically with retained tampons or nasal packing. Remove the source and give clindamycin (to stop toxin production) with an anti-staphylococcal drug.
-* Fever | 90 | high fever, fevers
-* Diffuse macular rash | 86 | rash, sunburn like rash, erythroderma, diffuse erythema, red rash
-* Desquamation | 82 | peeling skin, peeling of palms and soles, skin peeling
-* Hypotension | 88 | low blood pressure, hypotensive, low bp
-* Multiorgan involvement | 74 | organ failure, multiorgan failure, multi organ dysfunction, end organ damage, renal failure, thrombocytopenia
-~ Shock | shock | Name the sign behind it: hypotension.
-
-C: Prader-Willi syndrome
-PEARL: Prader-Willi is loss of the paternal copy of chromosome 15q11-13 (deletion or maternal uniparental disomy). Hyperphagia drives severe obesity; locking food away and growth hormone are part of care.
-SKY: Cygnus
-* Neonatal hypotonia | 86 | hypotonia, floppy baby, poor feeding in infancy, low muscle tone, infantile hypotonia, floppy infant, hypotonic infant, poor suck, weak suck, poor muscle tone
-* Hyperphagia | 92 | obesity, insatiable appetite, insatiable hunger, constant hunger, overeating, excessive eating, food seeking, hunger
-* Intellectual disability | 82 | developmental delay, learning disability, cognitive impairment, id, mental retardation, intellectual impairment, low iq
-* Hypogonadism | 80 | small genitals, cryptorchidism, micropenis, delayed puberty, hypogenitalism, hypogonadotropic hypogonadism, undescended testes, small penis, genital hypoplasia, hypoplastic genitalia
-* Short stature | 80 | growth hormone deficiency, short height, growth failure, small stature, low height, dwarfism, stunted growth, poor growth
-* Small hands and feet | 74 | small hands, small feet, acromicria, small extremities, tiny hands, tiny feet, little hands, little feet
-~ Skin picking | behavior problems, temper tantrums | Common behaviors, but not one of tonight's six stars.
-~ Almond-shaped eyes | almond eyes | A typical facial feature, but not one of the six stars.
-
-C: Williams syndrome
-PEARL: Williams syndrome is a microdeletion of chromosome 7q11.23 that includes the elastin gene, which explains the supravalvular aortic stenosis. Check calcium in infancy.
-* Elfin facies | 86 | elfin face, elfin features, pixie face, broad forehead, wide mouth
-* Supravalvular aortic stenosis | 84 | aortic stenosis, svas, supravalvular stenosis, heart defect
-* Hypercalcemia | 82 | high calcium, elevated calcium, hypercalcaemia
-* Intellectual disability | 82 | developmental delay, learning disability, cognitive impairment
-* Overly friendly personality | 88 | extremely friendly, hypersocial, hypersociability, cocktail party personality, very social, friendly, sociable, outgoing, overly social
-* Strong verbal skills | 66 | good language skills, verbal strengths, talkative, musical ability
-
-C: Edwards syndrome
-FOCUS: trisomy 18
-PEARL: Trisomy 18 is the second most common autosomal trisomy at birth, and most infants die within the first year. On the quad screen, AFP, hCG and estriol are all low.
-* Rocker-bottom feet | 90 | rocker bottom feet, rocker bottom foot
-* Clenched fists with overlapping fingers | 88 | clenched hands, clenched fists, overlapping fingers, clenched fist
-* Micrognathia | 84 | small jaw, small chin, retrognathia
-* Prominent occiput | 78 | prominent back of head, occipital prominence
-* Intellectual disability | 80 | developmental delay, cognitive impairment
-* Congenital heart disease | 82 | ventricular septal defect, vsd, heart defect, heart defects, cardiac defects
-~ Low-set ears | low set ears | Common, but not one of tonight's six stars.
-
-C: Patau syndrome
-FOCUS: trisomy 13
-PEARL: Trisomy 13 has the worst prognosis of the common trisomies, and most infants die within the first year. Holoprosencephaly reflects failed separation of the forebrain.
-* Holoprosencephaly | 86 | single ventricle, fused hemispheres
-* Cleft lip and palate | 90 | cleft lip, cleft palate, orofacial cleft
-* Polydactyly | 90 | extra fingers, extra digits, postaxial polydactyly
-* Microphthalmia | 82 | small eyes, anophthalmia, microphthalmos
-* Cutis aplasia | 72 | scalp defects, aplasia cutis congenita, punched out scalp lesions
-* Congenital heart disease | 80 | heart defect, heart defects, vsd, cardiac defects
-~ Rocker-bottom feet | rocker bottom feet | Can occur, but classic for trisomy 18.
-
-C: Fetal alcohol syndrome
-PEARL: Fetal alcohol syndrome is the leading preventable cause of intellectual disability. No amount of alcohol in pregnancy is known to be safe.
-SKY: Cygnus
-* Smooth philtrum | 90 | flat philtrum, smooth upper lip groove, absent philtrum, flattened philtrum, indistinct philtrum, philtrum, long smooth philtrum
-* Thin upper lip | 88 | thin vermilion border, thin lip, thin lips, thin vermillion border, narrow upper lip, thin top lip, thin upper vermilion
-* Short palpebral fissures | 82 | small eye openings, short eye slits, small palpebral fissures, narrow eyes, small eyes, short eye openings, palpebral fissures, short palpebral fissure
-* Microcephaly | 84 | small head, small head circumference, small head size, microcephalic, low head circumference, small brain
-* Growth deficiency | 80 | growth restriction, small for gestational age, low birth weight, short stature, failure to thrive, growth retardation, iugr, fgr, growth delay, poor growth
-* Neurodevelopmental problems | 82 | intellectual disability, developmental delay, learning disability, adhd, behavioral problems, cognitive impairment, id, mental retardation, hyperactivity, attention problems, learning problems
-~ Heart defects | vsd, asd, septal defects | Associated, but not one of tonight's six stars.
-~ Epicanthal folds | epicanthus | Can occur, but not one of the six stars.
-
-C: Compartment syndrome
-MNEMONIC: The 6 P's: Pain, Paresthesia, Pallor, Paralysis, Pulselessness, Poikilothermia
-FOCUS: acute, the six P's
-PEARL: Pain out of proportion and pain on passive stretch are the earliest signs; pulselessness is late. A compartment pressure over 30 mm Hg, or a delta pressure under 30, calls for emergent fasciotomy.
-* Pain out of proportion | 92 | severe pain, pain on passive stretch, pain with passive stretch, pain
-* Paresthesia | 88 | numbness, tingling, pins and needles, paraesthesia
-* Pallor | 80 | pale skin, pale
-* Paralysis | 80 | weakness, motor weakness, paresis
-* Pulselessness | 82 | absent pulse, no pulse, weak pulse, decreased pulses
-* Poikilothermia | 70 | cold limb, coolness, cold extremity, perishingly cold
-~ Tense swollen compartment | swelling, tense compartment, woody compartment | True and early, but not one of the six P's.
-
-C: Down syndrome
-FOCUS: trisomy 21
-PEARL: Most Down syndrome comes from maternal meiotic nondisjunction, and risk rises with maternal age. Screen children for hypothyroidism, hearing and vision problems, and, before contact sports, atlantoaxial instability.
-* Intellectual disability | 92 | developmental delay, cognitive impairment, learning disability
-* Upslanting palpebral fissures | 84 | upslanting eyes, epicanthal folds, almond shaped eyes, slanted eyes
-* Flat facial profile | 84 | flat face, flat nasal bridge, flat facies, brachycephaly, flat occiput
-* Single palmar crease | 88 | simian crease, simian line, single transverse palmar crease, palmar crease, transverse palmar crease
-* Hypotonia | 86 | low muscle tone, floppy baby, floppy
-* Atrioventricular septal defect | 86 | avsd, endocardial cushion defect, av canal defect, heart defect, congenital heart disease
-* Duodenal atresia | 84 | double bubble, double bubble sign
-* Brushfield spots | 76 | iris spots, white spots on iris
-~ Hirschsprung disease | hirschsprung, aganglionic megacolon | Associated, but not one of tonight's eight stars.
-~ Leukemia | all, aml, acute leukemia | A higher risk, but not one of tonight's eight stars.
-~ Early Alzheimer disease | alzheimer, dementia | Common in adults, but not one of tonight's eight stars.
-~ Sandal gap | sandal gap toe | True, but not one of tonight's eight stars.
-
-C: Cardiac tamponade
-MNEMONIC: Beck's triad, the 3 D's: Distant heart sounds, Distended neck veins, Decreased blood pressure
-AKA: Beck's triad
-PEARL: Beck's triad plus pulsus paradoxus (a fall of more than 10 mm Hg in systolic pressure on inspiration) points to tamponade. Echo shows diastolic collapse of the right atrium and ventricle; treat unstable patients with pericardiocentesis and give fluids, not diuretics.
-* Hypotension | 88 | low blood pressure, low bp, hypotensive, shock, low systolic blood pressure
-* Jugular venous distension | 80 | jvd, elevated jvp, raised jvp, high jvp, distended neck veins, jugular venous distention, increased jugular venous pressure, distended jugular veins, neck vein distension
-* Muffled heart sounds | 82 | distant heart sounds, quiet heart sounds, faint heart sounds, muffled s1 s2, soft heart sounds, decreased heart sounds, diminished heart sounds
-~ Pulsus paradoxus | pulsus, paradoxical pulse | True, and classic for tamponade, but it is not part of Beck's triad.
-~ Electrical alternans | alternans | True on ECG, but not part of Beck's triad.
-~ Tachycardia | tachycardic | Usually present, but not part of Beck's triad.
-
-C: Venous thromboembolism
-FOCUS: risk factors
-AKA: Virchow's triad
-PEARL: Each limb of the triad maps to real risk factors: immobility and long flights (stasis), surgery or trauma (endothelial injury), and malignancy, pregnancy, estrogen or inherited thrombophilia (hypercoagulability).
-* Venous stasis | 88 | stasis, immobility, immobilization, slow blood flow, blood stasis, stasis of blood flow
-* Endothelial injury | 84 | vessel wall injury, endothelial damage, vascular injury, vessel injury, endothelial dysfunction, vessel damage, trauma to vessel wall
-* Hypercoagulability | 88 | hypercoagulable state, hypercoagulable, thrombophilia, increased coagulability, prothrombotic state, hypercoagulation
-
-C: Raised ICP
-FOCUS: raised intracranial pressure
-AKA: Cushing reflex
-PEARL: Cushing's triad is a late sign of brainstem compression and impending herniation. Elevate the head of the bed, give hyperosmolar therapy (mannitol or hypertonic saline) and get neurosurgery involved.
-* Hypertension | 86 | high blood pressure, high bp, widened pulse pressure, wide pulse pressure, hypertensive, systolic hypertension, increased blood pressure
-* Bradycardia | 90 | low heart rate, slow heart rate, bradycardic, slow pulse
-* Irregular respirations | 78 | irregular breathing, cheyne stokes, cheyne stokes respirations, abnormal breathing, respiratory depression, irregular respiration, apnea, bradypnea, decreased respirations
-
-C: Aortic stenosis
-FOCUS: symptoms of severe disease
-MNEMONIC: SAD: Syncope, Angina, Dyspnea
-PEARL: Once symptoms appear, survival falls quickly without valve replacement (roughly 5 years after angina, 3 after syncope and 2 after heart failure). The murmur is crescendo-decrescendo at the right upper sternal border, radiating to the carotids.
-SKY: Triangulum Australe
-* Syncope | 88 | fainting, exertional syncope, passing out, loss of consciousness, syncopal episodes, blackouts, faints, exertional fainting, presyncope
-* Angina | 90 | chest pain, exertional chest pain, anginal pain, angina pectoris, chest tightness, chest pressure, exertional angina, ischemic chest pain
-* Dyspnea | 86 | heart failure, shortness of breath, sob, dyspnoea, exertional dyspnea, congestive heart failure, chf, dyspnea on exertion
-~ Crescendo-decrescendo murmur | systolic murmur, ejection murmur, murmur | The exam sign, but the triad is about symptoms.
-~ Pulsus parvus et tardus | parvus et tardus, slow rising pulse | An exam sign, not one of the three symptoms.
-
-C: NPH
-FOCUS: normal pressure hydrocephalus
-MNEMONIC: Wet (urinary incontinence), wobbly (gait disturbance), wacky (dementia)
-PEARL: Imaging shows ventriculomegaly out of proportion to atrophy. Gait improvement after a large-volume lumbar puncture predicts response to a ventriculoperitoneal shunt.
-SKY: Triangulum
-* Gait disturbance | 88 | magnetic gait, gait apraxia, wobbly, shuffling gait, broad based gait, wide based gait, gait instability, abnormal gait, gait problems, wobbly gait
-* Urinary incontinence | 90 | incontinence, wet, urinary urgency, urge incontinence, bladder incontinence, loss of bladder control, urinary frequency, bladder dysfunction, wetting
-* Dementia | 86 | cognitive decline, cognitive impairment, wacky, memory loss, confusion, memory impairment, cognitive dysfunction
-
-C: Tetralogy of Fallot
-MNEMONIC: PROVe: Pulmonary stenosis, RV hypertrophy, Overriding aorta, VSD
-PEARL: Tet spells improve with knee-to-chest squatting, which raises systemic vascular resistance and pushes blood through the pulmonary outflow. Chest x-ray shows a boot-shaped heart.
-SKY: Crux
-* Ventricular septal defect | 92 | vsd, septal defect, interventricular septal defect, perimembranous vsd, vsds, hole in the heart
-* Overriding aorta | 84 | aortic override, overriding of the aorta, dextroposed aorta, override, overriding, aorta overriding, overriding aortic root
-* Pulmonary stenosis | 88 | pulmonic stenosis, rvot obstruction, right ventricular outflow tract obstruction, right ventricular outflow obstruction, infundibular stenosis, pulmonary outflow obstruction, rvoto, subpulmonic stenosis
-* Right ventricular hypertrophy | 90 | rvh, right ventricle hypertrophy, boot shaped heart, rv hypertrophy, coeur en sabot, boot shaped, thick right ventricle
-
-C: Parkinson disease
-FOCUS: cardinal signs
-MNEMONIC: TRAP: Tremor at rest, Rigidity, Akinesia (bradykinesia), Postural instability
-PEARL: Parkinson disease is loss of dopaminergic neurons in the substantia nigra pars compacta. Carbidopa-levodopa is the most effective treatment; postural instability tends to come later and responds least.
-* Resting tremor | 92 | tremor, pill rolling tremor, pill-rolling tremor, rest tremor
-* Rigidity | 88 | cogwheel rigidity, lead pipe rigidity, cogwheeling, stiffness
-* Bradykinesia | 90 | akinesia, slowness of movement, hypokinesia, slow movements
-* Postural instability | 78 | falls, impaired postural reflexes, balance problems, poor balance, imbalance
-~ Shuffling gait | festinating gait, festination, shuffle | Classic, but it is a consequence of the cardinal signs rather than one of the four.
-~ Masked facies | hypomimia, mask like face | True, but not one of the four cardinal signs.
-
-C: Hyperparathyroidism
-FOCUS: primary, symptoms of hypercalcemia
-MNEMONIC: Stones (kidney stones), bones (bone pain), groans (abdominal pain), psychiatric moans
-PEARL: Most primary hyperparathyroidism is a single parathyroid adenoma, often found on routine labs. High calcium with an inappropriately normal or high PTH makes the diagnosis.
-* Kidney stones | 90 | nephrolithiasis, stones, renal stones, renal calculi, kidney stone
-* Bone pain | 84 | osteoporosis, bones, osteitis fibrosa cystica, fractures, bone loss, brown tumors, osteopenia
-* Abdominal pain | 74 | groans, constipation, abdominal groans, pancreatitis, peptic ulcer, nausea, abdominal complaints
-* Psychiatric symptoms | 72 | psychiatric moans, moans, depression, fatigue, anxiety, confusion, psychiatric overtones, psychiatric changes
-~ Polyuria | polydipsia, nephrogenic diabetes insipidus | True, but not one of the four classic complaints.
-
-C: Multiple myeloma
-FOCUS: end-organ damage
-MNEMONIC: CRAB: Calcium high, Renal failure, Anemia, Bone lesions
-PEARL: Look for an M spike on serum protein electrophoresis, Bence Jones protein in urine, rouleaux on smear and punched-out lytic lesions on skeletal survey. Bone marrow plasma cells of 10% or more confirm it.
-SKY: Corvus
-* Hypercalcemia | 90 | high calcium, elevated calcium, calcium, hypercalcaemia, hypercalcemic, high ca, raised calcium, elevated serum calcium
-* Renal failure | 88 | renal insufficiency, kidney failure, aki, acute kidney injury, renal impairment, kidney injury, myeloma kidney, cast nephropathy
-* Anemia | 90 | anaemia, normocytic anemia, low hemoglobin, low hgb, low hb, normocytic normochromic anemia
-* Bone lesions | 88 | lytic lesions, punched out lesions, lytic bone lesions, bone pain, osteolytic lesions, fractures, pathologic fractures
-~ Recurrent infections | infections, infection | True, but outside CRAB.
-~ M spike | m protein, monoclonal protein, bence jones protein, rouleaux | Diagnostic findings, but CRAB is the end-organ damage.
-
-C: Ascending cholangitis
-AKA: Reynolds' pentad
-PEARL: Charcot's triad (fever, jaundice, right upper quadrant pain) plus shock and confusion makes Reynolds' pentad, suppurative cholangitis. Start antibiotics and drain the biliary tree urgently, usually by ERCP.
-* Fever | 92 | fevers, rigors, chills, pyrexia
-* Jaundice | 92 | icterus, hyperbilirubinemia, yellow skin, scleral icterus
-* Right upper quadrant pain | 90 | ruq pain, ruq tenderness, right upper quadrant tenderness, abdominal pain
-* Hypotension | 78 | shock, septic shock, low blood pressure, hypotensive
-* Altered mental status | 76 | confusion, ams, delirium, encephalopathy, mental status change
-
-C: TTP
-FOCUS: the classic pentad
-MNEMONIC: FAT RN: Fever, Anemia (microangiopathic hemolytic), Thrombocytopenia, Renal failure, Neurologic symptoms
-PEARL: Severe ADAMTS13 deficiency lets ultra-large von Willebrand multimers build microthrombi. Start plasma exchange urgently; the full pentad is rare at presentation.
-SKY: Auriga
-* Fever | 82 | fevers, pyrexia, febrile, high temperature, temperature, pyrexial, high temp
-* Microangiopathic hemolytic anemia | 88 | maha, hemolytic anemia, schistocytes, anemia, hemolysis, microangiopathic anemia, schistocytosis, fragmented red cells, helmet cells, microangiopathic hemolytic anaemia, low haptoglobin
-* Thrombocytopenia | 92 | low platelets, low platelet count, thrombocytopaenia, low plt, low plts, platelets low, thrombocytopenic, decreased platelet count
-* Renal failure | 82 | aki, acute kidney injury, renal dysfunction, kidney injury, renal insufficiency, kidney failure, acute renal failure, renal impairment, high creatinine, elevated creatinine, azotemia
-* Neurologic symptoms | 84 | confusion, altered mental status, seizures, stroke, headache, focal deficits, neuro symptoms, neurologic deficits, neurological symptoms, ams, focal neurologic deficits, coma, encephalopathy, neurologic changes
-~ ADAMTS13 deficiency | adamts13, low adamts13 | The cause, not one of the pentad.
-
-C: Acute rheumatic fever
-FOCUS: major Jones criteria
-MNEMONIC: JONES: Joints (migratory polyarthritis), O for the heart (carditis), Nodules (subcutaneous), Erythema marginatum, Sydenham chorea
-PEARL: Diagnosis needs evidence of a recent group A strep infection plus two major criteria, or one major and two minor. The long-term damage is to the mitral valve.
-* Migratory polyarthritis | 90 | arthritis, polyarthritis, joint pain, migratory arthritis, joints
-* Carditis | 90 | pancarditis, myocarditis, valvulitis, mitral regurgitation, new murmur, endocarditis
-* Subcutaneous nodules | 82 | nodules, subcutaneous nodule
-* Erythema marginatum | 84 | rash, erythema marginatum rash
-* Sydenham chorea | 86 | chorea, st vitus dance, involuntary movements
-~ Fever | fevers | A minor criterion, not a major one.
-~ Prolonged PR interval | prolonged pr, first degree av block | A minor criterion, not a major one.
-
-C: Manic episode
-MNEMONIC: DIGFAST: Distractibility, Impulsivity, Grandiosity, Flight of ideas, Activity increase, Sleep need down, Talkativeness
-PEARL: Mania means an elevated or irritable mood for at least 1 week (any duration if hospitalized) with 3 of these symptoms, or 4 if the mood is only irritable. Psychotic features make it mania by definition, never hypomania.
-SKY: Big Dipper
-* Distractibility | 84 | distractible, easily distracted, poor attention, distracted, short attention span, inattention, inattentive, poor concentration
-* Impulsivity | 82 | risky behavior, reckless spending, spending sprees, hypersexuality, indiscretion, risky activities, excessive involvement in pleasurable activities, reckless behavior
-* Grandiosity | 90 | inflated self esteem, grandiose, grandiose delusions, inflated self-esteem, grandiose ideas, inflated self worth, grandiose thinking
-* Flight of ideas | 86 | racing thoughts, tangential thoughts, flight of ideas, rapid thoughts, thoughts racing, fast thoughts
-* Increased goal-directed activity | 80 | increased activity, psychomotor agitation, goal directed activity, hyperactivity, increased energy, goal directed, increased productivity, more active, overactivity, psychomotor acceleration
-* Decreased need for sleep | 90 | less sleep, decreased sleep, reduced need for sleep, not sleeping, little sleep, sleeplessness
-* Pressured speech | 88 | talkativeness, talkative, rapid speech, pressure of speech, fast speech, more talkative
-~ Elevated mood | euphoria, euphoric, irritable mood, irritability | The required mood change, not one of the seven DIGFAST symptoms.
-
-C: Major depressive episode
-MNEMONIC: SIGECAPS: Sleep, Interest loss, Guilt, Energy loss, Concentration, Appetite, Psychomotor change, Suicidal ideation
-PEARL: A major depressive episode needs 5 of 9 symptoms for at least 2 weeks, including depressed mood or loss of interest. Ask every patient directly about suicidal thoughts.
-* Sleep disturbance | 90 | insomnia, hypersomnia, sleep changes, poor sleep, sleeping too much, trouble sleeping
-* Loss of interest | 92 | anhedonia, decreased interest, interest
-* Guilt | 86 | worthlessness, excessive guilt, feelings of worthlessness
-* Low energy | 88 | fatigue, decreased energy, loss of energy, tiredness, energy
-* Poor concentration | 86 | decreased concentration, indecisiveness, difficulty concentrating, concentration
-* Appetite change | 86 | weight loss, weight gain, decreased appetite, increased appetite, appetite
-* Psychomotor change | 78 | psychomotor retardation, psychomotor agitation, psychomotor slowing, psychomotor
-* Suicidal ideation | 90 | suicidality, suicidal thoughts, thoughts of death, recurrent thoughts of death, si, suicide
-~ Depressed mood | sadness, low mood, sad mood, depression | The core mood criterion. The eight stars are the SIGECAPS symptoms.
-
-C: Infective endocarditis
-MNEMONIC: FROM JANE: Fever, Roth spots, Osler nodes, Murmur, Janeway lesions, Anemia, Nail-bed (splinter) hemorrhages, Emboli
-PEARL: Draw three sets of blood cultures before antibiotics and get an echo; the modified Duke criteria make the diagnosis. Injection drug use favors Staphylococcus aureus on the tricuspid valve.
-SKY: Orion
-* Fever | 92 | fevers, pyrexia, febrile, high temperature, pyrexial, high temp
-* Roth spots | 80 | retinal hemorrhages, roth, white centered retinal hemorrhages, retinal haemorrhages, roths spots, roth spot, roths spot
-* Osler nodes | 82 | painful finger nodules, osler nodes, oslers nodes, osler, tender finger nodules, painful nodules, osler node
-* Murmur | 90 | new murmur, heart murmur, regurgitant murmur, changing murmur, valvular regurgitation, cardiac murmur, valve regurgitation
-* Janeway lesions | 82 | painless palm lesions, janeway, painless macules, janeway lesion, painless palmar lesions, painless plantar lesions, painless erythematous macules
-* Anemia | 70 | anaemia, normocytic anemia, low hemoglobin, low hgb, low hb, anemic, low rbc, anemia of chronic disease
-* Splinter hemorrhages | 84 | nail bed hemorrhages, splinters, subungual hemorrhages, splinter haemorrhages, nail hemorrhages, subungual splinter hemorrhages, nailbed hemorrhages, splinter
-* Emboli | 76 | septic emboli, embolic events, stroke, embolism, septic pulmonary emboli, systemic emboli, embolic stroke, embolic phenomena, septic infarcts
-~ Clubbing | finger clubbing | Seen in longstanding cases, but not one of tonight's eight stars.
-~ Glomerulonephritis | hematuria | An immune complex finding, but not one of FROM JANE.
-
-C: Discontinuation syndrome
-FOCUS: stopping an SSRI or SNRI abruptly
-MNEMONIC: FINISH: Flu-like symptoms, Insomnia, Nausea, Imbalance, Sensory disturbances, Hyperarousal
-PEARL: Most likely with short half-life agents such as paroxetine and venlafaxine, and rare with fluoxetine. Symptoms start within a few days of stopping and usually settle within 1 to 2 weeks, or quickly once the drug is restarted and tapered more slowly.
-DATE: 2026-12-11
-SKY: Cygnus
-* Flu-like symptoms | 76 | flu like, flulike, flu like illness, malaise, myalgias, muscle aches, body aches, achiness, fatigue, lethargy, chills, headache, headaches, sweating
-* Insomnia | 82 | trouble sleeping, sleep disturbance, poor sleep, cant sleep, sleeplessness, vivid dreams, nightmares, abnormal dreams, sleep problems
-* Nausea | 86 | vomiting, nausea and vomiting, n v, nauseous, gi upset, upset stomach, diarrhea, queasiness, gastrointestinal symptoms
-* Imbalance | 74 | dizziness, dizzy, vertigo, lightheadedness, lightheaded, disequilibrium, unsteadiness, balance problems, loss of balance, ataxia
-* Sensory disturbances | 74 | brain zaps, zaps, electric shock sensations, electric shocks, shock like sensations, brain shivers, paresthesias, paraesthesia, tingling, numbness, sensory symptoms
-* Hyperarousal | 70 | anxiety, anxious, agitation, irritability, irritable, restlessness, jitteriness, nervousness, mood swings, emotional lability
-~ Depressive relapse | relapse, return of depression, recurrence of depression | Relapse comes on more slowly and lacks the physical symptoms; discontinuation symptoms start within days of stopping.
-~ Serotonin syndrome | serotonin toxicity | The opposite problem: too much serotonin, with clonus, hyperthermia and autonomic instability.
-
-C: Lesch-Nyhan syndrome
-FOCUS: an X-linked purine salvage defect
-MNEMONIC: HGPRT: Hyperuricemia, Gout, Pissed off (aggression, self-mutilation), Retardation (intellectual disability), dysTonia
-PEARL: Absent HGPRT blocks purine salvage, so de novo purine synthesis and uric acid production rise. Allopurinol or febuxostat lowers the uric acid but does not help the neurologic or behavioral features.
-DATE: 2026-12-08
-SKY: Cepheus
-* Hyperuricemia | 88 | high uric acid, elevated uric acid, uric acid, hyperuricaemia, orange sand, orange sand in diaper, orange crystals in diaper, uric acid stones, uric acid nephrolithiasis, urate nephropathy, kidney stones, nephrolithiasis
-* Gout | 80 | gouty arthritis, gouty, tophi, tophaceous gout, podagra, gout attacks, gout flares
-* Self-mutilation | 90 | self mutilation, self injury, self injurious behavior, self harm, self biting, lip biting, biting lips, finger biting, biting fingers, aggression, aggressive behavior, pissed off
-* Intellectual disability | 78 | id, mental retardation, retardation, developmental delay, cognitive impairment, intellectual impairment, cognitive disability, learning disability, low iq
-* Dystonia | 72 | dystonic, choreoathetosis, chorea, athetosis, ballismus, movement disorder, involuntary movements, extrapyramidal signs
-~ Megaloblastic anemia | macrocytic anemia, macrocytosis | True, from impaired purine synthesis, but not one of the HGPRT stars.
-~ Hypotonia | floppy infant, low tone | Common in early infancy, but the classic motor sign is dystonia.
-
-C: Pheochromocytoma
-FOCUS: the classic paroxysm
-MNEMONIC: 5 P's: Pressure (hypertension), Pain (headache), Perspiration, Palpitations, Pallor
-PEARL: Screen with plasma free metanephrines or 24-hour urine fractionated metanephrines. Before surgery, start an alpha blocker such as phenoxybenzamine and add a beta blocker only after, since unopposed alpha stimulation can cause a hypertensive crisis.
-DATE: 2026-12-09
-SKY: Delphinus
-* Hypertension | 92 | pressure, high blood pressure, high bp, htn, elevated blood pressure, hypertensive crisis, paroxysmal hypertension, episodic hypertension, hypertensive episodes
-* Headache | 90 | headaches, head pain, throbbing headache, cephalgia, pounding headache, head ache, cephalalgia
-* Diaphoresis | 86 | perspiration, sweating, sweats, sweaty, excessive sweating, hyperhidrosis, diaphoretic, profuse sweating
-* Palpitations | 88 | palpitation, tachycardia, racing heart, heart racing, pounding heart, rapid heart rate, fast heart rate, tachyarrhythmia
-* Pallor | 66 | pale, paleness, pallid, pale skin, facial pallor, blanching
-~ Flushing | flushed, facial flushing | Spells usually cause pallor; flushing points more toward carcinoid syndrome.
-~ Anxiety | sense of doom, panic, tremor | Common during spells, but outside the 5 P's.
-
-C: Cerebellar syndrome
-FOCUS: exam signs
-MNEMONIC: DANISH: Dysdiadochokinesia, Ataxia, Nystagmus, Intention tremor, Slurred speech, Hypotonia
-PEARL: Cerebellar hemisphere lesions cause signs on the same side as the lesion, while midline (vermis) lesions mainly cause truncal and gait ataxia. Alcohol, stroke, multiple sclerosis and posterior fossa tumors are common causes.
-DATE: 2026-12-12
-SKY: Lyra
-* Dysdiadochokinesia | 72 | dysdiadochokinesis, adiadochokinesia, impaired rapid alternating movements, abnormal rapid alternating movements, rapid alternating movements, dysmetria, past pointing, finger nose test, finger to nose
-* Ataxia | 92 | gait ataxia, ataxic gait, truncal ataxia, limb ataxia, wide based gait, broad based gait, unsteady gait, staggering gait, drunken gait, incoordination
-* Nystagmus | 88 | gaze evoked nystagmus, horizontal nystagmus, jerky eye movements, eye jerking, nystagmis, nistagmus, nystagmous, eye flicking
-* Intention tremor | 86 | action tremor, kinetic tremor, terminal tremor, cerebellar tremor, tremor on reaching, tremor
-* Slurred speech | 82 | scanning speech, staccato speech, dysarthria, ataxic dysarthria, cerebellar dysarthria, explosive speech, slurring
-* Hypotonia | 64 | low tone, low muscle tone, decreased tone, hypotonic, floppy, pendular reflexes, pendular knee jerk, heel shin test, heel to shin
-~ Rebound phenomenon | rebound, holmes rebound | A true cerebellar sign, but not one of the DANISH stars.
-
-C: Appendicitis
-FOCUS: the Alvarado score
-MNEMONIC: MANTRELS: Migration of pain, Anorexia, Nausea or vomiting, Tenderness in the right lower quadrant, Rebound tenderness, Elevated temperature, Leukocytosis, Shift to the left
-PEARL: Right lower quadrant tenderness and leukocytosis score 2 points each and the rest 1, out of 10; a score of 7 or more makes appendicitis likely. Ultrasound comes first in children and pregnancy, CT in most other adults.
-DATE: 2026-12-10
-SKY: Teapot
-* Migration of pain | 76 | migratory pain, pain migration, migrating pain, migration, periumbilical pain, pain moving to rlq, pain moves to rlq, epigastric pain moving to rlq, migratory periumbilical pain
-* Anorexia | 84 | loss of appetite, no appetite, poor appetite, decreased appetite, not hungry, inappetence, anorexic
-* Nausea or vomiting | 88 | nausea, vomiting, nausea and vomiting, emesis, n v, nauseous, throwing up
-* Right lower quadrant tenderness | 90 | rlq tenderness, rlq pain, right lower quadrant pain, rlq, mcburney point tenderness, mcburney point, mcburney sign, mcburney, right iliac fossa tenderness, rif tenderness
-* Rebound tenderness | 80 | rebound, rebound pain, blumberg sign, blumberg, peritoneal signs, peritonism, peritoneal irritation
-* Elevated temperature | 82 | fever, febrile, pyrexia, high temperature, low grade fever, temperature over 37.3
-* Leukocytosis | 88 | high wbc, elevated wbc, high white count, raised white count, high white blood cell count, leucocytosis, wbc over 10000
-* Shift to the left | 70 | left shift, neutrophilia, bandemia, bands, increased bands, neutrophil predominance, high neutrophils, immature neutrophils
-~ Rovsing sign | rovsing, rovsings sign | A true sign of appendicitis, but not part of the Alvarado score.
-~ Psoas sign | psoas, iliopsoas sign | A true sign of appendicitis, but not part of the Alvarado score.
-~ Obturator sign | obturator | A true sign of appendicitis, but not part of the Alvarado score.
-
-C: AIP
-FOCUS: acute intermittent porphyria
-MNEMONIC: 5 P's: Painful abdomen, Port wine-colored urine, Polyneuropathy, Psychological disturbances, Precipitated by drugs, alcohol or starvation
-PEARL: A porphobilinogen deaminase deficiency that lets porphobilinogen and ALA build up. Treat attacks with IV hemin and glucose, which suppress ALA synthase, and stop the triggering drug.
-DATE: 2026-12-07
-SKY: Cassiopeia
-* Painful abdomen | 90 | abdominal pain, painful abdomen, belly pain, stomach pain, abd pain, abdo pain, colicky abdominal pain, severe abdominal pain
-* Port wine urine | 84 | port wine colored urine, port wine, dark urine, red urine, reddish urine, burgundy urine, purple urine, urine darkens on standing, discolored urine, porphyrinuria
-* Polyneuropathy | 78 | peripheral neuropathy, neuropathy, motor neuropathy, axonal neuropathy, motor weakness, muscle weakness, limb weakness, ascending weakness, flaccid paralysis, paresthesias, autonomic neuropathy
-* Psychological disturbances | 76 | psychiatric symptoms, psych symptoms, psychosis, hallucinations, anxiety, depression, agitation, confusion, delirium, mood changes, psychological symptoms
-* Precipitated by drugs | 62 | precipitating drugs, drug induced, triggered by drugs, drug triggers, precipitants, barbiturates, cyp450 inducers, p450 inducers, alcohol, starvation, fasting
-~ Hyponatremia | low sodium, siadh | Common during attacks, often from SIADH, but not one of the 5 P's.
-~ Photosensitivity | blistering, skin blisters, photosensitive rash | AIP spares the skin; blistering photosensitivity points to porphyria cutanea tarda.
-~ Tachycardia | hypertension | Autonomic signs are common during attacks, but outside the 5 P's.
-
-C: Potter sequence
-AKA: Potter syndrome
-MNEMONIC: POTTER: Pulmonary hypoplasia, Oligohydramnios, Twisted face, Twisted skin, Extremity defects, Renal failure (in utero)
-PEARL: Pulmonary hypoplasia is the usual cause of death. The oligohydramnios that drives it comes from absent fetal urine (bilateral renal agenesis, ARPKD, posterior urethral valves) or from chronic placental insufficiency.
-DATE: 2026-12-06
-SKY: Lyra
-* Pulmonary hypoplasia | 84 | lung hypoplasia, hypoplastic lungs, hypoplastic lung, underdeveloped lungs, small lungs, pulmonary hypoplasia
-* Oligohydramnios | 90 | low amniotic fluid, decreased amniotic fluid, oligo, anhydramnios, low afi, oligohydraminos, oligohydramnious
-* Twisted face | 72 | potter facies, flat face, flat nose, flattened nose, beaked nose, low set ears, recessed chin, retrognathia, micrognathia, facial deformities
-* Twisted skin | 58 | wrinkled skin, wrinkly skin, loose skin, redundant skin, dry wrinkled skin, skin wrinkling
-* Extremity defects | 74 | limb defects, limb deformities, limb abnormalities, clubfoot, club feet, clubfeet, talipes, contractures, arthrogryposis
-* Renal failure in utero | 82 | renal failure, kidney failure, renal agenesis, bilateral renal agenesis, absent kidneys, kidney agenesis, renal dysplasia, arpkd, polycystic kidneys, fetal anuria
-~ Posterior urethral valves | puv, urethral valves | A cause of the oligohydramnios, not one of its features.
-~ Polyhydramnios | too much amniotic fluid | The opposite: polyhydramnios points to poor fetal swallowing, such as esophageal or duodenal atresia.
+# Filled in by the server (worker/index.js) from build/bank.txt, without constellations dated after tonight.
 </script>
 <script>
 {
@@ -1746,33 +865,51 @@ const newDay=()=>ymd(new Date())!==TODAY;
 const S={i:0,res:[],phase:'start',m:0,t0:0,dead:0};
 const total=()=>totOf(S.res)+pop(S.m)*STAR_PTS*(S.phase==='ask'?1:0);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TOUCH=matchMedia('(pointer:coarse)').matches;
+const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 setInterval(()=>{if(newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()});
-// phones: keep the game exactly inside the visible area, above the keyboard
-// the game screen always fills exactly what is visible. A phone keyboard shrinks that; iOS also pans the page up to
-// show the answer box and can leave it panned after the keyboard closes. While playing, the screen is pinned to the
-// visible area (its top follows any pan) and the page is held at the top, so the sky never slides out of view.
-// the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up
-const FULLH={};
-let RELEARN=0; // after a turn of the device, the full height is learned afresh: phones report width and height at different moments, and a stale mix must not stick
-const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=vv?vv.height:innerHeight,play=de.classList.contains('playing');
- const o=Math.round(innerWidth);FULLH[o]=performance.now()<RELEARN&&document.activeElement!==$('ans')?h:Math.max(FULLH[o]||0,h); // keyed by width: the keyboard never changes it, turning the phone does
- // keyboard up: the sky keeps its full size (the keyboard simply covers its lower part, and nothing is redrawn);
- // only the answer box rises to sit just above the keyboard. The title at the top stays where it is
- const kb=play&&h<FULLH[o]*.8&&document.activeElement===$('ans');de.classList.toggle('kb',kb); /* only while the answer box has the keyboard */
- de.style.setProperty('--appH',Math.round(h<FULLH[o]*.8?FULLH[o]:h)+'px'); /* while a keyboard is on screen, on any page (a name box too), the page keeps its full size and the keyboard covers its lower part */
- de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
- if(play&&(scrollX||scrollY))scrollTo(0,0)};
-// the keyboard animates in and out for about a third of a second, and iOS reports its size late: settle a few times
-const settle=()=>{fitApp();layout();[60,180,350,600].forEach(t=>setTimeout(()=>{fitApp();layout()},t))};
-// turning the device: re-measure for a full second and redraw the sky at once, since phones settle their new size late
-let lastW=innerWidth;const rotated=()=>{RELEARN=performance.now()+1300;settle();[0,120,300,600,1000,1300].forEach(t=>setTimeout(()=>{fitApp();layout();if(typeof skySize==='function')skySize()},t))};
-addEventListener('orientationchange',rotated);screen.orientation?.addEventListener?.('change',rotated);
-addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)>40){lastW=innerWidth;rotated()}});
-fitApp();window.visualViewport?.addEventListener('resize',settle);window.visualViewport?.addEventListener('scroll',fitApp);addEventListener('resize',settle);
-addEventListener('scroll',()=>{if(document.documentElement.classList.contains('playing'))fitApp()},{passive:true});
-addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListener('focusout',e=>{if(e.target.id==='ans')settle()});
+/* ---------- screen size: the one place that measures the window and lays the game out ----------
+   The game screen always fills exactly what is visible. A phone keyboard shrinks that; iOS also pans the page up to show
+   the answer box and can leave it panned after the keyboard closes. While playing, the screen is pinned to the visible
+   area (its top follows any pan) and the page is held at the top, so the sky never slides out of view. One pass, measure(),
+   does it all; every resize, turn, scroll or focus change asks for another. Phones settle a new size late and in pieces,
+   so after a change the pass repeats for about a second (settle()); after a turn the sky is also redrawn at its new size. */
+const SCREEN=(()=>{const de=document.documentElement,vv=window.visualViewport;
+ // Chrome, Edge and Firefox on iPhone and iPad (WebKit bug 238152, not Safari) do not give the page its new size when the
+ // device turns, and "device-width" keeps the old value. In those browsers, once the page is seen stuck, the viewport tag
+ // is given the true width for the way the screen is held (iPad screen sizes are always reported portrait) on every turn
+ const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'',IOS3P=!!VPM&&IOS&&/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+ const SMIN=Math.min(screen.width,screen.height),SMAX=Math.max(screen.width,screen.height);
+ const angle=()=>screen.orientation?screen.orientation.angle:(window.orientation||0),wantW=()=>Math.abs(angle())===90?SMAX:SMIN;
+ let pinned=false;const typing=()=>document.activeElement===$('ans');
+ const fixWidth=()=>{if(!IOS3P||typing())return;const other=wantW()===SMAX?SMIN:SMAX;
+  const stuck=pinned||Math.abs(de.clientHeight-innerHeight)>100||(Math.abs(innerWidth-other)<=2&&Math.abs(innerWidth-wantW())>50);
+  if(stuck){pinned=true;const c=VPC.replace('width=device-width','width='+wantW());if(VPM.content!==c){VPM.content=c;settle(true)}}};
+ // the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up.
+ // Keyed by width: the keyboard never changes it, turning the phone does. After a turn it is learned afresh for a moment,
+ // since phones report width and height at different moments and a stale mix must not stick
+ const FULLH={};let relearn=0;
+ function measure(first){fixWidth();const h=vv?vv.height:innerHeight,play=de.classList.contains('playing'),o=Math.round(innerWidth);
+  FULLH[o]=performance.now()<relearn&&!typing()?h:Math.max(FULLH[o]||0,h);
+  // keyboard up: the sky keeps its full size (the keyboard covers its lower part and nothing is redrawn); only the answer
+  // box rises to sit just above the keyboard. While a keyboard is on screen on any page (a name box too), the page keeps its full size
+  const low=h<FULLH[o]*.8,kb=play&&low&&typing();de.classList.toggle('kb',kb);
+  de.style.setProperty('--appH',Math.round(low?FULLH[o]:h)+'px');de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');
+  de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
+  if(play&&(scrollX||scrollY))scrollTo(0,0);if(!first)layout()}
+ let raf=0,timers=[];const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;measure()})};
+ function settle(turned){queue();timers.forEach(clearTimeout);timers=[60,180,350,600,1000].map(t=>setTimeout(()=>{measure();if(turned)skySize()},t))}
+ let seen='';const onSize=()=>{const k=innerWidth+'x'+innerHeight+'@'+angle();if(k===seen){queue();return}
+  const turned=!!seen&&(seen.split('@')[1]!==String(angle())||Math.abs(+seen.split('x')[0]-innerWidth)>40);seen=k;if(turned)relearn=performance.now()+1300;
+  settle(turned);clearTimeout(onSize.t);onSize.t=setTimeout(skySize,150)};
+ addEventListener('resize',onSize);addEventListener('orientationchange',onSize);screen.orientation?.addEventListener?.('change',onSize);
+ if(vv){vv.addEventListener('resize',()=>settle());vv.addEventListener('scroll',queue)}
+ addEventListener('scroll',()=>{if(de.classList.contains('playing'))queue()},{passive:true});
+ addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListener('focusout',e=>{if(e.target.id==='ans')settle()});
+ // backstop: some browsers (iPad Chrome) send no event at all after a turn, so look at the window size twice a second
+ setInterval(onSize,500);seen=innerWidth+'x'+innerHeight+'@'+angle();measure(true); // the first pass runs before the sky exists
+ return {measure:queue,settle}})();
+const fitApp=()=>SCREEN.measure(),settle=()=>SCREEN.settle();
 
 /* ---------- sound: glass chimes in a pentatonic scale, and a quiet ambient pad ---------- */
 let AC=null,BUS=null,PAD=null;
@@ -1917,7 +1054,7 @@ let skyRAF=0,lastF=0;const TILT={x:0,y:0,z:0};
 // moving content is what made scrolling stutter. It picks up again a moment after the scrolling stops
 let SCROLLT=-1e9;addEventListener('scroll',()=>{SCROLLT=performance.now()},{passive:true,capture:true});
 function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;if(t-lastF<(TOUCH&&!CAMA||S.phase==='end'?33:12))return;lastF=t;drawSky(t)}
-skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(skySize,150)});
+skySize(); // SCREEN redraws it at a new size
 if(still){LIFE=LIFET;drawSky(0)}else requestAnimationFrame(skyLoop); // the first frame waits until the whole script has run
 const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE=LIFET;drawSky(0)}};
 
@@ -2373,7 +1510,7 @@ function recordStreak(){if(NIGHT!==TODAY)return;let s=null;try{s=JSON.parse(gget
  if(s&&s.d===TODAY)return;const n=s&&s.d===dayBefore(TODAY)?(s.n||0)+1:1;gset('streak',JSON.stringify({d:TODAY,n,b:Math.max(n,s&&s.b||0)}))}
 const untilNext=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,m-n),hh=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return hh?`${hh}h ${mm}m`:`${mm}m`};
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+
 let INSTALL=null,CBT=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack()});
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
@@ -2439,11 +1576,14 @@ function reviewBody(bd,i,them){const c=P[i],r=S.res[i];
  ${c.mn?`<p class="lab">Mnemonic</p><p class="mn">${esc(c.mn)}</p>`:''}<p class="lab">Pearl</p><p class="pearl">${esc(c.pearl)}</p></div>`;
  const box=bd.querySelector('.mini'),W=400,H=320,f=figure(c,W,H,40,36),svg=box.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);drawFigure(svg,c,f,r.m,{miss:true,small:true,id:'r'+i});
  f.pts.forEach(([x,y],k)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x+10);t.setAttribute('y',y-8);t.setAttribute('fill',r.m>>k&1?'#f3d993':'#e0a3bf');t.setAttribute('font-family','"Atkinson Hyperlegible", system-ui, sans-serif');t.setAttribute('font-size','20');t.textContent=GREEK[k];svg.appendChild(t)})}
+// copy text to the clipboard. The old textarea way runs at once, inside the tap (Safari needs that); the modern way backs it up
+function clip(t){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+ const api=navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);return ok?(api.catch(()=>{}),Promise.resolve(true)):api}
+const selectAll=el=>{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)};
 async function copyText(txt,btn,msg,box,label){let ok=false;
- try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
- if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
+ ok=await clip(txt);
  if(ok){btn.textContent='Copied';sfx('blip');msg.textContent='Paste it into your group chat.';setTimeout(()=>btn.textContent=label,2000)}
- else if(box){const r=document.createRange();r.selectNodeContents(box);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);msg.textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}}
+ else if(box){selectAll(box);msg.textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}}
 
 /* ---------- duel ---------- */
 const meP=()=>({i:ME,n:MYNAME,r:S.res.map(r=>[r.m,r.t,r.n])});
@@ -2485,12 +1625,13 @@ function vsWire(kind){if(!kind)return;const inp=$('vsName'),go=$('vsGo'),msg=$('
   if(kind==='reply')return vsShare(`Your turn! I completed ${d} of ${P.length} constellations (${tot} pts) on Constellation #${DAYN}. Can you beat it? ✨`,vsLink([meP()]),go,msg);
   if(kind==='new')return vsShare(`I completed ${d} of ${P.length} constellations (${tot} pts) on Constellation #${DAYN}. Can you beat it? ✨`,vsLink([meP()]),go,msg);
   vsShare(`I took your Constellation duel (night ${DAYN}). See who won ✨`,vsLink([VS.p[0],meP()]),go,msg)}}
-async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
- if(navigator.share&&(TOUCH||navigator.maxTouchPoints>0)){try{navigator.clipboard.writeText(`${text}\n${url}`).catch(()=>{})}catch(e){} /* copy as a backup, without waiting, so the share sheet still opens from the tap */ try{await navigator.share({title:'Constellation duel',text,url});say('Sent. Their result comes back as a link.');return}catch(e){if(e&&e.name==='AbortError'){say('Link copied. Paste it to your friend.');return}}}
- const all=`${text}\n${url}`;let ok=false;try{await navigator.clipboard.writeText(all);ok=true}catch(e){}
- if(!ok){try{const ta=document.createElement('textarea');ta.value=all;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
- if(ok){const o=btn.textContent;btn.textContent='Link copied';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
- else if(msg){msg.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;msg.appendChild(box);const r=document.createRange();r.selectNodeContents(box);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}}
+function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
+ // copy first, inside the tap and without waiting: the share sheet still opens from the tap, and the link is a backup
+ const all=`${text}\n${url}`,copied=clip(all);
+ const fallback=()=>copied.then(ok=>{if(ok){const o=btn.textContent;btn.textContent='Link copied';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
+  else if(msg){msg.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;msg.appendChild(box);selectAll(box)}});
+ if(navigator.share&&(TOUCH||navigator.maxTouchPoints>0)){navigator.share({title:'Constellation duel',text,url}).then(()=>say('Sent. Their result comes back as a link.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your friend.');else fallback()});return}
+ fallback()}
 // a finished match link: straight to the comparison, no night to play
 function matchView(){resetScreen();S.phase='match';const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a),me:mi>=0},B={n:b.n,res:resOf(b),me:false};

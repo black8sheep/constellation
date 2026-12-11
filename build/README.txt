@@ -6,6 +6,8 @@ Repo identity (every commit):
 Players never see "1v1". The mode is called "duel".
 
 Edit game.js, head.html and bank.txt in this folder. Never edit index.html by hand.
+The bank is not built into index.html: the server (worker/index.js) adds it to the page on each visit, without
+constellations dated after tonight. This folder is not served to players (.assetsignore). tools/validate.js reads bank.txt.
 Rebuild index.html from the repo root:
   python3 build/assemble.py
 Validate before every push:

@@ -167,33 +167,51 @@ const newDay=()=>ymd(new Date())!==TODAY;
 const S={i:0,res:[],phase:'start',m:0,t0:0,dead:0};
 const total=()=>totOf(S.res)+pop(S.m)*STAR_PTS*(S.phase==='ask'?1:0);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TOUCH=matchMedia('(pointer:coarse)').matches;
+const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 setInterval(()=>{if(newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()});
-// phones: keep the game exactly inside the visible area, above the keyboard
-// the game screen always fills exactly what is visible. A phone keyboard shrinks that; iOS also pans the page up to
-// show the answer box and can leave it panned after the keyboard closes. While playing, the screen is pinned to the
-// visible area (its top follows any pan) and the page is held at the top, so the sky never slides out of view.
-// the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up
-const FULLH={};
-let RELEARN=0; // after a turn of the device, the full height is learned afresh: phones report width and height at different moments, and a stale mix must not stick
-const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=vv?vv.height:innerHeight,play=de.classList.contains('playing');
- const o=Math.round(innerWidth);FULLH[o]=performance.now()<RELEARN&&document.activeElement!==$('ans')?h:Math.max(FULLH[o]||0,h); // keyed by width: the keyboard never changes it, turning the phone does
- // keyboard up: the sky keeps its full size (the keyboard simply covers its lower part, and nothing is redrawn);
- // only the answer box rises to sit just above the keyboard. The title at the top stays where it is
- const kb=play&&h<FULLH[o]*.8&&document.activeElement===$('ans');de.classList.toggle('kb',kb); /* only while the answer box has the keyboard */
- de.style.setProperty('--appH',Math.round(h<FULLH[o]*.8?FULLH[o]:h)+'px'); /* while a keyboard is on screen, on any page (a name box too), the page keeps its full size and the keyboard covers its lower part */
- de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
- if(play&&(scrollX||scrollY))scrollTo(0,0)};
-// the keyboard animates in and out for about a third of a second, and iOS reports its size late: settle a few times
-const settle=()=>{fitApp();layout();[60,180,350,600].forEach(t=>setTimeout(()=>{fitApp();layout()},t))};
-// turning the device: re-measure for a full second and redraw the sky at once, since phones settle their new size late
-let lastW=innerWidth;const rotated=()=>{RELEARN=performance.now()+1300;settle();[0,120,300,600,1000,1300].forEach(t=>setTimeout(()=>{fitApp();layout();if(typeof skySize==='function')skySize()},t))};
-addEventListener('orientationchange',rotated);screen.orientation?.addEventListener?.('change',rotated);
-addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)>40){lastW=innerWidth;rotated()}});
-fitApp();window.visualViewport?.addEventListener('resize',settle);window.visualViewport?.addEventListener('scroll',fitApp);addEventListener('resize',settle);
-addEventListener('scroll',()=>{if(document.documentElement.classList.contains('playing'))fitApp()},{passive:true});
-addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListener('focusout',e=>{if(e.target.id==='ans')settle()});
+/* ---------- screen size: the one place that measures the window and lays the game out ----------
+   The game screen always fills exactly what is visible. A phone keyboard shrinks that; iOS also pans the page up to show
+   the answer box and can leave it panned after the keyboard closes. While playing, the screen is pinned to the visible
+   area (its top follows any pan) and the page is held at the top, so the sky never slides out of view. One pass, measure(),
+   does it all; every resize, turn, scroll or focus change asks for another. Phones settle a new size late and in pieces,
+   so after a change the pass repeats for about a second (settle()); after a turn the sky is also redrawn at its new size. */
+const SCREEN=(()=>{const de=document.documentElement,vv=window.visualViewport;
+ // Chrome, Edge and Firefox on iPhone and iPad (WebKit bug 238152, not Safari) do not give the page its new size when the
+ // device turns, and "device-width" keeps the old value. In those browsers, once the page is seen stuck, the viewport tag
+ // is given the true width for the way the screen is held (iPad screen sizes are always reported portrait) on every turn
+ const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'',IOS3P=!!VPM&&IOS&&/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+ const SMIN=Math.min(screen.width,screen.height),SMAX=Math.max(screen.width,screen.height);
+ const angle=()=>screen.orientation?screen.orientation.angle:(window.orientation||0),wantW=()=>Math.abs(angle())===90?SMAX:SMIN;
+ let pinned=false;const typing=()=>document.activeElement===$('ans');
+ const fixWidth=()=>{if(!IOS3P||typing())return;const other=wantW()===SMAX?SMIN:SMAX;
+  const stuck=pinned||Math.abs(de.clientHeight-innerHeight)>100||(Math.abs(innerWidth-other)<=2&&Math.abs(innerWidth-wantW())>50);
+  if(stuck){pinned=true;const c=VPC.replace('width=device-width','width='+wantW());if(VPM.content!==c){VPM.content=c;settle(true)}}};
+ // the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up.
+ // Keyed by width: the keyboard never changes it, turning the phone does. After a turn it is learned afresh for a moment,
+ // since phones report width and height at different moments and a stale mix must not stick
+ const FULLH={};let relearn=0;
+ function measure(first){fixWidth();const h=vv?vv.height:innerHeight,play=de.classList.contains('playing'),o=Math.round(innerWidth);
+  FULLH[o]=performance.now()<relearn&&!typing()?h:Math.max(FULLH[o]||0,h);
+  // keyboard up: the sky keeps its full size (the keyboard covers its lower part and nothing is redrawn); only the answer
+  // box rises to sit just above the keyboard. While a keyboard is on screen on any page (a name box too), the page keeps its full size
+  const low=h<FULLH[o]*.8,kb=play&&low&&typing();de.classList.toggle('kb',kb);
+  de.style.setProperty('--appH',Math.round(low?FULLH[o]:h)+'px');de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');
+  de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
+  if(play&&(scrollX||scrollY))scrollTo(0,0);if(!first)layout()}
+ let raf=0,timers=[];const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;measure()})};
+ function settle(turned){queue();timers.forEach(clearTimeout);timers=[60,180,350,600,1000].map(t=>setTimeout(()=>{measure();if(turned)skySize()},t))}
+ let seen='';const onSize=()=>{const k=innerWidth+'x'+innerHeight+'@'+angle();if(k===seen){queue();return}
+  const turned=!!seen&&(seen.split('@')[1]!==String(angle())||Math.abs(+seen.split('x')[0]-innerWidth)>40);seen=k;if(turned)relearn=performance.now()+1300;
+  settle(turned);clearTimeout(onSize.t);onSize.t=setTimeout(skySize,150)};
+ addEventListener('resize',onSize);addEventListener('orientationchange',onSize);screen.orientation?.addEventListener?.('change',onSize);
+ if(vv){vv.addEventListener('resize',()=>settle());vv.addEventListener('scroll',queue)}
+ addEventListener('scroll',()=>{if(de.classList.contains('playing'))queue()},{passive:true});
+ addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListener('focusout',e=>{if(e.target.id==='ans')settle()});
+ // backstop: some browsers (iPad Chrome) send no event at all after a turn, so look at the window size twice a second
+ setInterval(onSize,500);seen=innerWidth+'x'+innerHeight+'@'+angle();measure(true); // the first pass runs before the sky exists
+ return {measure:queue,settle}})();
+const fitApp=()=>SCREEN.measure(),settle=()=>SCREEN.settle();
 
 /* ---------- sound: glass chimes in a pentatonic scale, and a quiet ambient pad ---------- */
 let AC=null,BUS=null,PAD=null;
@@ -338,7 +356,7 @@ let skyRAF=0,lastF=0;const TILT={x:0,y:0,z:0};
 // moving content is what made scrolling stutter. It picks up again a moment after the scrolling stops
 let SCROLLT=-1e9;addEventListener('scroll',()=>{SCROLLT=performance.now()},{passive:true,capture:true});
 function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;if(t-lastF<(TOUCH&&!CAMA||S.phase==='end'?33:12))return;lastF=t;drawSky(t)}
-skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(skySize,150)});
+skySize(); // SCREEN redraws it at a new size
 if(still){LIFE=LIFET;drawSky(0)}else requestAnimationFrame(skyLoop); // the first frame waits until the whole script has run
 const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE=LIFET;drawSky(0)}};
 
@@ -794,7 +812,7 @@ function recordStreak(){if(NIGHT!==TODAY)return;let s=null;try{s=JSON.parse(gget
  if(s&&s.d===TODAY)return;const n=s&&s.d===dayBefore(TODAY)?(s.n||0)+1:1;gset('streak',JSON.stringify({d:TODAY,n,b:Math.max(n,s&&s.b||0)}))}
 const untilNext=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,m-n),hh=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return hh?`${hh}h ${mm}m`:`${mm}m`};
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+
 let INSTALL=null,CBT=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack()});
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
@@ -860,11 +878,14 @@ function reviewBody(bd,i,them){const c=P[i],r=S.res[i];
  ${c.mn?`<p class="lab">Mnemonic</p><p class="mn">${esc(c.mn)}</p>`:''}<p class="lab">Pearl</p><p class="pearl">${esc(c.pearl)}</p></div>`;
  const box=bd.querySelector('.mini'),W=400,H=320,f=figure(c,W,H,40,36),svg=box.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);drawFigure(svg,c,f,r.m,{miss:true,small:true,id:'r'+i});
  f.pts.forEach(([x,y],k)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x+10);t.setAttribute('y',y-8);t.setAttribute('fill',r.m>>k&1?'#f3d993':'#e0a3bf');t.setAttribute('font-family','"Atkinson Hyperlegible", system-ui, sans-serif');t.setAttribute('font-size','20');t.textContent=GREEK[k];svg.appendChild(t)})}
+// copy text to the clipboard. The old textarea way runs at once, inside the tap (Safari needs that); the modern way backs it up
+function clip(t){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+ const api=navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);return ok?(api.catch(()=>{}),Promise.resolve(true)):api}
+const selectAll=el=>{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)};
 async function copyText(txt,btn,msg,box,label){let ok=false;
- try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
- if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
+ ok=await clip(txt);
  if(ok){btn.textContent='Copied';sfx('blip');msg.textContent='Paste it into your group chat.';setTimeout(()=>btn.textContent=label,2000)}
- else if(box){const r=document.createRange();r.selectNodeContents(box);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);msg.textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}}
+ else if(box){selectAll(box);msg.textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}}
 
 /* ---------- duel ---------- */
 const meP=()=>({i:ME,n:MYNAME,r:S.res.map(r=>[r.m,r.t,r.n])});
@@ -906,12 +927,13 @@ function vsWire(kind){if(!kind)return;const inp=$('vsName'),go=$('vsGo'),msg=$('
   if(kind==='reply')return vsShare(`Your turn! I completed ${d} of ${P.length} constellations (${tot} pts) on Constellation #${DAYN}. Can you beat it? ✨`,vsLink([meP()]),go,msg);
   if(kind==='new')return vsShare(`I completed ${d} of ${P.length} constellations (${tot} pts) on Constellation #${DAYN}. Can you beat it? ✨`,vsLink([meP()]),go,msg);
   vsShare(`I took your Constellation duel (night ${DAYN}). See who won ✨`,vsLink([VS.p[0],meP()]),go,msg)}}
-async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
- if(navigator.share&&(TOUCH||navigator.maxTouchPoints>0)){try{navigator.clipboard.writeText(`${text}\n${url}`).catch(()=>{})}catch(e){} /* copy as a backup, without waiting, so the share sheet still opens from the tap */ try{await navigator.share({title:'Constellation duel',text,url});say('Sent. Their result comes back as a link.');return}catch(e){if(e&&e.name==='AbortError'){say('Link copied. Paste it to your friend.');return}}}
- const all=`${text}\n${url}`;let ok=false;try{await navigator.clipboard.writeText(all);ok=true}catch(e){}
- if(!ok){try{const ta=document.createElement('textarea');ta.value=all;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
- if(ok){const o=btn.textContent;btn.textContent='Link copied';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
- else if(msg){msg.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;msg.appendChild(box);const r=document.createRange();r.selectNodeContents(box);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}}
+function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
+ // copy first, inside the tap and without waiting: the share sheet still opens from the tap, and the link is a backup
+ const all=`${text}\n${url}`,copied=clip(all);
+ const fallback=()=>copied.then(ok=>{if(ok){const o=btn.textContent;btn.textContent='Link copied';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
+  else if(msg){msg.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;msg.appendChild(box);selectAll(box)}});
+ if(navigator.share&&(TOUCH||navigator.maxTouchPoints>0)){navigator.share({title:'Constellation duel',text,url}).then(()=>say('Sent. Their result comes back as a link.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your friend.');else fallback()});return}
+ fallback()}
 // a finished match link: straight to the comparison, no night to play
 function matchView(){resetScreen();S.phase='match';const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a),me:mi>=0},B={n:b.n,res:resOf(b),me:false};

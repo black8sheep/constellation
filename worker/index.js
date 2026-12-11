@@ -134,6 +134,33 @@ export class Day {
 // a score can only go into tonight's (or a neighbouring night's, across time zones) histogram
 const nearToday = d => Math.abs(new Date(d + 'T12:00:00Z') - Date.now()) < 2 * 24 * 3600 * 1000;
 
+import BANK_TXT from '../build/bank.txt';
+
+// The page gets the bank without constellations dated after tonight anywhere on Earth (UTC-12 to UTC+14 spans yesterday to
+// tomorrow in UTC), so no one can read the coming week's constellations in the page source. The game's own nightly pick
+// only ever uses undated constellations and those dated on or before the night it shows, so its picks are unchanged.
+const BANK_TAG = '<script type="text/plain" id="bank">';
+function bankUpTo(last) {
+  const lines = BANK_TXT.split('\n'), out = []; let block = [], date = '';
+  const flush = () => { if (!date || date <= last) out.push(...block); block = []; date = ''; };
+  for (const line of lines) {
+    if (/^\s*C\s*:/i.test(line)) flush();
+    const m = line.match(/^\s*DATE\s*:\s*(\d{4}-\d\d-\d\d)/i); if (m) date = m[1];
+    block.push(line);
+  }
+  flush(); return out.join('\n');
+}
+async function page(req, env) {
+  const url = new URL(req.url), res = await env.ASSETS.fetch(new Request(new URL('/', url), req));
+  if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+  const html = await res.text(), a = html.indexOf(BANK_TAG);
+  if (a < 0) return new Response(html, res);
+  const b = html.indexOf('</script>', a), last = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  const out = html.slice(0, a + BANK_TAG.length) + '\n' + bankUpTo(last) + '\n' + html.slice(b);
+  const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
+  return new Response(out, { status: 200, headers: h });
+}
+
 export default {
   async fetch(req, env) {
     const m = new URL(req.url).pathname.match(CODE);
@@ -143,6 +170,8 @@ export default {
       if (req.method === 'POST' && !nearToday(sc[1])) return json({ error: 'not tonight' }, 400);
       return env.DAYS.get(env.DAYS.idFromName(sc[1])).fetch(req);
     }
+    const path = new URL(req.url).pathname;
+    if ((path === '/' || path === '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);
     return env.ASSETS.fetch(req);
   }
 };
