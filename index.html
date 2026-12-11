@@ -1733,8 +1733,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&
 // visible area (its top follows any pan) and the page is held at the top, so the sky never slides out of view.
 // the tallest the screen has been at this width; when the visible height drops well below it, the keyboard is up
 const FULLH={};
+let RELEARN=0; // after a turn of the device, the full height is learned afresh: phones report width and height at different moments, and a stale mix must not stick
 const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=vv?vv.height:innerHeight,play=de.classList.contains('playing');
- const o=Math.round(innerWidth);FULLH[o]=Math.max(FULLH[o]||0,h); // keyed by width: the keyboard never changes it, turning the phone does
+ const o=Math.round(innerWidth);FULLH[o]=performance.now()<RELEARN&&document.activeElement!==$('ans')?h:Math.max(FULLH[o]||0,h); // keyed by width: the keyboard never changes it, turning the phone does
  // keyboard up: the sky keeps its full size (the keyboard simply covers its lower part, and nothing is redrawn);
  // only the answer box rises to sit just above the keyboard. The title at the top stays where it is
  const kb=play&&h<FULLH[o]*.8&&document.activeElement===$('ans');de.classList.toggle('kb',kb); /* only while the answer box has the keyboard */
@@ -1743,6 +1744,10 @@ const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=v
  if(play&&(scrollX||scrollY))scrollTo(0,0)};
 // the keyboard animates in and out for about a third of a second, and iOS reports its size late: settle a few times
 const settle=()=>{fitApp();layout();[60,180,350,600].forEach(t=>setTimeout(()=>{fitApp();layout()},t))};
+// turning the device: re-measure for a full second and redraw the sky at once, since phones settle their new size late
+let lastW=innerWidth;const rotated=()=>{RELEARN=performance.now()+1300;settle();[0,120,300,600,1000,1300].forEach(t=>setTimeout(()=>{fitApp();layout();if(typeof skySize==='function')skySize()},t))};
+addEventListener('orientationchange',rotated);screen.orientation?.addEventListener?.('change',rotated);
+addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)>40){lastW=innerWidth;rotated()}});
 fitApp();window.visualViewport?.addEventListener('resize',settle);window.visualViewport?.addEventListener('scroll',fitApp);addEventListener('resize',settle);
 addEventListener('scroll',()=>{if(document.documentElement.classList.contains('playing'))fitApp()},{passive:true});
 addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListener('focusout',e=>{if(e.target.id==='ans')settle()});
