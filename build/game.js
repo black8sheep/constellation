@@ -77,7 +77,9 @@ const VS=(()=>{try{const q=QS.get('vs');if(!q||QS.get('room'))return null;const 
  const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode}}catch(e){return null}})();
 // live duel: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
 const ROOM=(()=>{const c=(QS.get('room')||'').toUpperCase(),d=QS.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&/^\d{4}-\d\d-\d\d$/.test(d)?{c,d}:null})(),LIVE=!!ROOM;
-const NIGHT=ROOM?ROOM.d:VS?VS.d:TODAY,DAYN=dayNum(NIGHT);
+// a past night from the archive: /?d=2026-12-05 replays that night's sky; it never counts toward the streak
+const ARCH=(()=>{const d=QS.get('d')||'';return !QS.get('room')&&!QS.get('vs')&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>=LAUNCH&&d<TODAY?d:null})();
+const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT);
 const BANK=parseBank(document.getElementById('bank')?.textContent||'');
 const P=pickNight(BANK,NIGHT);
 const PH=strHash(P.map(c=>c.c).join('|')).toString(36),VSSAME=!!VS&&VS.h===PH;
@@ -686,16 +688,16 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
  prompt.innerHTML=`<div class="intro" id="intro">
   <h1 class="title">Constellation</h1>
   <p class="lede">Relight the night sky.</p>
-  <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a duel':''}</p>
+  <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${VS?', a duel':ARCH?', a past night':''}</p>
   ${vsIntro()}
   <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>
   <div class="scene"></div><div class="scenebox">${SCENERY}<div class="skyfig" aria-hidden="true">${TITLEFIG}</div></div><div class="moonbox">${MOONSVG}</div>
-  <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
+  <div class="links"><button class="linkbtn" id="how">How to play</button>${VS?'':'<button class="linkbtn" id="pastL">Past nights</button>'}<button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
   <div class="footrow"><p class="foot">Five new constellations every night. Not medical advice.</p><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
   ${VS?'':SIBC}</div>`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('pastL'))$('pastL').onclick=pastOpen;
  if(!VS){const bx=$('vsStartBox'),shut=()=>{bx.hidden=true;$('vsStart').setAttribute('aria-expanded','false');$('vsStart').focus({preventScroll:true})};
   $('vsStart').onclick=()=>{bx.hidden=false;$('vsStart').setAttribute('aria-expanded','true');sfx('blip');if(!TOUCH)$('vsName').focus({preventScroll:true})};
   $('vsX').onclick=shut;bx.addEventListener('click',e=>{if(e.target===bx)shut()});bx.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});vsWire('live')}
@@ -742,6 +744,14 @@ function lookUp(){const root=$('intro');if(still||!root)return 0;const r=root.ge
 function begin(){audio();padStart();sfx('blip');S.i=0;S.res=[];const t=lookUp();setTimeout(()=>{opening();fitApp()},t)}
 function termsOpen(){$('terms').hidden=false;sfx('blip');$('terms').querySelector('.tbody').scrollTop=0;$('termsX').focus({preventScroll:true})}
 function termsClose(){$('terms').hidden=true;$('termsL')?.focus({preventScroll:true})}
+const pastDays=()=>{const out=[];let d=dayBefore(TODAY);while(d>=LAUNCH&&out.length<400){out.push(d);d=dayBefore(d)}return out};
+const readPlayed=()=>{try{return JSON.parse(gget('played')||'{}')||{}}catch(e){return {}}};
+function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+ const row=(d,href,lab)=>`<a href="${href}"${d===NIGHT?' class="now" aria-current="page"':''}><span class="pn">#${dayNum(d)}</span><span class="pd">${lab||fmt(d)}</span>${pl[d]!=null?`<span class="pp">${pl[d]} pts</span>`:''}</a>`;
+ $('pastList').innerHTML=row(TODAY,'./','Tonight')+pastDays().map(d=>row(d,'./?d='+d)).join('');
+ $('past').hidden=false;sfx('blip');$('pastX').focus({preventScroll:true})}
+function pastClose(){$('past').hidden=true;($('pastL')||$('cbP'))?.focus({preventScroll:true})}
+$('pastX').onclick=pastClose;$('past').addEventListener('click',e=>{if(e.target.id==='past')pastClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('past').hidden)pastClose()});
 $('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 function howOpen(){$('howto').hidden=false;sfx('blip');$('howX').focus()}
 function howClose(){$('howto').hidden=true;$('play')?.focus({preventScroll:true})}
@@ -789,8 +799,9 @@ let INSTALL=null,CBT=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack()});
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}Tomorrow's sky in <b id="cbT">${untilNext()}</b></p>`+
-  (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">Add to home screen</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'');
- const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
+  (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">Add to home screen</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'')+
+  (VS||LIVE?'':'<p class="cb-p"><button class="linkbtn" id="cbP">Play a past night</button></p>');
+ const pb=$('cbP');if(pb)pb.onclick=pastOpen;const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return 0;
@@ -839,7 +850,7 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  <div class="sibrow">${SIB}</div>
  <section class="review"><h2>Every constellation</h2>${P.map((c,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span><span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span></summary><div class="rvb" data-i="${i}"></div></details>`}).join('')}</section>`;
  R.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i)}));
- flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();comeBack();
+ flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}comeBack();
  vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new');if(LIVE)liveEnd();
  $('cp').onclick=()=>copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');
  $('again').onclick=()=>{if(VS||LIVE||newDay())location.href=location.pathname;else{S.i=0;S.res=[];intro();scrollTo(0,0)}};

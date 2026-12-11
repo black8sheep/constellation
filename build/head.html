@@ -609,6 +609,12 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @keyframes figglow{0%,100%{opacity:.62}50%{opacity:.85}}
 @media (prefers-reduced-motion:reduce){.skyfig .scorp{animation:none}}
 
+.pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
+.pastlist a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--star,#fff);text-decoration:none;font:500 16px/1.2 var(--serif)}
+.pastlist a:hover,.pastlist a:focus-visible{border-color:var(--gilt);background:rgba(220,181,96,.08)}
+.pastlist a.now{border-color:var(--gilt-hi)}
+.pastlist .pn{color:var(--gilt-hi);min-width:3.4em}.pastlist .pd{flex:1;color:var(--mist);font:400 15px/1.2 var(--sans)}.pastlist .pp{color:var(--gilt);font-size:14px}
+.pastbox .row button{flex:1}.cb-p{margin:8px 0 0}
 .cb{text-align:center;margin:14px 0 0}.cb-l{margin:0}.cb-h{margin:8px 0 0;opacity:.75;font-size:.9em}.cb-i{margin-top:10px}
 </style>
 </head>
@@ -638,6 +644,12 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
  </ul>
  <p class="fine">Missed stars and a pearl for each constellation are on the results page.</p>
  <div class="row" style="justify-content:center"><button class="primary" id="howX">Got it</button></div>
+</div></div>
+<div class="dlg" id="past" hidden role="dialog" aria-modal="true" aria-labelledby="pastH"><div class="dlgbox pastbox">
+  <h2 id="pastH">Past nights</h2>
+  <p>Replay any night you missed. Past nights don't count toward your streak.</p>
+  <div class="pastlist" id="pastList"></div>
+  <div class="row"><button class="primary" id="pastX">Close</button></div>
 </div></div>
 <div class="dlg" id="terms" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="dlgbox terms">
  <div class="tbody" tabindex="0">
