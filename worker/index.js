@@ -1,5 +1,5 @@
 // Constellation live duel rooms and nightly score curve.
-// Static files are served straight from the assets; only /api/room/<CODE> and /api/scores/<DATE> reach this script.
+// Static files are served straight from the assets; /api/room/<CODE>, /api/scores/<DATE> and the page itself (/) reach this script.
 // Each room is one Durable Object: two players connect over WebSockets, the room keeps who joined,
 // when the night starts, every finished constellation and the one in progress, and sends the whole state to both players on each change.
 
@@ -136,27 +136,56 @@ const nearToday = d => Math.abs(new Date(d + 'T12:00:00Z') - Date.now()) < 2 * 2
 
 import BANK_TXT from '../build/bank.txt';
 
-// The page gets the bank without constellations dated after tonight anywhere on Earth (UTC-12 to UTC+14 spans yesterday to
-// tomorrow in UTC), so no one can read the coming week's constellations in the page source. The game's own nightly pick
-// only ever uses undated constellations and those dated on or before the night it shows, so its picks are unchanged.
+// The page gets only the nights it may show: tonight anywhere on Earth (UTC-12 to UTC+14 spans yesterday to tomorrow in
+// UTC), plus an earlier night the link asks for (a past sky, a duel challenge or a live room). Each night's 5 constellations
+// are written with that night's DATE, so the game's own pickNight gives the same 5 it would from the full bank, and no one can
+// read upcoming nights in the page source. The parse and pick below are the game's (build/game.js parseBank / pickNight).
 const BANK_TAG = '<script type="text/plain" id="bank">';
-function bankUpTo(last) {
-  const lines = BANK_TXT.split('\n'), out = []; let block = [], date = '';
-  const flush = () => { if (!date || date <= last) out.push(...block); block = []; date = ''; };
-  for (const line of lines) {
-    if (/^\s*C\s*:/i.test(line)) flush();
-    const m = line.match(/^\s*DATE\s*:\s*(\d{4}-\d\d-\d\d)/i); if (m) date = m[1];
-    block.push(line);
+const LAUNCH = '2026-12-03';
+function parseBank(txt) {
+  const out = []; let cur = null;
+  for (const raw of txt.split('\n')) {
+    const line = raw.trim(); if (!line || line[0] === '#') continue;
+    const m = line.match(/^(C|AKA|FOCUS|MNEMONIC|PEARL|DATE|SKY)\s*:\s*(.*)$/i);
+    if (m) { const k = m[1].toUpperCase(); if (k === 'C') { cur = { c: m[2], date: '', n: 0, lines: [line] }; out.push(cur); } else if (cur) { if (k === 'DATE') cur.date = m[2]; else cur.lines.push(line); } continue; }
+    if (!cur) continue;
+    if (line[0] === '*') { const [n] = line.slice(1).split('|').map(x => (x || '').trim()); if (n) cur.n++; cur.lines.push(line); }
+    else if (line[0] === '~') cur.lines.push(line);
   }
-  flush(); return out.join('\n');
+  return out.filter(c => c.c && c.n >= 3 && c.n <= 8);
 }
+const BANK = parseBank(BANK_TXT);
+const dayNum = d => Math.max(1, Math.round((new Date(d + 'T12:00') - new Date(LAUNCH + 'T12:00')) / 864e5) + 1);
+const strHash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return x >>> 0; };
+const SIZE = c => c.n <= 3 ? 0 : c.n === 4 ? 1 : c.n === 5 ? 2 : c.n === 6 ? 3 : 4, NSIZE = 5;
+function pickNight(day) {
+  const slot = new Array(NSIZE).fill(null), extra = [];
+  BANK.filter(c => c.date === day).forEach(c => { const z = SIZE(c); if (!slot[z]) slot[z] = c; else extra.push(c); });
+  const pools = [...Array(NSIZE).keys()].map(z => BANK.filter(c => SIZE(c) === z && (!c.date || c.date < day)).sort((x, y) => strHash(x.c) - strHash(y.c)));
+  const used = new Set(slot.filter(Boolean));
+  const from = z => { const pl = pools[z]; if (!pl.length) return null; const st = (dayNum(day) - 1) % pl.length; for (let i = 0; i < pl.length; i++) { const c = pl[(st + i) % pl.length]; if (!used.has(c)) { used.add(c); return c; } } return null; };
+  for (let z = 0; z < NSIZE; z++) if (!slot[z]) slot[z] = extra.shift() || from(z);
+  for (let z = 0; z < NSIZE; z++) if (!slot[z]) for (const d of [1, -1, 2, -2, 3, -3, 4, -4]) { const y = z + d; if (y >= 0 && y < NSIZE) { const c = from(y); if (c) { slot[z] = c; break; } } }
+  return slot.filter(Boolean).slice(0, 5);
+}
+const isoDay = t => new Date(t).toISOString().slice(0, 10);
+const DAY_RE = /^\d{4}-\d\d-\d\d$/;
+function nightsFor(url) {
+  const now = Date.now(), last = isoDay(now + 864e5), set = new Set([isoDay(now - 864e5), isoDay(now), last]);
+  const q = url.searchParams; let d = q.get('d') || '';
+  const vs = q.get('vs');
+  if (vs && !q.get('room')) { try { d = JSON.parse(decodeURIComponent(escape(atob(vs.replace(/-/g, '+').replace(/_/g, '/'))))).d || ''; } catch (e) {} }
+  if (DAY_RE.test(d) && d >= LAUNCH && d <= last) set.add(d);
+  return [...set].sort();
+}
+const nightBank = nights => nights.map(n => pickNight(n).map(c => [c.lines[0], 'DATE: ' + n, ...c.lines.slice(1)].join('\n')).join('\n\n')).join('\n\n');
 async function page(req, env) {
   const url = new URL(req.url), res = await env.ASSETS.fetch(new Request(new URL('/', url), req));
   if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
   const html = await res.text(), a = html.indexOf(BANK_TAG);
   if (a < 0) return new Response(html, res);
-  const b = html.indexOf('</script>', a), last = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
-  const out = html.slice(0, a + BANK_TAG.length) + '\n' + bankUpTo(last) + '\n' + html.slice(b);
+  const b = html.indexOf('</script>', a);
+  const out = html.slice(0, a + BANK_TAG.length) + '\n' + nightBank(nightsFor(new URL(req.url))) + '\n' + html.slice(b);
   const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
   return new Response(out, { status: 200, headers: h });
 }
