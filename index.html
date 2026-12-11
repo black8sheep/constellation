@@ -2313,7 +2313,7 @@ function termsOpen(){$('terms').hidden=false;sfx('blip');$('terms').querySelecto
 function termsClose(){$('terms').hidden=true;$('termsL')?.focus({preventScroll:true})}
 const pastDays=()=>{const out=[];let d=dayBefore(TODAY);while(d>=LAUNCH&&out.length<400){out.push(d);d=dayBefore(d)}return out};
 const readPlayed=()=>{try{return JSON.parse(gget('played')||'{}')||{}}catch(e){return {}}};
-function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
  const row=(d,href,lab)=>`<a href="${href}"${d===NIGHT?' class="now" aria-current="page"':''}><span class="pn">#${dayNum(d)}</span><span class="pd">${lab||fmt(d)}</span>${pl[d]!=null?`<span class="pp">${pl[d]} pts</span>`:''}</a>`;
  $('pastList').innerHTML=row(TODAY,'./','Tonight')+pastDays().map(d=>row(d,'./?d='+d)).join('');
  $('past').hidden=false;sfx('blip');$('pastX').focus({preventScroll:true})}
