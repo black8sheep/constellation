@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//blacksheep//Constellation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nightly-reminder@medconstellation.org
+DTSTAMP:20261212T000000Z
+DTSTART:20261213T200000
+DTEND:20261213T200500
+RRULE:FREQ=DAILY
+SUMMARY:Constellation ✨ tonight's sky
+DESCRIPTION:Five new constellations of medical trivia. Play at https://medconstellation.org/?ref=cal
+URL:https://medconstellation.org/?ref=cal
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Constellation: tonight's sky is up
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

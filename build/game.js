@@ -8,7 +8,7 @@ const skyOf=share=>{const p=Math.min(100,Math.round(share*100));return {p,line:p
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
 // the sibling game: its sheep, cut from its icon at the sprite's own pixel size, bleats like it does in Black Sheep
 const BSTITLE=`<b class="bst">Black Sheep</b>`;
-const SIB_URL='https://sleepblacksheep.org',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>Can't sleep? Try counting ${BSTITLE}</span></a>`;
+const SIB_URL='https://sleepblacksheep.org/?ref=cn',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>Can't sleep? Try counting ${BSTITLE}</span></a>`;
 const SIBC=`<a class="sib corner" href="${SIB_URL}" target="_blank" rel="noopener"><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span><img src="icons/black-sheep.png" width="79" height="65" alt=""><span class="sbl"><small>Can't sleep? Try counting</small>${BSTITLE}</span></a>`;
 function bleat(f,dur,fall){const a=audio();if(!a)return;const t0=a.currentTime+.01,o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*fall,t0+dur);lf.frequency.value=19;lg.gain.value=f*.05;lf.connect(lg).connect(o.frequency);
@@ -167,7 +167,7 @@ const newDay=()=>ymd(new Date())!==TODAY;
 const S={i:0,res:[],phase:'start',m:0,t0:0,dead:0};
 const total=()=>totOf(S.res)+pop(S.m)*STAR_PTS*(S.phase==='ask'?1:0);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),SHARE_OK=!!navigator.share&&TOUCH;
 setInterval(()=>{if(newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()});
 // phones: keep the game exactly inside the visible area, above the keyboard
@@ -808,8 +808,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}Tomorrow's sky in <b id="cbT">${untilNext()}</b></p>`+
   (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">Add to home screen</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'')+
-  (VS||LIVE?'':'<p class="cb-p"><button class="linkbtn" id="cbP">✦ Past skies</button></p>');
- const pb=$('cbP');if(pb)pb.onclick=pastOpen;const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
+  (VS||LIVE?'':'<p class="cb-p"><button class="linkbtn" id="cbP">✦ Past skies</button><button class="linkbtn" id="cbR">📅 Daily reminder</button></p>');
+ const pb=$('cbP');if(pb)pb.onclick=pastOpen;const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');location.href='/reminder.ics'};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return 0;
@@ -827,7 +827,7 @@ async function flock(tot,share){const c=$('flC');if(!c)return;
 /* ---------- results ---------- */
 const starRow=(r)=>'★'.repeat(pop(r.m))+'☆'.repeat(r.n-pop(r.m))+(r.m===full(r.n)?' ✨':'');
 function shareText(){const tot=total(),k=skyOf(tot/NIGHTMAX);
- return `Constellation #${DAYN}\n${k.p}% of the sky relit\n${doneOf(S.res)}/${P.length} constellations, ${starsOf(S.res)} stars, ${tot} pts\n${S.res.map(starRow).join('\n')}\n${SITE}`}
+ return `Constellation #${DAYN}\n${k.p}% of the sky relit\n${doneOf(S.res)}/${P.length} constellations, ${starsOf(S.res)} stars, ${tot} pts\n${S.res.map(starRow).join('\n')}\n${SITE}?ref=share`}
 function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=null;S.adv=null;$('opp')?.remove();
  const de=document.documentElement,dh=dock.getBoundingClientRect().height;dock.style.minHeight=dh+'px'; // the sky keeps exactly its size as the screen changes over
  de.classList.remove('playing','home');de.classList.add('ending');$('app').hidden=false;
@@ -852,14 +852,15 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  <div class="panel q q2"><div class="flock"><p class="ft" id="flT">&nbsp;</p><div class="fw"><canvas id="flC" width="1000" height="380" aria-hidden="true"></canvas></div><p class="fs" id="flS">&nbsp;</p></div><div class="cb" id="cb"></div>
 </div>
  <div class="panel q q3"><p class="qh">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
-  <div class="row"><button class="primary" id="cp">Copy result</button><button class="ghost" id="again">${VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p></div>
+  <div class="row"><button class="primary" id="cp">${SHARE_OK?'Share result':'Copy result'}</button><button class="ghost" id="again">${VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p></div>
  <div class="panel q q4">${side}<div class="q4foot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b><span>Keeps the sky free</span></span><i>Tip</i></a>${SIB}</div></div>
  </div>
  <section class="review"><h2>Every constellation</h2>${P.map((c,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span><span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span></summary><div class="rvb" data-i="${i}"></div></details>`}).join('')}</section>`;
  R.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i)}));
- flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}comeBack();
+ flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}comeBack();
  vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new');if(LIVE)liveEnd();
- $('cp').onclick=()=>copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');
+ $('cp').onclick=()=>{if(!SHARE_OK)return copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');const copied=clip(txt);sfx('blip');
+  navigator.share({text:txt}).then(()=>{$('cpm').textContent='Sent. See you under tomorrow\'s sky.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copyText(txt,$('cp'),$('cpm'),$('bub'),'Share result')})};
  $('again').onclick=()=>{if(VS||LIVE||newDay())location.href=location.pathname;else{S.i=0;S.res=[];intro();scrollTo(0,0)}};
  }
 function reviewBody(bd,i,them){const c=P[i],r=S.res[i];
@@ -878,7 +879,7 @@ async function copyText(txt,btn,msg,box,label){let ok=false;
 
 /* ---------- duel ---------- */
 const meP=()=>({i:ME,n:MYNAME,r:S.res.map(r=>[r.m,r.t,r.n])});
-const vsLink=pl=>`${SITE}?vs=${b64e(JSON.stringify({v:1,d:NIGHT,h:PH,p:pl}))}`;
+const vsLink=pl=>`${SITE}?vs=${b64e(JSON.stringify({v:1,d:NIGHT,h:PH,p:pl}))}&ref=duel`;
 const resOf=pl=>pl.r.map(([m,t,n])=>({m,t,n}));
 const vsName=x=>x.me?'You':esc(x.n||'Your friend');
 // most constellations completed wins; stars lit break a tie; then the faster night
@@ -941,7 +942,7 @@ function zsvg(z,cls=''){const P=z.p.map(([x,y,m])=>[10+x*80,10+y*80,Math.max(1.3
  return `<svg class="zod ${cls}" viewBox="0 0 100 100" aria-hidden="true">${z.e.map(([a,b])=>`<line x1="${P[a][0].toFixed(1)}" y1="${P[a][1].toFixed(1)}" x2="${P[b][0].toFixed(1)}" y2="${P[b][1].toFixed(1)}"/>`).join('')}${P.map(([x,y,r])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`).join('')}</svg>`}
 /* ---------- live duel: a room on the server, both players at once ---------- */
 const LV={ws:null,st:null,off:0,tries:0,got:false,dead:false,cd:0,ping:0,last:''};
-const liveURL=()=>`${SITE}?room=${ROOM.c}`;
+const liveURL=()=>`${SITE}?room=${ROOM.c}&ref=room`;
 function liveSend(m){try{if(LV.ws&&LV.ws.readyState===1)LV.ws.send(JSON.stringify(m))}catch(e){}}
 function liveConnect(){if(LV.dead)return;
  let w;try{w=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/api/room/${ROOM.c}?id=${ME}&n=${encodeURIComponent(MYNAME)}&d=${NIGHT}`)}catch(e){return liveDown()}
