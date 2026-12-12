@@ -298,7 +298,53 @@ html.home .top .mark{visibility:hidden}
 .q4 .coffee-big{align-items:center}.q4 .coffee-big b{font-size:24px}.q4 .coffee-big .ct span{font-size:17px;line-height:1.3}.q4 .coffee-big i{margin:0;padding:9px 20px;flex:none;font-size:17px;border-radius:999px;font-family:var(--serif);font-weight:600;letter-spacing:.06em}
 @media (max-width:700px){.q4 .coffee-big{gap:12px;padding:14px 16px}.q4 .coffee-big .cup{font-size:30px}.q4 .coffee-big b{font-size:18px}.q4 .coffee-big .ct{gap:3px}.q4 .coffee-big .ct span{font-size:14px}.q4 .coffee-big i{font-size:14px;padding:8px 16px}}
 .sibrow{display:flex;justify-content:center;margin-top:22px}
+/* the coffee link is a short row, like Black Sheep's, not a box that fills the quadrant */
+.q4{justify-content:space-evenly}.q4 .box{flex:none;margin:0}.q4 .box h3{font-size:30px}.q4 .box p{font-size:18px}.q4 .sibrow{margin-top:0}.q4 .sib{justify-content:center}.q4 .sib{gap:16px;font-size:19px}.q4 .sib img{width:104px}.q4 .sib b{font-size:21px}.q4 .coffee-big{flex:none;padding:14px 18px;gap:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:20px}.q4 .coffee-big .ct span{font-size:15px}.q4 .coffee-big i{font-size:15px;padding:8px 16px}
 .sibrow .sib{display:inline-flex;margin:0}
+/* lower right: Share the sky on top, then two matching tiles (coffee, Black Sheep) side by side */
+.q4{justify-content:flex-start}.q4 .box{flex:none;margin:0}
+.q4foot{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.q4foot>a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:16px 12px;background:rgba(9,19,44,.6);margin:0;min-width:0}
+.q4foot>a:hover{border-color:var(--gilt)}
+.q4 .q4foot .coffee-big{flex:none;flex-direction:column;gap:8px;padding:16px 12px}
+.q4 .q4foot .coffee-big .cup{font-size:34px}.q4 .q4foot .coffee-big .ct{flex:none;align-items:center;gap:4px}
+.q4 .q4foot .coffee-big b{font-size:18px}.q4 .q4foot .coffee-big .ct span{font-size:14px}
+.q4 .q4foot .coffee-big i{font-size:14px;padding:6px 18px}
+.q4 .q4foot .sib{margin:0}
+.q4foot .sib{gap:8px;font-size:14px;line-height:1.3}.q4foot .sib img{width:72px}
+.q4foot .sib>span{display:flex;flex-direction:column;align-items:center}.q4foot .sib .bst,.q4foot .sib b{font-size:18px}
+/* themed tiles: a warm coffee card and a night-sky sheep card */
+.q4foot{border-top:0;padding-top:18px;gap:16px}
+.q4foot>a{border-radius:14px;padding:20px 14px;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.q4foot>a:hover,.q4foot>a:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 1px rgba(236,200,116,.35),0 0 24px rgba(236,200,116,.18)}
+.q4 .q4foot .coffee-big{background:radial-gradient(120% 90% at 50% 0%,rgba(236,200,116,.22),transparent 60%),linear-gradient(165deg,#3b2a16 0%,#21170b 100%);border:1px solid rgba(236,200,116,.55)}
+.q4 .q4foot .coffee-big .cup{font-size:40px;filter:drop-shadow(0 4px 10px rgba(236,200,116,.35))}
+.q4 .q4foot .coffee-big b{color:#f3d68e}.q4 .q4foot .coffee-big .ct span{color:#d8c39a}
+.q4 .q4foot .sib{background:radial-gradient(2px 2px at 18% 22%,#fff8,transparent),radial-gradient(1.5px 1.5px at 78% 30%,#fff7,transparent),radial-gradient(1.5px 1.5px at 62% 80%,#fff6,transparent),radial-gradient(120% 90% at 50% 0%,rgba(150,160,255,.22),transparent 60%),linear-gradient(165deg,#1d2458 0%,#0b1030 100%);border:1px solid rgba(160,170,240,.45);color:#c9d0f2}
+.q4foot .sib img{width:84px;filter:drop-shadow(0 6px 12px rgba(120,130,255,.35))}
+.q4foot .sib .bst{color:#f3d68e}
+@media (prefers-reduced-motion:reduce){.q4foot>a{transition:none}.q4foot>a:hover{transform:none}}
+/* layout: one centered column; name box sits over the coffee tile, button over the sheep tile */
+.q4{justify-content:center;gap:20px}
+.q4 .box{text-align:center}.q4 .box p{margin-left:auto;margin-right:auto;max-width:34ch}
+.q4 .vsform{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.q4 .vsform input{width:100%;box-sizing:border-box;text-align:center}.q4 .vsform button{width:100%}
+.q4 .box p:empty{display:none}
+.q4foot{margin-top:0;padding-top:0}
+/* fill the quadrant: content grows, tiles take the rest of the height */
+.q4{justify-content:flex-start;gap:22px}
+.q4 .box h3{font-size:36px;margin-bottom:10px}.q4 .box p{font-size:18px;max-width:38ch;margin-bottom:18px}
+.q4 .vsform input,.q4 .vsform button{min-height:54px;font-size:17px}
+.q4foot{flex:1;align-items:stretch}
+.q4foot>a{padding:22px 16px;gap:12px}
+.q4 .q4foot .coffee-big .cup{font-size:56px}.q4 .q4foot .coffee-big b{font-size:22px}.q4 .q4foot .coffee-big .ct span{font-size:16px}
+.q4 .q4foot .coffee-big i{font-size:16px;padding:9px 26px}
+.q4foot .sib img{width:116px}.q4foot .sib{font-size:16px}
+.q4 .q4foot .coffee-big .ct{text-align:center}.q4 .q4foot .coffee-big b{font-size:19px;white-space:nowrap}.q4foot .sib>span{white-space:nowrap}.q4foot .sib{font-size:15px}.q4foot .sib .bst{font-size:22px}
+
+
+
+
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--mist);font-size:15px}
 .rhead b{font:italic 600 22px var(--serif);color:var(--star)}
@@ -624,6 +670,11 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @media (orientation:landscape) and (min-width:700px){.intro:not(.duelroom){padding-top:calc(clamp(4px,1.2vh,14px) + env(safe-area-inset-top))}.intro:not(.duelroom) .night{margin:4px 0 8px}.intro:not(.duelroom) .lede{margin-top:2px}.ghost.archlink{margin-top:8px}}
 @media (orientation:landscape) and (max-height:520px){.intro:not(.duelroom) .scenebox{height:20.9vw}.intro:not(.duelroom){padding-top:calc(8px + env(safe-area-inset-top))}.intro:not(.duelroom) .title{font-size:clamp(26px,9vh,40px)}.intro:not(.duelroom) .lede{margin-top:2px;font-size:14px}.intro:not(.duelroom) .night{margin:4px 0 8px;font-size:13px}.intro:not(.duelroom) .row.pair .begin,.intro:not(.duelroom) .duel{padding-top:9px;padding-bottom:9px;font-size:15px}.ghost.archlink{margin-top:8px;padding:7px 20px;font-size:14px}}
 @media (orientation:landscape) and (max-height:520px){html.home .top{padding:0;height:0;overflow:hidden}.intro:not(.duelroom) .links{position:fixed!important;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));justify-content:center;z-index:2!important;margin:0}.intro:not(.duelroom) .footrow{position:fixed!important;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));flex-direction:row;justify-content:center;gap:4px 16px;z-index:2!important;margin:0}.intro:not(.duelroom) .footrow .foot{font-size:12px;margin:0}.intro:not(.duelroom) .footrow .coffee{font-size:13px}}
+@media (min-width:1000px) and (min-height:760px){.intro:not(.duelroom){max-width:760px;padding-top:calc(clamp(40px,8vh,90px) + env(safe-area-inset-top))}.intro:not(.duelroom) .title{font-size:clamp(64px,6vw,88px)}.intro:not(.duelroom) .lede{margin-top:clamp(14px,2vh,22px);font-size:clamp(22px,1.9vw,28px)}.intro:not(.duelroom) .night{margin:clamp(14px,2vh,22px) 0 clamp(22px,3.4vh,34px);font-size:17px}.intro:not(.duelroom) .row.pair{gap:18px}.intro:not(.duelroom) .row.pair .begin,.intro:not(.duelroom) .duel{font-size:23px;padding:19px 40px}.intro:not(.duelroom) .row.pair .begin{min-width:300px;flex:none}.intro:not(.duelroom) .row.pair .duel{flex:none;min-width:190px;white-space:nowrap}.ghost.archlink{margin-top:clamp(18px,2.6vh,28px);padding:12px 30px;font-size:17px}}
+@media (max-width:520px){.q4foot{gap:12px}.q4foot>a{padding:16px 8px;gap:8px}.q4 .q4foot .coffee-big .cup{font-size:40px}.q4 .q4foot .coffee-big b{font-size:clamp(11px,3.4vw,14px);white-space:nowrap}.q4 .q4foot .coffee-big .ct span{font-size:13px}.q4 .q4foot .coffee-big i{font-size:14px;padding:8px 22px}.q4foot .sib img{width:84px}.q4foot .sib{font-size:12px;line-height:1.3}.q4foot .sib>span{white-space:normal}.q4foot .sib .bst{font-size:clamp(13px,4vw,17px);white-space:nowrap}}
+.q3 .row{justify-content:center;align-items:center}.q3 .vsmsg{text-align:center}.cb{text-align:center}.cb .row,.cb p{justify-content:center}
+@media (max-width:520px){.q3 .row{flex-direction:column}.q3 .row button{width:min(100%,320px)}}
+html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
