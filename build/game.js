@@ -793,6 +793,8 @@ function drawFlock(c,h,s){const wr=c.parentNode;if(wr&&wr.classList.contains('fw
 const gget=k=>{try{return localStorage.getItem('cn-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('cn-'+k,v)}catch(e){}};
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
 const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||'direct';gset('ref',v)}return v})();
+// your own devices: open the site once with ?me=1 and this browser's plays stop counting toward the nightly numbers (?me=0 undoes it)
+const SELF=(()=>{const q=new URLSearchParams(location.search).get('me');if(q==='1'||q==='0')gset('me',q);return gget('me')==='1'})();
 const dayBefore=d=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()-1);return `${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}`};
 const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
 // finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again
@@ -815,7 +817,7 @@ async function flock(tot,share){const c=$('flC');if(!c)return;
   s.textContent=real?`${n.toLocaleString()} people played tonight's constellations.`:`Estimated from how often each star is lit${n?`, with ${n} players so far`:''}.`;
   drawFlock(c,h,tot);return p};
  show(flockEst(),false,0);
- let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
+ let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
  if(!d||!Array.isArray(d.h)||!$('flC'))return;
  const h=d.h.slice(0,MAXPTS+1);while(h.length<=MAXPTS)h.push(0);const others=d.n-(NIGHT===TODAY?1:0);
  if(NIGHT===TODAY&&h[tot]>0)h[tot]--;
