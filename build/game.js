@@ -197,11 +197,10 @@ addEventListener('focusin',e=>{if(e.target.id==='ans')settle()});addEventListene
 
 /* ---------- sound: glass chimes in a pentatonic scale, and a quiet ambient pad ---------- */
 let AC=null,BUS=null,PAD=null;
-let PADON=store.get('cn-snd')!=='0';
-// all sound off (home screen switch): no audio context runs at all
-let QUIET=store.get('cn-quiet')==='1';
-function sndBtn(){const b=$('sndL');if(!b)return;b.textContent=QUIET?'🔇 Sound off':'🔊 Sound on';b.setAttribute('aria-pressed',String(!QUIET));b.title=QUIET?'Turn sound on':'Turn all sound off'}
-function sndToggle(){QUIET=!QUIET;store.set('cn-quiet',QUIET?'1':'0');if(QUIET){padStop();try{AC&&AC.suspend()}catch(e){}}else sfx('blip');sndBtn()}
+// one sound switch, on the start screen and during play: chimes and ambience together. Off means no audio context runs at all
+let QUIET=store.get('cn-quiet')==='1'||(store.get('cn-quiet')==null&&store.get('cn-snd')==='0'),PADON=!QUIET;
+function sndBtn(){const b=$('sndL');if(!b)return;b.textContent=QUIET?'♪ Off':'♪ On';b.setAttribute('aria-pressed',String(!QUIET));b.title=QUIET?'Turn sound on':'Turn sound off'}
+function sndToggle(){QUIET=!QUIET;PADON=!QUIET;store.set('cn-quiet',QUIET?'1':'0');store.set('cn-snd',QUIET?'0':'1');if(QUIET){padStop();try{AC&&AC.suspend()}catch(e){}}else{sfx('blip');if(S.phase!=='start')padStart()}sndBtn();musBtn()}
 function audio(){if(QUIET)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;c.connect(AC.destination);
   const dl=AC.createDelay(1),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=.32;fb.gain.value=.32;wet.gain.value=.28;dl.connect(fb).connect(dl);dl.connect(wet).connect(c);
   BUS=AC.createGain();BUS.gain.value=.9;BUS.connect(c);BUS.connect(dl)}
@@ -233,8 +232,8 @@ function padStart(){const a=audio();if(!a||PAD||!PADON)return;const out=a.create
   P2.t=setTimeout(next,3500+Math.random()*5000)};
  P2.t=setTimeout(next,1200)}
 function padStop(){if(!PAD||!AC)return;const p=PAD;PAD=null;clearTimeout(p.t);p.out.gain.cancelScheduledValues(AC.currentTime);p.out.gain.setTargetAtTime(0,AC.currentTime,.4);setTimeout(()=>{try{p.out.disconnect()}catch(e){}},3000)}
-function musBtn(){const b=$('mus');b.textContent=PADON?'♪ On':'♪ Off';b.setAttribute('aria-pressed',String(PADON));b.title=PADON?'Turn the ambient sound off':'Turn the ambient sound on'}
-$('mus').onclick=()=>{PADON=!PADON;store.set('cn-snd',PADON?'1':'0');musBtn();PADON?padStart():padStop()};musBtn();
+function musBtn(){const b=$('mus');b.textContent=QUIET?'♪ Off':'♪ On';b.setAttribute('aria-pressed',String(!QUIET));b.title=QUIET?'Turn sound on':'Turn sound off'}
+$('mus').onclick=sndToggle;musBtn();
 addEventListener('pointerdown',()=>{audio();if(S.phase!=='start')padStart()},{once:false});
 addEventListener('pagehide',()=>{try{AC&&AC.suspend()}catch(e){}});
 
@@ -695,7 +694,7 @@ const dateLong=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'lo
 function resetScreen(){dock.style.minHeight='';VIEW.cx=VIEW.cy=VIEW.rot=0;VIEW.z=1;clearTimeout(S.lookT);S.look=false;chart.querySelector('.lookn')?.remove();chart.hidden=true;SVG?.remove();SVG=null;WD=null;CAMA=null;S.adv=null;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending','scr');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML='';dock.classList.remove('away')}
 function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentElement.classList.add('home');
  const mineV=VS&&/^mine/.test(VS.mode);
- prompt.innerHTML=`<div class="intro" id="intro">
+ prompt.innerHTML=`<div class="intro" id="intro"><button class="snd homesnd" id="sndL" aria-pressed="true">♪ On</button>
   <h1 class="title">Constellation</h1>
   <p class="lede">Relight the night sky.</p>
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${ARCH?', '+NIGHT.slice(0,4):''}${VS?', a duel':''}</p>
@@ -703,7 +702,7 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${VS?'':`<div class="archrow"><button class="ghost archlink" id="pastL">${ARCH?'✦ Back to tonight':'✦ Past skies'}</button><button class="ghost archlink acctlink" id="acctL"></button></div>`}
   <div class="scene"></div><div class="scenebox">${SCENERY}<div class="skyfig" aria-hidden="true">${TITLEFIG}</div></div><div class="moonbox">${MOONSVG}</div>
-  <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button><button class="linkbtn" id="sndL" aria-pressed="true">🔊 Sound on</button></div>
+  <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
   <div class="footrow"><p class="foot">Five new constellations every night. Not medical advice.</p><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
   ${VS?'':SIBC}</div>`;
