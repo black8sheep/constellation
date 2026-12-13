@@ -564,7 +564,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @media (max-height:600px){.intro{padding-top:calc(70px + env(safe-area-inset-top))}.intro .lede{margin-top:6px;font-size:16px}.scene{min-height:80px}.intro .footrow{gap:4px}}
 
 /* ---------- home scenery along the bottom ---------- */
-.scenebox{position:fixed;left:0;right:0;bottom:0;height:clamp(250px,46vh,420px);z-index:0;pointer-events:none}
+.scenebox{position:fixed;left:0;right:0;bottom:0;height:max(clamp(250px,46vh,420px),min(20.9vw,58vh)); /* 20.9vw is the scenery's own proportions: on a wide screen it grows with the width so the telescope's top is never cropped */z-index:0;pointer-events:none}
 .scenery{display:block;width:100%;height:100%;image-rendering:pixelated}
 .intro>*:not(.scenebox):not(.sib):not(.moonbox):not(.dlg){position:relative;z-index:1}.intro>.dlg{z-index:20}.intro .sib.corner{z-index:3}
 .scene{min-height:40px}
