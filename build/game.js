@@ -989,17 +989,20 @@ function saveDuel(k,n,m,o,same){if(!Array.isArray(m)||m.length!==P.length||!Arra
  if(x&&Array.isArray(x.d)&&x.d.some(e=>e.k===k))return;a[NIGHT]=mergeAns(x||ansBase(),{d:[{k,n:String(n||'').slice(0,20),m,o:o.slice(0,P.length),s:same?1:0}]});writeAns(a);
  const h=readHist()[NIGHT];if(h)acctSync({[NIGHT]:h})}
 // which constellations a past night had: the saved hashes find them in the bank even after new ones shift the rotation
-function nightPrompts(d,a){if(a&&Array.isArray(a.q)&&a.q.length){const m=new Map(BANK.map(c=>[qh(c),c])),pp=a.q.map(x=>m.get(x));if(pp.every(Boolean))return pp}
- return d===NIGHT?P:pickNight(BANK,d)}
+// the page holds only tonight's sky; an earlier night's constellations are fetched once when its review opens
+const NBANK={};
+function nightPrompts(d,a){const all=NBANK[d]?BANK.concat(NBANK[d]):BANK;if(a&&Array.isArray(a.q)&&a.q.length){const m=new Map(all.map(c=>[qh(c),c])),pp=a.q.map(x=>m.get(x));if(pp.every(Boolean))return pp}
+ return d===NIGHT?P:pickNight(NBANK[d]||BANK,d)}
 let REVFROM=null;
-function revOpen(d,from){const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,same=!!a&&a.h===strHash(PP.map(c=>c.c).join('|')).toString(36);
+function revOpen(d,from){if(d!==NIGHT&&!NBANK[d]&&!BANK.some(c=>c.date===d)){fetch('/api/night/'+d).then(r=>r.ok?r.text():Promise.reject()).then(t=>{NBANK[d]=parseBank(t);revOpen(d,from)},()=>{NBANK[d]=[];revOpen(d,from);delete NBANK[d]});return}
+ const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,same=!!a&&a.h===strHash(PP.map(c=>c.c).join('|')).toString(36);
  const fix=(r,ok)=>ok&&Array.isArray(r)&&r.length===n?r.map(([m,k],i)=>({m:+m||0,n:+k||PP[i].s.length})):null,sum=res=>res.reduce((x,r)=>x+pop(r.m),0);
  const secs=[],solo=a&&fix(a.r,same);
  (a&&Array.isArray(a.d)?a.d:[]).forEach(e=>{const m=fix(e.m,same),o=fix(e.o,same&&e.s===1),nm=e.n||'Your friend';if(m&&o)secs.push({h:`Duel with ${esc(nm)}: you lit ${sum(m)} stars, ${esc(nm)} lit ${sum(o)}`,res:m,op:{n:nm,res:o}})});
  if(solo||!secs.length)secs.unshift({h:solo?`Your night: ${sum(solo)} stars`:'',res:solo||PP.map(()=>null)});
  $('revH').textContent=d===TODAY?"Tonight's sky":`Night ${dayNum(d)}`;
  const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a constellation for its stars, mnemonic and pearl.':(readHist()[d]||readPlayed()[d]!=null)?"Your stars weren't saved for this night. Tap a constellation to see its stars, mnemonic and pearl.":"Tap a constellation to see its stars, mnemonic and pearl.");
- $('revBody').innerHTML=`<p class="revcap">${cap}</p>`+secs.map(x=>`<div class="revsec">${secs.length>1||x.op?`<p class="revsh">${x.h}</p>`:''}${rvList(x.res,PP,x.op)}</div>`).join('');
+ $('revBody').innerHTML=`<p class="revcap">${n?cap:"Couldn't load this night. Check your connection and try again."}</p>`+secs.map(x=>`<div class="revsec">${secs.length>1||x.op?`<p class="revsh">${x.h}</p>`:''}${rvList(x.res,PP,x.op)}</div>`).join('');
  $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
 function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}

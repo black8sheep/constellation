@@ -99,6 +99,8 @@ export class Room {
 // Nightly scores for the percentile curve. One Durable Object per night keeps a histogram of total points
 // (one slot per point, 0 to 500) and the id of everyone counted, so each player counts once: their first finished night.
 const SCORES = /^\/api\/scores\/(\d{4}-\d\d-\d\d)$/;
+// one earlier night's constellations, for its review in the Star chart (the page itself holds only tonight's)
+const NIGHTQ = /^\/api\/night\/(\d{4}-\d\d-\d\d)$/;
 const MAXPTS = 500;
 const KEEP_SCORES = 60 * 24 * 3600 * 1000;
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -202,6 +204,12 @@ export default {
       return env.DAYS.get(env.DAYS.idFromName(sc[1])).fetch(req);
     }
     const path = new URL(req.url).pathname;
+    const nq = path.match(NIGHTQ);
+    if (nq) {
+      const d = nq[1];
+      if (d < LAUNCH || d > isoDay(Date.now() + 864e5)) return new Response('', { status: 404 });
+      return new Response(nightBank([d]), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+    }
     if ((path === '/' || path === '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);
     return env.ASSETS.fetch(req);
   }
