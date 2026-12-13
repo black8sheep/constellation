@@ -697,13 +697,13 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${ARCH?', '+NIGHT.slice(0,4):''}${VS?', a duel':''}</p>
   ${vsIntro()}
   <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
-  <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${VS?'':`<div class="archrow"><button class="ghost archlink" id="pastL">${ARCH?'✦ Back to tonight':'✦ Past skies'}</button><button class="ghost archlink acctlink" id="acctL"></button></div>${nightDone()?`<p class="revrow"><button class="linkbtn" id="revL">${NIGHT===TODAY?"Tonight's":"This night's"} constellations &amp; stars</button></p>`:''}`}
+  <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${VS?'':`<div class="archrow"><button class="ghost archlink" id="pastL">${ARCH?'✦ Back to tonight':'✦ Past skies'}</button><button class="ghost archlink acctlink" id="acctL"></button></div>`}
   <div class="scene"></div><div class="scenebox">${SCENERY}<div class="skyfig" aria-hidden="true">${TITLEFIG}</div></div><div class="moonbox">${MOONSVG}</div>
   <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
   <div class="footrow"><p class="foot">Five new constellations every night. Not medical advice.</p><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
   ${VS?'':SIBC}</div>`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('pastL'))$('pastL').onclick=pastOpen;acctBtn();if($('revL')){$('revL').onclick=revOpen;if(!window.rvAuto&&QS.get('rv')){window.rvAuto=1;history.replaceState(null,'',location.pathname+location.search.replace(/[?&]rv=1/,'').replace(/^&/,'?'));revOpen()}}
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('pastL'))$('pastL').onclick=pastOpen;acctBtn();
  if(!VS){const bx=$('vsStartBox'),shut=()=>{bx.hidden=true;$('vsStart').setAttribute('aria-expanded','false');$('vsStart').focus({preventScroll:true})};
   $('vsStart').onclick=()=>{bx.hidden=false;$('vsStart').setAttribute('aria-expanded','true');sfx('blip');if(!TOUCH)$('vsName').focus({preventScroll:true})};
   $('vsX').onclick=shut;bx.addEventListener('click',e=>{if(e.target===bx)shut()});bx.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});vsWire('live')}
@@ -754,8 +754,7 @@ const pastDays=()=>{const out=[];let d=dayBefore(TODAY);while(d>=LAUNCH&&out.len
 const readPlayed=()=>{try{return JSON.parse(gget('played')||'{}')||{}}catch(e){return {}}};
 function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
  const row=(d,href,lab)=>`<a href="${href}"${d===NIGHT?' class="now" aria-current="page"':''}><span class="pn">#${dayNum(d)}</span><span class="pd">${lab||fmt(d)}</span>${pl[d]!=null?`<span class="pp">${pl[d]} pts</span>`:''}</a>`;
- const rv=d=>pl[d]!=null?(d===TODAY?'./?rv=1':'./?d='+d+'&rv=1'):(d===TODAY?'./':'./?d='+d);
- $('pastList').innerHTML=row(TODAY,rv(TODAY),'Tonight')+pastDays().map(d=>row(d,rv(d))).join('');
+ $('pastList').innerHTML=row(TODAY,'./','Tonight')+pastDays().map(d=>row(d,'./?d='+d)).join('');
  $('past').hidden=false;sfx('blip');$('pastX').focus({preventScroll:true})}
 function pastClose(){$('past').hidden=true;($('pastL')||$('cbP'))?.focus({preventScroll:true})}
 $('pastX').onclick=pastClose;$('past').addEventListener('click',e=>{if(e.target.id==='past')pastClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('past').hidden)pastClose()});
@@ -812,7 +811,7 @@ async function acctApi(path,opt={}){const h={'content-type':'application/json'},
 const allNights=()=>{const h=readHist(),pl=readPlayed(),n={...h};for(const [d,p] of Object.entries(pl))if(!n[d]&&p!=null)n[d]={p:+p||0,r:[]};return n};
 async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'cn',n:withAns(nights||allNights())})});
  if(!r.ok)return false;const d=await r.json(),h=readHist();for(const [k,v] of Object.entries(d.n||{}))if(!h[k]||(!(h[k].r||[]).length&&(v.r||[]).length))h[k]=v;gset('hist',JSON.stringify(h));
- {const a=readAns();let ch=0;for(const [k,v] of Object.entries(d.n||{}))if(v&&v.a&&!a[k]){a[k]=v.a;ch=1}if(ch)gset('ans',JSON.stringify(a))}
+ {const a=readAns();let ch=0;for(const [k,v] of Object.entries(d.n||{}))if(v&&v.a){const m=mergeAns(a[k],v.a);if(JSON.stringify(m)!==JSON.stringify(a[k])){a[k]=m;ch=1}}if(ch)writeAns(a)}
  if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u))}return true}catch(e){return false}}
 // the first time you finish a night (tonight, a past sky or a duel): each constellation's topic, stars lit and stars in all
 // each night sent to the account carries the player's own answers too, so the review shows them on any device
@@ -828,9 +827,13 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  let trend='';if(cut){const a=pctOf(sum(x=>x.d>=cut)),b=pctOf(sum(x=>x.d<cut)),dd=a-b;trend=`<p class="st-sub">Last 7 nights: <b class="${dd<0?'dn':''}">${a}%</b> (${dd>0?'+':''}${dd} vs. your earlier nights)</p>`}
  const row=(n,v)=>{const p=pctOf(v);return `<div class="st-row${p<60&&v[1]>=8?' low':''}"><span class="st-n">${esc(n)}</span><span class="st-bar"><i style="width:${p}%"></i></span><span class="st-v">${p}%<small>${v[0]}/${v[1]}</small></span></div>`};
  const ts=[...top].sort((x,y)=>pctOf(x[1])-pctOf(y[1])||y[1][1]-x[1][1]);
- const pl=readPlayed(),days=[];let d=TODAY;while(days.length<14){days.unshift(d);d=dayBefore(d)}
- const pt=x=>h[x]?h[x].p:pl[x],mx=Math.max(1,...days.map(x=>+pt(x)||0));
- const chart=`<p class="st-lab">Points by night<span>last 14 nights</span></p><div class="st-ch" aria-label="Points for each of the last 14 nights">${days.map(x=>pt(x)==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*pt(x)/mx))}%" title="${x}: ${pt(x)} pts"></i>`).join('')}</div><div class="st-chx"><span>${new Date(days[0]+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>Tonight</span></div>`;
+ // points, night by night, from the first night played to tonight; each played night is a button that opens its constellations
+ const pl=readPlayed(),pt=x=>h[x]?h[x].p:pl[x],first=[...nights,...Object.keys(pl).filter(x=>pl[x]!=null)].sort()[0]||TODAY,days=[];let d=TODAY;
+ while(days.length<400){days.unshift(d);if(d<=first&&days.length>=14)break;d=dayBefore(d)}
+ const mx=Math.max(1,...days.map(x=>+pt(x)||0)),md=x=>new Date(x+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ const col=(x,j)=>{const v=pt(x),lab=x===TODAY?'Tonight':(days.length-1-j)%7===0?md(x):'',bar=v==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*v/mx))}%"></i>`;
+  return v==null?`<span class="st-c">${bar}<s>${lab}</s></span>`:`<button class="st-c" data-d="${x}" aria-label="${x===TODAY?'Tonight':md(x)}: ${v} points. Open that night">${bar}<s>${lab}</s></button>`};
+ const chart=`<p class="st-lab">Points by night<span>tap a bar to see that night</span></p><div class="st-ch" id="stCh">${days.map(col).join('')}</div>`;
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>stars</span></div><div><b>${pctOf(tot)}%</b><span>lit</span></div></div>${trend}<p class="st-lab">Stars lit by topic<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}${chart}`}
 function acctHtml(){
  if(ACCT&&TOK())return `<div class="st-acct"><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p>${remHtml()}<div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></div>`;
@@ -871,6 +874,7 @@ let LOCALVIEW=false;
 function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent='Star chart';
  $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which systems you light up and which stay dark, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Cardiovascular</span><span class="st-bar"><i style="width:86%"></i></span><span class="st-v">86%<small>19/22</small></span></div><div class="st-row"><span class="st-n">Endocrine</span><span class="st-bar"><i style="width:61%"></i></span><span class="st-v">61%<small>11/18</small></span></div><div class="st-row low"><span class="st-n">Immune system</span><span class="st-bar"><i style="width:38%"></i></span><span class="st-v">38%<small>6/16</small></span></div></div><ul class="si-perks"><li>Stars lit by USMLE system, weakest first</li><li>Your points night by night</li><li>A daily reminder, if you want one</li><li>The same stats on your phone and laptop, here and on Black Sheep</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="linkbtn" id="stLocal">Not now, show stats from this browser</button></p></div>`:statsHtml()+acctHtml();
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
+ const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
  if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');ACCT=null;statsRender()};
  if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This deletes your account and the stats saved with it, for both games. Stats in this browser stay.');return}
@@ -892,7 +896,7 @@ async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…
 async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
  if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
 function statsClose(){$('stats').hidden=true;acctBtn();const l=$('acctL');if(l)l.focus({preventScroll:true})}
-$('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden)statsClose()});
+$('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
 const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
 // finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again
 function recordStreak(){if(NIGHT!==TODAY)return;let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}
@@ -954,7 +958,7 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  </div>
  <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>`;
  rvWire(R,S.res);saveAns();
- flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}recordHist(tot);comeBack();
+ flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+VS.p[0].i,VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,t,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
  vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new');if(LIVE)liveEnd();
  $('cp').onclick=()=>{if(!SHARE_OK)return copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');const copied=clip(txt);sfx('blip');
   navigator.share({text:txt}).then(()=>{$('cpm').textContent='Sent. See you under tomorrow\'s sky.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copyText(txt,$('cp'),$('cpm'),$('bub'),'Share result')})};
@@ -962,21 +966,43 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  $('again').onclick=()=>{if(VS||LIVE||newDay())location.href=location.pathname;else{S.i=0;S.res=[];intro();scrollTo(0,0)}};
  }
 // ---------- each night's constellations and every star, kept so a player can look back after leaving the results ----------
-// cn-ans: { night: { h: constellation-set hash, r: [[lit mask, stars], ...] } }, first play of each night, last 90 nights
-const rvList=res=>P.map((c,i)=>{const r=res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span>${r?`<span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span>`:`<span class="k">${c.s.length} stars</span>`}</summary><div class="rvb" data-i="${i}"></div></details>`}).join('');
-function rvWire(root,res){root.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i,0,res)}))}
+// cn-ans: { night: { h: constellation-set hash, q: [hash of each constellation], r: [[lit mask, stars]] from the first solo play,
+//   d: [{k: friend or room, n: their name, m: my [[mask, stars]], o: theirs, s: 1 when theirs fit these constellations}] } }, last 90 nights
+const qh=c=>strHash(c.c).toString(36);
+const rvK=(r,c,who)=>r?`<span class="k${r.m===full(r.n)?' done':''}${who?' them':''}">${who?esc(who)+' ':''}${pop(r.m)} of ${r.n}${r.m===full(r.n)&&!who?', complete':''}</span>`:`<span class="k">${c.s.length} stars</span>`;
+const rvList=(res,PP=P,op=null)=>PP.map((c,i)=>`<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span>${op?`<span class="ks">${rvK(res[i],c,'You')}${rvK(op.res[i],c,op.n)}</span>`:rvK(res[i],c)}</summary><div class="rvb" data-i="${i}"></div></details>`).join('');
+function rvWire(root,res,PP=P,op=null){root.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i,0,res,PP,op)}))}
 function readAns(){try{return JSON.parse(gget('ans')||'{}')||{}}catch(e){return {}}}
-function saveAns(){if(LIVE||S.res.length!==P.length)return;const a=readAns();if(a[NIGHT])return;
- a[NIGHT]={h:PH,r:S.res.map(r=>[r.m,r.n])};const ks=Object.keys(a).sort();while(ks.length>90)delete a[ks.shift()];gset('ans',JSON.stringify(a))}
-function nightDone(){return !!readAns()[NIGHT]||readPlayed()[NIGHT]!=null}
-function ansRes(){const a=readAns()[NIGHT];if(!a||a.h!==PH||!Array.isArray(a.r)||a.r.length!==P.length)return P.map(()=>null);return a.r.map(([m,n])=>({m:+m||0,n:+n||0}))}
-function revOpen(){const res=ansRes();$('revH').textContent=NIGHT===TODAY?"Tonight's sky":`Night ${DAYN}`;
- $('revBody').innerHTML=`<p class="revcap">Tap a constellation for its stars, mnemonic and pearl.</p>${rvList(res)}`;rvWire($('revBody'),res);
- $('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
-function revClose(){$('rev').hidden=true;$('revL')?.focus({preventScroll:true})}
-$('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden)revClose()});
-function reviewBody(bd,i,them,res=S.res){const c=P[i],r=res[i]||{m:full(c.s.length),n:c.s.length,u:1};
- bd.innerHTML=`<div class="mini"><span class="mininame">✦ ${esc((s=>s?s.n[0].toUpperCase()+s.n.slice(1):'')(skyOfC(c)))}</span><svg></svg></div><div><ul class="slist">${c.s.map((s,k)=>{const on=r.m>>k&1;return `<li class="${on?'':'miss'}"><b>${GREEK[k]}</b><span>${esc(s[0])}${on?'':' (missed)'}</span><span class="p">${s[1]}% light it</span></li>`}).join('')}</ul>
+function writeAns(a){const ks=Object.keys(a).sort();while(ks.length>90)delete a[ks.shift()];gset('ans',JSON.stringify(a))}
+// fold two saved copies of a night together: the first solo play stays, duels add up by key
+function mergeAns(x,y){if(!x||typeof x!=='object')return y;if(!y||typeof y!=='object')return x;const o={...x};
+ if(!(Array.isArray(o.r)&&o.r.length)&&Array.isArray(y.r)&&y.r.length){o.r=y.r;o.h=y.h;o.q=y.q}if(!o.q&&y.q&&y.h===o.h)o.q=y.q;if(!o.h)o.h=y.h;
+ const d=[...(Array.isArray(o.d)?o.d:[])];(Array.isArray(y.d)?y.d:[]).forEach(e=>{if(e&&!d.some(f=>f.k===e.k))d.push(e)});if(d.length)o.d=d.slice(0,10);return o}
+const ansBase=()=>({h:PH,q:P.map(qh)}),mn=res=>res.map(r=>[r.m,r.n]);
+function saveAns(){if(VS||LIVE||S.res.length!==P.length)return;const a=readAns(),o=a[NIGHT];if(o&&Array.isArray(o.r)&&o.r.length)return;
+ a[NIGHT]=mergeAns({...ansBase(),r:mn(S.res)},o);writeAns(a)}
+// a duel's two sides, kept with its night so the Star chart shows both; one entry per friend or room
+function saveDuel(k,n,m,o,same){if(!Array.isArray(m)||m.length!==P.length||!Array.isArray(o)||o.length<P.length)return;const a=readAns(),x=a[NIGHT];k=String(k).slice(0,16);
+ if(x&&Array.isArray(x.d)&&x.d.some(e=>e.k===k))return;a[NIGHT]=mergeAns(x||ansBase(),{d:[{k,n:String(n||'').slice(0,20),m,o:o.slice(0,P.length),s:same?1:0}]});writeAns(a);
+ const h=readHist()[NIGHT];if(h)acctSync({[NIGHT]:h})}
+// which constellations a past night had: the saved hashes find them in the bank even after new ones shift the rotation
+function nightPrompts(d,a){if(a&&Array.isArray(a.q)&&a.q.length){const m=new Map(BANK.map(c=>[qh(c),c])),pp=a.q.map(x=>m.get(x));if(pp.every(Boolean))return pp}
+ return d===NIGHT?P:pickNight(BANK,d)}
+let REVFROM=null;
+function revOpen(d,from){const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,same=!!a&&a.h===strHash(PP.map(c=>c.c).join('|')).toString(36);
+ const fix=(r,ok)=>ok&&Array.isArray(r)&&r.length===n?r.map(([m,k],i)=>({m:+m||0,n:+k||PP[i].s.length})):null,sum=res=>res.reduce((x,r)=>x+pop(r.m),0);
+ const secs=[],solo=a&&fix(a.r,same);
+ (a&&Array.isArray(a.d)?a.d:[]).forEach(e=>{const m=fix(e.m,same),o=fix(e.o,same&&e.s===1),nm=e.n||'Your friend';if(m&&o)secs.push({h:`Duel with ${esc(nm)}: you lit ${sum(m)} stars, ${esc(nm)} lit ${sum(o)}`,res:m,op:{n:nm,res:o}})});
+ if(solo||!secs.length)secs.unshift({h:solo?`Your night: ${sum(solo)} stars`:'',res:solo||PP.map(()=>null)});
+ $('revH').textContent=d===TODAY?"Tonight's sky":`Night ${dayNum(d)}`;
+ const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a constellation for its stars, mnemonic and pearl.':"Your stars weren't saved for this night, but every constellation is here.");
+ $('revBody').innerHTML=`<p class="revcap">${cap}</p>`+secs.map(x=>`<div class="revsec">${secs.length>1||x.op?`<p class="revsh">${x.h}</p>`:''}${rvList(x.res,PP,x.op)}</div>`).join('');
+ $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;
+ REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
+function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}
+$('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
+function reviewBody(bd,i,them,res=S.res,PP=P,op=null){const c=PP[i],r=res[i]||{m:full(c.s.length),n:c.s.length,u:1},o=op&&op.res[i];
+ bd.innerHTML=`<div class="mini"><span class="mininame">✦ ${esc((s=>s?s.n[0].toUpperCase()+s.n.slice(1):'')(skyOfC(c)))}</span><svg></svg></div><div><ul class="slist">${c.s.map((s,k)=>{const on=r.m>>k&1;return `<li class="${on?'':'miss'}"><b>${GREEK[k]}</b><span>${esc(s[0])}${on?'':' (missed)'}${o&&o.m>>k&1?` <em class="them">${esc(op.n)} lit it</em>`:''}</span><span class="p">${s[1]}% light it</span></li>`}).join('')}</ul>
  ${c.mn?`<p class="lab">Mnemonic</p><p class="mn">${esc(c.mn)}</p>`:''}<p class="lab">Pearl</p><p class="pearl">${esc(c.pearl)}</p></div>`;
  const box=bd.querySelector('.mini'),W=400,H=320,f=figure(c,W,H,40,36),svg=box.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);drawFigure(svg,c,f,r.m,{miss:true,small:true,id:'r'+i});
  f.pts.forEach(([x,y],k)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x+10);t.setAttribute('y',y-8);t.setAttribute('fill',r.m>>k&1?'#f3d993':'#e0a3bf');t.setAttribute('font-family','"Atkinson Hyperlegible", system-ui, sans-serif');t.setAttribute('font-size','20');t.textContent=GREEK[k];svg.appendChild(t)})}
@@ -1038,7 +1064,7 @@ function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textCont
  fallback()}
 // a finished match link: straight to the comparison, no night to play
 function matchView(){resetScreen();S.phase='match';const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
- const A={n:a.n,res:resOf(a),me:mi>=0},B={n:b.n,res:resOf(b),me:false};
+ const A={n:a.n,res:resOf(a),me:mi>=0},B={n:b.n,res:resOf(b),me:false};if(mi>=0&&VSSAME)saveDuel('m'+b.i,b.n,mn(A.res),mn(B.res),true);
  document.documentElement.classList.add('ending');$('app').hidden=true;const R=$('results');R.hidden=false;setLife(.03+totOf(A.res)/NIGHTMAX);
  R.innerHTML=`<div class="top"><a class="mark" href="./">Constellation</a></div><div style="max-width:620px">${vsCard(A,B)}<div class="row"><button class="primary" id="vsHome">Play tonight</button></div><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Enjoyed it? Buy me a coffee</a></div>`;
  $('vsHome').onclick=()=>location.href=location.pathname}
@@ -1114,7 +1140,7 @@ function liveDown(){LV.dead=true;if(S.phase!=='lobby')return;document.documentEl
 function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
  const key=op.r.length+':'+(op.c?op.c[1]:0)+':'+op.on+':'+op.n;if(box.dataset.k===key)return;const was=box.dataset.k;box.dataset.k=key;
  const A={n:MYNAME,res:S.res,me:true},B={n:op.n,res:resOf({r:op.r}),me:false};
- if(op.r.length>=PER_NIGHT){box.innerHTML=vsCard(A,B);if(was&&+was.split(':')[0]<PER_NIGHT){sfx(vsOutcome(A,B).out>=0?'done':'end');box.scrollIntoView({behavior:'smooth',block:'start'})}return}
+ if(op.r.length>=PER_NIGHT){saveDuel('l'+ROOM.c,op.n,mn(S.res),mn(B.res),true);box.innerHTML=vsCard(A,B);if(was&&+was.split(':')[0]<PER_NIGHT){sfx(vsOutcome(A,B).out>=0?'done':'end');box.scrollIntoView({behavior:'smooth',block:'start'})}return}
  const nm=esc(op.n||'Your friend'),d=doneOf(B.res),st=starsOf(B.res)+(op.c&&op.c[0]===op.r.length?pop(op.c[1]):0);
  box.innerHTML=`<div class="vs"><div class="rhead"><b>Live duel, night ${DAYN}</b><span>room ${ROOM.c}</span></div>
  <p class="vsres" style="margin-top:14px">Waiting for ${nm}</p><p class="vssub">${op.on?`${nm} is on constellation ${Math.min(PER_NIGHT,op.r.length+1)} of ${PER_NIGHT}: ${d} complete, ${st} stars so far. This fills in as they play.`:`${nm} stepped away. Their night will show up when they're back.`}</p>
