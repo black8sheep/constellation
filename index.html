@@ -678,7 +678,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .si-perks{list-style:none;margin:0 0 16px;padding:0;text-align:left;display:grid;gap:7px}
 .si-perks li{position:relative;padding-left:22px;font-size:15px;line-height:1.35;color:var(--star)}.si-perks li::before{content:"\2726";position:absolute;left:2px;top:0;color:var(--gilt-hi);font-size:14px}
 .si-g{display:flex;justify-content:center;align-items:center;height:44px;overflow:hidden;color-scheme:light}.dlgbox.statbox{width:min(470px,100%);scrollbar-gutter:stable}
-.si-ph{display:flex;align-items:center;justify-content:center;width:260px;height:40px;border-radius:20px;background:#fff;color:#3c4043;font:500 14px/1 system-ui,sans-serif;opacity:.6;animation:siP 1s ease-in-out infinite alternate}@keyframes siP{to{opacity:.3}}
+.si-ph{display:flex;align-items:center;justify-content:center;width:260px;height:40px;border-radius:20px;background:#fff;color:#3c4043;font:500 14px/1 system-ui,sans-serif;position:absolute}.si-g{position:relative}.si-gw{position:relative;z-index:1;display:flex;justify-content:center;opacity:0;transition:opacity .2s}.si-gw.on{opacity:1}
 .si .st-msg{text-align:center}.st-msg:empty{display:none}.si-fine{font-size:13px;line-height:1.4;color:var(--mist);margin:8px 0 6px!important}.si-alt{margin:0!important}
 .st-acct .si-g{margin-top:4px}
 .rem{margin:0 0 12px;padding:12px 0 0;border-top:1px solid var(--line)}.rem-r{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.rem-c{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--star);cursor:pointer}.rem-c input{width:20px;height:20px;margin:0;accent-color:var(--gilt)}
@@ -1656,7 +1656,9 @@ let GSI=null;
 function gsiButton(){const el=$('gbtn');if(!el)return;
  GSI=GSI||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
  GSI.then(()=>{if(!$('gbtn'))return;if(!window.GSI_ON){google.accounts.id.initialize({client_id:GCID,callback:gsiDone,ux_mode:'popup',auto_select:false,itp_support:true});window.GSI_ON=1}
-  const g=$('gbtn');google.accounts.id.renderButton(g,{theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'left',width:260});g.classList.add('on')})
+  const g=$('gbtn');if(!g.querySelector('.si-ph'))g.innerHTML='<span class="si-ph">Continue with Google</span>';const w=document.createElement('div');w.className='si-gw';g.querySelectorAll('.si-gw').forEach(x=>x.remove());g.appendChild(w);google.accounts.id.renderButton(w,{theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'left',width:260});
+  // the button draws twice while Google's frame loads; keep it hidden over the placeholder until the frame is ready, then swap
+  let done=false;const show=()=>{if(done)return;done=true;w.classList.add('on');setTimeout(()=>{const ph=g.querySelector('.si-ph');if(ph)ph.remove()},220)};const f=w.querySelector('iframe');if(f)f.addEventListener('load',()=>setTimeout(show,150),{once:true});setTimeout(show,f?2500:0)})
  .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
 async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
  try{const r=await fetch(ACCT_API+'/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;

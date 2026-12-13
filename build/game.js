@@ -875,7 +875,9 @@ let GSI=null;
 function gsiButton(){const el=$('gbtn');if(!el)return;
  GSI=GSI||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
  GSI.then(()=>{if(!$('gbtn'))return;if(!window.GSI_ON){google.accounts.id.initialize({client_id:GCID,callback:gsiDone,ux_mode:'popup',auto_select:false,itp_support:true});window.GSI_ON=1}
-  const g=$('gbtn');google.accounts.id.renderButton(g,{theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'left',width:260});g.classList.add('on')})
+  const g=$('gbtn');if(!g.querySelector('.si-ph'))g.innerHTML='<span class="si-ph">Continue with Google</span>';const w=document.createElement('div');w.className='si-gw';g.querySelectorAll('.si-gw').forEach(x=>x.remove());g.appendChild(w);google.accounts.id.renderButton(w,{theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'left',width:260});
+  // the button draws twice while Google's frame loads; keep it hidden over the placeholder until the frame is ready, then swap
+  let done=false;const show=()=>{if(done)return;done=true;w.classList.add('on');setTimeout(()=>{const ph=g.querySelector('.si-ph');if(ph)ph.remove()},220)};const f=w.querySelector('iframe');if(f)f.addEventListener('load',()=>setTimeout(show,150),{once:true});setTimeout(show,f?2500:0)})
  .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
 async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
  try{const r=await fetch(ACCT_API+'/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;

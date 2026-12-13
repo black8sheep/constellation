@@ -678,7 +678,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .si-perks{list-style:none;margin:0 0 16px;padding:0;text-align:left;display:grid;gap:7px}
 .si-perks li{position:relative;padding-left:22px;font-size:15px;line-height:1.35;color:var(--star)}.si-perks li::before{content:"\2726";position:absolute;left:2px;top:0;color:var(--gilt-hi);font-size:14px}
 .si-g{display:flex;justify-content:center;align-items:center;height:44px;overflow:hidden;color-scheme:light}.dlgbox.statbox{width:min(470px,100%);scrollbar-gutter:stable}
-.si-ph{display:flex;align-items:center;justify-content:center;width:260px;height:40px;border-radius:20px;background:#fff;color:#3c4043;font:500 14px/1 system-ui,sans-serif;opacity:.6;animation:siP 1s ease-in-out infinite alternate}@keyframes siP{to{opacity:.3}}
+.si-ph{display:flex;align-items:center;justify-content:center;width:260px;height:40px;border-radius:20px;background:#fff;color:#3c4043;font:500 14px/1 system-ui,sans-serif;position:absolute}.si-g{position:relative}.si-gw{position:relative;z-index:1;display:flex;justify-content:center;opacity:0;transition:opacity .2s}.si-gw.on{opacity:1}
 .si .st-msg{text-align:center}.st-msg:empty{display:none}.si-fine{font-size:13px;line-height:1.4;color:var(--mist);margin:8px 0 6px!important}.si-alt{margin:0!important}
 .st-acct .si-g{margin-top:4px}
 .rem{margin:0 0 12px;padding:12px 0 0;border-top:1px solid var(--line)}.rem-r{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.rem-c{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--star);cursor:pointer}.rem-c input{width:20px;height:20px;margin:0;accent-color:var(--gilt)}
