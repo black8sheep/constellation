@@ -994,7 +994,12 @@ const NBANK={};
 function nightPrompts(d,a){const all=NBANK[d]?BANK.concat(NBANK[d]):BANK;if(a&&Array.isArray(a.q)&&a.q.length){const m=new Map(all.map(c=>[qh(c),c])),pp=a.q.map(x=>m.get(x));if(pp.every(Boolean))return pp}
  return d===NIGHT?P:pickNight(NBANK[d]||BANK,d)}
 let REVFROM=null;
-function revOpen(d,from){if(d!==NIGHT&&!NBANK[d]&&!BANK.some(c=>c.date===d)){fetch('/api/night/'+d).then(r=>r.ok?r.text():Promise.reject()).then(t=>{NBANK[d]=parseBank(t);revOpen(d,from)},()=>{NBANK[d]=[];revOpen(d,from);delete NBANK[d]});return}
+function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null){ // a night you haven't played stays hidden until you play it
+ $('revH').textContent=d===TODAY?"Tonight's sky":`Night ${dayNum(d)}`;
+ $('revBody').innerHTML=d===TODAY?`<p class="revcap">You haven't played tonight yet. Its constellations show here once you do.</p>`:`<p class="revcap">${new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}. You didn't play this night. Play it to see its constellations here.</p><p class="revrow"><button class="ghost" id="revPlay">Play this night</button></p>`;
+ const pb=$('revPlay');if(pb)pb.onclick=()=>{location.href='?d='+d};
+ REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true});return}
+ if(d!==NIGHT&&!NBANK[d]&&!BANK.some(c=>c.date===d)){fetch('/api/night/'+d).then(r=>r.ok?r.text():Promise.reject()).then(t=>{NBANK[d]=parseBank(t);revOpen(d,from)},()=>{NBANK[d]=[];revOpen(d,from);delete NBANK[d]});return}
  const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,same=!!a&&a.h===strHash(PP.map(c=>c.c).join('|')).toString(36);
  const fix=(r,ok)=>ok&&Array.isArray(r)&&r.length===n?r.map(([m,k],i)=>({m:+m||0,n:+k||PP[i].s.length})):null,sum=res=>res.reduce((x,r)=>x+pop(r.m),0);
  const secs=[],solo=a&&fix(a.r,same);
