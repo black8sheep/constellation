@@ -694,7 +694,7 @@ const dateLong=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'lo
 function resetScreen(){dock.style.minHeight='';VIEW.cx=VIEW.cy=VIEW.rot=0;VIEW.z=1;clearTimeout(S.lookT);S.look=false;chart.querySelector('.lookn')?.remove();chart.hidden=true;SVG?.remove();SVG=null;WD=null;CAMA=null;S.adv=null;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending','scr');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML='';dock.classList.remove('away')}
 function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentElement.classList.add('home');
  const mineV=VS&&/^mine/.test(VS.mode);
- prompt.innerHTML=`<div class="intro" id="intro"><button class="snd homesnd" id="sndL" aria-pressed="true">♪ On</button>
+ prompt.innerHTML=`<div class="intro" id="intro"><p class="homesnd"><span>Best with sound on</span><button class="snd" id="sndL" aria-pressed="true">♪ On</button></p>
   <h1 class="title">Constellation</h1>
   <p class="lede">Relight the night sky.</p>
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${ARCH?', '+NIGHT.slice(0,4):''}${VS?', a duel':''}</p>
