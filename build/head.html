@@ -661,7 +661,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 
 .archrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:16px auto 0;position:relative;z-index:2}.archrow .ghost.archlink{margin:0}
 .ghost.acctlink{color:#f3d993;border-color:rgba(243,217,147,.6)}
-.dlgbox.statbox{text-align:left}.statbox .row{justify-content:center;margin-top:6px}.statbox .row .primary{min-width:140px}
+.dlgbox.statbox{text-align:left}.revbox{max-width:620px}.dlg>.dlgbox.revbox{width:min(620px,100%)}.revbox .rvb{grid-template-columns:minmax(0,1fr);padding:12px}.revbox .mini{max-width:320px;margin:0 auto;width:100%}.revcap{color:var(--mist);font-size:15px;margin:0 0 12px}.revrow{text-align:center;margin:10px 0 0}.revjump{text-align:center;margin:12px 0 0}.statbox .row{justify-content:center;margin-top:6px}.statbox .row .primary{min-width:140px}
 .st-top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px;text-align:center}.st-top div{background:rgba(9,19,44,.55);border:1px solid var(--line);border-radius:8px;padding:8px 4px}.st-top b{display:block;font:600 26px var(--serif);color:var(--gilt-hi)}.st-top span{font-size:13px;color:var(--mist)}
 .st-sub{font-size:15px;color:var(--mist)}.st-sub b{color:#9be2b8}.st-sub b.dn{color:#f0a3a3}
 .st-lab{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px!important;font-weight:700;color:var(--star)}.st-lab span{font-weight:400;font-size:13px;color:var(--mist)}
@@ -739,6 +739,11 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
   <h2 id="statsH">Star chart</h2>
   <div id="statBody"></div>
   <div class="row"><button class="primary" id="statsX">Close</button></div>
+</div></div>
+<div class="dlg" id="rev" hidden role="dialog" aria-modal="true" aria-labelledby="revH"><div class="dlgbox statbox revbox">
+  <h2 id="revH">Tonight's sky</h2>
+  <div id="revBody"></div>
+  <div class="row"><button class="primary" id="revX">Close</button></div>
 </div></div>
 <div class="dlg" id="terms" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="dlgbox terms">
  <div class="tbody" tabindex="0">
