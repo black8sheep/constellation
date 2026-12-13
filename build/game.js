@@ -831,10 +831,10 @@ function acctHtml(){
  if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>`;
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>`}
 const signedIn=()=>!!(ACCT&&TOK());
-// the home button beside Past skies: Sign in, then Your stats once signed in (Your stats straight away while sign-in is off)
-function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()||!GCID?'Your stats':'Sign in';b.onclick=statsOpen}
+// the home button beside Past skies: Star chart opens the sign-in pitch when signed out, stats when signed in
+function acctBtn(){const b=$('acctL');if(!b)return;b.textContent='Star chart';b.onclick=statsOpen}
 let LOCALVIEW=false;
-function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent=pitch?'Sign in':'Your stats';
+function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent='Star chart';
  $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which systems you light up and which stay dark, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Cardiovascular</span><span class="st-bar"><i style="width:86%"></i></span><span class="st-v">86%<small>19/22</small></span></div><div class="st-row"><span class="st-n">Endocrine</span><span class="st-bar"><i style="width:61%"></i></span><span class="st-v">61%<small>11/18</small></span></div><div class="st-row low"><span class="st-n">Immune system</span><span class="st-bar"><i style="width:38%"></i></span><span class="st-v">38%<small>6/16</small></span></div></div><ul class="si-perks"><li>Stars lit by USMLE system, weakest first</li><li>Your points night by night</li><li>The same stats on your phone and laptop, here and on Black Sheep</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="linkbtn" id="stLocal">Not now, show stats from this browser</button></p></div>`:statsHtml()+acctHtml();
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
