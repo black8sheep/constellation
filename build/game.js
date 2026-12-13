@@ -827,21 +827,49 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  const chart=`<p class="st-lab">Points by night<span>last 14 nights</span></p><div class="st-ch" aria-label="Points for each of the last 14 nights">${days.map(x=>pt(x)==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*pt(x)/mx))}%" title="${x}: ${pt(x)} pts"></i>`).join('')}</div><div class="st-chx"><span>${new Date(days[0]+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>Tonight</span></div>`;
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>stars</span></div><div><b>${pctOf(tot)}%</b><span>lit</span></div></div>${trend}<p class="st-lab">Stars lit by topic<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}${chart}`}
 function acctHtml(){
- if(ACCT&&TOK())return `<div class="st-acct"><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p><div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></div>`;
+ if(ACCT&&TOK())return `<div class="st-acct"><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p>${remHtml()}<div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></div>`;
  if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>`;
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>`}
 const signedIn=()=>!!(ACCT&&TOK());
 // the home button beside Past skies: Star chart opens the sign-in pitch when signed out, stats when signed in
 function acctBtn(){const b=$('acctL');if(!b)return;b.textContent='Star chart';b.onclick=statsOpen}
+const GAME_ID='cn',GNAME='Constellation',REM_API=ACCT_API;
+// ---------- daily reminder: one notification a day at an hour the player picks, for signed-in players. The server sends an empty push and sw.js shows the note; it skips days already played ----------
+const PUSH_OK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,REM_HRS=[7,8,9,12,17,18,19,20,21,22];
+const remHr=()=>{const h=+gget('remh');return REM_HRS.includes(h)?h:20},hrLab=h=>new Date(2000,0,1,h).toLocaleTimeString([],{hour:'numeric'});
+const u8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+function remHtml(){let b;
+ if(!PUSH_OK)b=IOS&&!STANDALONE?`<p>On iPhone, reminders work once ${GNAME} is on your home screen: tap Share, then Add to Home Screen, open it from there and sign in.</p>`:`<p>This browser can't show reminders.</p>`;
+ else b=`<div class="rem-r"><label class="rem-c"><input type="checkbox" id="remOn"${gget('rem')==='1'?' checked':''}> Remind me at</label><select id="remH" aria-label="Reminder time">${REM_HRS.map(h=>`<option value="${h}"${h===remHr()?' selected':''}>${hrLab(h)}</option>`).join('')}</select></div><p class="rem-f">Once a day, only if you haven't played yet.</p>`;
+ return `<div class="rem">${b}<p class="st-msg" id="remMsg"></p></div>`}
+async function remSave(on){const m=t=>{const x=$('remMsg');if(x)x.textContent=t};
+ try{const perm=on&&Notification.permission!=='granted'?Notification.requestPermission():null;
+  const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+  if(on){if(perm&&await perm!=='granted'){m('Notifications are blocked for this site. Allow them in your browser or phone settings, then try again.');return false}
+   const k=(await (await fetch(REM_API+'/api/push/key')).json()).k;
+   const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k)});
+   const r=await acctApi('/api/me/push',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,hr:remHr(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',on:true})});
+   if(!r.ok)throw 0;gset('rem','1');m(`Reminder on for ${hrLab(remHr())}.`)}
+  else{const sub=await reg.pushManager.getSubscription();if(sub){try{await acctApi('/api/me/push',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,on:false})})}catch(e){}await sub.unsubscribe()}gdel('rem');m('Reminder off.')}
+  return true}catch(e){m("Couldn't set the reminder right now. Try again later.");return false}}
+function remWire(){const c=$('remOn'),s=$('remH');if(!c)return;
+ c.onchange=async()=>{c.disabled=true;const ok=await remSave(c.checked);if(!ok)c.checked=!c.checked;c.disabled=false};
+ s.onchange=async()=>{gset('remh',s.value);if(c.checked)await remSave(true)}}
+// signing out stops this device's reminder; a push address can change, so a signed-in device sends its current one on each visit
+async function remStop(){if(PUSH_OK&&gget('rem')==='1'){try{const reg=await navigator.serviceWorker.getRegistration('/');const sub=reg&&await reg.pushManager.getSubscription();if(sub){await acctApi('/api/me/push',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,on:false})});await sub.unsubscribe()}}catch(e){}}gdel('rem')}
+async function remRefresh(){if(!PUSH_OK||!TOK()||gget('rem')!=='1')return;try{const reg=await navigator.serviceWorker.getRegistration('/'),sub=reg&&await reg.pushManager.getSubscription();
+ if(!sub||Notification.permission!=='granted'){gdel('rem');return}
+ await acctApi('/api/me/push',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,hr:remHr(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',on:true})})}catch(e){}}
+setTimeout(remRefresh,3000);
 let LOCALVIEW=false;
 function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent='Star chart';
  $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which systems you light up and which stay dark, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Cardiovascular</span><span class="st-bar"><i style="width:86%"></i></span><span class="st-v">86%<small>19/22</small></span></div><div class="st-row"><span class="st-n">Endocrine</span><span class="st-bar"><i style="width:61%"></i></span><span class="st-v">61%<small>11/18</small></span></div><div class="st-row low"><span class="st-n">Immune system</span><span class="st-bar"><i style="width:38%"></i></span><span class="st-v">38%<small>6/16</small></span></div></div><ul class="si-perks"><li>Stars lit by USMLE system, weakest first</li><li>Your points night by night</li><li>The same stats on your phone and laptop, here and on Black Sheep</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="linkbtn" id="stLocal">Not now, show stats from this browser</button></p></div>`:statsHtml()+acctHtml();
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
- if(o)o.onclick=async()=>{sfx('blip');try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');ACCT=null;statsRender()};
+ if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');ACCT=null;statsRender()};
  if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This deletes your account and the stats saved with it, for both games. Stats in this browser stay.');return}
-  try{const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;gdel('tok');gdel('acct');ACCT=null;statsRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
- if($('gbtn'))gsiButton()}
+  try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;gdel('tok');gdel('acct');ACCT=null;statsRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
+ remWire();if($('gbtn'))gsiButton()}
 // Google's sign-in button loads only when a signed-out player opens their stats
 let GSI=null;
 function gsiButton(){const el=$('gbtn');if(!el)return;
