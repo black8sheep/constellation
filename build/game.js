@@ -807,8 +807,10 @@ let ACCT=(()=>{try{return JSON.parse(gget('acct')||'null')}catch(e){return null}
 async function acctApi(path,opt={}){const h={'content-type':'application/json'},t=TOK();if(t)h.authorization='Bearer '+t;
  const r=await fetch(ACCT_API+path,{...opt,headers:h});if(r.status===401&&t){gdel('tok');gdel('acct');ACCT=null}return r}
 // send nights to the account and take back every night it has: a night's first play stands, on whichever device it was
-async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'cn',n:nights||readHist()})});
- if(!r.ok)return false;const d=await r.json(),h=readHist();for(const [k,v] of Object.entries(d.n||{}))if(!h[k])h[k]=v;gset('hist',JSON.stringify(h));
+// every night this browser knows: full records, plus points-only nights played before stats existed
+const allNights=()=>{const h=readHist(),pl=readPlayed(),n={...h};for(const [d,p] of Object.entries(pl))if(!n[d]&&p!=null)n[d]={p:+p||0,r:[]};return n};
+async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'cn',n:nights||allNights()})});
+ if(!r.ok)return false;const d=await r.json(),h=readHist();for(const [k,v] of Object.entries(d.n||{}))if(!h[k]||(!(h[k].r||[]).length&&(v.r||[]).length))h[k]=v;gset('hist',JSON.stringify(h));
  if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u))}return true}catch(e){return false}}
 // the first time you finish a night (tonight, a past sky or a duel): each constellation's topic, stars lit and stars in all
 function recordHist(tot){const h=readHist();if(h[NIGHT]||S.res.length!==P.length)return;
