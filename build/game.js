@@ -835,8 +835,8 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  const pl=readPlayed(),pt=x=>h[x]?h[x].p:pl[x],first=[...nights,...Object.keys(pl).filter(x=>pl[x]!=null)].sort()[0]||TODAY,days=[];let d=TODAY;
  while(days.length<400){days.unshift(d);if(d<=first&&days.length>=14)break;d=dayBefore(d)}
  const mx=Math.max(1,...days.map(x=>+pt(x)||0)),md=x=>new Date(x+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
- const col=(x,j)=>{const v=pt(x),lab=x===TODAY?'Tonight':(days.length-1-j)%7===0?md(x):'',bar=v==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*v/mx))}%"></i>`;
-  return v==null?`<span class="st-c">${bar}<s>${lab}</s></span>`:`<button class="st-c" data-d="${x}" aria-label="${x===TODAY?'Tonight':md(x)}: ${v} points. Open that night">${bar}<s>${lab}</s></button>`};
+ const col=(x,j)=>{const v=pt(x),lab=x===TODAY?'Tonight':j===0?md(x):'',bar=v==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*v/mx))}%"></i>`;
+  return v==null?`<span class="st-c">${bar}<s${j===0?' class="l"':''}>${lab}</s></span>`:`<button class="st-c" data-d="${x}" aria-label="${x===TODAY?'Tonight':md(x)}: ${v} points. Open that night">${bar}<s${j===0?' class="l"':''}>${lab}</s></button>`};
  const chart=`<p class="st-lab">Points by night<span>tap a bar to see that night</span></p><div class="st-ch" id="stCh">${days.map(col).join('')}</div>`;
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>stars</span></div><div><b>${pctOf(tot)}%</b><span>lit</span></div></div>${trend}<p class="st-lab">Stars lit by topic<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}${chart}`}
 function acctHtml(){
