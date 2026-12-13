@@ -5,6 +5,8 @@ const GREEK='αβγδεζηθ';
 const LAUNCH='2026-12-03'; // Constellation #1
 // the night's result in plain words: how much of tonight's sky you relit (points as a share of the night's maximum)
 const skyOf=share=>{const p=Math.min(100,Math.round(share*100));return {p,line:p>=100?'Every star is shining.':p>=85?'A clear, dark sky. Almost every star is back.':p>=65?'The Milky Way is back.':p>=45?'Half the sky is lit.':p>=25?'A few constellations shine through.':'The sky is still mostly dark.'}};
+// a press on any tip link is counted (game, which button, the player's first ref tag), so a tip that follows can be traced to it (worker/tips.js)
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://buymeacoffee.com"]');if(!a||SELF)return;const p=a.classList.contains('coffee-big')?'results':document.getElementById('vsHome')?'duel':'home';try{navigator.sendBeacon('https://sleepblacksheep.org/api/tips/click',JSON.stringify({g:'cn',p,r:REF,id:ME}))}catch(_){}},true);
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
 // the sibling game: its sheep, cut from its icon at the sprite's own pixel size, bleats like it does in Black Sheep
 const BSTITLE=`<b class="bst">Black Sheep</b>`;
