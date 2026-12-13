@@ -998,7 +998,7 @@ function revOpen(d,from){const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,s
  (a&&Array.isArray(a.d)?a.d:[]).forEach(e=>{const m=fix(e.m,same),o=fix(e.o,same&&e.s===1),nm=e.n||'Your friend';if(m&&o)secs.push({h:`Duel with ${esc(nm)}: you lit ${sum(m)} stars, ${esc(nm)} lit ${sum(o)}`,res:m,op:{n:nm,res:o}})});
  if(solo||!secs.length)secs.unshift({h:solo?`Your night: ${sum(solo)} stars`:'',res:solo||PP.map(()=>null)});
  $('revH').textContent=d===TODAY?"Tonight's sky":`Night ${dayNum(d)}`;
- const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a constellation for its stars, mnemonic and pearl.':(readHist()[d]||readPlayed()[d]!=null)?"Your stars weren't saved for this night. Tap a constellation for its stars, mnemonic and pearl.":"You didn't play this night. Tap a constellation for its stars, mnemonic and pearl.");
+ const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a constellation for its stars, mnemonic and pearl.':(readHist()[d]||readPlayed()[d]!=null)?"Your stars weren't saved for this night. Tap a constellation to see its stars, mnemonic and pearl.":"Tap a constellation to see its stars, mnemonic and pearl.");
  $('revBody').innerHTML=`<p class="revcap">${cap}</p>`+secs.map(x=>`<div class="revsec">${secs.length>1||x.op?`<p class="revsh">${x.h}</p>`:''}${rvList(x.res,PP,x.op)}</div>`).join('');
  $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
