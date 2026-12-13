@@ -828,14 +828,14 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>stars</span></div><div><b>${pctOf(tot)}%</b><span>lit</span></div></div>${trend}<p class="st-lab">Stars lit by topic<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}${chart}`}
 function acctHtml(){
  if(ACCT&&TOK())return `<div class="st-acct"><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p><div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></div>`;
- if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn"></div><p class="st-msg" id="stMsg"></p></div>`;
+ if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>`;
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>`}
 const signedIn=()=>!!(ACCT&&TOK());
 // the home button beside Past skies: Sign in, then Your stats once signed in (Your stats straight away while sign-in is off)
 function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()||!GCID?'Your stats':'Sign in';b.onclick=statsOpen}
 let LOCALVIEW=false;
 function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent=pitch?'Sign in':'Your stats';
- $('statBody').innerHTML=pitch?`<p>Sign in to track the stars you light in each topic and your points night by night, on any device or browser. One account covers Constellation and Black Sheep. Free and optional.</p><div class="st-acct"><div id="gbtn"></div><p class="st-msg" id="stMsg"></p></div><p style="text-align:center;margin-top:12px"><button class="linkbtn" id="stLocal">Or see stats from this browser only</button></p>`:statsHtml()+acctHtml();
+ $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which systems you light up and which stay dark, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Cardiovascular</span><span class="st-bar"><i style="width:86%"></i></span><span class="st-v">86%<small>19/22</small></span></div><div class="st-row"><span class="st-n">Endocrine</span><span class="st-bar"><i style="width:61%"></i></span><span class="st-v">61%<small>11/18</small></span></div><div class="st-row low"><span class="st-n">Immune system</span><span class="st-bar"><i style="width:38%"></i></span><span class="st-v">38%<small>6/16</small></span></div></div><ul class="si-perks"><li>Stars lit by USMLE system, weakest first</li><li>Your points night by night</li><li>The same stats on your phone and laptop, here and on Black Sheep</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="linkbtn" id="stLocal">Not now, show stats from this browser</button></p></div>`:statsHtml()+acctHtml();
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
  if(o)o.onclick=async()=>{sfx('blip');try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');ACCT=null;statsRender()};
@@ -846,8 +846,8 @@ function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('st
 let GSI=null;
 function gsiButton(){const el=$('gbtn');if(!el)return;
  GSI=GSI||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
- GSI.then(()=>{if(!$('gbtn'))return;google.accounts.id.initialize({client_id:GCID,callback:gsiDone,ux_mode:'popup',auto_select:false,itp_support:true});
-  google.accounts.id.renderButton($('gbtn'),{theme:'filled_black',size:'large',text:'continue_with',shape:'rectangular',width:Math.min(300,$('gbtn').clientWidth||300)})})
+ GSI.then(()=>{if(!$('gbtn'))return;if(!window.GSI_ON){google.accounts.id.initialize({client_id:GCID,callback:gsiDone,ux_mode:'popup',auto_select:false,itp_support:true});window.GSI_ON=1}
+  const g=$('gbtn');google.accounts.id.renderButton(g,{theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'left',width:260});g.classList.add('on')})
  .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
 async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
  try{const r=await fetch(ACCT_API+'/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
