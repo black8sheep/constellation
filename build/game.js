@@ -21,8 +21,8 @@ addEventListener('click',e=>{if(e.target.closest?.('.sib'))sibBleat()});
 /* ---------- the bank: plain text in the #bank block above ---------- */
 function parseBank(txt){const out=[];let cur=null;
  for(const raw of txt.split('\n')){const line=raw.trim();if(!line||line[0]==='#')continue;
-  const m=line.match(/^(C|AKA|FOCUS|MNEMONIC|PEARL|DATE|SKY)\s*:\s*(.*)$/i);
-  if(m){const k=m[1].toUpperCase();if(k==='C'){cur={c:m[2],aka:'',focus:'',mn:'',pearl:'',date:'',sky:'',s:[],d:[]};out.push(cur)}else if(cur)cur[{AKA:'aka',FOCUS:'focus',MNEMONIC:'mn',PEARL:'pearl',DATE:'date',SKY:'sky'}[k]]=m[2];continue}
+  const m=line.match(/^(C|AKA|FOCUS|MNEMONIC|PEARL|DATE|SKY|TOPIC)\s*:\s*(.*)$/i);
+  if(m){const k=m[1].toUpperCase();if(k==='C'){cur={c:m[2],aka:'',focus:'',mn:'',pearl:'',date:'',sky:'',topic:'',s:[],d:[]};out.push(cur)}else if(cur)cur[{AKA:'aka',FOCUS:'focus',MNEMONIC:'mn',PEARL:'pearl',DATE:'date',SKY:'sky',TOPIC:'topic'}[k]]=m[2];continue}
   if(!cur)continue;
   if(line[0]==='*'){const [n,p,al]=line.slice(1).split('|').map(s=>(s||'').trim()),pct=parseFloat(p);if(n)cur.s.push([n,pct>=0?pct:50,(al||'').split(',').map(s=>s.trim()).filter(Boolean)])}
   else if(line[0]==='~'){const [n,al,note]=line.slice(1).split('|').map(s=>(s||'').trim());if(n)cur.d.push([n,0,(al||'').split(',').map(s=>s.trim()).filter(Boolean),note||''])}}
@@ -697,13 +697,13 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${ARCH?', '+NIGHT.slice(0,4):''}${VS?', a duel':''}</p>
   ${vsIntro()}
   <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
-  <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${VS?'':`<button class="ghost archlink" id="pastL">${ARCH?'✦ Back to tonight':'✦ Past skies'}</button>`}
+  <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${VS?'':`<div class="archrow"><button class="ghost archlink" id="pastL">${ARCH?'✦ Back to tonight':'✦ Past skies'}</button><button class="ghost archlink acctlink" id="acctL"></button></div>`}
   <div class="scene"></div><div class="scenebox">${SCENERY}<div class="skyfig" aria-hidden="true">${TITLEFIG}</div></div><div class="moonbox">${MOONSVG}</div>
   <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
   <div class="footrow"><p class="foot">Five new constellations every night. Not medical advice.</p><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
   ${VS?'':SIBC}</div>`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('pastL'))$('pastL').onclick=pastOpen;
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('pastL'))$('pastL').onclick=pastOpen;acctBtn();
  if(!VS){const bx=$('vsStartBox'),shut=()=>{bx.hidden=true;$('vsStart').setAttribute('aria-expanded','false');$('vsStart').focus({preventScroll:true})};
   $('vsStart').onclick=()=>{bx.hidden=false;$('vsStart').setAttribute('aria-expanded','true');sfx('blip');if(!TOUCH)$('vsName').focus({preventScroll:true})};
   $('vsX').onclick=shut;bx.addEventListener('click',e=>{if(e.target===bx)shut()});bx.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});vsWire('live')}
@@ -796,6 +796,67 @@ const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').to
 // your own devices: open the site once with ?me=1 and this browser's plays stop counting toward the nightly numbers (?me=0 undoes it)
 const SELF=(()=>{const q=new URLSearchParams(location.search).get('me');if(q==='1'||q==='0')gset('me',q);return gget('me')==='1'})();
 const dayBefore=d=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()-1);return `${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}`};
+// ---------- Your stats: how many stars you light in each topic, night by night, kept on this device and, if you sign in, in one account shared with Black Sheep ----------
+// Black Sheep's server keeps the accounts, so sign-in and syncing go to sleepblacksheep.org (it allows this site's requests)
+const ACCT_API='https://sleepblacksheep.org';
+const gdel=k=>{try{localStorage.removeItem('cn-'+k)}catch(e){}};
+const readHist=()=>{try{return JSON.parse(gget('hist')||'{}')||{}}catch(e){return {}}};
+const TOK=()=>gget('tok')||'';
+const GCID=(document.querySelector('meta[name=gcid]')||{}).content||'';
+let ACCT=(()=>{try{return JSON.parse(gget('acct')||'null')}catch(e){return null}})();
+async function acctApi(path,opt={}){const h={'content-type':'application/json'},t=TOK();if(t)h.authorization='Bearer '+t;
+ const r=await fetch(ACCT_API+path,{...opt,headers:h});if(r.status===401&&t){gdel('tok');gdel('acct');ACCT=null}return r}
+// send nights to the account and take back every night it has: a night's first play stands, on whichever device it was
+async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'cn',n:nights||readHist()})});
+ if(!r.ok)return false;const d=await r.json(),h=readHist();for(const [k,v] of Object.entries(d.n||{}))if(!h[k])h[k]=v;gset('hist',JSON.stringify(h));
+ if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u))}return true}catch(e){return false}}
+// the first time you finish a night (tonight, a past sky or a duel): each constellation's topic, stars lit and stars in all
+function recordHist(tot){const h=readHist();if(h[NIGHT]||S.res.length!==P.length)return;
+ h[NIGHT]={p:tot,r:S.res.map((r,i)=>[P[i].topic||'Other',pop(r.m),r.n])};gset('hist',JSON.stringify(h));acctSync({[NIGHT]:h[NIGHT]})}
+const pctOf=([g,o])=>o?Math.round(100*g/o):0;
+function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Array.isArray(h[d].r)).sort(),items=[];
+ nights.forEach(d=>h[d].r.forEach(x=>items.push({d,t:x[0],g:+x[1]||0,o:+x[2]||1})));
+ if(!items.length)return `<p>Finish a night and the share of stars you light in each topic shows up here.</p>`;
+ const tot=[0,0],top=new Map();items.forEach(x=>{tot[0]+=x.g;tot[1]+=x.o;const v=top.get(x.t)||[0,0];v[0]+=x.g;v[1]+=x.o;top.set(x.t,v)});
+ const cut=nights.length>7?nights[nights.length-7]:null,sum=f=>items.filter(f).reduce((a,x)=>[a[0]+x.g,a[1]+x.o],[0,0]);
+ let trend='';if(cut){const a=pctOf(sum(x=>x.d>=cut)),b=pctOf(sum(x=>x.d<cut)),dd=a-b;trend=`<p class="st-sub">Last 7 nights: <b class="${dd<0?'dn':''}">${a}%</b> (${dd>0?'+':''}${dd} vs. your earlier nights)</p>`}
+ const row=(n,v)=>{const p=pctOf(v);return `<div class="st-row${p<60&&v[1]>=8?' low':''}"><span class="st-n">${esc(n)}</span><span class="st-bar"><i style="width:${p}%"></i></span><span class="st-v">${p}%<small>${v[0]}/${v[1]}</small></span></div>`};
+ const ts=[...top].sort((x,y)=>pctOf(x[1])-pctOf(y[1])||y[1][1]-x[1][1]);
+ const pl=readPlayed(),days=[];let d=TODAY;while(days.length<14){days.unshift(d);d=dayBefore(d)}
+ const pt=x=>h[x]?h[x].p:pl[x],mx=Math.max(1,...days.map(x=>+pt(x)||0));
+ const chart=`<p class="st-lab">Points by night<span>last 14 nights</span></p><div class="st-ch" aria-label="Points for each of the last 14 nights">${days.map(x=>pt(x)==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*pt(x)/mx))}%" title="${x}: ${pt(x)} pts"></i>`).join('')}</div><div class="st-chx"><span>${new Date(days[0]+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>Tonight</span></div>`;
+ return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>stars</span></div><div><b>${pctOf(tot)}%</b><span>lit</span></div></div>${trend}<p class="st-lab">Stars lit by topic<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}${chart}`}
+function acctHtml(){
+ if(ACCT&&TOK())return `<div class="st-acct"><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p><div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></div>`;
+ if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn"></div><p class="st-msg" id="stMsg"></p></div>`;
+ return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>`}
+const signedIn=()=>!!(ACCT&&TOK());
+// the home button beside Past skies: Sign in, then Your stats once signed in (Your stats straight away while sign-in is off)
+function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()||!GCID?'Your stats':'Sign in';b.onclick=statsOpen}
+let LOCALVIEW=false;
+function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent=pitch?'Sign in':'Your stats';
+ $('statBody').innerHTML=pitch?`<p>Sign in to track the stars you light in each topic and your points night by night, on any device or browser. One account covers Constellation and Black Sheep. Free and optional.</p><div class="st-acct"><div id="gbtn"></div><p class="st-msg" id="stMsg"></p></div><p style="text-align:center;margin-top:12px"><button class="linkbtn" id="stLocal">Or see stats from this browser only</button></p>`:statsHtml()+acctHtml();
+ const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
+ const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
+ if(o)o.onclick=async()=>{sfx('blip');try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');ACCT=null;statsRender()};
+ if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This deletes your account and the stats saved with it, for both games. Stats in this browser stay.');return}
+  try{const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;gdel('tok');gdel('acct');ACCT=null;statsRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
+ if($('gbtn'))gsiButton()}
+// Google's sign-in button loads only when a signed-out player opens their stats
+let GSI=null;
+function gsiButton(){const el=$('gbtn');if(!el)return;
+ GSI=GSI||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+ GSI.then(()=>{if(!$('gbtn'))return;google.accounts.id.initialize({client_id:GCID,callback:gsiDone,ux_mode:'popup',auto_select:false,itp_support:true});
+  google.accounts.id.renderButton($('gbtn'),{theme:'filled_black',size:'large',text:'continue_with',shape:'rectangular',width:Math.min(300,$('gbtn').clientWidth||300)})})
+ .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
+async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
+ try{const r=await fetch(ACCT_API+'/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
+  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();statsRender()}
+ catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
+async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
+ if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
+function statsClose(){$('stats').hidden=true;acctBtn();const l=$('acctL');if(l)l.focus({preventScroll:true})}
+$('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden)statsClose()});
 const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
 // finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again
 function recordStreak(){if(NIGHT!==TODAY)return;let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}
@@ -857,7 +918,7 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  </div>
  <section class="review"><h2>Every constellation</h2>${P.map((c,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span><span class="k${r.m===full(r.n)?' done':''}">${pop(r.m)} of ${r.n}${r.m===full(r.n)?', complete':''}</span></summary><div class="rvb" data-i="${i}"></div></details>`}).join('')}</section>`;
  R.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i)}));
- flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}comeBack();
+ flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}recordHist(tot);comeBack();
  vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new');if(LIVE)liveEnd();
  $('cp').onclick=()=>{if(!SHARE_OK)return copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');const copied=clip(txt);sfx('blip');
   navigator.share({text:txt}).then(()=>{$('cpm').textContent='Sent. See you under tomorrow\'s sky.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copyText(txt,$('cp'),$('cpm'),$('bub'),'Share result')})};

@@ -10,6 +10,9 @@
 #             ("CRAB: Calcium high, Renal failure, Anemia, Bone lesions"). Shown once the constellation is finished, lit or not,
 #             and in the results. Leave it out when there is no widely taught one
 #   PEARL:    one or two sentences, high-yield clinical teaching point, shown in the results
+#   TOPIC:    the constellation's topic, for each player's accuracy-by-topic stats. One of exactly these: Neurology |
+#             Psychiatry & toxicology | Genetics & pediatrics | Cardiology | Endocrine | Heme & oncology | Immunology & rheum |
+#             GI, renal & lung | Critical care & surgery
 #   DATE:     optional YYYY-MM-DD. Pins the constellation to that night and hides it until then
 #   SKY:      optional. The real constellation the figure is drawn on, by name, from the game's list for that star count:
 #             3 stars: Triangulum*, Triangulum Australe*, Libra*, Summer Triangle, Winter Triangle, Orion's Belt, Aries
@@ -28,6 +31,7 @@
 # A constellation dated tonight takes its own size's slot; a rotation within each size fills the rest. Lines starting with # are ignored.
 
 C: Horner syndrome
+TOPIC: Neurology
 MNEMONIC: PAM is horny: Ptosis, Anhidrosis, Miosis
 PEARL: Horner syndrome is interrupted sympathetic supply to the eye. A new painful Horner syndrome with neck pain suggests carotid dissection; with shoulder pain and a lung apex mass, think Pancoast tumor.
 * Ptosis | 92 | droopy eyelid, eyelid droop, lid droop, drooping eyelid, partial ptosis, droopy lid
@@ -36,6 +40,7 @@ PEARL: Horner syndrome is interrupted sympathetic supply to the eye. A new painf
 ~ Enophthalmos | sunken eye | Apparent enophthalmos is sometimes described, but the classic triad is ptosis, miosis and anhidrosis.
 
 C: Wernicke encephalopathy
+TOPIC: Neurology
 FOCUS: Wernicke-Korsakoff syndrome, the classic triad
 PEARL: Give IV thiamine before glucose in any malnourished or alcohol-using patient. Untreated, it can progress to Korsakoff syndrome with anterograde amnesia and confabulation.
 * Confusion | 88 | altered mental status, ams, delirium, confused, disorientation, mental status change, global confusion
@@ -44,6 +49,7 @@ PEARL: Give IV thiamine before glucose in any malnourished or alcohol-using pati
 ~ Confabulation | confabulating | That points to Korsakoff syndrome, the chronic amnestic stage, not the Wernicke triad.
 
 C: Reiter syndrome
+TOPIC: Immunology & rheum
 MNEMONIC: Can't see (conjunctivitis), can't pee (urethritis), can't climb a tree (arthritis)
 PEARL: Now called reactive arthritis. It follows chlamydial urethritis or enteric infection (Shigella, Salmonella, Campylobacter, Yersinia) and is linked to HLA-B27. Treat the arthritis with NSAIDs; treat chlamydia if present.
 SKY: Triangulum Australe
@@ -55,6 +61,7 @@ SKY: Triangulum Australe
 ~ Enthesitis | achilles tendinitis, dactylitis, sausage digits | True in reactive arthritis, but outside the classic triad.
 
 C: HUS
+TOPIC: Heme & oncology
 FOCUS: hemolytic uremic syndrome
 PEARL: Classic HUS follows bloody diarrhea from Shiga toxin-producing E. coli (O157:H7) in a young child. Care is supportive; antibiotics may worsen it.
 SKY: Triangulum
@@ -65,6 +72,7 @@ SKY: Triangulum
 ~ Bloody diarrhea | bloody stool, hematochezia, diarrhea | The usual trigger (Shiga toxin E. coli), not one of the triad.
 
 C: Brown-Sequard syndrome
+TOPIC: Neurology
 FOCUS: spinal cord hemisection
 PEARL: The crossing points explain it: corticospinal and dorsal column fibers are still ipsilateral in the cord, while spinothalamic fibers cross within one or two levels of entry. Penetrating trauma is the classic cause.
 * Ipsilateral weakness | 74 | ipsilateral paralysis, ipsilateral hemiparesis, ipsilateral motor loss, ipsilateral upper motor neuron signs, weakness, paralysis, motor loss, ipsilateral spastic paralysis, same side weakness, ipsilateral paresis
@@ -72,6 +80,7 @@ PEARL: The crossing points explain it: corticospinal and dorsal column fibers ar
 * Contralateral loss of pain and temperature | 70 | contralateral pain loss, contralateral temperature loss, contralateral spinothalamic loss, pain and temperature, loss of pain and temperature, spinothalamic, contralateral loss of pain, contralateral loss of temperature
 
 C: Nephrotic syndrome
+TOPIC: GI, renal & lung
 PEARL: Loss of antithrombin III makes nephrotic patients hypercoagulable, so renal vein thrombosis is a classic complication (especially in membranous nephropathy). Minimal change disease in children responds to steroids.
 * Proteinuria over 3.5 g a day | 92 | proteinuria, heavy proteinuria, nephrotic range proteinuria, protein in urine, massive proteinuria, albuminuria, foamy urine
 * Hypoalbuminemia | 88 | low albumin, hypoalbuminaemia, hypoproteinemia, low serum albumin
@@ -81,6 +90,7 @@ PEARL: Loss of antithrombin III makes nephrotic patients hypercoagulable, so ren
 ~ Hematuria | rbc casts, blood in urine | That points to nephritic syndrome.
 
 C: MEN 2B
+TOPIC: Endocrine
 FOCUS: multiple endocrine neoplasia type 2B
 PEARL: MEN 2B is a RET mutation. Medullary thyroid carcinoma arises early and aggressively, so prophylactic thyroidectomy is advised in the first year of life.
 SKY: Crux
@@ -91,6 +101,7 @@ SKY: Crux
 ~ Parathyroid hyperplasia | hyperparathyroidism, parathyroid | That belongs to MEN 2A, not 2B.
 
 C: Gerstmann syndrome
+TOPIC: Neurology
 PEARL: Gerstmann syndrome localizes to the dominant (usually left) angular gyrus of the parietal lobe.
 * Agraphia | 82 | dysgraphia, inability to write, cannot write
 * Acalculia | 82 | dyscalculia, inability to calculate, cannot calculate
@@ -99,6 +110,7 @@ PEARL: Gerstmann syndrome localizes to the dominant (usually left) angular gyrus
 ~ Alexia | dyslexia | Alexia can accompany it, but the tetrad is agraphia, acalculia, finger agnosia and left-right disorientation.
 
 C: Carcinoid syndrome
+TOPIC: Endocrine
 MNEMONIC: B FDR: Bronchospasm, Flushing, Diarrhea, Right-sided valve disease
 PEARL: Carcinoid syndrome usually means liver metastases, since the liver otherwise clears serotonin. Check urine 5-HIAA, treat with octreotide, and watch for niacin deficiency.
 * Flushing | 92 | facial flushing, cutaneous flushing, flush
@@ -108,6 +120,7 @@ PEARL: Carcinoid syndrome usually means liver metastases, since the liver otherw
 ~ Pellagra | niacin deficiency | A complication from tryptophan diversion, not one of the four classic features.
 
 C: Kartagener syndrome
+TOPIC: GI, renal & lung
 PEARL: A form of primary ciliary dyskinesia: a dynein arm defect impairs ciliary and sperm motility. Nasal nitric oxide is low.
 SKY: Crux
 * Situs inversus | 88 | dextrocardia, mirror image organs, reversed organs, situs inversus totalis, mirror image, transposed viscera, organ reversal, laterality defect
@@ -117,6 +130,7 @@ SKY: Crux
 ~ Recurrent otitis media | otitis media, ear infections | Common in primary ciliary dyskinesia, but not one of the four stars.
 
 C: Conn syndrome
+TOPIC: Endocrine
 FOCUS: primary hyperaldosteronism
 PEARL: Screen with the plasma aldosterone-to-renin ratio. Adrenal venous sampling separates an adenoma (surgery) from bilateral hyperplasia (spironolactone or eplerenone).
 SKY: Sagitta
@@ -128,6 +142,7 @@ SKY: Sagitta
 ~ Muscle weakness | cramps, muscle cramps | From the hypokalemia; name the hypokalemia instead.
 
 C: Cauda equina syndrome
+TOPIC: Neurology
 PEARL: Get an emergent MRI. Surgical decompression, ideally within 48 hours, gives the best chance of saving bladder and leg function.
 * Saddle anesthesia | 92 | saddle anaesthesia, perineal numbness, saddle numbness, perianal numbness
 * Urinary retention | 88 | bladder dysfunction, overflow incontinence, urinary incontinence, retention
@@ -136,6 +151,7 @@ PEARL: Get an emergent MRI. Surgical decompression, ideally within 48 hours, giv
 ~ Hyperreflexia | babinski, upper motor neuron signs | Cauda equina causes lower motor neuron signs. Hyperreflexia suggests conus or cord.
 
 C: NMS
+TOPIC: Psychiatry & toxicology
 MNEMONIC: FEVER: Fever, Encephalopathy, Vitals unstable, Enzymes up (CK), Rigidity
 FOCUS: neuroleptic malignant syndrome
 PEARL: NMS develops over days after starting or raising a dopamine blocker. Stop the drug, cool and hydrate; dantrolene or bromocriptine for severe cases. Rigidity and slow onset separate it from serotonin syndrome.
@@ -148,6 +164,7 @@ SKY: Cassiopeia
 ~ Clonus | myoclonus, hyperreflexia | Clonus and hyperreflexia point to serotonin syndrome.
 
 C: DiGeorge syndrome
+TOPIC: Genetics & pediatrics
 FOCUS: 22q11.2 deletion
 MNEMONIC: CATCH-22: Cardiac defects, Abnormal facies, Thymic hypoplasia, Cleft palate, Hypocalcemia, 22q11 deletion
 PEARL: A failure of the third and fourth pharyngeal pouches. Conotruncal heart defects are common, and adults carry a high risk of schizophrenia.
@@ -158,6 +175,7 @@ PEARL: A failure of the third and fourth pharyngeal pouches. Conotruncal heart d
 * Hypocalcemia | 90 | hypoparathyroidism, low calcium, tetany, hypocalcaemia
 
 C: Kluver-Bucy syndrome
+TOPIC: Neurology
 FOCUS: bilateral amygdala damage
 PEARL: Kluver-Bucy syndrome comes from bilateral anterior temporal lobe (amygdala) damage. In humans, HSV encephalitis is a classic cause.
 * Hyperorality | 86 | oral exploration, putting objects in mouth, hyperphagia, mouthing objects
@@ -168,6 +186,7 @@ PEARL: Kluver-Bucy syndrome comes from bilateral anterior temporal lobe (amygdal
 ~ Amnesia | memory loss | Memory loss can occur, but it is outside the classic five.
 
 C: Kawasaki disease
+TOPIC: Genetics & pediatrics
 MNEMONIC: CRASH and burn: Conjunctivitis, Rash, Adenopathy, Strawberry tongue, Hands and feet changes, burn (fever 5+ days)
 FOCUS: mucocutaneous lymph node syndrome
 PEARL: Give IVIG and high-dose aspirin, ideally within 10 days of fever onset, and get an echocardiogram for coronary artery aneurysms. This is one of the few times aspirin is given to a child.
@@ -181,6 +200,7 @@ SKY: Lyra
 ~ Coronary artery aneurysm | coronary aneurysm, aneurysm | The complication to screen for, not a diagnostic feature.
 
 C: Turner syndrome
+TOPIC: Genetics & pediatrics
 PEARL: Turner syndrome (45,X) is the most common cause of primary amenorrhea from gonadal dysgenesis: high FSH, streak ovaries. Image the aorta and heart lifelong for coarctation, bicuspid valve and dissection risk.
 SKY: Leo
 * Short stature | 92 | short height, growth failure, small stature, low height, growth retardation, short for age
@@ -195,6 +215,7 @@ SKY: Leo
 ~ Cubitus valgus | wide carrying angle | True, but not one of the eight stars.
 
 C: Anticholinergic syndrome
+TOPIC: Psychiatry & toxicology
 MNEMONIC: Hot as a hare (hyperthermia), dry as a bone (dry skin), red as a beet (flushing), blind as a bat (mydriasis), mad as a hatter (delirium), full as a flask (urinary retention)
 FOCUS: anticholinergic toxicity
 PEARL: Dry skin and axillae separate anticholinergic toxicity from sympathomimetic toxicity, which is sweaty. Physostigmine reverses central and peripheral effects.
@@ -209,6 +230,7 @@ SKY: Corona Borealis
 ~ Decreased bowel sounds | ileus, constipation | True, but not one of tonight's seven stars.
 
 C: Cholinergic syndrome
+TOPIC: Psychiatry & toxicology
 FOCUS: organophosphate poisoning, muscarinic signs
 MNEMONIC: DUMBBELSS: Diarrhea, Urination, Miosis, Bronchorrhea, Bradycardia, Emesis, Lacrimation, Salivation, Sweating
 PEARL: Give atropine for the muscarinic effects, titrated to dry secretions, and pralidoxime early, before the enzyme ages. Nicotinic effects (fasciculations, weakness) do not respond to atropine.
@@ -223,6 +245,7 @@ PEARL: Give atropine for the muscarinic effects, titrated to dry secretions, and
 ~ Fasciculations | fasciculation, muscle twitching | True, but nicotinic, not one of the muscarinic stars.
 
 C: Serotonin syndrome
+TOPIC: Psychiatry & toxicology
 PEARL: Serotonin syndrome comes on within hours of a serotonergic drug change. Clonus and hyperreflexia (worse in the legs) separate it from NMS. Stop the drugs, give benzodiazepines, and use cyproheptadine if needed.
 SKY: Little Dipper
 * Clonus | 86 | inducible clonus, ocular clonus, myoclonus, ankle clonus, spontaneous clonus, myoclonic jerks, clonic
@@ -237,6 +260,7 @@ SKY: Little Dipper
 ~ Rigidity | lead pipe rigidity | Generalized rigidity points to NMS, though severe serotonin syndrome can have it in the legs.
 
 C: Marfan syndrome
+TOPIC: Genetics & pediatrics
 PEARL: Marfan syndrome is a fibrillin-1 mutation inherited as autosomal dominant. Aortic root dilation and dissection cause most deaths, so follow the root with echo and use beta blockers or ARBs.
 * Tall stature with long limbs | 88 | arachnodactyly, long fingers, tall, long limbs, tall stature, increased arm span
 * Ectopia lentis | 84 | lens dislocation, lens subluxation, upward lens dislocation
@@ -247,6 +271,7 @@ PEARL: Marfan syndrome is a fibrillin-1 mutation inherited as autosomal dominant
 ~ Downward lens dislocation | inferior lens dislocation | That is homocystinuria. Marfan lenses go up and out.
 
 C: Neurofibromatosis type 1
+TOPIC: Genetics & pediatrics
 PEARL: NF1 is autosomal dominant on chromosome 17. Two or more diagnostic features make the diagnosis; also watch for pheochromocytoma, scoliosis and learning problems.
 SKY: Lyra
 * Cafe-au-lait macules | 92 | cafe au lait spots, cafe au lait, coast of california spots, cal spots, cafe au lait macules, calms, coffee colored spots, cafe au lait patches
@@ -260,6 +285,7 @@ SKY: Lyra
 ~ Learning disability | intellectual disability, adhd | Common, but not a diagnostic criterion.
 
 C: Wallenberg syndrome
+TOPIC: Neurology
 FOCUS: lateral medullary syndrome
 PEARL: Lateral medullary syndrome is a PICA or vertebral artery stroke. Dysphagia and hoarseness (nucleus ambiguus) place it in the medulla rather than the lateral pons.
 * Ipsilateral facial pain and temperature loss | 76 | ipsilateral face numbness, facial numbness, loss of facial pain and temperature, ipsilateral facial sensory loss, face pain and temperature loss
@@ -271,6 +297,7 @@ PEARL: Lateral medullary syndrome is a PICA or vertebral artery stroke. Dysphagi
 ~ Hiccups | singultus | True and classic, but not one of tonight's six stars.
 
 C: Fragile X syndrome
+TOPIC: Genetics & pediatrics
 PEARL: Fragile X is a CGG trinucleotide repeat expansion in FMR1 on the X chromosome and the most common inherited cause of intellectual disability. Female premutation carriers are at risk of primary ovarian insufficiency.
 SKY: Cepheus
 * Intellectual disability | 90 | developmental delay, cognitive impairment, learning disability, low iq, mental retardation, id, intellectual impairment, cognitive disability
@@ -282,6 +309,7 @@ SKY: Cepheus
 ~ Mitral valve prolapse | mvp | Associated, but not one of tonight's five stars.
 
 C: CREST syndrome
+TOPIC: Immunology & rheum
 FOCUS: limited cutaneous systemic sclerosis
 MNEMONIC: CREST: Calcinosis, Raynaud phenomenon, Esophageal dysmotility, Sclerodactyly, Telangiectasia
 PEARL: Anti-centromere antibodies mark the limited form; diffuse disease carries anti-Scl-70 (topoisomerase I) and more renal crisis and interstitial lung disease. Screen limited disease for pulmonary arterial hypertension.
@@ -294,6 +322,7 @@ PEARL: Anti-centromere antibodies mark the limited form; diffuse disease carries
 ~ Pulmonary hypertension | pah, pulmonary arterial hypertension | The feared late complication, not one of the five stars.
 
 C: Tumor lysis syndrome
+TOPIC: Heme & oncology
 PEARL: Tumor lysis follows chemotherapy for bulky, fast-growing cancers such as Burkitt lymphoma and acute lymphoblastic leukemia. Prevent it with aggressive IV fluids plus allopurinol, or rasburicase when the risk is high.
 SKY: Auriga
 * Hyperkalemia | 92 | high potassium, hyperkalaemia, elevated potassium, high k, elevated k, hyperkalemic, potassium high
@@ -305,6 +334,7 @@ SKY: Auriga
 ~ Hypercalcemia | high calcium | Backwards: calcium binds the released phosphate, so it falls.
 
 C: Klinefelter syndrome
+TOPIC: Genetics & pediatrics
 PEARL: 47,XXY causes primary hypogonadism: high FSH and LH with low testosterone. Testosterone replacement helps virilization and bone density but does not restore fertility.
 * Tall stature | 84 | tall, long legs, eunuchoid body habitus, long limbs
 * Gynecomastia | 90 | breast enlargement, breast development, gynaecomastia
@@ -314,6 +344,7 @@ PEARL: 47,XXY causes primary hypogonadism: high FSH and LH with low testosterone
 ~ Learning disability | language delay, learning problems | Common, but not one of tonight's five stars.
 
 C: Cushing syndrome
+TOPIC: Endocrine
 FOCUS: exam findings
 PEARL: The most common cause is exogenous glucocorticoids. Screen for endogenous disease with a 24-hour urine free cortisol, late-night salivary cortisol or 1 mg overnight dexamethasone suppression test, then use ACTH to separate ACTH-dependent from adrenal causes.
 * Central obesity | 90 | truncal obesity, abdominal obesity, weight gain, centripetal obesity
@@ -326,6 +357,7 @@ PEARL: The most common cause is exogenous glucocorticoids. Screen for endogenous
 ~ Hyperglycemia | diabetes | True, but tonight's stars are exam findings.
 
 C: Behcet syndrome
+TOPIC: Immunology & rheum
 PEARL: Behcet disease is a variable-vessel vasculitis most common along the old Silk Road (Turkey, the Middle East, East Asia) and linked to HLA-B51. Recurrent oral ulcers plus two of the other features make the classic diagnosis.
 * Oral ulcers | 92 | recurrent oral ulcers, aphthous ulcers, mouth ulcers, canker sores, oral aphthae
 * Genital ulcers | 88 | genital sores, scrotal ulcers, vulvar ulcers
@@ -335,6 +367,7 @@ PEARL: Behcet disease is a variable-vessel vasculitis most common along the old 
 ~ Vascular thrombosis | dvt, thrombosis | Vascular disease is part of Behcet, but not one of tonight's five classic criteria.
 
 C: Alcohol withdrawal
+TOPIC: Psychiatry & toxicology
 FOCUS: alcohol withdrawal syndrome, DSM-5-TR signs
 PEARL: Withdrawal seizures peak at 12 to 48 hours after the last drink and delirium tremens at 48 to 96 hours. Treat with symptom-triggered benzodiazepines guided by the CIWA-Ar, and give thiamine.
 SKY: Orion
@@ -349,6 +382,7 @@ SKY: Orion
 ~ Delirium tremens | dts, delirium | A severe complication, not one of the eight DSM signs.
 
 C: Plummer-Vinson syndrome
+TOPIC: GI, renal & lung
 PEARL: Plummer-Vinson syndrome (postcricoid esophageal webs with iron deficiency) raises the risk of squamous cell carcinoma of the esophagus and hypopharynx. Treat with iron replacement and dilation of the web.
 * Dysphagia | 90 | esophageal webs, esophageal web, difficulty swallowing, upper esophageal web, trouble swallowing
 * Iron deficiency anemia | 90 | iron deficiency, anemia, microcytic anemia, low iron, iron deficiency anaemia
@@ -356,6 +390,7 @@ PEARL: Plummer-Vinson syndrome (postcricoid esophageal webs with iron deficiency
 ~ Angular cheilitis | cheilitis, cracked corners of mouth | Often present, but the classic triad is dysphagia, iron deficiency anemia and glossitis.
 
 C: Felty syndrome
+TOPIC: Immunology & rheum
 PEARL: Felty syndrome is long-standing, seropositive (often nodular) rheumatoid arthritis with splenomegaly and neutropenia. Infections from the neutropenia are the main danger.
 * Rheumatoid arthritis | 90 | ra, seropositive rheumatoid arthritis, arthritis, rheumatoid
 * Splenomegaly | 88 | enlarged spleen, big spleen
@@ -363,6 +398,7 @@ PEARL: Felty syndrome is long-standing, seropositive (often nodular) rheumatoid 
 ~ Recurrent infections | infections | The consequence of the neutropenia, not one of the three stars.
 
 C: Pancoast syndrome
+TOPIC: Heme & oncology
 FOCUS: superior sulcus (lung apex) tumor
 PEARL: A Pancoast tumor sits in the superior sulcus at the lung apex, usually a non-small cell lung cancer. It invades the lower brachial plexus (C8 to T1) and the sympathetic chain, and can compress the subclavian vessels.
 * Shoulder pain | 86 | arm pain, shoulder and arm pain, pain radiating down the arm, brachial plexopathy, ulnar arm pain
@@ -370,6 +406,7 @@ PEARL: A Pancoast tumor sits in the superior sulcus at the lung apex, usually a 
 * Hand muscle weakness | 72 | hand weakness, hand muscle atrophy, intrinsic hand muscle wasting, weakness of the hand, atrophy of hand muscles
 
 C: Fat embolism syndrome
+TOPIC: Critical care & surgery
 PEARL: Fat embolism follows long-bone (especially femur) or pelvic fractures, typically 24 to 72 hours after injury. Care is supportive; early fixation of fractures lowers the risk.
 SKY: Triangulum
 * Respiratory distress | 90 | hypoxemia, hypoxia, dyspnea, shortness of breath, respiratory failure, ards, tachypnea
@@ -379,6 +416,7 @@ SKY: Triangulum
 ~ Thrombocytopenia | low platelets | A minor Gurd criterion, but outside the classic triad.
 
 C: Lofgren syndrome
+TOPIC: Immunology & rheum
 FOCUS: acute sarcoidosis
 PEARL: Lofgren syndrome is an acute form of sarcoidosis with an excellent prognosis; most cases resolve on their own within 1 to 2 years. Treat symptoms with NSAIDs.
 * Erythema nodosum | 88 | tender nodules on shins, red nodules on shins, painful shin nodules
@@ -387,6 +425,7 @@ PEARL: Lofgren syndrome is an acute form of sarcoidosis with an excellent progno
 ~ Fever | fevers | Often present, but not one of the three classic stars.
 
 C: MEN 1
+TOPIC: Endocrine
 FOCUS: multiple endocrine neoplasia type 1
 MNEMONIC: The 3 P's: Pituitary, Parathyroid, Pancreas
 PEARL: MEN 1 is an autosomal dominant MEN1 (menin) mutation. Hyperparathyroidism is usually the first and most common feature; gastrinomas cause recurrent peptic ulcers (Zollinger-Ellison syndrome).
@@ -395,6 +434,7 @@ PEARL: MEN 1 is an autosomal dominant MEN1 (menin) mutation. Hyperparathyroidism
 * Pancreatic endocrine tumors | 86 | pancreatic tumor, gastrinoma, insulinoma, pancreas, pancreatic neuroendocrine tumor, zollinger ellison, vipoma, glucagonoma
 
 C: MEN 2A
+TOPIC: Endocrine
 FOCUS: multiple endocrine neoplasia type 2A
 PEARL: MEN 2A is a RET proto-oncogene mutation. Screen for and remove a pheochromocytoma before thyroid surgery; prophylactic thyroidectomy is advised in childhood.
 SKY: Libra
@@ -405,6 +445,7 @@ SKY: Libra
 ~ Pituitary adenoma | pituitary tumor, pancreatic tumor, gastrinoma, insulinoma | Those belong to MEN 1.
 
 C: Meigs syndrome
+TOPIC: Heme & oncology
 PEARL: Meigs syndrome resolves once the benign ovarian tumor (usually a fibroma) is removed. A pelvic mass with ascites, an effusion and a raised CA-125 can mimic ovarian cancer.
 SKY: Libra
 * Benign ovarian tumor | 84 | ovarian fibroma, ovarian mass, fibroma, ovarian tumor, ovarian tumour, thecoma, ovarian neoplasm, adnexal mass, pelvic mass, benign ovarian mass
@@ -413,6 +454,7 @@ SKY: Libra
 ~ Elevated CA-125 | ca 125, ca125 | Can be raised and mimic ovarian cancer, but not one of the triad.
 
 C: Wiskott-Aldrich syndrome
+TOPIC: Immunology & rheum
 MNEMONIC: WATER: Wiskott-Aldrich, Thrombocytopenia, Eczema, Recurrent infections
 PEARL: Wiskott-Aldrich is an X-linked WAS gene mutation, so it affects boys. Platelets are small; patients are at risk of autoimmunity and lymphoma, and stem cell transplant is curative.
 * Thrombocytopenia | 88 | low platelets, small platelets, bleeding, petechiae
@@ -420,6 +462,7 @@ PEARL: Wiskott-Aldrich is an X-linked WAS gene mutation, so it affects boys. Pla
 * Recurrent infections | 88 | immunodeficiency, infections, recurrent pyogenic infections, frequent infections
 
 C: Boerhaave syndrome
+TOPIC: GI, renal & lung
 AKA: Mackler triad
 PEARL: Boerhaave syndrome is a full-thickness rupture of the distal esophagus, usually after forceful vomiting. Confirm with a water-soluble contrast esophagram or CT; it is a surgical emergency.
 * Vomiting | 88 | retching, forceful vomiting, emesis, repeated vomiting
@@ -427,6 +470,7 @@ PEARL: Boerhaave syndrome is a full-thickness rupture of the distal esophagus, u
 * Subcutaneous emphysema | 84 | crepitus, subcutaneous air, surgical emphysema, pneumomediastinum, hamman sign
 
 C: SIRS
+TOPIC: Critical care & surgery
 FOCUS: systemic inflammatory response syndrome
 PEARL: Two or more SIRS criteria were the old basis for sepsis; Sepsis-3 now defines sepsis as infection with organ dysfunction (a SOFA rise of 2 or more). SIRS is still a common screen.
 * Abnormal temperature | 90 | fever, hypothermia, temperature over 38, temperature under 36
@@ -435,6 +479,7 @@ PEARL: Two or more SIRS criteria were the old basis for sepsis; Sepsis-3 now def
 * Abnormal white count | 86 | leukocytosis, leukopenia, wbc over 12000, high white count, bandemia, high wbc, low wbc, bands
 
 C: SVC syndrome
+TOPIC: Cardiology
 FOCUS: superior vena cava syndrome
 PEARL: SVC syndrome is most often from cancer, mainly lung cancer and lymphoma, and increasingly from catheters and devices. Get a tissue diagnosis before treating unless the airway or brain is threatened.
 SKY: Corvus
@@ -446,6 +491,7 @@ SKY: Corvus
 ~ Headache | headaches | Common from raised venous pressure in the head, but not one of the four stars.
 
 C: Sheehan syndrome
+TOPIC: Endocrine
 FOCUS: postpartum pituitary necrosis
 PEARL: Sheehan syndrome is ischemic necrosis of the pituitary after severe postpartum hemorrhage; the gland is enlarged and vulnerable in pregnancy. Replace cortisol before thyroid hormone.
 SKY: Sagitta
@@ -458,6 +504,7 @@ SKY: Sagitta
 ~ Diabetes insipidus | di | Rare, since the posterior pituitary is usually spared.
 
 C: Lambert-Eaton syndrome
+TOPIC: Neurology
 FOCUS: Lambert-Eaton myasthenic syndrome
 PEARL: Lambert-Eaton is caused by antibodies to presynaptic voltage-gated calcium channels and is linked to small cell lung cancer, so look for one. Repetitive nerve stimulation at high frequency shows an incremental response.
 * Proximal muscle weakness | 90 | proximal weakness, leg weakness, muscle weakness, weakness
@@ -466,6 +513,7 @@ PEARL: Lambert-Eaton is caused by antibodies to presynaptic voltage-gated calciu
 * Autonomic dysfunction | 78 | dry mouth, constipation, erectile dysfunction, impotence, orthostatic hypotension
 
 C: Sturge-Weber syndrome
+TOPIC: Neurology
 MNEMONIC: STURGE: Sporadic port-wine Stain, Tram-track calcifications, Unilateral, Retardation (intellectual disability), Glaucoma, Epilepsy
 PEARL: Sturge-Weber is a sporadic GNAQ mutation, not inherited. The port-wine stain follows the ophthalmic (V1) distribution, and imaging can show tram-track calcifications.
 * Port-wine stain | 92 | port wine stain, facial port wine stain, nevus flammeus, facial birthmark
@@ -476,6 +524,7 @@ PEARL: Sturge-Weber is a sporadic GNAQ mutation, not inherited. The port-wine st
 ~ Hemiparesis | hemiplegia | Can occur, but not one of tonight's five stars.
 
 C: Angelman syndrome
+TOPIC: Genetics & pediatrics
 PEARL: Angelman syndrome is loss of the maternal UBE3A on chromosome 15q11-13, usually a maternal deletion. The same deletion on the paternal copy causes Prader-Willi syndrome.
 * Severe intellectual disability | 88 | intellectual disability, developmental delay, cognitive impairment
 * Absent speech | 84 | no speech, minimal speech, speech impairment, nonverbal, lack of speech
@@ -485,6 +534,7 @@ PEARL: Angelman syndrome is loss of the maternal UBE3A on chromosome 15q11-13, u
 ~ Microcephaly | small head | Common, but not one of tonight's five stars.
 
 C: Chediak-Higashi syndrome
+TOPIC: Immunology & rheum
 MNEMONIC: PLAIN: Progressive neurodegeneration, Lymphohistiocytosis, Albinism (partial), recurrent pyogenic Infections, peripheral Neuropathy
 PEARL: Chediak-Higashi is an autosomal recessive LYST mutation that impairs phagolysosome formation. Neutrophils carry giant granules; stem cell transplant is the only cure.
 * Progressive neurodegeneration | 66 | neurodegeneration, neurologic deterioration, neurological decline
@@ -495,6 +545,7 @@ PEARL: Chediak-Higashi is an autosomal recessive LYST mutation that impairs phag
 ~ Giant granules | giant lysosomes, giant granules in neutrophils | The lab hallmark, not one of the five clinical stars.
 
 C: Job syndrome
+TOPIC: Immunology & rheum
 FOCUS: STAT3 deficiency
 MNEMONIC: FATED: coarse Facies, cold staphylococcal Abscesses, retained primary Teeth, high IgE, Dermatologic problems (eczema)
 PEARL: Job syndrome (autosomal dominant hyper-IgE syndrome) is a STAT3 mutation that blocks Th17 cells, so neutrophils are not recruited and abscesses are "cold". Expect recurrent staph skin and lung infections.
@@ -505,6 +556,7 @@ PEARL: Job syndrome (autosomal dominant hyper-IgE syndrome) is a STAT3 mutation 
 * Eczema | 86 | dermatitis, eczematoid rash, atopic dermatitis
 
 C: Rett syndrome
+TOPIC: Genetics & pediatrics
 PEARL: Rett syndrome is a de novo MECP2 mutation on the X chromosome and occurs almost only in girls. Development is normal for 6 to 18 months, then regresses.
 * Developmental regression | 88 | regression, loss of milestones, loss of skills
 * Stereotyped hand-wringing | 90 | hand wringing, hand washing movements, loss of purposeful hand use, stereotyped hand movements
@@ -514,6 +566,7 @@ PEARL: Rett syndrome is a de novo MECP2 mutation on the X chromosome and occurs 
 ~ Breathing irregularities | hyperventilation, breath holding | A supportive feature, not one of the five stars.
 
 C: Metabolic syndrome
+TOPIC: Endocrine
 FOCUS: ATP III criteria
 PEARL: Three of the five criteria make the diagnosis. First-line treatment is weight loss and exercise.
 * Central obesity | 92 | abdominal obesity, large waist circumference, waist circumference, obesity, truncal obesity
@@ -523,6 +576,7 @@ PEARL: Three of the five criteria make the diagnosis. First-line treatment is we
 * High fasting glucose | 88 | hyperglycemia, insulin resistance, impaired fasting glucose, diabetes, high blood sugar, elevated glucose
 
 C: Toxic shock syndrome
+TOPIC: Critical care & surgery
 PEARL: Staphylococcal toxic shock is driven by TSST-1, a superantigen, classically with retained tampons or nasal packing. Remove the source and give clindamycin (to stop toxin production) with an anti-staphylococcal drug.
 * Fever | 90 | high fever, fevers
 * Diffuse macular rash | 86 | rash, sunburn like rash, erythroderma, diffuse erythema, red rash
@@ -532,6 +586,7 @@ PEARL: Staphylococcal toxic shock is driven by TSST-1, a superantigen, classical
 ~ Shock | shock | Name the sign behind it: hypotension.
 
 C: Prader-Willi syndrome
+TOPIC: Genetics & pediatrics
 PEARL: Prader-Willi is loss of the paternal copy of chromosome 15q11-13 (deletion or maternal uniparental disomy). Hyperphagia drives severe obesity; locking food away and growth hormone are part of care.
 SKY: Cygnus
 * Neonatal hypotonia | 86 | hypotonia, floppy baby, poor feeding in infancy, low muscle tone, infantile hypotonia, floppy infant, hypotonic infant, poor suck, weak suck, poor muscle tone
@@ -544,6 +599,7 @@ SKY: Cygnus
 ~ Almond-shaped eyes | almond eyes | A typical facial feature, but not one of the six stars.
 
 C: Williams syndrome
+TOPIC: Genetics & pediatrics
 PEARL: Williams syndrome is a microdeletion of chromosome 7q11.23 that includes the elastin gene, which explains the supravalvular aortic stenosis. Check calcium in infancy.
 * Elfin facies | 86 | elfin face, elfin features, pixie face, broad forehead, wide mouth
 * Supravalvular aortic stenosis | 84 | aortic stenosis, svas, supravalvular stenosis, heart defect
@@ -553,6 +609,7 @@ PEARL: Williams syndrome is a microdeletion of chromosome 7q11.23 that includes 
 * Strong verbal skills | 66 | good language skills, verbal strengths, talkative, musical ability
 
 C: Edwards syndrome
+TOPIC: Genetics & pediatrics
 FOCUS: trisomy 18
 PEARL: Trisomy 18 is the second most common autosomal trisomy at birth, and most infants die within the first year. On the quad screen, AFP, hCG and estriol are all low.
 * Rocker-bottom feet | 90 | rocker bottom feet, rocker bottom foot
@@ -564,6 +621,7 @@ PEARL: Trisomy 18 is the second most common autosomal trisomy at birth, and most
 ~ Low-set ears | low set ears | Common, but not one of tonight's six stars.
 
 C: Patau syndrome
+TOPIC: Genetics & pediatrics
 FOCUS: trisomy 13
 PEARL: Trisomy 13 has the worst prognosis of the common trisomies, and most infants die within the first year. Holoprosencephaly reflects failed separation of the forebrain.
 * Holoprosencephaly | 86 | single ventricle, fused hemispheres
@@ -575,6 +633,7 @@ PEARL: Trisomy 13 has the worst prognosis of the common trisomies, and most infa
 ~ Rocker-bottom feet | rocker bottom feet | Can occur, but classic for trisomy 18.
 
 C: Fetal alcohol syndrome
+TOPIC: Genetics & pediatrics
 PEARL: Fetal alcohol syndrome is the leading preventable cause of intellectual disability. No amount of alcohol in pregnancy is known to be safe.
 SKY: Cygnus
 * Smooth philtrum | 90 | flat philtrum, smooth upper lip groove, absent philtrum, flattened philtrum, indistinct philtrum, philtrum, long smooth philtrum
@@ -587,6 +646,7 @@ SKY: Cygnus
 ~ Epicanthal folds | epicanthus | Can occur, but not one of the six stars.
 
 C: Compartment syndrome
+TOPIC: Critical care & surgery
 MNEMONIC: The 6 P's: Pain, Paresthesia, Pallor, Paralysis, Pulselessness, Poikilothermia
 FOCUS: acute, the six P's
 PEARL: Pain out of proportion and pain on passive stretch are the earliest signs; pulselessness is late. A compartment pressure over 30 mm Hg, or a delta pressure under 30, calls for emergent fasciotomy.
@@ -599,6 +659,7 @@ PEARL: Pain out of proportion and pain on passive stretch are the earliest signs
 ~ Tense swollen compartment | swelling, tense compartment, woody compartment | True and early, but not one of the six P's.
 
 C: Down syndrome
+TOPIC: Genetics & pediatrics
 FOCUS: trisomy 21
 PEARL: Most Down syndrome comes from maternal meiotic nondisjunction, and risk rises with maternal age. Screen children for hypothyroidism, hearing and vision problems, and, before contact sports, atlantoaxial instability.
 * Intellectual disability | 92 | developmental delay, cognitive impairment, learning disability
@@ -615,6 +676,7 @@ PEARL: Most Down syndrome comes from maternal meiotic nondisjunction, and risk r
 ~ Sandal gap | sandal gap toe | True, but not one of tonight's eight stars.
 
 C: Cardiac tamponade
+TOPIC: Cardiology
 MNEMONIC: Beck's triad, the 3 D's: Distant heart sounds, Distended neck veins, Decreased blood pressure
 AKA: Beck's triad
 PEARL: Beck's triad plus pulsus paradoxus (a fall of more than 10 mm Hg in systolic pressure on inspiration) points to tamponade. Echo shows diastolic collapse of the right atrium and ventricle; treat unstable patients with pericardiocentesis and give fluids, not diuretics.
@@ -626,6 +688,7 @@ PEARL: Beck's triad plus pulsus paradoxus (a fall of more than 10 mm Hg in systo
 ~ Tachycardia | tachycardic | Usually present, but not part of Beck's triad.
 
 C: Venous thromboembolism
+TOPIC: Cardiology
 FOCUS: risk factors
 AKA: Virchow's triad
 PEARL: Each limb of the triad maps to real risk factors: immobility and long flights (stasis), surgery or trauma (endothelial injury), and malignancy, pregnancy, estrogen or inherited thrombophilia (hypercoagulability).
@@ -634,6 +697,7 @@ PEARL: Each limb of the triad maps to real risk factors: immobility and long fli
 * Hypercoagulability | 88 | hypercoagulable state, hypercoagulable, thrombophilia, increased coagulability, prothrombotic state, hypercoagulation
 
 C: Raised ICP
+TOPIC: Neurology
 FOCUS: raised intracranial pressure
 AKA: Cushing reflex
 PEARL: Cushing's triad is a late sign of brainstem compression and impending herniation. Elevate the head of the bed, give hyperosmolar therapy (mannitol or hypertonic saline) and get neurosurgery involved.
@@ -642,6 +706,7 @@ PEARL: Cushing's triad is a late sign of brainstem compression and impending her
 * Irregular respirations | 78 | irregular breathing, cheyne stokes, cheyne stokes respirations, abnormal breathing, respiratory depression, irregular respiration, apnea, bradypnea, decreased respirations
 
 C: Aortic stenosis
+TOPIC: Cardiology
 FOCUS: symptoms of severe disease
 MNEMONIC: SAD: Syncope, Angina, Dyspnea
 PEARL: Once symptoms appear, survival falls quickly without valve replacement (roughly 5 years after angina, 3 after syncope and 2 after heart failure). The murmur is crescendo-decrescendo at the right upper sternal border, radiating to the carotids.
@@ -653,6 +718,7 @@ SKY: Triangulum Australe
 ~ Pulsus parvus et tardus | parvus et tardus, slow rising pulse | An exam sign, not one of the three symptoms.
 
 C: NPH
+TOPIC: Neurology
 FOCUS: normal pressure hydrocephalus
 MNEMONIC: Wet (urinary incontinence), wobbly (gait disturbance), wacky (dementia)
 PEARL: Imaging shows ventriculomegaly out of proportion to atrophy. Gait improvement after a large-volume lumbar puncture predicts response to a ventriculoperitoneal shunt.
@@ -662,6 +728,7 @@ SKY: Triangulum
 * Dementia | 86 | cognitive decline, cognitive impairment, wacky, memory loss, confusion, memory impairment, cognitive dysfunction
 
 C: Tetralogy of Fallot
+TOPIC: Cardiology
 MNEMONIC: PROVe: Pulmonary stenosis, RV hypertrophy, Overriding aorta, VSD
 PEARL: Tet spells improve with knee-to-chest squatting, which raises systemic vascular resistance and pushes blood through the pulmonary outflow. Chest x-ray shows a boot-shaped heart.
 SKY: Crux
@@ -671,6 +738,7 @@ SKY: Crux
 * Right ventricular hypertrophy | 90 | rvh, right ventricle hypertrophy, boot shaped heart, rv hypertrophy, coeur en sabot, boot shaped, thick right ventricle
 
 C: Parkinson disease
+TOPIC: Neurology
 FOCUS: cardinal signs
 MNEMONIC: TRAP: Tremor at rest, Rigidity, Akinesia (bradykinesia), Postural instability
 PEARL: Parkinson disease is loss of dopaminergic neurons in the substantia nigra pars compacta. Carbidopa-levodopa is the most effective treatment; postural instability tends to come later and responds least.
@@ -682,6 +750,7 @@ PEARL: Parkinson disease is loss of dopaminergic neurons in the substantia nigra
 ~ Masked facies | hypomimia, mask like face | True, but not one of the four cardinal signs.
 
 C: Hyperparathyroidism
+TOPIC: Endocrine
 FOCUS: primary, symptoms of hypercalcemia
 MNEMONIC: Stones (kidney stones), bones (bone pain), groans (abdominal pain), psychiatric moans
 PEARL: Most primary hyperparathyroidism is a single parathyroid adenoma, often found on routine labs. High calcium with an inappropriately normal or high PTH makes the diagnosis.
@@ -692,6 +761,7 @@ PEARL: Most primary hyperparathyroidism is a single parathyroid adenoma, often f
 ~ Polyuria | polydipsia, nephrogenic diabetes insipidus | True, but not one of the four classic complaints.
 
 C: Multiple myeloma
+TOPIC: Heme & oncology
 FOCUS: end-organ damage
 MNEMONIC: CRAB: Calcium high, Renal failure, Anemia, Bone lesions
 PEARL: Look for an M spike on serum protein electrophoresis, Bence Jones protein in urine, rouleaux on smear and punched-out lytic lesions on skeletal survey. Bone marrow plasma cells of 10% or more confirm it.
@@ -704,6 +774,7 @@ SKY: Corvus
 ~ M spike | m protein, monoclonal protein, bence jones protein, rouleaux | Diagnostic findings, but CRAB is the end-organ damage.
 
 C: Ascending cholangitis
+TOPIC: GI, renal & lung
 AKA: Reynolds' pentad
 PEARL: Charcot's triad (fever, jaundice, right upper quadrant pain) plus shock and confusion makes Reynolds' pentad, suppurative cholangitis. Start antibiotics and drain the biliary tree urgently, usually by ERCP.
 * Fever | 92 | fevers, rigors, chills, pyrexia
@@ -713,6 +784,7 @@ PEARL: Charcot's triad (fever, jaundice, right upper quadrant pain) plus shock a
 * Altered mental status | 76 | confusion, ams, delirium, encephalopathy, mental status change
 
 C: TTP
+TOPIC: Heme & oncology
 FOCUS: the classic pentad
 MNEMONIC: FAT RN: Fever, Anemia (microangiopathic hemolytic), Thrombocytopenia, Renal failure, Neurologic symptoms
 PEARL: Severe ADAMTS13 deficiency lets ultra-large von Willebrand multimers build microthrombi. Start plasma exchange urgently; the full pentad is rare at presentation.
@@ -725,6 +797,7 @@ SKY: Auriga
 ~ ADAMTS13 deficiency | adamts13, low adamts13 | The cause, not one of the pentad.
 
 C: Acute rheumatic fever
+TOPIC: Cardiology
 FOCUS: major Jones criteria
 MNEMONIC: JONES: Joints (migratory polyarthritis), O for the heart (carditis), Nodules (subcutaneous), Erythema marginatum, Sydenham chorea
 PEARL: Diagnosis needs evidence of a recent group A strep infection plus two major criteria, or one major and two minor. The long-term damage is to the mitral valve.
@@ -737,6 +810,7 @@ PEARL: Diagnosis needs evidence of a recent group A strep infection plus two maj
 ~ Prolonged PR interval | prolonged pr, first degree av block | A minor criterion, not a major one.
 
 C: Manic episode
+TOPIC: Psychiatry & toxicology
 MNEMONIC: DIGFAST: Distractibility, Impulsivity, Grandiosity, Flight of ideas, Activity increase, Sleep need down, Talkativeness
 PEARL: Mania means an elevated or irritable mood for at least 1 week (any duration if hospitalized) with 3 of these symptoms, or 4 if the mood is only irritable. Psychotic features make it mania by definition, never hypomania.
 SKY: Big Dipper
@@ -750,6 +824,7 @@ SKY: Big Dipper
 ~ Elevated mood | euphoria, euphoric, irritable mood, irritability | The required mood change, not one of the seven DIGFAST symptoms.
 
 C: Major depressive episode
+TOPIC: Psychiatry & toxicology
 MNEMONIC: SIGECAPS: Sleep, Interest loss, Guilt, Energy loss, Concentration, Appetite, Psychomotor change, Suicidal ideation
 PEARL: A major depressive episode needs 5 of 9 symptoms for at least 2 weeks, including depressed mood or loss of interest. Ask every patient directly about suicidal thoughts.
 * Sleep disturbance | 90 | insomnia, hypersomnia, sleep changes, poor sleep, sleeping too much, trouble sleeping
@@ -763,6 +838,7 @@ PEARL: A major depressive episode needs 5 of 9 symptoms for at least 2 weeks, in
 ~ Depressed mood | sadness, low mood, sad mood, depression | The core mood criterion. The eight stars are the SIGECAPS symptoms.
 
 C: Infective endocarditis
+TOPIC: Cardiology
 MNEMONIC: FROM JANE: Fever, Roth spots, Osler nodes, Murmur, Janeway lesions, Anemia, Nail-bed (splinter) hemorrhages, Emboli
 PEARL: Draw three sets of blood cultures before antibiotics and get an echo; the modified Duke criteria make the diagnosis. Injection drug use favors Staphylococcus aureus on the tricuspid valve.
 SKY: Orion
@@ -778,6 +854,7 @@ SKY: Orion
 ~ Glomerulonephritis | hematuria | An immune complex finding, but not one of FROM JANE.
 
 C: Discontinuation syndrome
+TOPIC: Psychiatry & toxicology
 FOCUS: stopping an SSRI or SNRI abruptly
 MNEMONIC: FINISH: Flu-like symptoms, Insomnia, Nausea, Imbalance, Sensory disturbances, Hyperarousal
 PEARL: Most likely with short half-life agents such as paroxetine and venlafaxine, and rare with fluoxetine. Symptoms start within a few days of stopping and usually settle within 1 to 2 weeks, or quickly once the drug is restarted and tapered more slowly.
@@ -793,6 +870,7 @@ SKY: Cygnus
 ~ Serotonin syndrome | serotonin toxicity | The opposite problem: too much serotonin, with clonus, hyperthermia and autonomic instability.
 
 C: Lesch-Nyhan syndrome
+TOPIC: Genetics & pediatrics
 FOCUS: an X-linked purine salvage defect
 MNEMONIC: HGPRT: Hyperuricemia, Gout, Pissed off (aggression, self-mutilation), Retardation (intellectual disability), dysTonia
 PEARL: Absent HGPRT blocks purine salvage, so de novo purine synthesis and uric acid production rise. Allopurinol or febuxostat lowers the uric acid but does not help the neurologic or behavioral features.
@@ -807,6 +885,7 @@ SKY: Cepheus
 ~ Hypotonia | floppy infant, low tone | Common in early infancy, but the classic motor sign is dystonia.
 
 C: Pheochromocytoma
+TOPIC: Endocrine
 FOCUS: the classic paroxysm
 MNEMONIC: 5 P's: Pressure (hypertension), Pain (headache), Perspiration, Palpitations, Pallor
 PEARL: Screen with plasma free metanephrines or 24-hour urine fractionated metanephrines. Before surgery, start an alpha blocker such as phenoxybenzamine and add a beta blocker only after, since unopposed alpha stimulation can cause a hypertensive crisis.
@@ -821,6 +900,7 @@ SKY: Delphinus
 ~ Anxiety | sense of doom, panic, tremor | Common during spells, but outside the 5 P's.
 
 C: Cerebellar syndrome
+TOPIC: Neurology
 FOCUS: exam signs
 MNEMONIC: DANISH: Dysdiadochokinesia, Ataxia, Nystagmus, Intention tremor, Slurred speech, Hypotonia
 PEARL: Cerebellar hemisphere lesions cause signs on the same side as the lesion, while midline (vermis) lesions mainly cause truncal and gait ataxia. Alcohol, stroke, multiple sclerosis and posterior fossa tumors are common causes.
@@ -835,6 +915,7 @@ SKY: Lyra
 ~ Rebound phenomenon | rebound, holmes rebound | A true cerebellar sign, but not one of the DANISH stars.
 
 C: Appendicitis
+TOPIC: GI, renal & lung
 FOCUS: the Alvarado score
 MNEMONIC: MANTRELS: Migration of pain, Anorexia, Nausea or vomiting, Tenderness in the right lower quadrant, Rebound tenderness, Elevated temperature, Leukocytosis, Shift to the left
 PEARL: Right lower quadrant tenderness and leukocytosis score 2 points each and the rest 1, out of 10; a score of 7 or more makes appendicitis likely. Ultrasound comes first in children and pregnancy, CT in most other adults.
@@ -853,6 +934,7 @@ SKY: Teapot
 ~ Obturator sign | obturator | A true sign of appendicitis, but not part of the Alvarado score.
 
 C: AIP
+TOPIC: Heme & oncology
 FOCUS: acute intermittent porphyria
 MNEMONIC: 5 P's: Painful abdomen, Port wine-colored urine, Polyneuropathy, Psychological disturbances, Precipitated by drugs, alcohol or starvation
 PEARL: A porphobilinogen deaminase deficiency that lets porphobilinogen and ALA build up. Treat attacks with IV hemin and glucose, which suppress ALA synthase, and stop the triggering drug.
@@ -868,6 +950,7 @@ SKY: Cassiopeia
 ~ Tachycardia | hypertension | Autonomic signs are common during attacks, but outside the 5 P's.
 
 C: Potter sequence
+TOPIC: Genetics & pediatrics
 AKA: Potter syndrome
 MNEMONIC: POTTER: Pulmonary hypoplasia, Oligohydramnios, Twisted face, Twisted skin, Extremity defects, Renal failure (in utero)
 PEARL: Pulmonary hypoplasia is the usual cause of death. The oligohydramnios that drives it comes from absent fetal urine (bilateral renal agenesis, ARPKD, posterior urethral valves) or from chronic placental insufficiency.

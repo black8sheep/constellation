@@ -146,7 +146,7 @@ function parseBank(txt) {
   const out = []; let cur = null;
   for (const raw of txt.split('\n')) {
     const line = raw.trim(); if (!line || line[0] === '#') continue;
-    const m = line.match(/^(C|AKA|FOCUS|MNEMONIC|PEARL|DATE|SKY)\s*:\s*(.*)$/i);
+    const m = line.match(/^(C|AKA|FOCUS|MNEMONIC|PEARL|DATE|SKY|TOPIC)\s*:\s*(.*)$/i);
     if (m) { const k = m[1].toUpperCase(); if (k === 'C') { cur = { c: m[2], date: '', n: 0, lines: [line] }; out.push(cur); } else if (cur) { if (k === 'DATE') cur.date = m[2]; else cur.lines.push(line); } continue; }
     if (!cur) continue;
     if (line[0] === '*') { const [n] = line.slice(1).split('|').map(x => (x || '').trim()); if (n) cur.n++; cur.lines.push(line); }
@@ -186,8 +186,10 @@ async function page(req, env) {
   if (a < 0) return new Response(html, res);
   const b = html.indexOf('</script>', a);
   const out = html.slice(0, a + BANK_TAG.length) + '\n' + nightBank(nightsFor(new URL(req.url))) + '\n' + html.slice(b);
+  const gcid = String(env.GOOGLE_CLIENT_ID || '').replace(/[^A-Za-z0-9._-]/g, '');
+  const out2 = out.replace('<meta name="gcid" content="">', `<meta name="gcid" content="${gcid}">`);
   const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
-  return new Response(out, { status: 200, headers: h });
+  return new Response(out2, { status: 200, headers: h });
 }
 
 export default {
