@@ -4,8 +4,8 @@
   "compatibility_date": "2026-11-01",
   "main": "worker/index.js",
   "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"] },
-  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "DAYS", "class_name": "Day" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Day"] }],
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "DAYS", "class_name": "Day" }, { "name": "SEEN", "class_name": "Seen" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Day"] }, { "tag": "v2", "new_sqlite_classes": ["Seen"] }],
   // the public Google sign-in client ID (shared with Black Sheep); empty keeps sign-in off
   "vars": { "GOOGLE_CLIENT_ID": "241341988439-5s9v6i7nj2p0nndfkku013kng26k9vf5.apps.googleusercontent.com" }
 }
