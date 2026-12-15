@@ -240,7 +240,7 @@ addEventListener('pagehide',()=>{try{AC&&AC.suspend()}catch(e){}});
 /* ---------- the sky: field stars, the Milky Way and a faint atlas grid. LIFE is how alive the sky is: 1 is a full sky,
    0 is the dead sky after the stars go out (near black, an ember glow on the horizon, ash drifting up). Lighting stars brings it back. ---------- */
 let PANY=0,LOOKEND=0; // while Start tips the view up, the whole sky is drawn this many pixels lower (it slides down into place)
-const sky=$('sky'),sx=sky.getContext('2d');let SW=0,SH=0,DPR=1,DG=0,FIELD=[],STARC=null,PSF={},LIFE=1,LIFET=1,LSP=.04,SHOOT=null,ASH=[],BURSTS=[],FLASH=0;
+let DL=1;const sky=$('sky'),sx=sky.getContext('2d'),skyb=(()=>{const c=document.createElement('canvas');c.id='skyb';c.setAttribute('aria-hidden','true');sky.before(c);return c})(),bx=skyb.getContext('2d');let SW=0,SH=0,DPR=1,DG=0,FIELD=[],STARC=null,PSF={},LIFE=1,LIFET=1,LSP=.04,SHOOT=null,ASH=[],BURSTS=[],FLASH=0;
 // where the camera is, for the sky behind it: cx, cy in map widths from the middle of the ring, z how far in, rot the roll
 const VIEW={cx:0,cy:0,z:1,rot:0},VSM={cx:0,cy:0,z:1};
 const NEBC=[[255,70,170],[70,190,255],[150,90,255],[255,130,60],[60,240,190],[255,95,110],[120,140,255]];
@@ -268,7 +268,7 @@ function makeSky(DG, SD, touch, BAND){
 function psf(rgb){const c=document.createElement('canvas');c.width=c.height=32;const q=c.getContext('2d'),g=q.createRadialGradient(16,16,0,16,16,16);
   g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.1,`rgba(${rgb},.95)`);g.addColorStop(.25,`rgba(${rgb},.28)`);g.addColorStop(.55,`rgba(${rgb},.05)`);g.addColorStop(1,`rgba(${rgb},0)`);q.fillStyle=g;q.fillRect(0,0,32,32);return c}
 
-function skySize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=Math.max(innerHeight,Math.round(sky.getBoundingClientRect().height)||0);sky.width=SW*DPR;sky.height=SH*DPR;
+function skySize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=Math.max(innerHeight,Math.round(sky.getBoundingClientRect().height)||0);DL=Math.min(DPR,1.5);skyb.width=SW*DPR;skyb.height=SH*DPR;sky.width=SW*DL;sky.height=SH*DL; /* the live stars are soft glows: 1.5x looks the same and costs half as much as 2x */drawSky.bk='';
  // the sky is a square tile a little bigger than the screen's diagonal, so it can turn and drift without showing an edge
  DG=Math.ceil(Math.hypot(SW,SH)*1.08);
  // the glow and the many thousands of faint stars are made once; only the brightest stars are drawn live,
@@ -284,17 +284,23 @@ function burst(x,y,big){if(still)return;const now=performance.now(),c=big?NEBC[(
  const n=big?46:18;for(let i=0;i<n;i++){const a=Math.random()*6.28,cc=big&&Math.random()<.6?NEBC[(Math.random()*NEBC.length)|0]:[255,236,190];p.push({a,v:(big?160:90)+Math.random()*(big?260:120),s:1+Math.random()*1.8,c:cc})}
  BURSTS.push({x,y,t0:now,life:big?2.6:1.5,v:big?520:330,big,c,p,r:0,a:0});FLASH=Math.min(1,FLASH+(big?.7:.3))}
 function starBurst(i,k,big){const el=$('cg'+i)?.querySelector(`.sg[data-k="${k}"]`);if(!el)return;const b=el.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,big)}
-function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
+function drawSky(t){let x=bx;x.setTransform(DPR,0,0,DPR,0,0);sx.setTransform(DL,0,0,DL,0,0);
  LIFE+=(LIFET-LIFE)*LSP;FLASH*=.93;const L=LIFE,D=1-L,dt=Math.min(100,Math.max(0,t-(drawSky.lt||t)));drawSky.lt=t;const kv=still?1:1-Math.exp(-dt/260);VSM.cx+=(VIEW.cx-VSM.cx)*kv;VSM.cy+=(VIEW.cy-VSM.cy)*kv;VSM.z+=(VIEW.z-VSM.z)*kv;const V=VSM; // dt keeps rare events at the same rate whatever the frame rate
 
+ for(let i=BURSTS.length-1;i>=0;i--){const B=BURSTS[i],age=(t-B.t0)/1000;if(age>B.life||age<0&&!still){if(age>B.life)BURSTS.splice(i,1);continue}B.age=age;B.r=age*B.v;B.a=Math.pow(1-age/B.life,1.4)}
+ const hx=SW/2,hy=SH/2,zf=1,ox=-V.cx*DG*.06,oy=-V.cy*DG*.06,S0=DG;
+ // the still part of the sky (its colour, the faint stars and the grid) lives on a canvas of its own and is redrawn only when
+ // the camera, the pan or the sky's life changes it; every frame redraws just the live stars on a clear canvas above it
+ const bk=`${L.toFixed(3)}|${Math.round(ox)}|${Math.round(oy)}|${Math.round(PANY)}|${SW}|${SH}`;
+ if(bk!==drawSky.bk){drawSky.bk=bk;
  const g=x.createLinearGradient(0,0,0,SH);g.addColorStop(0,mixc([4,5,10],[7,8,18],L));g.addColorStop(.6,mixc([9,7,12],[14,13,28],L));g.addColorStop(1,mixc([40,14,12],[22,20,36],L));x.fillStyle=g;x.fillRect(0,0,SW,SH);
  // the dead sky: an ember glow along the horizon
  if(D>.02){const e=x.createRadialGradient(SW*.5,SH*1.12,0,SW*.5,SH*1.12,SH*.9);e.addColorStop(0,`rgba(190,62,32,${.42*D})`);e.addColorStop(.55,`rgba(120,32,24,${.16*D})`);e.addColorStop(1,'rgba(90,20,20,0)');x.fillStyle=e;x.fillRect(0,0,SW,SH)}
- for(let i=BURSTS.length-1;i>=0;i--){const B=BURSTS[i],age=(t-B.t0)/1000;if(age>B.life||age<0&&!still){if(age>B.life)BURSTS.splice(i,1);continue}B.age=age;B.r=age*B.v;B.a=Math.pow(1-age/B.life,1.4)}
+
  // everything behind the constellations turns with the camera, and the farther a layer is the less it moves: that is the depth
- const hx=SW/2,hy=SH/2;x.save();
+ x.save();
  x.translate(Math.round(hx),Math.round(hy)); // the sky holds still; faint stars sit on whole pixels so none of them flicker
- const zf=1,ox=-V.cx*DG*.06,oy=-V.cy*DG*.06,S0=DG; // the faint stars never rescale, so they never shimmer
+  // the faint stars never rescale, so they never shimmer
  x.globalCompositeOperation='lighter';
   {const v=Math.min(1,Math.max(0,(L-.04)/.3));if(v>0){x.globalAlpha=v;x.globalCompositeOperation='source-over';const s0=Math.round(S0),y0=Math.round(oy*1.3-S0/2),py=Math.round(PANY)%s0;for(const k of (py?[0,-1,1]:[0]))x.drawImage(STARC,Math.round(ox*1.3-S0/2),y0+py+k*s0,s0,s0);x.globalCompositeOperation='lighter'}}
  x.translate(0,Math.round(PANY)); // brighter stars, grid and the rest ride down with the pan
@@ -303,6 +309,8 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
  x.strokeStyle=`rgba(120,150,210,${.03+.05*L})`;x.lineWidth=1;const gy=SH*1.1*zf+oy,R=Math.hypot(SW,SH)*1.2*zf;
  for(let i=1;i<=7;i++){x.beginPath();x.arc(ox,gy,R*i/7,0,Math.PI*2);x.stroke()}
  for(let i=0;i<24;i++){const a=i*Math.PI/12;x.beginPath();x.moveTo(ox,gy);x.lineTo(ox+Math.cos(a)*R,gy+Math.sin(a)*R);x.stroke()}
+ x.restore()}
+ x=sx;x.clearRect(0,0,SW,SH);x.save();x.translate(Math.round(hx),Math.round(hy));x.translate(0,Math.round(PANY));
  // stars in three layers: the near ones drift and spread the most as the camera moves and zooms
  const cut=1-(.04+.96*L),ZD=DEPTHS.map(d=>Math.pow(V.z,d===.055?.07:d*1.3)),SX=DEPTHS.map(d=>-V.cx*DG*(d===.055?.078:d*1.4)),SY=DEPTHS.map(d=>-V.cy*DG*(d===.055?.078:d*1.4)),H2=DG/2,BS=BURSTS.filter(B=>B.age!==undefined);
  // when the lights are out they are all out: every star, cluster and the Milky Way, until you start relighting
@@ -326,8 +334,8 @@ function drawSky(t){const x=sx;x.setTransform(DPR,0,0,DPR,0,0);
    x.strokeStyle=`rgba(${p.c},${a})`;x.lineWidth=p.s;x.beginPath();x.moveTo(px,py);x.lineTo(px-Math.cos(p.a)*tl,py-Math.sin(p.a)*tl);x.stroke()}}
   x.globalCompositeOperation='source-over'}
  // ash drifting up through the dead sky
- if(D>.1&&!still)for(const p of ASH){p.y-=p.v;p.x+=p.dx+Math.sin(t*.0007+p.ph)*.15;if(p.y<-4){p.y=SH+4;p.x=Math.random()*SW}
-  x.fillStyle=`rgba(${p.s>1.5?'255,140,80':'200,170,160'},${(.12+.35*(p.y/SH))*D})`;x.fillRect(p.x,p.y,p.s,p.s)}
+ if(D>.1&&!still){const f=dt/33;for(const p of ASH){p.y-=p.v*f;p.x+=(p.dx+Math.sin(t*.0007+p.ph)*.15)*f;if(p.y<-4){p.y=SH+4;p.x=Math.random()*SW}
+  x.fillStyle=`rgba(${p.s>1.5?'255,140,80':'200,170,160'},${(.12+.35*(p.y/SH))*D})`;x.fillRect(p.x,p.y,p.s,p.s)}}
  // a rare shooting star, only in a living sky
  // shooting stars, only in a living sky: a quick streak at a slant, brightest in the middle of its run
  if(!still){if(!SHOOT&&L>.4&&Math.random()<dt/6000*L){const a=(.62+Math.random()*.5)*(Math.random()<.5?1:-1)+(Math.random()<.5?0:Math.PI),sp=.9+Math.random()*.7;
@@ -344,8 +352,12 @@ let skyRAF=0,lastF=0;const TILT={x:0,y:0,z:0};
 let SCROLLT=-1e9,SCRT=0;const DE=document.documentElement,deep=()=>scrollY>innerHeight*.5;
 const calm=()=>{SCRT=0;if(!deep())DE.classList.remove('scr')};
 addEventListener('scroll',()=>{SCROLLT=performance.now();if(S.phase!=='end'){if(DE.classList.contains('scr'))DE.classList.remove('scr');return}if(!SCRT&&!DE.classList.contains('scr'))DE.classList.add('scr');clearTimeout(SCRT);SCRT=setTimeout(calm,260)},{passive:true,capture:true});
-// on the results page the sky behind the panels runs at 30 frames a second, and at 15 once you have scrolled down into the results
-function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;const end=S.phase==='end';if(t-lastF<(end?(deep()?66:33):TOUCH&&!CAMA?33:12))return;lastF=t;drawSky(t)}
+// on the results page a calm sky behind the panels is drawn 12 times a second, and 8 once you have scrolled down into the results
+// a calm sky (only the slow twinkle changing) is drawn 15 times a second; anything that moves (the camera, the rush up, a
+// shooting star, a burst of light, the sky dying or relighting) brings it back to full speed at once. Redrawing and re-uploading
+// the full-screen canvas every frame was most of the game's processor time
+const skyBusy=t=>CAMA||SHOOT||BURSTS.length||FLASH>.01||Math.abs(LIFET-LIFE)>.003||t<LOOKEND+200||Math.abs(VIEW.cx-VSM.cx)+Math.abs(VIEW.cy-VSM.cy)+Math.abs(VIEW.z-VSM.z)>.0005;
+function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;const end=S.phase==='end',busy=skyBusy(t);if(t-lastF<(busy?(TOUCH||end?33:16):end?(deep()?125:80):66))return;lastF=t;drawSky(t)}
 skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(()=>{const h=Math.max(innerHeight,Math.round(sky.getBoundingClientRect().height)||0);if(innerWidth===SW&&h<=SH)return;skySize();drawSky(performance.now())},150)}); // a phone's toolbar sliding away while scrolling changes the height only: keep the sky as it is so it never goes blank
 if(still){LIFE=LIFET;drawSky(0)}else requestAnimationFrame(skyLoop); // the first frame waits until the whole script has run
 const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE=LIFET;drawSky(0)}};
