@@ -539,6 +539,9 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .primary,.begin,.ghost,.more{letter-spacing:.03em}
 .title{letter-spacing:.03em;text-shadow:0 4px 0 rgba(5,9,24,.7)}
 .intro .row.pair{width:100%;max-width:380px;margin-left:auto;margin-right:auto}.intro .row.pair>.begin,.intro .row.pair>.duel{flex:1 1 0;min-width:0;padding-left:16px;padding-right:16px}
+/* the two halves stay equal, but Start never gets narrower than its own words (an iPad mini in landscape squeezed them out) */
+.intro .row.pair>.begin{min-width:max-content}
+@media (min-width:700px){.intro .row.pair{max-width:520px}}
 .title{text-transform:uppercase;font-size:clamp(30px,9.6vw,92px)}@media (max-height:600px){.title{font-size:clamp(28px,8vw,60px)}}
 .begin{gap:9px}.begin .bst4,.intro .row.pair .begin .bst4{width:19px;height:19px;fill:#1b1405;opacity:.9}
 /* star and word centred together, the same way as Duel's icon and word */

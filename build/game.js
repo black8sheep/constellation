@@ -353,11 +353,11 @@ let SCROLLT=-1e9,SCRT=0;const DE=document.documentElement,deep=()=>scrollY>inner
 const calm=()=>{SCRT=0;if(!deep())DE.classList.remove('scr')};
 addEventListener('scroll',()=>{SCROLLT=performance.now();if(S.phase!=='end'){if(DE.classList.contains('scr'))DE.classList.remove('scr');return}if(!SCRT&&!DE.classList.contains('scr'))DE.classList.add('scr');clearTimeout(SCRT);SCRT=setTimeout(calm,260)},{passive:true,capture:true});
 // on the results page a calm sky behind the panels is drawn 12 times a second, and 8 once you have scrolled down into the results
-// a calm sky (only the slow twinkle changing) is drawn 15 times a second; anything that moves (the camera, the rush up, a
+// a calm sky (only the slow twinkle changing) is drawn 30 times a second (fewer and the twinkle reads as blinking); anything that moves (the camera, the rush up, a
 // shooting star, a burst of light, the sky dying or relighting) brings it back to full speed at once. Redrawing and re-uploading
 // the full-screen canvas every frame was most of the game's processor time
 const skyBusy=t=>CAMA||SHOOT||BURSTS.length||FLASH>.01||Math.abs(LIFET-LIFE)>.003||t<LOOKEND+200||Math.abs(VIEW.cx-VSM.cx)+Math.abs(VIEW.cy-VSM.cy)+Math.abs(VIEW.z-VSM.z)>.0005;
-function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;const end=S.phase==='end',busy=skyBusy(t);if(t-lastF<(busy?(TOUCH||end?33:16):end?(deep()?125:80):66))return;lastF=t;drawSky(t)}
+function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;const end=S.phase==='end',busy=skyBusy(t);if(t-lastF<(busy?(TOUCH||end?33:16):end?(deep()?125:80):33))return;lastF=t;drawSky(t)}
 skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(()=>{const h=Math.max(innerHeight,Math.round(sky.getBoundingClientRect().height)||0);if(innerWidth===SW&&h<=SH)return;skySize();drawSky(performance.now())},150)}); // a phone's toolbar sliding away while scrolling changes the height only: keep the sky as it is so it never goes blank
 if(still){LIFE=LIFET;drawSky(0)}else requestAnimationFrame(skyLoop); // the first frame waits until the whole script has run
 const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE=LIFET;drawSky(0)}};
