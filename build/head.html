@@ -689,14 +689,14 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .si .st-msg{text-align:center}.st-msg:empty{display:none}.si-fine{font-size:13px;line-height:1.4;color:var(--mist);margin:8px 0 6px!important}.si-alt{margin:0!important}
 .st-acct .si-g{margin-top:4px}
 .rem{margin:0 0 12px;padding:12px 0 0;border-top:1px solid var(--line)}.rem-r{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.rem-c{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--star);cursor:pointer}.rem-c input{width:20px;height:20px;margin:0;accent-color:var(--gilt)}
-.rem select{min-height:38px;padding:0 10px;background:var(--plate);color:var(--star);border:1px solid var(--line);border-radius:8px;font:500 15px/1 var(--sans)}.st-acct .rem p{margin:6px 0 0!important;font-size:13px;color:var(--mist)}
+.rem select{min-height:38px;padding:0 10px;background:var(--plate);color:var(--star);border:1px solid var(--line);border-radius:8px;font:500 15px/1 var(--sans)}.rem p{margin:6px 0 0!important;font-size:13px!important;line-height:1.4;color:var(--mist)!important;text-align:center}.rem .st-msg{color:var(--gilt)!important}
 .dlgbox.pastbox{display:flex;flex-direction:column;overflow:hidden}.pastbox>h2,.pastbox>p,.pastbox>.row{flex:none}.pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
 .pastlist a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--star,#fff);text-decoration:none;font:500 16px/1.2 var(--serif)}
 .pastlist a:hover,.pastlist a:focus-visible{border-color:var(--gilt);background:rgba(220,181,96,.08)}
 .pastlist a.now{border-color:var(--gilt-hi)}
 .pastlist .pn{color:var(--gilt-hi);min-width:3.4em}.pastlist .pd{flex:1;color:var(--mist);font:400 15px/1.2 var(--sans)}.pastlist .pp{color:var(--gilt);font-size:14px}
 .pastbox .row button{flex:1}.cb-p{margin:8px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 20px}
-.cb{text-align:center;margin:14px 0 0}.cb-l{margin:0}.cb-h{margin:8px 0 0;opacity:.75;font-size:.9em}.cb-i{margin-top:10px}
+#cbRem .rem{margin:10px auto 0;max-width:360px}.cb{text-align:center;margin:14px 0 0}.cb-l{margin:0}.cb-h{margin:8px 0 0;opacity:.75;font-size:.9em}.cb-i{margin-top:10px}
 
 /* landscape: lift the menu so it clears the observatory */
 @media (orientation:landscape) and (min-width:700px){.intro:not(.duelroom){padding-top:calc(clamp(4px,1.2vh,14px) + env(safe-area-inset-top))}.intro:not(.duelroom) .night{margin:4px 0 8px}.intro:not(.duelroom) .lede{margin-top:2px}.ghost.archlink{margin-top:8px}}
