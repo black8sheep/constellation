@@ -36,9 +36,10 @@ C: Horner syndrome
 TOPIC: Nervous system
 MNEMONIC: PAM is horny: Ptosis, Anhidrosis, Miosis
 PEARL: Horner syndrome is interrupted sympathetic supply to the eye. A new painful Horner syndrome with neck pain suggests carotid dissection; with shoulder pain and a lung apex mass, think Pancoast tumor.
-* Ptosis | 92 | droopy eyelid, eyelid droop, lid droop, drooping eyelid, partial ptosis, droopy lid
-* Miosis | 90 | constricted pupil, small pupil, pinpoint pupil, pupillary constriction, meiosis
-* Anhidrosis | 82 | hypohidrosis, no sweating, decreased sweating, loss of sweating, absent sweating, anhydrosis, lack of sweating
+SKY: Triangulum Australe
+* Ptosis | 92 | droopy eyelid, eyelid droop, lid droop, drooping eyelid, partial ptosis, droopy lid, upper eyelid ptosis, mild ptosis, eyelid drooping, blepharoptosis
+* Miosis | 90 | constricted pupil, small pupil, pinpoint pupil, pupillary constriction, meiosis, pinpoint pupils, constricted pupils, small pupils, anisocoria, myosis
+* Anhidrosis | 82 | hypohidrosis, no sweating, decreased sweating, loss of sweating, absent sweating, anhydrosis, lack of sweating, facial anhidrosis, no sweat, ipsilateral anhidrosis, hypohydrosis
 ~ Enophthalmos | sunken eye | Apparent enophthalmos is sometimes described, but the classic triad is ptosis, miosis and anhidrosis.
 
 C: Wernicke encephalopathy
@@ -251,12 +252,12 @@ TOPIC: Behavioral health
 PEARL: Serotonin syndrome comes on within hours of a serotonergic drug change. Clonus and hyperreflexia (worse in the legs) separate it from NMS. Stop the drugs, give benzodiazepines, and use cyproheptadine if needed.
 SKY: Little Dipper
 * Clonus | 86 | inducible clonus, ocular clonus, myoclonus, ankle clonus, spontaneous clonus, myoclonic jerks, clonic
-* Hyperreflexia | 86 | increased reflexes, brisk reflexes, hyperreflexic, exaggerated reflexes, hyperactive reflexes, high reflexes
-* Tremor | 80 | tremors, shaking, tremulousness, shakes, trembling, shaky
-* Agitation | 82 | altered mental status, confusion, restlessness, anxiety, delirium, agitated, restless, hypervigilance
-* Hyperthermia | 84 | fever, high temperature, high fever, febrile, hyperpyrexia, elevated temperature
+* Hyperreflexia | 86 | increased reflexes, brisk reflexes, hyperreflexic, exaggerated reflexes, hyperactive reflexes, high reflexes, brisk deep tendon reflexes, hyperactive dtrs, brisk dtrs
+* Tremor | 80 | tremors, shaking, tremulousness, shakes, trembling, shaky, tremulous
+* Agitation | 82 | altered mental status, confusion, restlessness, anxiety, delirium, agitated, restless, hypervigilance, ams, confused, delirious, anxious
+* Hyperthermia | 84 | fever, high temperature, high fever, febrile, hyperpyrexia, elevated temperature, hot, hyperthermic, high temp
 * Diaphoresis | 80 | sweating, sweats, sweaty, excessive sweating, perspiration, diaphoretic, hyperhidrosis
-* Diarrhea | 74 | diarrhoea, hyperactive bowel sounds, loose stools, increased bowel sounds, gi hyperactivity, watery stools
+* Diarrhea | 74 | diarrhoea, hyperactive bowel sounds, loose stools, increased bowel sounds, gi hyperactivity, watery stools, diarhea, diarrea, hyperactive bowel
 ~ Mydriasis | dilated pupils | True, but not one of tonight's seven stars.
 ~ Tachycardia | fast heart rate | True, but not one of tonight's seven stars.
 ~ Rigidity | lead pipe rigidity | Generalized rigidity points to NMS, though severe serotonin syndrome can have it in the legs.
@@ -338,25 +339,28 @@ SKY: Auriga
 C: Klinefelter syndrome
 TOPIC: Reproductive
 PEARL: 47,XXY causes primary hypogonadism: high FSH and LH with low testosterone. Testosterone replacement helps virilization and bone density but does not restore fertility.
-* Tall stature | 84 | tall, long legs, eunuchoid body habitus, long limbs
-* Gynecomastia | 90 | breast enlargement, breast development, gynaecomastia
-* Small firm testes | 88 | small testes, testicular atrophy, small testicles, hypogonadism
-* Infertility | 86 | azoospermia, low sperm count, oligospermia, sterility
-* Decreased body hair | 70 | sparse body hair, reduced facial hair, little facial hair, decreased facial hair, sparse hair
+SKY: Delphinus
+* Tall stature | 84 | tall, long legs, eunuchoid body habitus, long limbs, tall height, tall and thin, long arms, eunuchoid habitus
+* Gynecomastia | 90 | breast enlargement, breast development, gynaecomastia, male breast enlargement, man boobs, gynecomasia, gynocomastia
+* Small firm testes | 88 | small testes, testicular atrophy, small testicles, hypogonadism, small firm testicles, testicular hypoplasia, small testis, microorchidism, primary hypogonadism
+* Infertility | 86 | azoospermia, low sperm count, oligospermia, sterility, infertile, male infertility, no sperm, sterile
+* Decreased body hair | 70 | sparse body hair, reduced facial hair, little facial hair, decreased facial hair, sparse hair, reduced body hair, sparse pubic hair, scant body hair, less body hair, decreased pubic hair
 ~ Learning disability | language delay, learning problems | Common, but not one of tonight's five stars.
 
 C: Cushing syndrome
 TOPIC: Endocrine
 FOCUS: exam findings
 PEARL: The most common cause is exogenous glucocorticoids. Screen for endogenous disease with a 24-hour urine free cortisol, late-night salivary cortisol or 1 mg overnight dexamethasone suppression test, then use ACTH to separate ACTH-dependent from adrenal causes.
-* Central obesity | 90 | truncal obesity, abdominal obesity, weight gain, centripetal obesity
-* Moon facies | 90 | round face, moon face, facial plethora, moon shaped face
-* Buffalo hump | 88 | dorsocervical fat pad, dorsal fat pad, interscapular fat pad
-* Purple striae | 88 | violaceous striae, abdominal striae, wide purple striae, stretch marks, striae
-* Proximal muscle weakness | 76 | proximal myopathy, muscle weakness, proximal weakness, steroid myopathy
+SKY: Cassiopeia
+* Central obesity | 90 | truncal obesity, abdominal obesity, weight gain, centripetal obesity, central adiposity, truncal adiposity, abdominal fat, belly fat, visceral obesity, obesity
+* Moon facies | 90 | round face, moon face, facial plethora, moon shaped face, moon shaped facies, cushingoid facies, rounded face, puffy face
+* Buffalo hump | 88 | dorsocervical fat pad, dorsal fat pad, interscapular fat pad, interscapular fat, upper back fat, dorsocervical fat, fat pad, hump
+* Purple striae | 88 | violaceous striae, abdominal striae, wide purple striae, stretch marks, striae, violet striae, red striae, abdominal stretch marks, purplish striae
+* Proximal muscle weakness | 76 | proximal myopathy, muscle weakness, proximal weakness, steroid myopathy, proximal muscle wasting, hip weakness, difficulty climbing stairs, trouble rising from chair, thigh weakness, myopathy
 ~ Hypertension | high blood pressure | True, but tonight's stars are exam findings.
 ~ Easy bruising | bruising, thin skin | True, but not one of tonight's five stars.
 ~ Hyperglycemia | diabetes | True, but tonight's stars are exam findings.
+~ Hirsutism | acne | True, but not one of tonight's five stars.
 
 C: Behcet syndrome
 TOPIC: Musculoskeletal & skin
@@ -394,9 +398,10 @@ PEARL: Plummer-Vinson syndrome (postcricoid esophageal webs with iron deficiency
 C: Felty syndrome
 TOPIC: Musculoskeletal & skin
 PEARL: Felty syndrome is long-standing, seropositive (often nodular) rheumatoid arthritis with splenomegaly and neutropenia. Infections from the neutropenia are the main danger.
-* Rheumatoid arthritis | 90 | ra, seropositive rheumatoid arthritis, arthritis, rheumatoid
-* Splenomegaly | 88 | enlarged spleen, big spleen
-* Neutropenia | 86 | low neutrophils, low white count, leukopenia, granulocytopenia
+SKY: Triangulum Australe
+* Rheumatoid arthritis | 90 | ra, seropositive rheumatoid arthritis, arthritis, rheumatoid, rheumatoid disease, seropositive ra, inflammatory arthritis, polyarthritis
+* Splenomegaly | 88 | enlarged spleen, big spleen, spleen enlargement, splenic enlargement, large spleen, splenomegally
+* Neutropenia | 86 | low neutrophils, low white count, leukopenia, granulocytopenia, low anc, low neutrophil count, neutropaenia, agranulocytosis, low wbc, leucopenia
 ~ Recurrent infections | infections | The consequence of the neutropenia, not one of the three stars.
 
 C: Pancoast syndrome
@@ -431,9 +436,11 @@ TOPIC: Endocrine
 FOCUS: multiple endocrine neoplasia type 1
 MNEMONIC: The 3 P's: Pituitary, Parathyroid, Pancreas
 PEARL: MEN 1 is an autosomal dominant MEN1 (menin) mutation. Hyperparathyroidism is usually the first and most common feature; gastrinomas cause recurrent peptic ulcers (Zollinger-Ellison syndrome).
-* Pituitary adenoma | 88 | pituitary tumor, prolactinoma, pituitary, pituitary tumour
-* Parathyroid hyperplasia | 90 | hyperparathyroidism, parathyroid, parathyroid adenoma, primary hyperparathyroidism, hypercalcemia
-* Pancreatic endocrine tumors | 86 | pancreatic tumor, gastrinoma, insulinoma, pancreas, pancreatic neuroendocrine tumor, zollinger ellison, vipoma, glucagonoma
+SKY: Libra
+* Pituitary adenoma | 88 | pituitary tumor, prolactinoma, pituitary, pituitary tumour, pituitary adenomas, acromegaly, pituitary macroadenoma, prolactin secreting tumor
+* Parathyroid hyperplasia | 90 | hyperparathyroidism, parathyroid, parathyroid adenoma, primary hyperparathyroidism, hypercalcemia, high pth, parathyroid adenomas, hyperparathyroid
+* Pancreatic endocrine tumors | 86 | pancreatic tumor, gastrinoma, insulinoma, pancreas, pancreatic neuroendocrine tumor, zollinger ellison, vipoma, glucagonoma, pancreatic net, pnet, islet cell tumor, pancreatic islet tumor, pancreatic endocrine tumor
+~ Medullary thyroid carcinoma | mtc, pheochromocytoma, pheo | That belongs to MEN 2.
 
 C: MEN 2A
 TOPIC: Endocrine
@@ -459,9 +466,11 @@ C: Wiskott-Aldrich syndrome
 TOPIC: Immune system
 MNEMONIC: WATER: Wiskott-Aldrich, Thrombocytopenia, Eczema, Recurrent infections
 PEARL: Wiskott-Aldrich is an X-linked WAS gene mutation, so it affects boys. Platelets are small; patients are at risk of autoimmunity and lymphoma, and stem cell transplant is curative.
-* Thrombocytopenia | 88 | low platelets, small platelets, bleeding, petechiae
-* Eczema | 88 | atopic dermatitis, dermatitis
-* Recurrent infections | 88 | immunodeficiency, infections, recurrent pyogenic infections, frequent infections
+SKY: Triangulum
+* Thrombocytopenia | 88 | low platelets, small platelets, bleeding, petechiae, thrombocytopaenia, low platelet count, microthrombocytopenia, low plt, decreased platelets
+* Eczema | 88 | atopic dermatitis, dermatitis, eczematous rash, atopic eczema, excema, exzema, eczematous dermatitis
+* Recurrent infections | 88 | immunodeficiency, infections, recurrent pyogenic infections, frequent infections, recurrent bacterial infections, opportunistic infections, immune deficiency, recurrent otitis media, sinopulmonary infections
+~ Lymphoma | malignancy | A later risk, but not one of the three stars.
 
 C: Boerhaave syndrome
 TOPIC: Gastrointestinal
@@ -475,10 +484,13 @@ C: SIRS
 TOPIC: Multisystem disorders
 FOCUS: systemic inflammatory response syndrome
 PEARL: Two or more SIRS criteria were the old basis for sepsis; Sepsis-3 now defines sepsis as infection with organ dysfunction (a SOFA rise of 2 or more). SIRS is still a common screen.
-* Abnormal temperature | 90 | fever, hypothermia, temperature over 38, temperature under 36
-* Tachycardia | 92 | heart rate over 90, fast heart rate, high heart rate
-* Tachypnea | 88 | respiratory rate over 20, high respiratory rate, rapid breathing, low paco2, paco2 under 32
-* Abnormal white count | 86 | leukocytosis, leukopenia, wbc over 12000, high white count, bandemia, high wbc, low wbc, bands
+SKY: Sagitta
+* Abnormal temperature | 90 | fever, hypothermia, temperature over 38, temperature under 36, hyperthermia, febrile, pyrexia, temperature abnormality, high temperature, low temperature, temp over 38, temp under 36
+* Tachycardia | 92 | heart rate over 90, fast heart rate, high heart rate, tachycardic, hr over 90, rapid heart rate, heart rate above 90, elevated heart rate
+* Tachypnea | 88 | respiratory rate over 20, high respiratory rate, rapid breathing, low paco2, paco2 under 32, tachypnoea, rr over 20, fast breathing, tachypneic, increased respiratory rate, hyperventilation
+* Abnormal white count | 86 | leukocytosis, leukopenia, wbc over 12000, high white count, bandemia, high wbc, low wbc, bands, abnormal wbc, wbc under 4000, low white count, white count, elevated wbc, abnormal white cell count, bands over 10
+~ Hypotension | low blood pressure, shock | Points to septic shock, but blood pressure is not a SIRS criterion.
+~ Altered mental status | ams, confusion | Part of qSOFA, not SIRS.
 
 C: SVC syndrome
 TOPIC: Cardiovascular
@@ -528,12 +540,14 @@ PEARL: Sturge-Weber is a sporadic GNAQ mutation, not inherited. The port-wine st
 C: Angelman syndrome
 TOPIC: Multisystem disorders
 PEARL: Angelman syndrome is loss of the maternal UBE3A on chromosome 15q11-13, usually a maternal deletion. The same deletion on the paternal copy causes Prader-Willi syndrome.
-* Severe intellectual disability | 88 | intellectual disability, developmental delay, cognitive impairment
-* Absent speech | 84 | no speech, minimal speech, speech impairment, nonverbal, lack of speech
-* Ataxia | 84 | ataxic gait, puppet like gait, unsteady gait, jerky movements
-* Happy demeanor | 88 | inappropriate laughter, frequent laughter, happy puppet, laughing, smiling, excitable
-* Seizures | 82 | epilepsy, seizure
+SKY: Cepheus
+* Severe intellectual disability | 88 | intellectual disability, developmental delay, cognitive impairment, mental retardation, severe developmental delay, learning disability, intellectual impairment, global developmental delay
+* Absent speech | 84 | no speech, minimal speech, speech impairment, nonverbal, lack of speech, speechless, mute, mutism, no words, little speech, severe speech delay
+* Ataxia | 84 | ataxic gait, puppet like gait, unsteady gait, jerky movements, ataxic, gait ataxia, balance problems, wide based gait, puppet gait
+* Happy demeanor | 88 | inappropriate laughter, frequent laughter, happy puppet, laughing, smiling, excitable, happy, happy personality, cheerful, laughter, happy disposition, excessive laughter
+* Seizures | 82 | epilepsy, seizure, epileptic seizures, convulsions, seizure disorder, fits
 ~ Microcephaly | small head | Common, but not one of tonight's five stars.
+~ Hand flapping | flapping | Common, but not one of tonight's five stars.
 
 C: Chediak-Higashi syndrome
 TOPIC: Immune system
@@ -551,11 +565,13 @@ TOPIC: Immune system
 FOCUS: STAT3 deficiency
 MNEMONIC: FATED: coarse Facies, cold staphylococcal Abscesses, retained primary Teeth, high IgE, Dermatologic problems (eczema)
 PEARL: Job syndrome (autosomal dominant hyper-IgE syndrome) is a STAT3 mutation that blocks Th17 cells, so neutrophils are not recruited and abscesses are "cold". Expect recurrent staph skin and lung infections.
-* Coarse facies | 76 | coarse face, coarse facial features, broad nose
-* Cold staphylococcal abscesses | 88 | cold abscesses, staph abscesses, abscesses, skin abscesses, recurrent abscesses
-* Retained primary teeth | 82 | retained baby teeth, retained deciduous teeth, retained teeth
-* High IgE | 90 | elevated ige, increased ige, hyper ige, ige
-* Eczema | 86 | dermatitis, eczematoid rash, atopic dermatitis
+SKY: Cepheus
+* Coarse facies | 76 | coarse face, coarse facial features, broad nose, broad nasal bridge, coarse features, prominent forehead, facial coarseness
+* Cold staphylococcal abscesses | 88 | cold abscesses, staph abscesses, abscesses, skin abscesses, recurrent abscesses, staphylococcal abscesses, staph aureus abscesses, recurrent staph infections, boils, furuncles, recurrent skin abscesses
+* Retained primary teeth | 82 | retained baby teeth, retained deciduous teeth, retained teeth, retained primary dentition, failure to shed baby teeth, double row of teeth, persistent primary teeth
+* High IgE | 90 | elevated ige, increased ige, hyper ige, ige, elevated serum ige, very high ige, high immunoglobulin e, hyperige
+* Eczema | 86 | dermatitis, eczematoid rash, atopic dermatitis, eczematous rash, excema, eczematous dermatitis, atopic eczema
+~ Eosinophilia | eosinophils | Common, but not one of the five stars.
 
 C: Rett syndrome
 TOPIC: Multisystem disorders
@@ -652,26 +668,28 @@ TOPIC: Musculoskeletal & skin
 MNEMONIC: The 6 P's: Pain, Paresthesia, Pallor, Paralysis, Pulselessness, Poikilothermia
 FOCUS: acute, the six P's
 PEARL: Pain out of proportion and pain on passive stretch are the earliest signs; pulselessness is late. A compartment pressure over 30 mm Hg, or a delta pressure under 30, calls for emergent fasciotomy.
-* Pain out of proportion | 92 | severe pain, pain on passive stretch, pain with passive stretch, pain
-* Paresthesia | 88 | numbness, tingling, pins and needles, paraesthesia
-* Pallor | 80 | pale skin, pale
-* Paralysis | 80 | weakness, motor weakness, paresis
-* Pulselessness | 82 | absent pulse, no pulse, weak pulse, decreased pulses
-* Poikilothermia | 70 | cold limb, coolness, cold extremity, perishingly cold
+SKY: Cygnus
+* Pain out of proportion | 92 | severe pain, pain on passive stretch, pain with passive stretch, pain, pain on passive stretching, pain out of proportion to exam, excruciating pain, disproportionate pain, increasing pain
+* Paresthesia | 88 | numbness, tingling, pins and needles, paraesthesia, paresthesias, paraesthesias, sensory loss, decreased sensation, altered sensation, parasthesia
+* Pallor | 80 | pale skin, pale, pale limb, pallid, white limb, paleness, pale extremity
+* Paralysis | 80 | weakness, motor weakness, paresis, paralyzed, paralysed, loss of motor function, motor deficit, inability to move, cant move
+* Pulselessness | 82 | absent pulse, no pulse, weak pulse, decreased pulses, pulseless, absent pulses, loss of pulse, diminished pulses, nonpalpable pulse, no distal pulse
+* Poikilothermia | 70 | cold limb, coolness, cold extremity, perishingly cold, cold, cool limb, cold skin, cool extremity, coldness, poikilothermy, cool to touch
 ~ Tense swollen compartment | swelling, tense compartment, woody compartment | True and early, but not one of the six P's.
 
 C: Down syndrome
 TOPIC: Multisystem disorders
 FOCUS: trisomy 21
 PEARL: Most Down syndrome comes from maternal meiotic nondisjunction, and risk rises with maternal age. Screen children for hypothyroidism, hearing and vision problems, and, before contact sports, atlantoaxial instability.
-* Intellectual disability | 92 | developmental delay, cognitive impairment, learning disability
-* Upslanting palpebral fissures | 84 | upslanting eyes, epicanthal folds, almond shaped eyes, slanted eyes
-* Flat facial profile | 84 | flat face, flat nasal bridge, flat facies, brachycephaly, flat occiput
-* Single palmar crease | 88 | simian crease, simian line, single transverse palmar crease, palmar crease, transverse palmar crease
-* Hypotonia | 86 | low muscle tone, floppy baby, floppy
-* Atrioventricular septal defect | 86 | avsd, endocardial cushion defect, av canal defect, heart defect, congenital heart disease
-* Duodenal atresia | 84 | double bubble, double bubble sign
-* Brushfield spots | 76 | iris spots, white spots on iris
+SKY: Leo
+* Intellectual disability | 92 | developmental delay, cognitive impairment, learning disability, mental retardation, global developmental delay, low iq, intellectual impairment
+* Upslanting palpebral fissures | 84 | upslanting eyes, epicanthal folds, almond shaped eyes, slanted eyes, up slanting eyes, upward slanting eyes, mongoloid slant, oblique palpebral fissures
+* Flat facial profile | 84 | flat face, flat nasal bridge, flat facies, brachycephaly, flat occiput, flat profile, midface hypoplasia, flat nose, flattened face
+* Single palmar crease | 88 | simian crease, simian line, single transverse palmar crease, palmar crease, transverse palmar crease, single crease, single palm crease, one palmar crease, transverse crease
+* Hypotonia | 86 | low muscle tone, floppy baby, floppy, hypotonic, poor muscle tone, low tone, decreased tone, floppy infant
+* Atrioventricular septal defect | 86 | avsd, endocardial cushion defect, av canal defect, heart defect, congenital heart disease, atrioventricular canal, av septal defect, endocardial cushion defects, complete av canal, chd, heart defects
+* Duodenal atresia | 84 | double bubble, double bubble sign, duodenal obstruction, duodenal stenosis, duodenal atresa
+* Brushfield spots | 76 | iris spots, white spots on iris, brushfield, brushfield spot, speckled iris, iris speckles
 ~ Hirschsprung disease | hirschsprung, aganglionic megacolon | Associated, but not one of tonight's eight stars.
 ~ Leukemia | all, aml, acute leukemia | A higher risk, but not one of tonight's eight stars.
 ~ Early Alzheimer disease | alzheimer, dementia | Common in adults, but not one of tonight's eight stars.
@@ -694,18 +712,21 @@ TOPIC: Cardiovascular
 FOCUS: risk factors
 AKA: Virchow's triad
 PEARL: Each limb of the triad maps to real risk factors: immobility and long flights (stasis), surgery or trauma (endothelial injury), and malignancy, pregnancy, estrogen or inherited thrombophilia (hypercoagulability).
-* Venous stasis | 88 | stasis, immobility, immobilization, slow blood flow, blood stasis, stasis of blood flow
-* Endothelial injury | 84 | vessel wall injury, endothelial damage, vascular injury, vessel injury, endothelial dysfunction, vessel damage, trauma to vessel wall
-* Hypercoagulability | 88 | hypercoagulable state, hypercoagulable, thrombophilia, increased coagulability, prothrombotic state, hypercoagulation
+SKY: Libra
+* Venous stasis | 88 | stasis, immobility, immobilization, slow blood flow, blood stasis, stasis of blood flow, immobile, bed rest, prolonged immobilization, long flight, venous pooling, sluggish flow, decreased blood flow
+* Endothelial injury | 84 | vessel wall injury, endothelial damage, vascular injury, vessel injury, endothelial dysfunction, vessel damage, trauma to vessel wall, endothelial, vascular damage, vessel wall damage, vascular endothelial injury, endothelial trauma
+* Hypercoagulability | 88 | hypercoagulable state, hypercoagulable, thrombophilia, increased coagulability, prothrombotic state, hypercoagulation, thrombophilic, clotting disorder, increased clotting, procoagulant state, hypercoaguability, hypercoagulabilty
 
 C: Raised ICP
 TOPIC: Nervous system
 FOCUS: raised intracranial pressure
 AKA: Cushing reflex
 PEARL: Cushing's triad is a late sign of brainstem compression and impending herniation. Elevate the head of the bed, give hyperosmolar therapy (mannitol or hypertonic saline) and get neurosurgery involved.
-* Hypertension | 86 | high blood pressure, high bp, widened pulse pressure, wide pulse pressure, hypertensive, systolic hypertension, increased blood pressure
-* Bradycardia | 90 | low heart rate, slow heart rate, bradycardic, slow pulse
-* Irregular respirations | 78 | irregular breathing, cheyne stokes, cheyne stokes respirations, abnormal breathing, respiratory depression, irregular respiration, apnea, bradypnea, decreased respirations
+SKY: Triangulum
+* Hypertension | 86 | high blood pressure, high bp, widened pulse pressure, wide pulse pressure, hypertensive, systolic hypertension, increased blood pressure, htn, elevated bp, raised blood pressure, high systolic pressure
+* Bradycardia | 90 | low heart rate, slow heart rate, bradycardic, slow pulse, low pulse, low hr, decreased heart rate, slow hr, bradycardiac
+* Irregular respirations | 78 | irregular breathing, cheyne stokes, cheyne stokes respirations, abnormal breathing, respiratory depression, irregular respiration, apnea, bradypnea, decreased respirations, irregular rr, agonal breathing, ataxic breathing, biot breathing, biots respirations, abnormal respirations, irregular respiratory pattern, irregular breaths
+~ Papilledema | papilloedema, optic disc swelling | A sign of raised ICP, but Cushing's triad is hypertension, bradycardia and irregular breathing.
 
 C: Aortic stenosis
 TOPIC: Cardiovascular
@@ -829,14 +850,15 @@ C: Major depressive episode
 TOPIC: Behavioral health
 MNEMONIC: SIGECAPS: Sleep, Interest loss, Guilt, Energy loss, Concentration, Appetite, Psychomotor change, Suicidal ideation
 PEARL: A major depressive episode needs 5 of 9 symptoms for at least 2 weeks, including depressed mood or loss of interest. Ask every patient directly about suicidal thoughts.
-* Sleep disturbance | 90 | insomnia, hypersomnia, sleep changes, poor sleep, sleeping too much, trouble sleeping
-* Loss of interest | 92 | anhedonia, decreased interest, interest
-* Guilt | 86 | worthlessness, excessive guilt, feelings of worthlessness
-* Low energy | 88 | fatigue, decreased energy, loss of energy, tiredness, energy
-* Poor concentration | 86 | decreased concentration, indecisiveness, difficulty concentrating, concentration
-* Appetite change | 86 | weight loss, weight gain, decreased appetite, increased appetite, appetite
-* Psychomotor change | 78 | psychomotor retardation, psychomotor agitation, psychomotor slowing, psychomotor
-* Suicidal ideation | 90 | suicidality, suicidal thoughts, thoughts of death, recurrent thoughts of death, si, suicide
+SKY: Teapot
+* Sleep disturbance | 90 | insomnia, hypersomnia, sleep changes, poor sleep, sleeping too much, trouble sleeping, sleep problems, sleeping more, sleeping less, cant sleep, early morning awakening
+* Loss of interest | 92 | anhedonia, decreased interest, interest, loss of pleasure, lack of interest, no interest, apathy
+* Guilt | 86 | worthlessness, excessive guilt, feelings of worthlessness, guilty, guilt feelings, worthless, self blame, inappropriate guilt
+* Low energy | 88 | fatigue, decreased energy, loss of energy, tiredness, energy, tired, lethargy, exhaustion, fatigued
+* Poor concentration | 86 | decreased concentration, indecisiveness, difficulty concentrating, concentration, trouble concentrating, cant concentrate, poor focus, inattention
+* Appetite change | 86 | weight loss, weight gain, decreased appetite, increased appetite, appetite, appetite changes, weight change, poor appetite, loss of appetite, overeating
+* Psychomotor change | 78 | psychomotor retardation, psychomotor agitation, psychomotor slowing, psychomotor, slowed movements, motor slowing
+* Suicidal ideation | 90 | suicidality, suicidal thoughts, thoughts of death, recurrent thoughts of death, si, suicide, suicidal, suicidal thinking, wanting to die, death wish, thoughts of suicide
 ~ Depressed mood | sadness, low mood, sad mood, depression | The core mood criterion. The eight stars are the SIGECAPS symptoms.
 
 C: Infective endocarditis
@@ -966,3 +988,105 @@ SKY: Lyra
 * Renal failure in utero | 82 | renal failure, kidney failure, renal agenesis, bilateral renal agenesis, absent kidneys, kidney agenesis, renal dysplasia, arpkd, polycystic kidneys, fetal anuria
 ~ Posterior urethral valves | puv, urethral valves | A cause of the oligohydramnios, not one of its features.
 ~ Polyhydramnios | too much amniotic fluid | The opposite: polyhydramnios points to poor fetal swallowing, such as esophageal or duodenal atresia.
+
+C: SIADH
+TOPIC: Endocrine
+FOCUS: syndrome of inappropriate ADH secretion
+PEARL: Euvolemic hyponatremia with low serum osmolality, urine osmolality above 100 and urine sodium above 40; classic causes are small cell lung cancer, CNS disease, pneumonia and drugs (SSRIs, carbamazepine, cyclophosphamide). Treat with fluid restriction, and correct chronic hyponatremia no faster than 8 to 10 mEq/L in 24 hours to avoid osmotic demyelination.
+DATE: 2026-12-20
+SKY: Cassiopeia
+* Hyponatremia | 92 | low sodium, hyponatraemia, low na, low serum sodium, hypo na, hyponatermia, hyponatrimia, dilutional hyponatremia, low plasma sodium
+* Low serum osmolality | 80 | low serum osm, low plasma osmolality, serum hypoosmolality, hypoosmolality, hypo osmolality, low osmolality, low osm, plasma hypoosmolality, low posm, hypotonic serum, hypotonicity
+* Concentrated urine | 78 | high urine osmolality, high urine osm, urine osm over 100, inappropriately concentrated urine, high uosm, urine osmolality greater than serum, urine more concentrated than serum, hypertonic urine, concentrated urine
+* High urine sodium | 74 | urine sodium over 40, elevated urine sodium, high urine na, urinary sodium wasting, natriuresis, high una, urine na over 40, increased urinary sodium, high urinary sodium
+* Euvolemia | 72 | euvolemic, normal volume status, clinically euvolemic, no edema, normovolemia, normovolemic, euvolaemia, euvolemic state, no volume depletion, normal volume
+~ Small cell lung cancer | sclc, small cell carcinoma, oat cell | The classic paraneoplastic cause, not a feature.
+~ Low uric acid | hypouricemia, low urate, low bun | A supportive lab clue, but not one of tonight's five stars.
+~ Cerebral salt wasting | csw, salt wasting | Looks similar, but those patients are hypovolemic; SIADH is euvolemic.
+
+C: Nephritic syndrome
+TOPIC: Renal & urinary
+MNEMONIC: PHAROH: Proteinuria, Hematuria, Azotemia, RBC casts, Oliguria, Hypertension
+PEARL: Glomerular inflammation lets red cells leak into the urine, so dysmorphic RBCs and RBC casts point to a glomerular source, and proteinuria stays below 3.5 g/day. Post-streptococcal GN follows strep infection by 2 to 4 weeks with low C3, while IgA nephropathy flares within days of a mucosal infection.
+DATE: 2026-12-21
+SKY: Lyra
+* Proteinuria | 74 | protein in urine, mild proteinuria, subnephrotic proteinuria, proteinuria under 3.5, albuminuria, protein urine, urine protein, proteinurea
+* Hematuria | 94 | blood in urine, haematuria, cola colored urine, cola urine, tea colored urine, dark urine, red urine, gross hematuria, microscopic hematuria, smoky urine, dysmorphic red cells, hematuira, bloody urine
+* Azotemia | 76 | high bun, high creatinine, elevated creatinine, rising creatinine, aki, acute kidney injury, renal failure, kidney failure, uremia, low gfr, azotaemia, azotemai, renal insufficiency
+* RBC casts | 84 | red cell casts, red blood cell casts, rbc cast, red cell cast, erythrocyte casts, casts
+* Oliguria | 78 | low urine output, decreased urine output, oligouria, oliguric, little urine, low uop, anuria, reduced urine
+* Hypertension | 86 | high blood pressure, htn, high bp, hypertensive, raised bp, hypertenion
+~ Periorbital edema | edema, oedema, swelling, puffy eyes, facial swelling | Common from salt and water retention, but not in PHAROH.
+~ Low complement | low c3, hypocomplementemia | A clue to the cause (post-strep, lupus, MPGN), not a PHAROH member.
+
+C: 5p deletion syndrome
+TOPIC: Multisystem disorders
+PEARL: Cri-du-chat syndrome: a usually de novo deletion of the short arm of chromosome 5 (5p15) gives a high-pitched, mewing infant cry from laryngeal anomalies that fades with age. Microcephaly and moderate to severe intellectual disability persist, and a VSD is the classic heart defect.
+DATE: 2026-12-22
+SKY: Delphinus
+* Microcephaly | 86 | small head, small head circumference, microcephalic, low head circumference, microcepahly, microcephally, microcefaly
+* Intellectual disability | 84 | mental retardation, developmental delay, cognitive impairment, learning disability, global developmental delay, intellectual impairment, cognitive disability, intelectual disability
+* High-pitched cry | 90 | cat like cry, catlike cry, cat cry, mewing cry, mewing, high pitched cry, shrill cry, kitten cry, meowing cry, meowing, cri du chat, abnormal cry, cry like a cat
+* Epicanthal folds | 70 | epicanthic folds, epicanthus, epicanthal fold, eye folds, epicanthal, epicantal folds, epicanthial folds
+* Cardiac abnormalities | 72 | vsd, ventricular septal defect, heart defects, congenital heart disease, chd, cardiac defects, heart disease, septal defect, heart murmur, cardiac anomalies
+~ Hypertelorism | wide set eyes, widely spaced eyes | A common facial finding, but not one of tonight's five stars.
+~ Hypotonia | low tone, floppy baby | Common in infancy, but not one of tonight's five stars.
+
+C: Parinaud syndrome
+TOPIC: Nervous system
+AKA: Dorsal midbrain syndrome
+PEARL: Compression of the dorsal midbrain and pretectum, classically by a pineal germinoma in an adolescent boy, often with obstructive hydrocephalus from compression of the cerebral aqueduct.
+DATE: 2026-12-23
+SKY: Corvus
+* Upgaze palsy | 88 | vertical gaze palsy, upward gaze palsy, impaired upgaze, cant look up, cannot look up, loss of upgaze, supranuclear vertical gaze palsy, paralysis of upward gaze, upgaze paralysis, vertical gaze paralysis, upgaze, up gaze palsy
+* Light-near dissociation | 76 | light near dissociation, pseudo argyll robertson pupils, pseudo argyll robertson, argyll robertson pupils, argyll robertson, pupils react to accommodation not light, mid dilated pupils, poorly reactive pupils, sluggish pupils, light near
+* Convergence-retraction nystagmus | 68 | convergence retraction nystagmus, retraction nystagmus, nystagmus, convergence nystagmus, nystagmus retractorius, retractory nystagmus
+* Eyelid retraction | 64 | lid retraction, collier sign, colliers sign, upper lid retraction, tucked lids, eyelid, lid
+~ Pineal tumor | pinealoma, germinoma, pineal germinoma, pineal mass | The classic cause in young males, not a feature.
+~ Hydrocephalus | obstructive hydrocephalus, aqueductal stenosis | Often accompanies it from aqueduct compression, but not one of the four stars.
+~ Setting sun sign | sunset eyes | Seen in infants with hydrocephalus; in this tetrad, the stars are upgaze palsy and lid retraction.
+
+C: VACTERL association
+TOPIC: Multisystem disorders
+MNEMONIC: VACTERL: Vertebral defects, Anal atresia, Cardiac defects, Tracheoesophageal fistula, Esophageal atresia, Renal anomalies, Limb defects
+PEARL: Diagnosed when at least 3 components occur together with no other explanation. A newborn with esophageal atresia who drools and cannot pass a nasogastric tube should be screened for the rest with echocardiography, renal ultrasound and spine films.
+DATE: 2026-12-24
+SKY: Big Dipper
+* Vertebral defects | 84 | vertebral anomalies, hemivertebrae, hemivertebra, butterfly vertebrae, spinal anomalies, spine defects, vertebral malformations, scoliosis, sacral agenesis, vertebral
+* Anal atresia | 86 | imperforate anus, anorectal malformation, anorectal atresia, no anus, absent anus, anal stenosis, anal
+* Cardiac defects | 86 | heart defects, congenital heart disease, chd, vsd, ventricular septal defect, tetralogy of fallot, cardiac anomalies, cardiac malformations, heart anomalies, cardiac
+* Tracheoesophageal fistula | 84 | te fistula, tef, tracheo esophageal fistula, tracheoesophageal, fistula, tracheo oesophageal fistula, tracheoesophagel fistula, tracheal fistula
+* Esophageal atresia | 80 | oesophageal atresia, blind esophageal pouch, esophageal pouch, cant pass ng tube, coiled ng tube, esophagus atresia, atresia of the esophagus, esophogeal atresia, eosophageal atresia
+* Renal anomalies | 80 | renal defects, kidney anomalies, kidney defects, renal agenesis, horseshoe kidney, renal dysplasia, hydronephrosis, vesicoureteral reflux, vur, renal malformations, renal
+* Limb defects | 82 | limb anomalies, radial ray defects, radial aplasia, absent radius, thumb hypoplasia, absent thumb, polydactyly, syndactyly, limb malformations, limb
+~ Single umbilical artery | two vessel cord, 2 vessel cord | Common in VACTERL, but not one of its seven letters.
+~ Polyhydramnios | polyhydramnios | A prenatal clue from esophageal atresia, not one of the seven letters.
+
+C: GAD
+TOPIC: Behavioral health
+FOCUS: generalized anxiety disorder
+MNEMONIC: Worry WARTS: Wound up (muscle tension), Worn out (fatigue), Absentminded (poor concentration), Restless, Touchy (irritability), Sleepless (sleep disturbance)
+PEARL: Excessive, hard-to-control worry about many things on most days for at least 6 months, with at least 3 of these 6 symptoms (only 1 in children). First-line treatment is CBT and an SSRI or SNRI; buspirone is an alternative, and benzodiazepines are for short-term use only.
+DATE: 2026-12-25
+SKY: Cygnus
+* Muscle tension | 72 | tense muscles, muscle tightness, muscular tension, wound up, tension, tight muscles, tense, muscle aches
+* Fatigue | 82 | easily fatigued, tired, tiredness, worn out, fatigability, exhaustion, low energy, lethargy, fatiguability
+* Poor concentration | 80 | difficulty concentrating, trouble concentrating, cant concentrate, mind going blank, mind goes blank, absentminded, absent minded, distractibility, inattention, impaired concentration, concentration
+* Restlessness | 86 | restless, keyed up, on edge, feeling on edge, fidgety, agitation, psychomotor agitation, restlessnes
+* Irritability | 84 | irritable, touchy, easily annoyed, short tempered, irritabilty, irritablity, grumpy, angry
+* Sleep disturbance | 84 | insomnia, trouble sleeping, difficulty sleeping, poor sleep, sleepless, sleep problems, unsatisfying sleep, cant sleep, sleep disruption, difficulty falling asleep, sleep
+~ Excessive worry | worry, worrying, anxiety, nervousness | The core criterion, not one of the 6 associated symptoms.
+~ Palpitations | racing heart, tachycardia, sweating, shortness of breath | Autonomic symptoms fit panic attacks better; they are not among the 6 GAD symptoms.
+
+C: Refeeding syndrome
+TOPIC: Multisystem disorders
+PEARL: Insulin released with refeeding drives phosphate, potassium and magnesium into cells; hypophosphatemia is the hallmark and can cause heart failure, respiratory failure and rhabdomyolysis. In patients at risk, start feeds slowly, give thiamine before carbohydrates, and check electrolytes daily.
+DATE: 2026-12-26
+SKY: Auriga
+* Hypophosphatemia | 88 | low phosphate, low phosphorus, low phos, hypophosphataemia, hypophos, low po4, hypophosphotemia, low serum phosphate, hypophosphatemai
+* Hypokalemia | 84 | low potassium, low k, hypokalaemia, low serum potassium, hypo k, hypokalmia, hypokalemai
+* Hypomagnesemia | 80 | low magnesium, low mag, low mg, hypomagnesaemia, hypo mg, hypomagnesmia, hypomag
+* Thiamine deficiency | 70 | low thiamine, vitamin b1 deficiency, b1 deficiency, low b1, wernicke encephalopathy, wernicke, wernickes, thiamine, beriberi, vitamin b1, thiamin deficiency
+* Fluid retention | 66 | sodium retention, salt and water retention, edema, oedema, swelling, fluid overload, volume overload, peripheral edema, sodium and water retention, water retention, salt retention
+~ Hyperglycemia | high glucose, high blood sugar | Can occur as carbohydrate returns, but not one of tonight's five stars.
+~ Arrhythmia | arrhythmias, cardiac arrhythmia | A dangerous consequence of the electrolyte shifts, not a star itself.
