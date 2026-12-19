@@ -169,15 +169,30 @@ const BANK = parseBank(BANK_TXT);
 const dayNum = d => Math.max(1, Math.round((new Date(d + 'T12:00') - new Date(LAUNCH + 'T12:00')) / 864e5) + 1);
 const strHash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return x >>> 0; };
 const SIZE = c => c.n <= 3 ? 0 : c.n === 4 ? 1 : c.n === 5 ? 2 : c.n === 6 ? 3 : 4, NSIZE = 5;
-function pickNight(day) {
+// Before ROT_FROM the old day-number rotation (past nights replay unchanged); from then on each open slot takes, of its size,
+// the constellation shown longest ago. Must give exactly what build/game.js pickNight gives.
+const ROT_FROM = '2026-12-20';
+const addDay = (d, k) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + k); return t.toISOString().slice(0, 10); };
+function fillNight(day, choose) {
   const slot = new Array(NSIZE).fill(null), extra = [];
   BANK.filter(c => c.date === day).forEach(c => { const z = SIZE(c); if (!slot[z]) slot[z] = c; else extra.push(c); });
-  const pools = [...Array(NSIZE).keys()].map(z => BANK.filter(c => SIZE(c) === z && (!c.date || c.date < day)).sort((x, y) => strHash(x.c) - strHash(y.c)));
-  const used = new Set(slot.filter(Boolean));
-  const from = z => { const pl = pools[z]; if (!pl.length) return null; const st = (dayNum(day) - 1) % pl.length; for (let i = 0; i < pl.length; i++) { const c = pl[(st + i) % pl.length]; if (!used.has(c)) { used.add(c); return c; } } return null; };
+  const used = new Set(slot.filter(Boolean)), pools = [];
+  const from = z => { const pl = pools[z] || (pools[z] = BANK.filter(c => SIZE(c) === z && (!c.date || c.date < day)).sort((x, y) => strHash(x.c) - strHash(y.c))); if (!pl.length) return null; const c = choose(pl, used); if (c) used.add(c); return c || null; };
   for (let z = 0; z < NSIZE; z++) if (!slot[z]) slot[z] = extra.shift() || from(z);
   for (let z = 0; z < NSIZE; z++) if (!slot[z]) for (const d of [1, -1, 2, -2, 3, -3, 4, -4]) { const y = z + d; if (y >= 0 && y < NSIZE) { const c = from(y); if (c) { slot[z] = c; break; } } }
   return slot.filter(Boolean).slice(0, 5);
+}
+const oldPick = day => fillNight(day, (pl, used) => { const st = (dayNum(day) - 1) % pl.length; for (let i = 0; i < pl.length; i++) { const c = pl[(st + i) % pl.length]; if (!used.has(c)) return c; } return null; });
+const lru = (pl, used, last) => { let best = null, bt = '~'; for (const c of pl) { if (used.has(c)) continue; const t = last.get(c) || ''; if (t < bt) { best = c; bt = t; } } return best; };
+let SHOWN = null;
+function shownBefore(day) {
+  if (!SHOWN || SHOWN.upto > day) SHOWN = { upto: LAUNCH, last: new Map() };
+  while (SHOWN.upto < day) { const d = SHOWN.upto, L = SHOWN.last; (d < ROT_FROM ? oldPick(d) : fillNight(d, (pl, used) => lru(pl, used, L))).forEach(c => L.set(c, d)); SHOWN.upto = addDay(d, 1); }
+  return SHOWN.last;
+}
+function pickNight(day) {
+  let last = null;
+  return day < ROT_FROM ? oldPick(day) : fillNight(day, (pl, used) => lru(pl, used, last || (last = shownBefore(day))));
 }
 const isoDay = t => new Date(t).toISOString().slice(0, 10);
 const DAY_RE = /^\d{4}-\d\d-\d\d$/;

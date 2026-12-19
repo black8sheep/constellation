@@ -1,7 +1,8 @@
 # CONSTELLATION BANK
-# Each constellation is either a named syndrome (Down syndrome, Horner syndrome, Wallenberg syndrome) or a condition whose
-# features have a definitive mnemonic or a named triad, tetrad or pentad (multiple myeloma: CRAB; mania: DIGFAST;
-# Beck's triad; Reynolds' pentad). Never a general disease without a fixed, named feature set (narcolepsy, Meniere disease).
+# Each constellation is anything with a classic, fixed combination of signs, symptoms or findings: a named syndrome
+# (Down syndrome, Horner syndrome), a named triad, tetrad or pentad (Beck's triad, Whipple triad), a mnemonic set (CRAB,
+# DIGFAST), a criteria set (preeclampsia severe features, PTSD clusters), a toxidrome or a classic exam or ECG pattern.
+# Never a condition whose feature list is not settled in standard references.
 # Each star is one of its classic features.
 #   C:        the syndrome, shown to the player as the title and in the sky. Keep it short (24 characters or fewer)
 #   FOCUS:    optional qualifier shown under the title, e.g. "end-organ damage", "exam findings". Use it rather than a long title
@@ -1090,3 +1091,379 @@ SKY: Auriga
 * Fluid retention | 66 | sodium retention, salt and water retention, edema, oedema, swelling, fluid overload, volume overload, peripheral edema, sodium and water retention, water retention, salt retention
 ~ Hyperglycemia | high glucose, high blood sugar | Can occur as carbohydrate returns, but not one of tonight's five stars.
 ~ Arrhythmia | arrhythmias, cardiac arrhythmia | A dangerous consequence of the electrolyte shifts, not a star itself.
+
+C: Hemochromatosis
+TOPIC: Gastrointestinal
+FOCUS: the classic triad
+PEARL: Hereditary hemochromatosis is most often homozygous HFE C282Y and shows up as high transferrin saturation and ferritin. Treat with phlebotomy; patients with cirrhosis carry a high risk of hepatocellular carcinoma.
+DATE: 2026-12-20
+SKY: Triangulum
+* Cirrhosis | 86 | liver cirrhosis, hepatic cirrhosis, liver fibrosis, cirrhotic liver, chronic liver disease, liver damage, cirrosis
+* Diabetes mellitus | 88 | diabetes, hyperglycemia, high blood sugar, high glucose, pancreatic diabetes, insulin deficiency, dm, diabetic
+* Skin hyperpigmentation | 84 | bronze skin, bronzing, bronze discoloration, skin darkening, hyperpigmented skin, slate gray skin, pigmentation, tanned skin, hyperpigmentation
+~ Arthropathy | arthritis, joint pain | Common, often in the 2nd and 3rd MCP joints, but not in the classic triad.
+~ Cardiomyopathy | heart failure, restrictive cardiomyopathy | A serious complication, but not in the classic triad.
+~ Hypogonadism | low testosterone, erectile dysfunction | From pituitary iron, but not in the classic triad.
+
+C: Meniere disease
+TOPIC: Nervous system
+FOCUS: the classic tetrad
+PEARL: Endolymphatic hydrops gives attacks of vertigo lasting 20 minutes to 12 hours with low-frequency sensorineural hearing loss that fluctuates and worsens over time. Start with salt restriction and diuretics; vertigo lasting seconds with head turns suggests BPPV instead.
+DATE: 2026-12-20
+SKY: Corvus
+* Episodic vertigo | 92 | vertigo, spinning, room spinning, dizziness, recurrent vertigo, vertigo attacks, spinning sensation, verigo, vertiginous
+* Sensorineural hearing loss | 88 | hearing loss, deafness, low frequency hearing loss, fluctuating hearing loss, snhl, decreased hearing, hard of hearing, hearing impairment
+* Tinnitus | 90 | ringing in the ears, ear ringing, ringing, buzzing in the ear, tinitus, tinnitis, roaring in the ear
+* Aural fullness | 70 | ear fullness, fullness in the ear, ear pressure, pressure in the ear, plugged ear, blocked ear, aural pressure, full ear
+~ Nystagmus | horizontal nystagmus | Seen during attacks, but not one of the four stars.
+~ Nausea and vomiting | nausea, vomiting | Common with the vertigo, but not one of the four stars.
+
+C: Preeclampsia
+TOPIC: Pregnancy & childbirth
+FOCUS: severe features
+PEARL: Any one severe feature after 20 weeks makes it preeclampsia with severe features: give magnesium sulfate for seizure prophylaxis, treat blood pressure of 160/110 or higher within an hour (labetalol, hydralazine or nifedipine), and deliver at 34 weeks, or sooner if unstable. Proteinuria is not needed for the diagnosis once a severe feature is present.
+DATE: 2026-12-20
+SKY: Cygnus
+* Severe hypertension | 90 | bp over 160, systolic over 160, diastolic over 110, bp 160 110, severe range blood pressure, very high blood pressure, high blood pressure, hypertension, hypertensive, htn, severe range bp
+* Thrombocytopenia | 82 | low platelets, platelets under 100000, platelets under 100k, low platelet count, thrombocytopaenia, low plt
+* Elevated liver enzymes | 80 | high liver enzymes, transaminitis, high ast, high alt, elevated lfts, high lfts, ruq pain, right upper quadrant pain, epigastric pain, liver injury
+* Renal insufficiency | 74 | creatinine over 1.1, high creatinine, doubled creatinine, kidney injury, aki, acute kidney injury, renal failure, kidney failure, oliguria
+* Pulmonary edema | 72 | pulmonary oedema, fluid in lungs, flash pulmonary edema, crackles, dyspnea, shortness of breath, lung edema
+* Cerebral or visual symptoms | 84 | headache, severe headache, new headache, visual disturbance, visual changes, blurry vision, blurred vision, scotomata, photopsia, vision changes
+~ Proteinuria | protein in urine | Part of the diagnosis, but not a severe feature.
+~ Seizure | seizures, eclampsia | A seizure makes it eclampsia.
+
+C: Tuberous sclerosis
+TOPIC: Multisystem disorders
+PEARL: Tuberous sclerosis complex is autosomal dominant (TSC1 hamartin or TSC2 tuberin), with hamartomas in many organs. Infantile spasms are a classic presentation and respond well to vigabatrin; screen for renal angiomyolipomas and subependymal giant cell astrocytomas.
+DATE: 2026-12-20
+SKY: Orion
+* Ash-leaf spots | 86 | ash leaf spots, ash leaf macules, hypomelanotic macules, hypopigmented macules, white spots, hypopigmented patches, ashleaf spots, depigmented macules
+* Facial angiofibromas | 84 | angiofibromas, adenoma sebaceum, facial angiofibroma, malar angiofibromas, angiofibroma
+* Shagreen patch | 70 | shagreen patches, connective tissue nevus, leathery skin patch, orange peel skin, shagreen, shagrin patch
+* Seizures | 88 | epilepsy, infantile spasms, seizure, convulsions, seizure disorder, west syndrome
+* Intellectual disability | 76 | developmental delay, mental retardation, cognitive impairment, learning disability, intellectual impairment, global developmental delay
+* Cortical tubers | 72 | cortical tuber, brain tubers, cerebral tubers, cortical hamartomas, subependymal nodules, candle guttering, brain hamartomas, subependymal giant cell astrocytoma, sega
+* Cardiac rhabdomyoma | 78 | rhabdomyoma, rhabdomyomas, cardiac rhabdomyomas, heart rhabdomyoma, cardiac tumor, heart tumor
+* Renal angiomyolipoma | 80 | angiomyolipoma, angiomyolipomas, kidney angiomyolipoma, renal aml, renal hamartoma, kidney tumors
+~ Mitral regurgitation | mitral valve | In the HAMARTOMAS mnemonic, but not one of tonight's eight stars.
+~ Retinal hamartomas | retinal hamartoma, retinal phakoma | A major criterion, but not one of tonight's eight stars.
+
+C: Neurogenic shock
+TOPIC: Nervous system
+FOCUS: the classic triad
+PEARL: Loss of sympathetic tone after a cervical or high thoracic cord injury (above T6) leaves vagal tone unopposed, so hypotension comes with bradycardia and warm skin, not the tachycardia and cold skin of hemorrhagic shock. Rule out bleeding first, then give fluids and norepinephrine, with atropine for bradycardia.
+DATE: 2026-12-21
+SKY: Triangulum Australe
+* Hypotension | 92 | low blood pressure, low bp, hypotensive, low map, decreased blood pressure, hypotention
+* Bradycardia | 88 | slow heart rate, low heart rate, bradycardic, slow pulse, low pulse, low hr, brady
+* Warm dry skin | 76 | warm skin, warm extremities, flushed skin, vasodilation, peripheral vasodilation, warm and dry skin, pink skin, dry skin, warm peripheries
+~ Spinal shock | flaccid paralysis, areflexia | Loss of reflexes below the injury, a separate idea from neurogenic shock.
+~ Tachycardia | fast heart rate | Expected in hemorrhagic shock; neurogenic shock gives bradycardia.
+
+C: Ehlers-Danlos syndrome
+TOPIC: Musculoskeletal & skin
+FOCUS: classic features
+PEARL: Ehlers-Danlos syndromes are defects in collagen synthesis or processing; the classic type is usually COL5A1 or COL5A2 (type V collagen). The vascular type (COL3A1, type III collagen) risks arterial, bowel and uterine rupture and is the deadliest.
+DATE: 2026-12-21
+SKY: Crux
+* Joint hypermobility | 90 | hypermobile joints, hypermobility, double jointed, loose joints, joint laxity, lax joints, hyperextensible joints, flexible joints, joint dislocations, dislocations, subluxations
+* Skin hyperextensibility | 88 | stretchy skin, hyperelastic skin, elastic skin, skin elasticity, hyperextensible skin, stretchable skin, velvety skin, soft skin
+* Atrophic scars | 74 | poor wound healing, cigarette paper scars, papyraceous scars, wide scars, widened scars, tissue fragility, fragile skin, skin fragility, delayed wound healing
+* Easy bruising | 80 | bruising, bruises easily, bruises, easy bruisability, ecchymoses, bleeding tendency, bruise easily
+~ Aortic root dilation | aortic dissection, aortic aneurysm | More typical of Marfan syndrome, not one of the four stars.
+
+C: Tension pneumothorax
+TOPIC: Respiratory
+PEARL: Tension pneumothorax is a clinical diagnosis, so do not wait for a chest x-ray. Decompress with a large-bore needle (4th or 5th intercostal space at the midaxillary line in adults, or the 2nd intercostal space at the midclavicular line), then place a chest tube.
+DATE: 2026-12-21
+SKY: Cepheus
+* Tracheal deviation | 82 | trachea deviated, deviated trachea, tracheal shift, mediastinal shift, trachea shifted away, contralateral tracheal deviation, tracheal deviation away
+* Absent breath sounds | 90 | decreased breath sounds, diminished breath sounds, no breath sounds, reduced breath sounds, unilateral absent breath sounds, quiet chest, absent air entry, decreased air entry
+* Hyperresonance | 84 | hyperresonant, hyper resonance, hyperresonant percussion, tympany, tympanic, resonant percussion, hyperresonace
+* Hypotension | 86 | low blood pressure, low bp, hypotensive, shock, obstructive shock, hemodynamic instability
+* Jugular venous distension | 80 | jvd, distended neck veins, raised jvp, elevated jvp, high jvp, neck vein distension, jugular distension, distended jugular veins, engorged neck veins
+~ Tachycardia | fast heart rate | Present, but not one of tonight's five stars.
+~ Hypoxia | low oxygen, desaturation | Present, but not one of tonight's five stars.
+
+C: Salicylate toxicity
+TOPIC: Multisystem disorders
+FOCUS: aspirin overdose
+PEARL: Salicylates stimulate the respiratory center first, then uncouple oxidative phosphorylation, giving a mixed respiratory alkalosis and anion gap metabolic acidosis. Give sodium bicarbonate to alkalinize serum and urine, and dialyze for severe toxicity, altered mental status or pulmonary edema; intubation is dangerous because it removes the protective hyperventilation.
+DATE: 2026-12-21
+SKY: Little Dipper
+* Tinnitus | 90 | ringing in the ears, ear ringing, ringing, tinitus, tinnitis, buzzing in the ears, hearing loss
+* Hyperventilation | 86 | respiratory alkalosis, tachypnea, rapid breathing, deep breathing, fast breathing, hyperpnea, tachypnoea, low pco2
+* Anion gap metabolic acidosis | 88 | metabolic acidosis, high anion gap acidosis, agma, anion gap acidosis, acidosis, high anion gap, lactic acidosis
+* Hyperthermia | 76 | fever, high temperature, febrile, hyperpyrexia, hot, elevated temperature
+* Nausea and vomiting | 82 | nausea, vomiting, emesis, throwing up, gi upset, nauseated
+* Altered mental status | 74 | confusion, ams, delirium, agitation, lethargy, coma, seizures, encephalopathy, confused
+* Noncardiogenic pulmonary edema | 66 | pulmonary edema, pulmonary oedema, ards, noncardiogenic edema, acute lung injury, fluid in lungs, non cardiogenic pulmonary edema
+~ Diaphoresis | sweating | Common, but not one of tonight's seven stars.
+
+C: Ruptured AAA
+TOPIC: Cardiovascular
+FOCUS: abdominal aortic aneurysm rupture
+PEARL: Only about half of ruptures show the full triad, and the pain is often mistaken for renal colic in older smokers. An unstable patient goes straight to open or endovascular repair, with permissive hypotension until the aorta is controlled.
+DATE: 2026-12-22
+SKY: Libra
+* Abdominal or back pain | 90 | abdominal pain, back pain, flank pain, belly pain, severe abdominal pain, tearing pain, low back pain, pain radiating to back, abd pain
+* Hypotension | 88 | low blood pressure, low bp, hypotensive, shock, hemorrhagic shock, hypovolemic shock, syncope
+* Pulsatile abdominal mass | 84 | pulsatile mass, pulsating mass, expansile mass, pulsatile, palpable aorta, abdominal mass, pulsating abdomen
+~ Tachycardia | fast heart rate | Common in rupture, but not in the triad.
+~ Flank ecchymosis | grey turner sign | Retroperitoneal bleeding can bruise the flanks, but it is not in the triad.
+
+C: Narcolepsy
+TOPIC: Behavioral health
+FOCUS: the classic tetrad
+PEARL: Narcolepsy type 1 is loss of hypocretin (orexin) neurons in the lateral hypothalamus; CSF hypocretin is low, and the MSLT shows a short sleep latency with 2 or more sleep-onset REM periods. Treat sleepiness with modafinil or stimulants and cataplexy with sodium oxybate.
+DATE: 2026-12-22
+SKY: Sagitta
+* Excessive daytime sleepiness | 92 | daytime sleepiness, sleep attacks, hypersomnolence, excessive sleepiness, falling asleep during the day, eds, sleepiness, irresistible sleep
+* Cataplexy | 88 | sudden loss of muscle tone, loss of muscle tone with emotion, muscle weakness with laughter, cataplectic attacks, sudden muscle weakness, catoplexy, cataplexi
+* Hypnagogic hallucinations | 82 | hypnopompic hallucinations, hallucinations when falling asleep, hallucinations, sleep hallucinations, hypnogogic hallucinations, vivid dreams
+* Sleep paralysis | 84 | paralysis on waking, paralysis when falling asleep, cant move on waking, sleep paralyses, waking paralysis
+~ Disrupted nighttime sleep | fragmented sleep, insomnia | Common, and sometimes called a fifth feature, but not in the classic tetrad.
+
+C: Addison disease
+TOPIC: Endocrine
+FOCUS: primary adrenal insufficiency
+PEARL: Autoimmune adrenalitis is the most common cause in high-income countries. High ACTH darkens the skin and loss of aldosterone causes the hyperkalemia; a low cortisol that rises poorly after cosyntropin confirms it. In adrenal crisis, give hydrocortisone and IV fluids without waiting for results.
+DATE: 2026-12-22
+SKY: Sickle of Leo
+* Hyperpigmentation | 88 | skin darkening, bronze skin, darkened skin, hyperpigmented skin, buccal pigmentation, darkened palmar creases, tanned skin, pigmentation
+* Hypotension | 86 | low blood pressure, low bp, orthostatic hypotension, hypotensive, postural hypotension, dizziness on standing
+* Hyponatremia | 84 | low sodium, hyponatraemia, low na, low serum sodium, hyponatermia
+* Hyperkalemia | 82 | high potassium, hyperkalaemia, high k, elevated potassium, raised potassium, hyperkalmia
+* Hypoglycemia | 74 | low blood sugar, low glucose, low blood glucose, hypoglycaemia, low sugar, hypoglycemic
+* Fatigue | 80 | tiredness, weakness, tired, lethargy, exhaustion, malaise, fatigued, low energy
+~ Weight loss | anorexia | Common, but not one of tonight's six stars.
+~ Salt craving | craving salt | Classic, but not one of tonight's six stars.
+
+C: Chronic liver disease
+TOPIC: Gastrointestinal
+FOCUS: stigmata on exam
+PEARL: Many of these signs come from estrogen the failing liver cannot clear (spider angiomas, palmar erythema, gynecomastia, testicular atrophy) or from portal hypertension (caput medusae, ascites). Asterixis signals hepatic encephalopathy; treat with lactulose and rifaximin.
+DATE: 2026-12-22
+SKY: Teapot
+* Jaundice | 90 | icterus, scleral icterus, yellow skin, yellow eyes, hyperbilirubinemia, jaundiced, yellowing
+* Spider angiomas | 84 | spider nevi, spider naevi, spider angioma, spider telangiectasias, vascular spiders, spider nevus
+* Palmar erythema | 82 | red palms, liver palms, erythema of palms, palmer erythema, palm erythema
+* Gynecomastia | 80 | breast enlargement, gynaecomastia, male breast enlargement, man boobs, gynecomasia
+* Caput medusae | 82 | dilated abdominal veins, periumbilical varices, distended abdominal veins, caput, caput medusa, abdominal wall varices
+* Ascites | 88 | abdominal distension, fluid in the abdomen, shifting dullness, fluid wave, peritoneal fluid, ascitis
+* Asterixis | 84 | flapping tremor, liver flap, hepatic flap, asterexis, astrixis
+* Testicular atrophy | 70 | small testes, testicular shrinkage, small testicles, hypogonadism, shrunken testicles
+~ Splenomegaly | enlarged spleen | From portal hypertension, but not one of tonight's eight stars.
+~ Dupuytren contracture | dupuytren | Linked to alcohol use, but not one of tonight's eight stars.
+
+C: Alport syndrome
+TOPIC: Renal & urinary
+MNEMONIC: Can't see, can't pee, can't hear: Can't see (eye defects), can't pee (nephritis with hematuria), can't hear (sensorineural hearing loss)
+PEARL: Alport syndrome is usually X-linked, from mutations in type IV collagen (COL4A5), so the glomerular basement membrane splits and laminates. Anterior lenticonus is the classic eye finding, and the nephritis progresses to end-stage kidney disease.
+DATE: 2026-12-23
+SKY: Triangulum
+* Eye defects | 76 | anterior lenticonus, lenticonus, eye problems, ocular defects, cataracts, vision loss, retinal flecks, eye abnormalities, cant see, visual impairment
+* Hematuria | 88 | blood in urine, haematuria, nephritis, glomerulonephritis, hereditary nephritis, kidney disease, renal failure, cant pee, microscopic hematuria, hematuira
+* Sensorineural hearing loss | 88 | hearing loss, deafness, deaf, snhl, cant hear, hearing impairment, high frequency hearing loss, decreased hearing, hard of hearing
+~ Split basement membrane | basket weave, lamellated gbm | The biopsy finding, not one of the three stars.
+
+C: Measles
+TOPIC: Multisystem disorders
+FOCUS: rubeola
+PEARL: Measles starts with high fever and the 3 C's; Koplik spots appear on the buccal mucosa before a rash that spreads from the face downward. Give vitamin A, and watch for pneumonia, encephalitis and, years later, subacute sclerosing panencephalitis.
+DATE: 2026-12-23
+SKY: Cassiopeia
+* Cough | 88 | coughing, dry cough, persistent cough, hacking cough, nonproductive cough, coughs
+* Coryza | 82 | runny nose, rhinorrhea, nasal congestion, cold symptoms, rhinitis, stuffy nose, nasal discharge, coriza
+* Conjunctivitis | 86 | red eyes, pink eye, conjunctival injection, bloodshot eyes, watery eyes, conjuctivitis, eye redness
+* Koplik spots | 90 | koplik, kopliks spots, white spots in the mouth, buccal spots, grains of salt, white spots on buccal mucosa, koplick spots, koplic spots
+* Maculopapular rash | 90 | rash, morbilliform rash, cephalocaudal rash, blotchy rash, red rash, rash spreading from face down, exanthem, maculopapular exanthem, rash starting on face
+~ Fever | high fever | Comes first and runs high, but tonight's stars are the 3 C's, Koplik spots and the rash.
+
+C: CHARGE syndrome
+TOPIC: Multisystem disorders
+MNEMONIC: CHARGE: Coloboma, Heart defects, Atresia of the choanae, Retarded growth and development, Genital hypoplasia, Ear anomalies and deafness
+PEARL: Most cases are new CHD7 mutations. A newborn with bilateral choanal atresia turns cyanotic while feeding and pinks up when crying, and a catheter will not pass through the nose.
+DATE: 2026-12-23
+SKY: Pleiades
+* Coloboma | 84 | eye coloboma, iris coloboma, retinal coloboma, colobomas, keyhole pupil, colomboma
+* Heart defects | 86 | congenital heart disease, heart defect, cardiac defects, chd, cardiac anomalies, tetralogy of fallot, heart malformations
+* Choanal atresia | 86 | atresia of the choanae, choanal stenosis, blocked nasal passages, nasal obstruction, posterior nasal atresia, choanal, coanal atresia
+* Growth and developmental delay | 78 | growth retardation, developmental delay, short stature, intellectual disability, growth delay, retarded growth, failure to thrive, poor growth
+* Genital hypoplasia | 76 | genital anomalies, micropenis, hypogonadism, cryptorchidism, undescended testes, small genitals, genital abnormalities
+* Ear anomalies | 82 | deafness, hearing loss, ear malformations, abnormal ears, ear abnormalities, cup shaped ears, sensorineural hearing loss, deaf, ear defects
+
+C: Opioid withdrawal
+TOPIC: Behavioral health
+PEARL: Opioid withdrawal is miserable but rarely dangerous in healthy adults, unlike alcohol or benzodiazepine withdrawal. Start buprenorphine once withdrawal is objective (a COWS score around 8 to 12 or more), or use methadone; clonidine eases the autonomic symptoms.
+DATE: 2026-12-23
+SKY: Leo
+* Dysphoric mood | 72 | dysphoria, anxiety, irritability, restlessness, low mood, depressed mood, craving, drug craving
+* Nausea or vomiting | 82 | nausea, vomiting, emesis, throwing up, nausea and vomiting, nauseated
+* Muscle aches | 82 | myalgias, myalgia, body aches, muscle pain, muscle cramps, bone pain, aches, achiness
+* Lacrimation or rhinorrhea | 80 | lacrimation, rhinorrhea, runny nose, tearing, watery eyes, teary eyes, rhinorrhoea, sniffles
+* Mydriasis | 86 | dilated pupils, large pupils, big pupils, pupillary dilation, mydriatic, midriasis
+* Piloerection | 80 | goosebumps, goose bumps, gooseflesh, cold turkey, goose flesh, pilo erection
+* Diarrhea | 84 | diarrhoea, loose stools, watery stools, diarhea, diarrea, abdominal cramps
+* Yawning | 76 | yawn, yawns, excessive yawning, frequent yawning
+~ Miosis | pinpoint pupils, constricted pupils | That is opioid intoxication; withdrawal dilates the pupils.
+~ Sweating | diaphoresis | Grouped with mydriasis and piloerection in DSM-5-TR, but not one of tonight's eight stars.
+~ Seizures | seizure | Point to alcohol or benzodiazepine withdrawal, not opioid withdrawal.
+
+C: Renal cell carcinoma
+TOPIC: Renal & urinary
+FOCUS: the classic triad
+PEARL: The full triad shows up in only about 10% of patients, and most renal cell carcinomas are now found incidentally on imaging. Paraneoplastic clues include polycythemia from erythropoietin, hypercalcemia from PTHrP, and a left varicocele that does not empty when lying down.
+DATE: 2026-12-24
+SKY: Triangulum Australe
+* Hematuria | 90 | blood in urine, haematuria, gross hematuria, microscopic hematuria, bloody urine, red urine, hematuira
+* Flank pain | 86 | back pain, loin pain, costovertebral angle pain, cva tenderness, side pain, abdominal pain, renal colic
+* Palpable flank mass | 80 | flank mass, abdominal mass, palpable mass, renal mass, kidney mass, palpable kidney, loin mass
+~ Polycythemia | erythrocytosis, high hematocrit | A paraneoplastic clue, not in the triad.
+~ Varicocele | left varicocele | A clue to left renal vein invasion, not in the triad.
+
+C: PTSD
+TOPIC: Behavioral health
+FOCUS: symptom clusters
+PEARL: PTSD needs exposure to actual or threatened death, serious injury or sexual violence, with symptoms from all four clusters lasting more than a month (3 days to 1 month is acute stress disorder). First-line treatment is trauma-focused psychotherapy (CPT, prolonged exposure, EMDR) or an SSRI or venlafaxine; prazosin may help nightmares.
+DATE: 2026-12-24
+SKY: Crux
+* Intrusion | 88 | intrusive memories, flashbacks, nightmares, reexperiencing, re experiencing, intrusive thoughts, distressing dreams, reliving, intrusions
+* Avoidance | 90 | avoiding reminders, avoidance of reminders, avoidant behavior, avoiding triggers, avoids reminders, avoid
+* Negative cognitions and mood | 72 | negative mood, negative thoughts, negative alterations in cognition and mood, numbing, emotional numbing, detachment, guilt, self blame, amnesia for the trauma, anhedonia, negative beliefs
+* Hyperarousal | 88 | hypervigilance, exaggerated startle, startle response, increased arousal, arousal and reactivity, irritability, insomnia, poor concentration, reckless behavior, on edge
+~ Trauma exposure | trauma, traumatic event | The A criterion, not one of the four symptom clusters.
+
+C: Basilar skull fracture
+TOPIC: Nervous system
+PEARL: Do not pass a nasogastric or nasotracheal tube in a suspected basilar skull fracture, since it can enter the cranial vault. CSF in nasal or ear drainage tests positive for beta-2 transferrin and leaves a halo sign on gauze.
+DATE: 2026-12-24
+SKY: Cepheus
+* Battle sign | 88 | battles sign, mastoid ecchymosis, bruising behind the ear, retroauricular ecchymosis, mastoid bruising, postauricular ecchymosis
+* Raccoon eyes | 90 | periorbital ecchymosis, bilateral periorbital bruising, panda eyes, black eyes, racoon eyes, periorbital bruising, raccoon sign
+* CSF rhinorrhea | 82 | cerebrospinal fluid rhinorrhea, clear nasal discharge, csf from nose, clear fluid from nose, rhinorrhea, rhinorrhoea, nasal csf leak
+* CSF otorrhea | 80 | cerebrospinal fluid otorrhea, clear ear discharge, csf from ear, clear fluid from ear, otorrhea, otorrhoea, ear csf leak
+* Hemotympanum | 76 | blood behind the eardrum, blood behind tympanic membrane, haemotympanum, hemotympanium, bloody tympanic membrane, blue eardrum
+
+C: Noonan syndrome
+TOPIC: Multisystem disorders
+PEARL: Noonan syndrome is autosomal dominant, most often PTPN11 in the RAS-MAPK pathway, and affects both sexes, unlike Turner syndrome. Its heart lesion is pulmonary valve stenosis, then hypertrophic cardiomyopathy; Turner syndrome has bicuspid aortic valve and coarctation.
+DATE: 2026-12-24
+SKY: Lyra
+* Webbed neck | 86 | neck webbing, pterygium colli, short webbed neck, webbing of the neck, broad neck, webbed
+* Short stature | 88 | small stature, growth failure, growth delay, growth retardation, short height, stunted growth
+* Pulmonary valve stenosis | 84 | pulmonic stenosis, pulmonary stenosis, dysplastic pulmonary valve, pulmonic valve stenosis, pulm stenosis
+* Hypertelorism | 76 | widely spaced eyes, wide set eyes, ocular hypertelorism, telecanthus, widely set eyes, hypertelorsim
+* Pectus excavatum | 74 | sunken chest, funnel chest, pectus, chest wall deformity, pectus carinatum, shield chest, hollow chest
+* Cryptorchidism | 74 | undescended testes, undescended testicles, undescended testis, cryptorchism, cryptorchidsm
+~ Coarctation of the aorta | coarctation, bicuspid aortic valve | Turner syndrome's heart lesions, not Noonan's.
+~ Hypertrophic cardiomyopathy | hcm | The second most common heart lesion, but not one of tonight's six stars.
+
+C: HELLP syndrome
+TOPIC: Pregnancy & childbirth
+PEARL: HELLP is a severe form of preeclampsia, and up to 15% of patients have no hypertension or proteinuria; right upper quadrant or epigastric pain is the usual complaint. Give magnesium sulfate and deliver, and watch for liver hematoma and DIC.
+DATE: 2026-12-25
+SKY: Libra
+* Hemolysis | 88 | hemolytic anemia, microangiopathic hemolytic anemia, schistocytes, high ldh, elevated ldh, low haptoglobin, maha, haemolysis, hemolytic
+* Elevated liver enzymes | 90 | high liver enzymes, transaminitis, high ast, high alt, elevated lfts, high lfts, elevated transaminases, liver injury, raised liver enzymes
+* Low platelets | 90 | thrombocytopenia, low platelet count, platelets under 100000, thrombocytopaenia, low plt, decreased platelets
+~ Hypertension | high blood pressure | Usually present, but not in the name.
+~ Right upper quadrant pain | ruq pain, epigastric pain | The usual complaint, but the stars are the three lab findings.
+
+C: HSP
+TOPIC: Immune system
+FOCUS: IgA vasculitis
+PEARL: The most common childhood vasculitis, often after an upper respiratory infection, from IgA immune complexes in small vessels. Platelets are normal, which separates it from ITP; intussusception is the feared GI complication, and the kidneys set the long-term prognosis.
+DATE: 2026-12-25
+SKY: Sagitta
+* Palpable purpura | 92 | purpura, rash, purpuric rash, buttock rash, leg rash, petechiae, palpable rash, lower extremity purpura, purpuric lesions
+* Arthralgia | 84 | arthritis, joint pain, joint swelling, arthralgias, painful joints, knee pain, ankle pain
+* Abdominal pain | 86 | belly pain, colicky abdominal pain, stomach pain, abdominal colic, gi bleeding, intussusception, abd pain
+* Renal involvement | 78 | hematuria, nephritis, iga nephropathy, glomerulonephritis, proteinuria, blood in urine, kidney involvement, renal disease, haematuria
+~ Thrombocytopenia | low platelets | Platelets are normal in HSP; low platelets point to ITP or HUS.
+
+C: Hyperkalemia
+TOPIC: Renal & urinary
+FOCUS: ECG changes
+PEARL: With ECG changes, give IV calcium gluconate first to stabilize the heart, then shift potassium into cells with insulin and glucose (and albuterol), then remove it with diuretics, binders or dialysis. Rule out pseudohyperkalemia from a hemolyzed sample.
+DATE: 2026-12-25
+SKY: Delphinus
+* Peaked T waves | 92 | peaked t, tall t waves, tented t waves, peaked t wave, tall peaked t waves, hyperacute t waves, tented t, pointed t waves
+* Prolonged PR interval | 76 | long pr, pr prolongation, long pr interval, prolonged pr, first degree av block, increased pr interval, pr interval prolongation
+* Flattened P waves | 76 | absent p waves, loss of p waves, flat p waves, small p waves, no p waves, p wave flattening, disappearing p waves
+* Wide QRS | 84 | widened qrs, wide qrs complex, qrs widening, broad qrs, prolonged qrs, wide complex, qrs prolongation
+* Sine wave pattern | 78 | sine wave, sinusoidal pattern, sine waves, sinusoidal waveform, sine wave rhythm, sinusoidal ecg
+~ Ventricular fibrillation | vfib, asystole, cardiac arrest | What follows the sine wave, not one of tonight's five stars.
+~ U waves | u wave | A sign of hypokalemia, not hyperkalemia.
+
+C: Sympathomimetic
+TOPIC: Multisystem disorders
+FOCUS: toxidrome, as with cocaine or amphetamines
+PEARL: Sweating separates the sympathomimetic toxidrome from the anticholinergic one, whose skin is hot and dry. Treat agitation, tachycardia and hypertension with benzodiazepines first, and cool aggressively for hyperthermia.
+DATE: 2026-12-25
+SKY: Corona Borealis
+* Tachycardia | 90 | fast heart rate, high heart rate, tachycardic, rapid heart rate, racing heart, palpitations, elevated heart rate
+* Hypertension | 86 | high blood pressure, high bp, hypertensive, htn, elevated blood pressure, hypertensive crisis
+* Hyperthermia | 82 | fever, high temperature, febrile, hyperpyrexia, hot, elevated temperature, hyperthermic
+* Mydriasis | 86 | dilated pupils, large pupils, big pupils, pupillary dilation, mydriatic, midriasis
+* Diaphoresis | 82 | sweating, sweaty, sweats, diaphoretic, perspiration, excessive sweating, wet skin
+* Agitation | 84 | psychomotor agitation, agitated, anxiety, restlessness, paranoia, psychosis, delirium, combativeness
+* Seizures | 72 | seizure, convulsions, convulsing, fits, status epilepticus, tonic clonic seizure
+~ Dry skin | hot dry skin, flushed dry skin | Dry skin points to the anticholinergic toxidrome.
+~ Miosis | pinpoint pupils | Points to opioids or cholinergic poisoning.
+
+C: Opioid overdose
+TOPIC: Behavioral health
+FOCUS: the classic triad
+PEARL: Give naloxone for respiratory depression, titrated to breathing rather than full wakefulness to avoid precipitating withdrawal. Long-acting opioids such as methadone can outlast naloxone, so watch for renarcotization.
+DATE: 2026-12-26
+SKY: Triangulum
+* Miosis | 90 | pinpoint pupils, constricted pupils, small pupils, pupillary constriction, meiosis, myosis, pinpoint
+* Respiratory depression | 92 | bradypnea, slow breathing, hypoventilation, apnea, low respiratory rate, decreased respirations, shallow breathing, respiratory failure, decreased respiratory rate
+* CNS depression | 88 | decreased consciousness, coma, unresponsive, somnolence, sedation, lethargy, drowsiness, stupor, altered mental status, obtundation, decreased level of consciousness
+~ Bradycardia | slow heart rate | Can occur, but not in the classic triad.
+~ Hypotension | low blood pressure | Can occur, but not in the classic triad.
+
+C: HHT
+TOPIC: Cardiovascular
+AKA: Osler-Weber-Rendu syndrome
+FOCUS: the Curacao criteria
+PEARL: HHT is autosomal dominant (ENG or ACVRL1). Recurrent nosebleeds are usually the first sign; screen for pulmonary AVMs, which can cause paradoxical stroke and brain abscess, and for brain AVMs.
+DATE: 2026-12-26
+SKY: Corvus
+* Epistaxis | 92 | nosebleeds, nose bleeds, recurrent epistaxis, nosebleed, bleeding from the nose, recurrent nosebleeds, epistaxsis
+* Telangiectasias | 88 | telangiectasia, mucocutaneous telangiectasias, telangiectases, lip telangiectasias, skin telangiectasias, dilated capillaries, telangectasia, red spots on lips
+* Visceral AVMs | 82 | avm, avms, arteriovenous malformations, arteriovenous malformation, pulmonary avm, brain avm, liver avm, pulmonary arteriovenous malformation
+* Family history | 78 | first degree relative, affected relative, autosomal dominant, inherited, positive family history, hereditary, familial
+~ Iron deficiency anemia | anemia | From chronic bleeding, not one of the four criteria.
+
+C: Lead poisoning
+TOPIC: Multisystem disorders
+MNEMONIC: LEAD: Lead lines on gums and metaphyses, Encephalopathy and Erythrocyte basophilic stippling, Abdominal colic and sideroblastic Anemia, Drops (wrist and foot drop)
+PEARL: Lead inhibits ferrochelatase and ALA dehydratase, so protoporphyrin builds up. Old paint and dust are the classic sources in children; chelate with succimer, or with dimercaprol plus EDTA for severe poisoning or encephalopathy.
+DATE: 2026-12-26
+SKY: Sickle of Leo
+* Lead lines | 78 | burton lines, burtons lines, gingival lead lines, blue gum line, lead lines on gums, metaphyseal lead lines, dense metaphyseal bands, growth arrest lines
+* Encephalopathy | 82 | lead encephalopathy, cerebral edema, altered mental status, confusion, cognitive impairment, developmental delay, learning problems, seizures
+* Basophilic stippling | 88 | basophilic stippling of rbcs, stippled red cells, coarse basophilic stippling, stippling, basophillic stippling, erythrocyte basophilic stippling
+* Abdominal colic | 84 | abdominal pain, colicky abdominal pain, lead colic, belly pain, constipation, abd pain, stomach pain
+* Sideroblastic anemia | 84 | microcytic anemia, anemia, ringed sideroblasts, anaemia, ring sideroblasts, microcytic anaemia, sideroblastic anaemia
+* Wrist and foot drop | 76 | wrist drop, foot drop, peripheral neuropathy, motor neuropathy, radial nerve palsy, drops, neuropathy, wristdrop
+
+C: Congenital syphilis
+TOPIC: Multisystem disorders
+FOCUS: late findings
+PEARL: Screen every pregnancy for syphilis; penicillin given more than 4 weeks before delivery prevents most congenital infection. The Hutchinson triad is Hutchinson teeth, interstitial keratitis and eighth nerve deafness; early congenital syphilis gives snuffles, rash and hepatosplenomegaly.
+DATE: 2026-12-26
+SKY: Orion
+* Hutchinson teeth | 82 | hutchinsons teeth, notched incisors, notched teeth, peg shaped incisors, screwdriver teeth, hutchinson incisors, hutchinsons incisors
+* Mulberry molars | 78 | mulberry teeth, mulberry molar, moon molars, malformed molars, mulbery molars
+* Saddle nose | 86 | saddle nose deformity, saddle shaped nose, collapsed nose, flat nasal bridge, depressed nasal bridge, sadle nose
+* Saber shins | 84 | sabre shins, saber shin, anterior tibial bowing, bowed tibias, tibial bowing, sabre tibia, anterior bowing of the tibia
+* Frontal bossing | 76 | prominent forehead, olympian brow, frontal bosses, bossing, frontal prominence, bossed forehead
+* Interstitial keratitis | 76 | keratitis, corneal opacity, corneal clouding, corneal scarring, photophobia
+* Eighth nerve deafness | 76 | deafness, hearing loss, sensorineural hearing loss, cn viii deafness, deaf, snhl, cranial nerve 8 deafness
+* Rhagades | 66 | perioral fissures, linear scars around the mouth, mouth fissures, perioral scars, fissures at the mouth, rhagade, ragades
+~ Snuffles | rhinitis, bloody nasal discharge | An early finding, not one of tonight's late findings.
+~ Clutton joints | clutton | Painless knee effusions, a late finding, but not one of tonight's eight stars.

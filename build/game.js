@@ -34,16 +34,29 @@ const rng=seed=>{let a=seed||1;return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>
 // a night climbs one step at a time: a triad, then 4, 5 and 6 stars, then a 7 or 8 star figure to finish
 const SIZE=c=>{const n=c.s.length;return n<=3?0:n===4?1:n===5?2:n===6?3:4},NSIZE=5;
 // constellations dated that night take their own size's slot; a rotation within each size fills the rest. The same 5 for everyone on the same date.
-function pickNight(bank,day){
+// Before ROT_FROM, open slots took the old day-number rotation (kept so past nights replay unchanged). From ROT_FROM on, each
+// open slot takes, of its size, the constellation shown longest ago (never shown first), so nothing repeats until its whole size has been shown.
+const ROT_FROM='2026-12-20';
+const addDay=(d,k)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+k);return t.toISOString().slice(0,10)};
+function fillNight(bank,day,choose){
  const slot=new Array(NSIZE).fill(null),extra=[];
  bank.filter(c=>c.date===day).forEach(c=>{const z=SIZE(c);if(!slot[z])slot[z]=c;else extra.push(c)});
- const pools=[...Array(NSIZE).keys()].map(z=>bank.filter(c=>SIZE(c)===z&&(!c.date||c.date<day)).sort((x,y)=>strHash(x.c)-strHash(y.c)));
- const used=new Set(slot.filter(Boolean));
- const from=z=>{const pl=pools[z];if(!pl.length)return null;const st=(dayNum(day)-1)%pl.length;for(let i=0;i<pl.length;i++){const c=pl[(st+i)%pl.length];if(!used.has(c)){used.add(c);return c}}return null};
+ const used=new Set(slot.filter(Boolean)),pools=[];
+ const from=z=>{const pl=pools[z]||(pools[z]=bank.filter(c=>SIZE(c)===z&&(!c.date||c.date<day)).sort((x,y)=>strHash(x.c)-strHash(y.c)));if(!pl.length)return null;const c=choose(pl,used);if(c)used.add(c);return c||null};
  for(let z=0;z<NSIZE;z++)if(!slot[z])slot[z]=extra.shift()||from(z);
  // a size with nothing to give borrows from the nearest size that has
  for(let z=0;z<NSIZE;z++)if(!slot[z])for(const d of [1,-1,2,-2,3,-3,4,-4]){const y=z+d;if(y>=0&&y<NSIZE){const c=from(y);if(c){slot[z]=c;break}}}
- return slot.filter(Boolean).slice(0,PER_NIGHT).sort((a,b)=>a.s.length-b.s.length||strHash(a.c)-strHash(b.c))}
+ return slot.filter(Boolean).slice(0,PER_NIGHT)}
+const oldPick=(bank,day)=>fillNight(bank,day,(pl,used)=>{const st=(dayNum(day)-1)%pl.length;for(let i=0;i<pl.length;i++){const c=pl[(st+i)%pl.length];if(!used.has(c))return c}return null});
+const lru=(pl,used,last)=>{let best=null,bt='~';for(const c of pl){if(used.has(c))continue;const t=last.get(c)||'';if(t<bt){best=c;bt=t}}return best};
+const SHOWN=new WeakMap();
+// the night each constellation was last shown, over the nights before day
+function shownBefore(bank,day){let h=SHOWN.get(bank);if(!h||h.upto>day){h={upto:LAUNCH,last:new Map()};SHOWN.set(bank,h)}
+ while(h.upto<day){const d=h.upto,L=h.last;(d<ROT_FROM?oldPick(bank,d):fillNight(bank,d,(pl,used)=>lru(pl,used,L))).forEach(c=>L.set(c,d));h.upto=addDay(d,1)}
+ return h.last}
+function pickNight(bank,day){let last=null;
+ const n=day<ROT_FROM?oldPick(bank,day):fillNight(bank,day,(pl,used)=>lru(pl,used,last||(last=shownBefore(bank,day))));
+ return n.sort((a,b)=>a.s.length-b.s.length||strHash(a.c)-strHash(b.c))}
 
 /* ---------- the real constellations each figure is drawn on ----------
    p: the stars' real positions, projected as on a sky chart (north up, east left) and scaled to 0..1, in the order the bank
