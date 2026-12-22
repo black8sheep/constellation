@@ -9,7 +9,6 @@ const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
 // the sibling game: its sheep, cut from its icon at the sprite's own pixel size, bleats like it does in Black Sheep
 const BSTITLE=`<b class="bst">Black Sheep</b>`;
 const SIB_URL='https://sleepblacksheep.org/?ref=cn',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>Can't sleep? Try counting ${BSTITLE}</span></a>`;
-const SIBC=`<a class="sib corner" href="${SIB_URL}" target="_blank" rel="noopener"><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span><img src="icons/black-sheep.png" width="79" height="65" alt=""><span class="sbl"><small>Can't sleep? Try counting</small>${BSTITLE}</span></a>`;
 function bleat(f,dur,fall){const a=audio();if(!a)return;const t0=a.currentTime+.01,o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*fall,t0+dur);lf.frequency.value=19;lg.gain.value=f*.05;lf.connect(lg).connect(o.frequency);
  flt.type='bandpass';flt.frequency.value=f*2.4;flt.Q.value=1.4;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.03);g.gain.setValueAtTime(.07,t0+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
@@ -735,13 +734,12 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${ARCH?', '+NIGHT.slice(0,4):''}${VS&&!VS.s?', a duel':''}</p>
   ${vsIntro()}
   <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START THE NIGHT<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
-  <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${VS?'':`<div class="archrow"><button class="ghost archlink" id="pastL">${ARCH?'✦ Back to tonight':'✦ Past skies'}</button><button class="ghost archlink acctlink" id="acctL"></button></div>`}
+  <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${ARCH?'<div class="archrow"><button class="ghost archlink" id="archL">✦ Back to tonight</button></div>':''}
   <div class="scene"></div><div class="scenebox">${SCENERY}<div class="skyfig" aria-hidden="true">${TITLEFIG}</div></div><div class="moonbox">${MOONSVG}</div>
   <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
   ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
-  <div class="footrow"><p class="foot">Five new constellations every night. Not medical advice.</p><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
-  ${VS?'':SIBC}</div>`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;$('sndL').onclick=sndToggle;sndBtn();if($('pastL'))$('pastL').onclick=pastOpen;acctBtn();
+  ${VS?'':'<button class="menub" id="menuB" aria-haspopup="dialog"><svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h9v1H0zM0 3h9v1H0zM0 6h9v1H0z" fill="currentColor"/></svg>Menu</button>'}</div>`;
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;$('sndL').onclick=sndToggle;sndBtn();if($('menuB'))$('menuB').onclick=menuOpen;if($('archL'))$('archL').onclick=()=>location.href=location.pathname;acctBtn();
  if(!VS){const bx=$('vsStartBox'),shut=()=>{bx.hidden=true;$('vsStart').setAttribute('aria-expanded','false');$('vsStart').focus({preventScroll:true})};
   $('vsStart').onclick=()=>{bx.hidden=false;$('vsStart').setAttribute('aria-expanded','true');sfx('blip');if(!TOUCH)$('vsName').focus({preventScroll:true})};
   $('vsX').onclick=shut;bx.addEventListener('click',e=>{if(e.target===bx)shut()});bx.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});vsWire('live')}
@@ -770,7 +768,12 @@ function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDa
  const row=(d,href,lab)=>`<a href="${href}"${d===NIGHT?' class="now" aria-current="page"':''}><span class="pn">#${dayNum(d)}</span><span class="pd">${lab||fmt(d)}</span>${pl[d]!=null?`<span class="pp">${pl[d]} pts</span>`:''}</a>`;
  $('pastList').innerHTML=row(TODAY,'./','Tonight')+pastDays().map(d=>row(d,'./?d='+d)).join('');
  $('past').hidden=false;sfx('blip');$('pastX').focus({preventScroll:true})}
-function pastClose(){$('past').hidden=true;($('pastL')||$('cbP'))?.focus({preventScroll:true})}
+// the home page's menu: everything that isn't tonight's sky
+function menuOpen(){acctBtn();$('menu').hidden=false;sfx('blip');$('menu').querySelector('.dlgbox').focus({preventScroll:true})}
+function menuClose(){$('menu').hidden=true;$('menuB')?.focus({preventScroll:true})}
+$('menuBS').href=SIB_URL;$('menuTip').href=COFFEE_URL;$('menuX').onclick=menuClose;$('pastL').onclick=()=>{menuClose();pastOpen()};
+$('menu').addEventListener('click',e=>{if(e.target.id==='menu')menuClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)menuClose()});
+function pastClose(){$('past').hidden=true;($('menuB')||$('cbP'))?.focus({preventScroll:true})}
 $('pastX').onclick=pastClose;$('past').addEventListener('click',e=>{if(e.target.id==='past')pastClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('past').hidden)pastClose()});
 $('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 function howOpen(){$('howto').hidden=false;sfx('blip');$('howX').focus()}
@@ -855,7 +858,7 @@ function acctHtml(){
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>${remHtml()}`}
 const signedIn=()=>!!(ACCT&&TOK());
 // the home button beside Past skies (Sign in until signed in, then Star chart) opens the sign-in pitch when signed out, stats when signed in
-function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()?'Star chart':'Sign in';b.onclick=statsOpen}
+function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()?'Star chart':'Star chart and sign in';b.parentNode.onclick=()=>{menuClose();statsOpen()}}
 const GAME_ID='cn',GNAME='Constellation',REM_API=ACCT_API;
 // ---------- daily reminder: one notification a day at an hour the player picks, signed in or not (signed out, the server keys it to this browser's push address). The server sends an empty push and sw.js shows the note; it skips days already played ----------
 const PUSH_OK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,REM_HRS=[7,8,9,12,17,18,19,20,21,22];
@@ -914,7 +917,7 @@ async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…
  catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
 async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
  if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
-function statsClose(){$('stats').hidden=true;acctBtn();const l=$('acctL');if(l)l.focus({preventScroll:true})}
+function statsClose(){$('stats').hidden=true;acctBtn();const l=$('menuB');if(l)l.focus({preventScroll:true})}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
 const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
 // finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again

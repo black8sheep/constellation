@@ -204,8 +204,8 @@ html.home .top .mark{visibility:hidden}
 .prompt:has(.intro){align-items:stretch}
 .intro>:first-child{margin-top:auto}
 .intro>:last-child{margin-bottom:auto}
-.intro .footrow{margin-top:auto;padding-top:30px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 22px}
-.intro .footrow .foot,.intro .footrow .coffee{margin:0;max-width:none}
+
+
 /* the sibling game: Black Sheep's sheep, kept at its pixel size, hops a little and bleats on hover */
 .sib{display:inline-flex;align-items:center;gap:12px;color:var(--mist);font-size:15px;text-decoration:none}
 .sib img{width:52px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(243,217,147,.18));transition:transform .2s ease}
@@ -215,20 +215,20 @@ html.home .top .mark{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.sib img{transition:none}.sib:hover img{transform:none}}
 .results .sib{display:flex;justify-content:center;margin-top:16px}
 /* on the start page Black Sheep's sheep dozes in the top-left corner, tipped over, z's drifting up, its name underneath */
-.sib.corner{position:fixed;top:calc(12px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;transform:rotate(-24deg);transform-origin:50% 50%}
-.sib.corner img{width:64px;transform-origin:55% 70%;margin-bottom:2px}
-.sib.corner .sbl{display:flex;flex-direction:column;align-items:center;line-height:1.15;text-align:center}
-.sib.corner small{font-size:11px;color:var(--mist)}
+
+
+
+
 .sib .bst,.bst{font:600 15px/1.1 var(--serif);color:#f0c674;letter-spacing:.03em;text-shadow:0 2px 0 #0a101c;white-space:nowrap;border:0!important}
-.sib.corner:hover img,.sib.corner:focus-visible img{transform:rotate(-8deg) translateY(-3px)}
-.sib.corner:hover .bst,.sib.corner:focus-visible .bst{color:#f7d999}
+
+
 .zz{position:absolute;left:58px;top:-14px;width:40px;height:44px;pointer-events:none}
 .zz i{position:absolute;left:0;bottom:0;font:italic 600 13px/1 var(--serif);color:var(--mist);opacity:0;animation:zz 3.6s ease-in infinite}
 .zz i:nth-child(2){font-size:16px;animation-delay:1.2s}
 .zz i:nth-child(3){font-size:20px;animation-delay:2.4s}
-@media (min-width:900px) and (min-height:601px){.sib.corner{top:20px;left:24px}.sib.corner img{width:84px}.sib.corner small{font-size:13px}.bst{font-size:19px}.zz{left:78px}}
+@media (min-width:900px) and (min-height:601px){.bst{font-size:19px}.zz{left:78px}}
 @keyframes zz{0%{opacity:0;transform:translate(0,0) rotate(-12deg)}20%{opacity:.85}100%{opacity:0;transform:translate(14px,-26px) rotate(6deg)}}
-@media (prefers-reduced-motion:reduce){.sib.corner:hover img{transform:none}.zz i{animation:none;opacity:.7}.zz i:nth-child(1){transform:translate(2px,-2px)}.zz i:nth-child(2){transform:translate(10px,-14px)}.zz i:nth-child(3){transform:translate(20px,-28px)}}
+@media (prefers-reduced-motion:reduce){.zz i{animation:none;opacity:.7}.zz i:nth-child(1){transform:translate(2px,-2px)}.zz i:nth-child(2){transform:translate(10px,-14px)}.zz i:nth-child(3){transform:translate(20px,-28px)}}
 .scorp{display:block;width:min(clamp(190px,52vw,290px),30vh);height:auto;margin:0 auto 6px;overflow:visible}
 /* the logo sits in the sky like any constellation: fine, faint lines and stars that glow rather than dots */
 .scorp g[stroke],.scorp g[fill="none"]{opacity:.55}.scorp line,.scorp polyline{stroke-width:1}.scorp{filter:drop-shadow(0 0 2px rgba(255,244,220,.55)) drop-shadow(0 0 7px rgba(255,236,200,.25))}
@@ -365,6 +365,10 @@ html.home .top .mark{visibility:hidden}
 .flock p{margin:0}.flock .ft{font:italic 600 22px var(--serif)}.flock .ft b{color:var(--gilt-hi)}
 .flock canvas{width:100%;height:auto;display:block;margin:8px 0 4px}
 .flock .fs{color:var(--dim);font-size:13px}
+.intro .menub{position:fixed!important;z-index:4!important;margin:0!important;top:calc(14px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));width:auto}
+.menub{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 13px;background:rgba(9,19,44,.7);border:1px solid rgba(169,183,214,.5);border-radius:8px;font:600 14px/1 var(--sans);color:#fff;text-shadow:none;cursor:pointer}.menub svg{width:14px;height:11px}.menub:hover{border-color:var(--gilt-hi)}
+html.home .top .snd{position:fixed!important;z-index:4;top:calc(14px + env(safe-area-inset-top))!important;left:max(16px,env(safe-area-inset-left))!important;right:auto!important;margin:0!important;min-height:36px;padding:0 13px;background:rgba(9,19,44,.7);border-color:rgba(169,183,214,.5);font:600 14px/1 var(--sans);color:#fff}
+.menubox h2{text-align:center}.menubox .row{justify-content:center}.moonbox{margin-top:46px}@media(max-width:620px) and (max-height:700px){.moonbox{margin-top:42px;width:44px}}.mrow{display:block;box-sizing:border-box;width:100%;padding:13px 4px;background:none;border:0;border-top:1px solid var(--line);text-align:left;text-decoration:none;font:600 19px/1.2 var(--serif);letter-spacing:.02em;color:var(--star);cursor:pointer}.mrow small{display:block;margin-top:4px;font:400 15px/1.35 var(--sans);letter-spacing:0;color:var(--mist)}.mrow:hover,.mrow:focus-visible{color:var(--gilt-hi)}
 .qsub{margin:4px 0 0;font-size:15px;color:var(--mist)}
 .bubble{overflow-wrap:anywhere;white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--mist);margin:14px 0 12px;user-select:all}
 .side{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
@@ -433,7 +437,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 }
 @media (max-width:380px){.mark{font-size:14px;letter-spacing:.02em}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}}
 @media (max-height:700px){.scorp{width:min(150px,24vh)}.intro .footrow{padding-top:18px}.sib img{width:44px}.night{margin-top:22px;margin-bottom:10px}.links{margin-top:18px}}
-@media (max-height:600px){.sib.corner{flex-direction:row;gap:8px;top:calc(30px + env(safe-area-inset-top));left:4px}.sib.corner img{width:46px}.sib.corner .sbl{align-items:flex-start;text-align:left}.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:36px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
+@media (max-height:600px){.sib.corner small{font-size:10px}.bst{font-size:13px}.zz{left:40px}.scorp{width:min(112px,19vh)}.title{font-size:36px}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 /* keyboard up on a phone: the sky stays as it is under the keyboard; the answer box lifts to sit just above it */
 html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--kbH,0px)))}
@@ -561,7 +565,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .scene{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:110px;padding:8px 0}
 .scene .scorp{width:min(76vw,40vh,400px);margin:0}
 .intro .links{margin-top:0}
-.intro .footrow{margin-top:10px;padding-top:0;flex-direction:column;align-items:center;gap:8px}
+
 @media (min-width:700px){.intro{padding-top:calc(9vh + env(safe-area-inset-top))}}
 @media (max-height:700px){.intro{padding-top:calc(78px + env(safe-area-inset-top))}.intro .night{margin:8px 0 12px}.scene .scorp{width:min(70vw,34vh)}}
 @media (max-height:600px){.intro{padding-top:calc(70px + env(safe-area-inset-top))}.intro .lede{margin-top:6px;font-size:16px}.scene{min-height:80px}.intro .footrow{gap:4px}}
@@ -569,7 +573,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 /* ---------- home scenery along the bottom ---------- */
 .scenebox{position:fixed;left:0;right:0;bottom:0;height:max(clamp(250px,46vh,420px),min(20.9vw,58vh)); /* 20.9vw is the scenery's own proportions: on a wide screen it grows with the width so the telescope's top is never cropped */z-index:0;pointer-events:none}
 .scenery{display:block;width:100%;height:100%;image-rendering:pixelated}
-.intro>*:not(.scenebox):not(.sib):not(.moonbox):not(.dlg){position:relative;z-index:1}.intro>.dlg{z-index:20}.intro .sib.corner{z-index:3}
+.intro>*:not(.scenebox):not(.sib):not(.moonbox):not(.dlg){position:relative;z-index:1}.intro>.dlg{z-index:20}
 .scene{min-height:40px}
 .scenery .tw{animation:stw 3.6s ease-in-out infinite}
 @keyframes stw{0%,100%{opacity:1}45%{opacity:.25}55%{opacity:.2}}
@@ -596,9 +600,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 /* the Ophiuchus logo hangs high in the sky above the title, faint, as one more constellation up there */
 .intro{padding-top:calc(clamp(6px,2vh,24px) + env(safe-area-inset-top))}
 /* the Black Sheep link scales with the screen so it never crowds a phone's top corner */
-@media (max-width:480px){.sib.corner{top:calc(6px + env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));padding:2px}.sib.corner img{width:clamp(36px,11vw,52px)}.sib.corner small{font-size:clamp(9px,2.6vw,11px)}.sib.corner .bst{font-size:clamp(11px,3.3vw,13px)}}
-@media (max-height:600px){.sib.corner{top:calc(30px + env(safe-area-inset-top))}}
-@media (max-width:360px){.sib.corner img{width:34px}.sib.corner small{font-size:9px}.sib.corner .bst{font-size:11px}}
+@media (max-width:480px){.sib.corner .bst{font-size:clamp(11px,3.3vw,13px)}}
 /* ---------- duel room: the home page's night (logo, moon, Black Sheep link, hills and observatory), the two players
    shown as their zodiac constellations alone, no boxes, large enough to fill the sky ---------- */
 .duelroom{max-width:560px}
@@ -657,7 +659,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 
 
 .archrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:16px auto 0;position:relative;z-index:2}.archrow .ghost.archlink{margin:0}
-.ghost.acctlink{color:#f3d993;border-color:rgba(243,217,147,.6)}
+
 .dlgbox.statbox{text-align:left}.revbox{max-width:620px}.dlg>.dlgbox.revbox{width:min(620px,100%)}.revbox .rvb{grid-template-columns:minmax(0,1fr);padding:12px}.revbox .mini{max-width:320px;margin:0 auto;width:100%}.revcap{color:var(--mist);font-size:15px;margin:0 0 12px}.revjump{text-align:center;margin:12px 0 0}.statbox .row{justify-content:center;margin-top:6px}.statbox .row .primary{min-width:140px}
 .st-top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px;text-align:center}.st-top div{background:rgba(9,19,44,.55);border:1px solid var(--line);border-radius:8px;padding:8px 4px}.st-top b{display:block;font:600 26px var(--serif);color:var(--gilt-hi)}.st-top span{font-size:13px;color:var(--mist)}
 .st-sub{font-size:15px;color:var(--mist)}.st-sub b{color:#9be2b8}.st-sub b.dn{color:#f0a3a3}
@@ -718,6 +720,14 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
  <section class="dock" id="dock"></section>
 </div>
 <main class="results" id="results" hidden></main>
+<div class="dlg" id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="menuH"><div class="dlgbox menubox" tabindex="-1">
+ <h2 id="menuH">Menu</h2>
+ <button class="mrow" id="pastL">Past skies<small>Play earlier nights</small></button>
+ <button class="mrow"><span id="acctL">Star chart</span><small>Your stats and past answers</small></button>
+ <a class="mrow" id="menuBS" target="_blank" rel="noopener">Black Sheep<small>Our other daily game</small></a>
+ <a class="mrow" id="menuTip" target="_blank" rel="noopener">Buy me a coffee<small>Tips keep the sky free</small></a>
+ <div class="row"><button class="primary" id="menuX">Close</button></div>
+</div></div>
 <div class="dlg" id="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howH"><div class="dlgbox">
  <h2 id="howH">How to play</h2>
  <p>Each constellation is a syndrome. Each star is one of its classic features.</p>
