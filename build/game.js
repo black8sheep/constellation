@@ -84,16 +84,28 @@ let MYNAME=(store.get('cn-name')||'').slice(0,16);
 const cleanName=x=>String(x||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,16);
 const okRes=a=>Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>=0&&a[0]<=255&&Number.isInteger(a[1])&&a[1]>=0&&a[1]<=1200&&Number.isInteger(a[2])&&a[2]>=3&&a[2]<=8;
 const QS=new URLSearchParams(location.search);
-const VS=(()=>{try{const q=QS.get('vs');if(!q||QS.get('room'))return null;const o=JSON.parse(b64d(q));
+/* a shared result is a challenge too: ?c=<base64url bytes>, short enough for a group chat. It holds no name, and the player id only as a
+   one-way hash for that night. worker/share.js reads the same bytes for the link's preview card. Bytes: 16, night number (2),
+   fingerprint of the constellations (4), id hash (4), then per constellation [stars lit as bits, tenths of a second (2), stars] */
+const nightId=d=>strHash(ME+'|'+d).toString(36);
+function packC(){const o=[16,DAYN>>8,DAYN&255],u4=x=>o.push(x>>>24,x>>>16&255,x>>>8&255,x&255);u4(parseInt(PH,36));u4(parseInt(nightId(NIGHT),36));
+ S.res.forEach(r=>{const t=Math.max(0,Math.min(1200,Math.round(r.t)||0));o.push(r.m,t>>8,t&255,r.n)});return btoa(String.fromCharCode(...o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unpackC(q){const b=[...atob(q.replace(/-/g,'+').replace(/_/g,'/'))].map(c=>c.charCodeAt(0));if(b[0]!==16||b.length!==11+4*PER_NIGHT)return null;
+ const u4=i=>(b[i]*16777216+(b[i+1]<<16|b[i+2]<<8|b[i+3])).toString(36),r=[];for(let i=11;i<b.length;i+=4)r.push([b[i],b[i+1]<<8|b[i+2],b[i+3]]);
+ return {d:addDay(LAUNCH,(b[1]<<8|b[2])-1),h:u4(3),p:[{i:u4(7),n:'',r}]}}
+const VS=(()=>{try{const q=QS.get('vs'),c=q?null:QS.get('c');if(!q&&!c||QS.get('room'))return null;const o=c?unpackC(c):JSON.parse(b64d(q));
  if(!o||!okDay(o.d)||o.d>addDay(TODAY,1)||!Array.isArray(o.p)||o.p.length<1||o.p.length>2)return null;
  const p=o.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,12),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).slice(0,PER_NIGHT).filter(okRes)}));
  if(p.some(x=>x.r.length!==PER_NIGHT&&!(p.length===1&&x.r.length===0)))return null;
- const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode}}catch(e){return null}})();
+ const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME||p[0].i===nightId(o.d)?(inv?'mineinv':'mine'):inv?'invite':'challenge',v={d:o.d,h:String(o.h||'').slice(0,12),p,mode,s:!!c}; // s: came from a shared result
+ // already played that night on this device? Then there is nothing to play: go straight to the comparison (saved nights hold no times, so a tie stays a tie)
+ if(c&&mode==='challenge'){const a=JSON.parse(store.get('cn-ans')||'{}')[o.d],r=a&&a.h===v.h&&Array.isArray(a.r)?a.r.map((x,i)=>[x[0],p[0].r[i]?.[1]||0,x[1]]).filter(okRes):[];if(r.length===PER_NIGHT){v.p=[{i:ME,n:MYNAME,r},p[0]];v.mode='match'}}
+ return v}catch(e){return null}})();
 // live duel: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
 const ROOM=(()=>{const c=(QS.get('room')||'').toUpperCase(),d=QS.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&okDay(d)?{c,d}:null})(),LIVE=!!ROOM;
 // a past night from the archive: /?d=2026-12-05 replays that night's sky; it never counts toward the streak
 const ARCH=(()=>{const d=QS.get('d')||'';return !QS.get('room')&&!QS.get('vs')&&okDay(d)&&d>=LAUNCH&&d<TODAY?d:null})();
-const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT);
+const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT),DUEL=LIVE||!!VS&&!VS.s; // DUEL: a night played for a duel. One opened from a shared result still counts as the player's own
 const BANK=parseBank(document.getElementById('bank')?.textContent||'');
 const P=pickNight(BANK,NIGHT);
 const PH=strHash(P.map(c=>c.c).join('|')).toString(36),VSSAME=!!VS&&VS.h===PH;
@@ -720,7 +732,7 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
  prompt.innerHTML=`<div class="intro" id="intro">
   <h1 class="title">Constellation</h1>
   <p class="lede">Relight the night sky.</p>
-  <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${ARCH?', '+NIGHT.slice(0,4):''}${VS?', a duel':''}</p>
+  <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${ARCH?', '+NIGHT.slice(0,4):''}${VS&&!VS.s?', a duel':''}</p>
   ${vsIntro()}
   <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START THE NIGHT<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${VS?'':`<div class="archrow"><button class="ghost archlink" id="pastL">${ARCH?'✦ Back to tonight':'✦ Past skies'}</button><button class="ghost archlink acctlink" id="acctL"></button></div>`}
@@ -794,7 +806,7 @@ function drawFlock(c,h,s){const wr=c.parentNode;if(wr&&wr.classList.contains('fw
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('cn-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('cn-'+k,v)}catch(e){}};
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
-const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||'direct';gset('ref',v)}return v})();
+const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||(VS&&VS.s?'share':'direct');gset('ref',v)}return v})();
 // your own devices: open the site once with ?me=1 and this browser's plays stop counting toward the nightly numbers (?me=0 undoes it)
 const SELF=(()=>{const q=new URLSearchParams(location.search).get('me');if(q==='1'||q==='0')gset('me',q);return gget('me')==='1'})();
 const dayBefore=d=>addDay(d,-1);
@@ -916,7 +928,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}Tomorrow's sky in <b id="cbT">${untilNext()}</b></p>`+
   (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">Add to home screen</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'')+
-  (VS||LIVE?'':'<p class="cb-p"><button class="linkbtn" id="cbP">✦ Past skies</button><button class="linkbtn" id="cbR">'+(PUSH_OK?'🔔':'📅')+' Daily reminder</button></p><div id="cbRem" hidden></div>');
+  (DUEL?'':'<p class="cb-p"><button class="linkbtn" id="cbP">✦ Past skies</button><button class="linkbtn" id="cbR">'+(PUSH_OK?'🔔':'📅')+' Daily reminder</button></p><div id="cbRem" hidden></div>');
  const pb=$('cbP');if(pb)pb.onclick=pastOpen;const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 async function flock(tot,share){const c=$('flC');if(!c)return;
@@ -935,7 +947,7 @@ async function flock(tot,share){const c=$('flC');if(!c)return;
 /* ---------- results ---------- */
 const starRow=(r)=>'★'.repeat(pop(r.m))+'☆'.repeat(r.n-pop(r.m))+(r.m===full(r.n)?' ✨':'');
 function shareText(){const tot=total(),k=skyOf(tot/NIGHTMAX);
- return `Constellation #${DAYN}\n${k.p}% of the sky relit\n${doneOf(S.res)}/${P.length} constellations, ${starsOf(S.res)} stars, ${tot} pts\n${S.res.map(starRow).join('\n')}\n${SITE}?ref=share`}
+ return `Constellation #${DAYN}\n${k.p}% of the sky relit\n${doneOf(S.res)}/${P.length} constellations, ${starsOf(S.res)} stars, ${tot} pts\n${S.res.map(starRow).join('\n')}\nBeat my sky: ${SITE}?c=${packC()}`}
 function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=null;S.adv=null;$('opp')?.remove();
  const de=document.documentElement,dh=dock.getBoundingClientRect().height;dock.style.minHeight=dh+'px'; // the sky keeps exactly its size as the screen changes over
  de.classList.remove('playing','home');de.classList.add('ending');$('app').hidden=false;
@@ -959,13 +971,13 @@ function end(){S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=
  </div>
  <div class="panel q q2"><div class="flock"><p class="ft" id="flT">&nbsp;</p><div class="fw"><canvas id="flC" width="1000" height="380" aria-hidden="true"></canvas></div><p class="fs" id="flS">&nbsp;</p></div><div class="cb" id="cb"></div>
 </div>
- <div class="panel q q3"><p class="qh">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
+ <div class="panel q q3"><p class="qh">What your friends will see</p><p class="qsub">The link lets them play your night, then compare skies.</p><div class="bubble" id="bub">${esc(txt)}</div>
   <div class="row"><button class="primary" id="cp">${SHARE_OK?'Share result':'Copy result'}</button><button class="ghost" id="again">${VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p><p class="revjump"><button class="linkbtn" id="revJump">Every constellation and star ▾</button></p></div>
  <div class="panel q q4">${side}<div class="q4foot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b><span>Keeps the sky free</span></span><i>Tip</i></a>${SIB}</div></div>
  </div>
  <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>`;
  rvWire(R,S.res);saveAns();
- flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+VS.p[0].i,VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,t,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
+ flock(tot,line=>{txt=txt.replace(/\n(?=Beat my sky)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!DUEL?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=Beat my sky)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+VS.p[0].i,VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,t,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
  vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new');if(LIVE)liveEnd();
  $('cp').onclick=()=>{if(!SHARE_OK)return copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');const copied=clip(txt);sfx('blip');
   navigator.share({text:txt}).then(()=>{$('cpm').textContent='Sent. See you under tomorrow\'s sky.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copyText(txt,$('cp'),$('cpm'),$('bub'),'Share result')})};
@@ -986,7 +998,7 @@ function mergeAns(x,y){if(!x||typeof x!=='object')return y;if(!y||typeof y!=='ob
  if(!(Array.isArray(o.r)&&o.r.length)&&Array.isArray(y.r)&&y.r.length){o.r=y.r;o.h=y.h;o.q=y.q}if(!o.q&&y.q&&y.h===o.h)o.q=y.q;if(!o.h)o.h=y.h;
  const d=[...(Array.isArray(o.d)?o.d:[])];(Array.isArray(y.d)?y.d:[]).forEach(e=>{if(e&&!d.some(f=>f.k===e.k))d.push(e)});if(d.length)o.d=d.slice(0,10);return o}
 const ansBase=()=>({h:PH,q:P.map(qh)}),mn=res=>res.map(r=>[r.m,r.n]);
-function saveAns(){if(VS||LIVE||S.res.length!==P.length)return;const a=readAns(),o=a[NIGHT];if(o&&Array.isArray(o.r)&&o.r.length)return;
+function saveAns(){if(DUEL||S.res.length!==P.length)return;const a=readAns(),o=a[NIGHT];if(o&&Array.isArray(o.r)&&o.r.length)return;
  a[NIGHT]=mergeAns({...ansBase(),r:mn(S.res)},o);writeAns(a)}
 // a duel's two sides, kept with its night so the Star chart shows both; one entry per friend or room
 function saveDuel(k,n,m,o,same){if(!Array.isArray(m)||m.length!==P.length||!Array.isArray(o)||o.length<P.length)return;const a=readAns(),x=a[NIGHT];k=String(k).slice(0,16);
@@ -1056,7 +1068,9 @@ function vsCard(A,B){const o=vsOutcome(A,B),W=o.out>0?A:B;
 function vsIntro(){if(!VS)return '';const who=esc(VS.p[0].n||'A friend');
  if(VS.mode==='mineinv')return `<div class="vsin"><p class="t">This is your duel invite</p><p class="s">Send it to a friend. They play first and send their night back; then you play it and you both see who won.</p></div>`;
  if(VS.mode==='invite')return `<div class="vsin"><p class="t">${who} invited you to a duel</p><p class="s">You go first. Play the 5 constellations${NIGHT<TODAY?` from night ${DAYN}`:''}, then send your night back.</p></div>`;
+ if(VS.mode==='mine'&&VS.s)return `<div class="vsin"><p class="t">This is your shared result</p><p class="s">Friends who open it play the same 5 constellations, then see who won.</p></div>`;
  if(VS.mode==='mine')return `<div class="vsin"><p class="t">This is your duel link</p><p class="s">Send it to a friend. They play the same 5 constellations, then send their result back to you.</p></div>`;
+ if(VS.mode==='challenge'&&VS.s){const r=resOf(VS.p[0]);return `<div class="vsin"><p class="t">Beat ${doneOf(r)?`${doneOf(r)} of ${r.length} constellations`:`${starsOf(r)} star${starsOf(r)===1?'':'s'}`}</p><p class="s">A friend ${doneOf(r)?`completed ${doneOf(r)} and `:''}lit ${starsOf(r)} star${starsOf(r)===1?'':'s'}${NIGHT<TODAY?` on night ${DAYN}`:' tonight'}. Play the same 5 constellations and see who wins.</p></div>`} // their score is in the message already, so it is the one to beat
  if(VS.mode==='challenge')return `<div class="vsin"><p class="t">${who} challenged you to a duel</p><p class="s">Same 5 constellations${NIGHT<TODAY?` from night ${DAYN}`:''}. Most constellations completed wins; stars break a tie. Their score stays hidden until you finish.</p></div>`;
  return ''}
 const VSBOX={new:['Share the sky','Send tonight to a friend. They play the same 5 constellations, then you both see who completed more.','Challenge a friend'],
@@ -1082,7 +1096,7 @@ function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textCont
  if(navigator.share&&(TOUCH||navigator.maxTouchPoints>0)){navigator.share({title:'Constellation duel',text,url}).then(()=>say('Sent. Their result comes back as a link.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your friend.');else fallback()});return}
  fallback()}
 // a finished match link: straight to the comparison, no night to play
-function matchView(){resetScreen();S.phase='match';const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
+function matchView(){resetScreen();S.phase='match';const pl=VS.p,mi=pl.findIndex(x=>x.i===ME||x.i===nightId(NIGHT)),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a),me:mi>=0},B={n:b.n,res:resOf(b),me:false};if(mi>=0&&VSSAME)saveDuel('m'+b.i,b.n,mn(A.res),mn(B.res),true);
  document.documentElement.classList.add('ending');$('app').hidden=true;const R=$('results');R.hidden=false;setLife(.03+totOf(A.res)/NIGHTMAX);
  R.innerHTML=`<div class="top"><a class="mark" href="./">Constellation</a></div><div style="max-width:620px">${vsCard(A,B)}<div class="row"><button class="primary" id="vsHome">Play tonight</button></div><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Enjoyed it? Buy me a coffee</a></div>`;
