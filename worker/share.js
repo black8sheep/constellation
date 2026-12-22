@@ -1,6 +1,7 @@
-// Shared results: /?c=<night> and duel challenges /?vs=<night> open the game on that night, and the title in their link preview
-// gives the score to beat (the picture is the site's usual one).
+// Shared results: /?c=<night> and duel challenges /?vs=<night> open the game on that night, and their link previews say how that
+// night went: a title with the score and a star chart with every star that was lit (worker/card.js).
 // The bytes in ?c= are written by packC in build/game.js
+import { cardPath, SIZE } from './card.js';
 const raw = q => atob(q.replace(/-/g, '+').replace(/_/g, '/'));
 const day0 = Date.UTC(2026, 11, 3, 12), SETS = 5;
 const pop = m => { let c = 0; for (m &= 255; m; m >>= 1) c += m & 1; return c; };
@@ -10,7 +11,7 @@ export function sharedNight(q) {
   try {
     const c = q.get('c'), vs = q.get('vs');
     if (q.get('room')) return null;
-    const night = (d, n, rows) => ({ d, n, ...(rows ? { done: rows.filter(r => r[0] === (1 << r[1]) - 1).length, stars: rows.reduce((t, r) => t + pop(r[0]), 0) } : {}) });
+    const night = (d, n, rows) => ({ d, n, ...(rows ? { rows, done: rows.filter(r => r[0] === (1 << r[1]) - 1).length, stars: rows.reduce((t, r) => t + pop(r[0]), 0) } : {}) });
     if (vs) {
       const o = JSON.parse(decodeURIComponent(escape(raw(vs)))), rows = o.p.length === 1 && o.p[0].r.length === SETS ? o.p[0].r.map(r => [r[0], r[2]]) : null;
       return night(o.d, Math.round((Date.parse(o.d + 'T12:00:00Z') - day0) / 864e5) + 1, rows);
@@ -27,6 +28,7 @@ export function sharedNight(q) {
 export function shareTags(og, s, url) {
   const key = url.searchParams.get('c') ? 'c' : 'vs', self = `${url.origin}/?${key}=${url.searchParams.get(key).replace(/[^\w-]/g, '')}`;
   const set = { 'og:title': s.done ? `I relit ${s.done} of ${SETS} constellations. Can you ${s.done === SETS ? 'match that' : 'beat it'}?` : `I lit ${s.stars} star${s.stars === 1 ? '' : 's'} tonight. Can you beat it?`,
-    'og:description': `Constellation #${s.n}. Play the same ${SETS} constellations, then see who won.`, 'og:url': self };
-  return og.replace(/(<meta property="(og:[a-z]+)" content=")[^"]*/g, (m, a, k) => set[k] ? a + set[k] : m);
+    'og:description': `Constellation #${s.n}. Play the same ${SETS} constellations, then see who won.`, 'og:url': self,
+    'og:image': `https://medconstellation.org${cardPath(s.n, s.rows)}`, 'og:image:width': SIZE, 'og:image:height': SIZE };
+  return og.replace(/(<meta property="(og:[a-z:]+)" content=")[^"]*/g, (m, a, k) => set[k] ? a + set[k] : m).replace('summary_large_image', 'summary'); // a square picture
 }

@@ -111,6 +111,7 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 
 import { learnRoute } from './learn.js';
 import { sharedNight, shareTags } from './share.js';
+import { cardRoute, cardImage } from './card.js';
 import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
 export { Seen };
 
@@ -119,6 +120,7 @@ export class Day {
 
   async fetch(req) {
     const path = new URL(req.url).pathname;
+    if (path.startsWith('/card/')) return cardImage(req, this.env, figuresOf, strHash);
     if (!path.startsWith('/api/')) return dayInternal(this.ctx.storage, path, req); // only other Durable Objects reach these
     const night = (path.match(SCORES) || [])[1];
     let h, me;
@@ -219,6 +221,8 @@ function nightsFor(url) {
   if (okDay(d) && d >= LAUNCH && d <= last) set.add(d);
   return [...set].sort();
 }
+// a night's constellations as the picture maker needs them (worker/card.js)
+const figuresOf = n => pickNight(addDay(LAUNCH, n - 1)).map(c => ({ c: c.c, n: c.n, sky: (c.lines.find(l => /^SKY\s*:/i.test(l)) || '').replace(/^SKY\s*:\s*/i, '') }));
 const NIGHTS = new Map(); // a night's text never changes while this version runs, so it is written once
 function nightText(n) {
   let t = NIGHTS.get(n);
@@ -240,7 +244,7 @@ async function page(req, env) {
     const html = (await res.text()).replace('<meta name="gcid" content="">', `<meta name="gcid" content="${gcid}">`), a = html.indexOf(BANK_TAG);
     if (a < 0) return new Response(html, res);
     const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
-    const top = html.slice(0, a + BANK_TAG.length) + '\n', o0 = top.indexOf('<meta property="og:'), o1 = top.indexOf('>', top.indexOf('<meta property="og:image"')) + 1;
+    const top = html.slice(0, a + BANK_TAG.length) + '\n', o0 = top.indexOf('<meta property="og:'), o1 = top.indexOf('>', top.indexOf('<meta name="twitter:card"')) + 1;
     sh = SHELL = { etag: res.headers.get('etag'), head: enc.encode(top), og: top.slice(o0, o1), o0: enc.encode(top.slice(0, o0)).length, o1: enc.encode(top.slice(0, o1)).length, tail: enc.encode('\n' + html.slice(html.indexOf('</script>', a))), h };
   }
   if (req.method === 'HEAD') return new Response(null, { status: 200, headers: sh.h });
@@ -257,6 +261,8 @@ export default {
   async fetch(req, env) {
     const lr = learnRoute(req, pickNight, LAUNCH, isoDay); // pages of past nights, and the sitemap
     if (lr) return lr;
+    const cd = await cardRoute(req, env, dayNum(isoDay(Date.now() + 864e5))); // the picture in a shared night's link preview
+    if (cd) return cd;
     const m = new URL(req.url).pathname.match(CODE);
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
     const sc = new URL(req.url).pathname.match(SCORES);

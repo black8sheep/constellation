@@ -858,7 +858,7 @@ function acctHtml(){
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>${remHtml()}`}
 const signedIn=()=>!!(ACCT&&TOK());
 // the home button beside Past skies (Sign in until signed in, then Star chart) opens the sign-in pitch when signed out, stats when signed in
-function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()?'Star chart':'Star chart and sign in';b.parentNode.onclick=()=>{menuClose();statsOpen()}}
+function acctBtn(){const b=$('acctL');if(!b)return;$('logB').onclick=()=>{menuClose();statsOpen()}}
 const GAME_ID='cn',GNAME='Constellation',REM_API=ACCT_API;
 // ---------- daily reminder: one notification a day at an hour the player picks, signed in or not (signed out, the server keys it to this browser's push address). The server sends an empty push and sw.js shows the note; it skips days already played ----------
 const PUSH_OK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,REM_HRS=[7,8,9,12,17,18,19,20,21,22];
