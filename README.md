@@ -8,6 +8,7 @@ A daily medical trivia game. Each constellation is anything with a classic, fixe
 - Duel: most constellations completed wins; stars lit break a tie, then total time.
 - Link challenges (`/?vs=...`) need no server: the results travel inside the link.
 - Live duel rooms and the nightly score curve: `worker/index.js` (Durable Objects). Links look like `/?room=ABC234`.
+- `/learn` and `/sitemap.xml` (`worker/learn.js`): one page per past constellation, for search engines. They build themselves from `build/bank.txt` and show a constellation only once its first night is over everywhere.
 - Pushing to `main` deploys the Cloudflare Worker `constellation`, served at medconstellation.org (and www.medconstellation.org).
 - `node tools/validate.js index.html 2026-12-10 7` checks the bank and lists the next 7 nights.
 

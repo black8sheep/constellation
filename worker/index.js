@@ -109,6 +109,7 @@ const MAXPTS = 500;
 const KEEP_SCORES = 60 * 24 * 3600 * 1000;
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
+import { learnRoute } from './learn.js';
 import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
 export { Seen };
 
@@ -250,6 +251,8 @@ async function page(req, env) {
 
 export default {
   async fetch(req, env) {
+    const lr = learnRoute(req, pickNight, LAUNCH, isoDay); // pages of past nights, and the sitemap
+    if (lr) return lr;
     const m = new URL(req.url).pathname.match(CODE);
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
     const sc = new URL(req.url).pathname.match(SCORES);
