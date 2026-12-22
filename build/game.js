@@ -72,6 +72,7 @@ const skyKey=s=>s.toLowerCase().replace(/^the /,'').replace(/[^a-z]/g,'');
 function skyOfC(c,day){const L=SKYLIB[c.s.length];if(!L)return null;if(c.sky){const k=skyKey(c.sky),f=L.find(s=>skyKey(s.n)===k);if(f)return f}
  return L[(Math.floor((dayNum(day||NIGHT)-1)/2)+strHash(c.c))%L.length]}
 
+const okDay=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&ymd(new Date(d+'T12:00'))===d; // a real calendar date
 /* ---------- duel: the whole challenge travels inside the link, no server ----------
    ?vs=<base64url JSON {d: night, h: fingerprint of the 5 constellations, p: [{i: id, n: name, r: [[stars lit as bits, tenths of a second, stars], ...]}]}>
    one player = a challenge to play; two players = a finished match to look at */
@@ -84,14 +85,14 @@ const cleanName=x=>String(x||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0
 const okRes=a=>Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>=0&&a[0]<=255&&Number.isInteger(a[1])&&a[1]>=0&&a[1]<=1200&&Number.isInteger(a[2])&&a[2]>=3&&a[2]<=8;
 const QS=new URLSearchParams(location.search);
 const VS=(()=>{try{const q=QS.get('vs');if(!q||QS.get('room'))return null;const o=JSON.parse(b64d(q));
- if(!o||!/^\d{4}-\d\d-\d\d$/.test(o.d)||o.d>TODAY||!Array.isArray(o.p)||o.p.length<1||o.p.length>2)return null;
+ if(!o||!okDay(o.d)||o.d>addDay(TODAY,1)||!Array.isArray(o.p)||o.p.length<1||o.p.length>2)return null;
  const p=o.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,12),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).slice(0,PER_NIGHT).filter(okRes)}));
  if(p.some(x=>x.r.length!==PER_NIGHT&&!(p.length===1&&x.r.length===0)))return null;
  const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode}}catch(e){return null}})();
 // live duel: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
-const ROOM=(()=>{const c=(QS.get('room')||'').toUpperCase(),d=QS.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&/^\d{4}-\d\d-\d\d$/.test(d)?{c,d}:null})(),LIVE=!!ROOM;
+const ROOM=(()=>{const c=(QS.get('room')||'').toUpperCase(),d=QS.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&okDay(d)?{c,d}:null})(),LIVE=!!ROOM;
 // a past night from the archive: /?d=2026-12-05 replays that night's sky; it never counts toward the streak
-const ARCH=(()=>{const d=QS.get('d')||'';return !QS.get('room')&&!QS.get('vs')&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>=LAUNCH&&d<TODAY?d:null})();
+const ARCH=(()=>{const d=QS.get('d')||'';return !QS.get('room')&&!QS.get('vs')&&okDay(d)&&d>=LAUNCH&&d<TODAY?d:null})();
 const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT);
 const BANK=parseBank(document.getElementById('bank')?.textContent||'');
 const P=pickNight(BANK,NIGHT);
@@ -199,9 +200,9 @@ const fitApp=()=>{const vv=window.visualViewport,de=document.documentElement,h=v
  de.style.setProperty('--kbH',(kb?Math.round(FULLH[o]-h):0)+'px');de.style.setProperty('--vvT',(play&&vv?Math.max(0,Math.round(vv.offsetTop)):0)+'px');
  if(play&&(scrollX||scrollY))scrollTo(0,0)};
 // the keyboard animates in and out for about a third of a second, and iOS reports its size late: settle a few times
-const settle=()=>{fitApp();layout();[60,180,350,600].forEach(t=>setTimeout(()=>{fitApp();layout()},t))};
+let settleT=[],rotT=[];const settle=()=>{fitApp();layout();settleT.forEach(clearTimeout);settleT=[60,180,350,600].map(t=>setTimeout(()=>{fitApp();layout()},t))}; // a new burst replaces the last one's checks
 // turning the device: re-measure for a full second and redraw the sky at once, since phones settle their new size late
-let lastW=innerWidth;const rotated=()=>{RELEARN=performance.now()+1300;settle();[0,120,300,600,1000,1300].forEach(t=>setTimeout(()=>{fitApp();layout();if(typeof skySize==='function')skySize()},t))};
+let lastW=innerWidth;const rotated=()=>{RELEARN=performance.now()+1300;settle();rotT.forEach(clearTimeout);rotT=[0,120,300,600,1000,1300].map(t=>setTimeout(()=>{fitApp();layout();if(innerWidth!==SW||skyH()!==SH){skySize();drawSky(performance.now())}},t))}; // the sky is remade only if its size really changed: it is tens of thousands of stars
 addEventListener('orientationchange',rotated);screen.orientation?.addEventListener?.('change',rotated);
 addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)>40){lastW=innerWidth;rotated()}});
 fitApp();window.visualViewport?.addEventListener('resize',settle);window.visualViewport?.addEventListener('scroll',fitApp);addEventListener('resize',settle);
@@ -214,7 +215,7 @@ let AC=null,BUS=null,PAD=null;
 let QUIET=store.get('cn-quiet')==='1'||(store.get('cn-quiet')==null&&store.get('cn-snd')==='0'),PADON=!QUIET;
 function sndBtn(){const b=$('sndL');if(!b)return;b.textContent=QUIET?'♪ Off':'♪ On';b.setAttribute('aria-pressed',String(!QUIET));b.title=QUIET?'Turn sound on':'Turn sound off'}
 function sndToggle(){QUIET=!QUIET;PADON=!QUIET;store.set('cn-quiet',QUIET?'1':'0');store.set('cn-snd',QUIET?'0':'1');if(QUIET){padStop();try{AC&&AC.suspend()}catch(e){}}else{sfx('blip');if(S.phase!=='start')padStart()}sndBtn();musBtn()}
-function audio(){if(QUIET)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;c.connect(AC.destination);
+function audio(){if(QUIET||document.hidden)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;c.connect(AC.destination);
   const dl=AC.createDelay(1),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=.32;fb.gain.value=.32;wet.gain.value=.28;dl.connect(fb).connect(dl);dl.connect(wet).connect(c);
   BUS=AC.createGain();BUS.gain.value=.9;BUS.connect(c);BUS.connect(dl)}
  if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
@@ -249,6 +250,8 @@ function musBtn(){const b=$('mus');b.textContent=QUIET?'♪ Off':'♪ On';b.setA
 $('mus').onclick=sndToggle;musBtn();
 addEventListener('pointerdown',()=>{audio();if(S.phase!=='start')padStart()},{once:false});
 addEventListener('pagehide',()=>{try{AC&&AC.suspend()}catch(e){}});
+// no chimes from a tab in the background or a locked phone
+document.addEventListener('visibilitychange',()=>{if(!AC)return;try{if(document.hidden)AC.suspend();else if(!QUIET)AC.resume()}catch(e){}});
 
 /* ---------- the sky: field stars, the Milky Way and a faint atlas grid. LIFE is how alive the sky is: 1 is a full sky,
    0 is the dead sky after the stars go out (near black, an ember glow on the horizon, ash drifting up). Lighting stars brings it back. ---------- */
@@ -261,7 +264,6 @@ const BAND=.82; // the Milky Way's tilt: from the upper left down to the lower r
 const DEPTHS=[.12,.25,.45,.055]; // the last is the Milky Way's own depth, for the stars that make it up
 // The sky: a dense field of real-coloured stars, made once
 function makeSky(DG, SD, touch, BAND){
-  const glow=null; // stars only: the galaxy glow was taken out
   // ---- stars ----
   const SDc=Math.round(DG*SD),stars=document.createElement('canvas');stars.width=stars.height=SDc;const sx=stars.getContext('2d');sx.scale(SD,SD);
   let seed=42;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -275,13 +277,14 @@ function makeSky(DG, SD, touch, BAND){
   // drawn grouped by colour; faint band stars are the finest dust of light, the field stars a touch larger
   COL.forEach((c,ci)=>{sx.fillStyle=`rgb(${c})`;const b=buckets[ci];for(let i=0;i<b.length;i+=4){const m=b[i+2],s=m<.3?.6:m<.6?.85:m<.78?1.2:1.6;sx.globalAlpha=Math.min(1,.3+m*.85);sx.fillRect(b[i],b[i+1],s,s)}});
   sx.globalAlpha=1;
-  return {glow,stars,bright};
+  return {stars,bright};
 }
 // a small point-spread sprite for the brightest stars: a sharp core and a short soft falloff
 function psf(rgb){const c=document.createElement('canvas');c.width=c.height=32;const q=c.getContext('2d'),g=q.createRadialGradient(16,16,0,16,16,16);
   g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.1,`rgba(${rgb},.95)`);g.addColorStop(.25,`rgba(${rgb},.28)`);g.addColorStop(.55,`rgba(${rgb},.05)`);g.addColorStop(1,`rgba(${rgb},0)`);q.fillStyle=g;q.fillRect(0,0,32,32);return c}
 
-function skySize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=Math.max(innerHeight,Math.round(sky.getBoundingClientRect().height)||0);DL=Math.min(DPR,1.5);skyb.width=SW*DPR;skyb.height=SH*DPR;sky.width=SW*DL;sky.height=SH*DL; /* the live stars are soft glows: 1.5x looks the same and costs half as much as 2x */drawSky.bk='';
+const skyH=()=>Math.max(innerHeight,Math.round(sky.getBoundingClientRect().height)||0);
+function skySize(){DPR=Math.min(2,window.devicePixelRatio||1);SW=innerWidth;SH=skyH();DL=Math.min(DPR,1.5);skyb.width=SW*DPR;skyb.height=SH*DPR;sky.width=SW*DL;sky.height=SH*DL; /* the live stars are soft glows: 1.5x looks the same and costs half as much as 2x */drawSky.bk='';
  // the sky is a square tile a little bigger than the screen's diagonal, so it can turn and drift without showing an edge
  DG=Math.ceil(Math.hypot(SW,SH)*1.08);
  // the glow and the many thousands of faint stars are made once; only the brightest stars are drawn live,
@@ -357,7 +360,7 @@ function drawSky(t){let x=bx;x.setTransform(DPR,0,0,DPR,0,0);sx.setTransform(DL,
    const gr=x.createLinearGradient(hx2,hy2,hx2-s.vx/m*tl,hy2-s.vy/m*tl);gr.addColorStop(0,`rgba(255,252,240,${.95*f})`);gr.addColorStop(.25,`rgba(210,225,255,${.45*f})`);gr.addColorStop(1,'rgba(200,215,255,0)');
    x.strokeStyle=gr;x.lineWidth=1.6;x.lineCap='round';x.beginPath();x.moveTo(hx2,hy2);x.lineTo(hx2-s.vx/m*tl,hy2-s.vy/m*tl);x.stroke();
    x.fillStyle=`rgba(255,255,255,${f})`;x.beginPath();x.arc(hx2,hy2,1.3,0,6.283);x.fill();if(u>=1)SHOOT=null}}}
-let skyRAF=0,lastF=0;const TILT={x:0,y:0,z:0};
+let lastF=0;const TILT={x:0,y:0,z:0};
 // while the page is being scrolled (the results page), the sky holds its last frame: redrawing a full-screen canvas under
 // moving content is what made scrolling stutter. It picks up again a moment after the scrolling stops
 // the twinkling stars of the chart above the results are SVG, and Safari repaints the whole chart on every frame of their
@@ -370,8 +373,8 @@ addEventListener('scroll',()=>{SCROLLT=performance.now();if(S.phase!=='end'){if(
 // shooting star, a burst of light, the sky dying or relighting) brings it back to full speed at once. Redrawing and re-uploading
 // the full-screen canvas every frame was most of the game's processor time
 const skyBusy=t=>CAMA||SHOOT||BURSTS.length||FLASH>.01||Math.abs(LIFET-LIFE)>.003||t<LOOKEND+200||Math.abs(VIEW.cx-VSM.cx)+Math.abs(VIEW.cy-VSM.cy)+Math.abs(VIEW.z-VSM.z)>.0005;
-function skyLoop(t){skyRAF=requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;const end=S.phase==='end',busy=skyBusy(t);if(t-lastF<(busy?(TOUCH||end?33:16):end?(deep()?125:80):33))return;lastF=t;drawSky(t)}
-skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(()=>{const h=Math.max(innerHeight,Math.round(sky.getBoundingClientRect().height)||0);if(innerWidth===SW&&h<=SH)return;skySize();drawSky(performance.now())},150)}); // a phone's toolbar sliding away while scrolling changes the height only: keep the sky as it is so it never goes blank
+function skyLoop(t){requestAnimationFrame(skyLoop);if(t-SCROLLT<260)return;const end=S.phase==='end',busy=skyBusy(t);if(t-lastF<(busy?(TOUCH||end?33:16):end?(deep()?125:80):33))return;lastF=t;drawSky(t)}
+skySize();addEventListener('resize',()=>{clearTimeout(skySize._t);skySize._t=setTimeout(()=>{if(innerWidth===SW&&skyH()<=SH)return;skySize();drawSky(performance.now())},150)}); // a phone's toolbar sliding away while scrolling changes the height only: keep the sky as it is so it never goes blank
 if(still){LIFE=LIFET;drawSky(0)}else requestAnimationFrame(skyLoop); // the first frame waits until the whole script has run
 const setLife=(v,sp=.04)=>{LIFET=Math.max(0,Math.min(1,v));LSP=sp;if(still){LIFE=LIFET;drawSky(0)}};
 
@@ -592,10 +595,6 @@ function clearAns(){const inp=$('ans');if(!inp||S.look)return;inp.value='';inp.c
 function dockIdle(ph,btn){const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder=ph||' ';goLabel(btn);$('go').disabled=!btn;$('go').style.visibility=btn?'':'hidden';$('tm').style.visibility='hidden'}
 
 /* the night opens on the whole ring, every star burning; then they flicker out one by one until the sky is dead */
-// tonight's constellations drop into the sky one by one, each from its own corner or side: from close up and turned,
-// they fall away to their places and land with a small flash
-// the constellations ride down with the sky during the rush up (lookUp), so they need no entrance of their own
-function fallIn(){}
 function opening(){S.phase='open';document.documentElement.classList.remove('home');document.documentElement.classList.add('playing');$('hud').hidden=false;
  chart.hidden=false;chart.innerHTML='';SVG?.remove();SVG=null;WD=null;buildDock();dockIdle('Type when you are ready','Skip');if(!TOUCH)$('ans').focus({preventScroll:true});pips();$('pts').textContent=total();
  // the first line waits until the sky has finished sliding into place after Start
@@ -605,7 +604,6 @@ function opening(){S.phase='open';document.documentElement.classList.remove('hom
   const resume=S.res.length>0; // back in a live room after a reload: no blackout, straight to where you were
   S.opening=resume?'dark':'lit';setLife(resume?.03+share():1,.2);drawAll();camSnap('intro');
   const swing=!resume&&!still;
-  if(swing)fallIn();
   let gone=false;const zoomIn=()=>{if(gone)return;gone=true;S.adv=null;S.opening='dark';if(!resume)setLife(.03,.06);drawAll();dockIdle('','');dock.classList.add('away'); // no empty box while the camera flies in: it returns with the first constellation
   narrate('Light it again.');
    // the line settles in, then the flight to the first constellation begins
@@ -737,30 +735,6 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   $('vsX').onclick=shut;bx.addEventListener('click',e=>{if(e.target===bx)shut()});bx.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});vsWire('live')}
  if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Constellation duel: play tonight, then send me your result ✨':'How many constellations can you complete? ✨',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=begin;if(!TOUCH)$('play').focus({preventScroll:true})}
-// the start page breaks into its letters, and they fly off every which way
-let SHARDS=[];
-function shatter(){const root=$('intro');if(still||!root)return 0;const box=document.createElement('div');box.className='shards';box.setAttribute('aria-hidden','true');document.body.appendChild(box);
- const items=[],bt=$('play')?.getBoundingClientRect(),cx=bt?bt.left+bt.width/2:innerWidth/2,cy=bt?bt.top+bt.height/2:innerHeight/2,rg=document.createRange();
- const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
- while((n=w.nextNode())){const pe=n.parentElement,tx=n.textContent;if(!pe||!tx.trim()||pe.closest('[hidden],svg'))continue;const cs=getComputedStyle(pe);
-  for(let i=0;i<tx.length;i++){if(!tx[i].trim())continue;rg.setStart(n,i);rg.setEnd(n,i+1);const r=rg.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)continue;
-   const s=document.createElement('span');s.textContent=tx[i];s.style.cssText=`left:${r.left}px;top:${r.top}px;height:${r.height}px;line-height:${r.height}px;font-family:${cs.fontFamily};font-size:${cs.fontSize};font-style:${cs.fontStyle};font-weight:${cs.fontWeight};color:${cs.color}`;
-   box.appendChild(s);items.push({s,x:r.left+r.width/2,y:r.top+r.height/2,big:parseFloat(cs.fontSize)>40})}}
- root.querySelectorAll('.scorp circle,.bst4 path').forEach(c=>{if((c.getAttribute('fill')||'').startsWith('url'))return;const r=c.getBoundingClientRect();if(!r.width)return;const s=document.createElement('i');s.style.cssText=`left:${r.left+r.width/2-2}px;top:${r.top+r.height/2-2}px`;box.appendChild(s);items.push({s,x:r.left+r.width/2,y:r.top+r.height/2,dot:1})});
- root.querySelectorAll('.sib.corner img').forEach(im=>{const r=im.getBoundingClientRect(),c=im.cloneNode();c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;box.appendChild(c);items.push({s:c,x:r.left+r.width/2,y:r.top+r.height/2,img:1})});
- root.style.visibility='hidden';sfx('whoosh');
- // every piece flies out from the button, all leaning the same way like a meteor shower, faster and faster
- const T=performance.now();
- // in order, like a page being peeled away: a wave runs left to right and top to bottom, and each letter lifts off on its own
- // line straight out from the middle of the screen, gathering speed, turning only a little
- const mx=innerWidth/2,my=innerHeight/2;
- items.forEach(o=>{const dx=o.x-mx,dy=o.y-my-60,an=Math.atan2(dy,dx)+(Math.random()-.5)*.16;o.ux=Math.cos(an);o.uy=Math.sin(an);o.sp=(o.big?640:760)+Math.random()*80;
-  o.dl=(o.x/innerWidth)*380+(o.y/innerHeight)*220+Math.random()*40;o.rot=Math.sign(dx||1)*(8+Math.random()*10);o.T=T});
- SHARDS=items;
- const step=now=>{let live=0;for(const o of items){const a=(now-o.T-o.dl)/1000;if(a<0){live++;continue}const L=o.sp*(a*.12+a*a*1.05);o.px=o.x+o.ux*L;o.py=o.y+o.uy*L;o.a=a;
-  const op=Math.max(0,1-a/1.25);if(op>0)live++;o.s.style.transform=`translate(${o.ux*L}px,${o.uy*L}px) rotate(${o.rot*a}deg) scale(${Math.max(.4,1-a*.45)})`;o.s.style.opacity=op.toFixed(3)}
-  if(live)requestAnimationFrame(step);else{box.remove();SHARDS=[];root.style.visibility=''}};
- requestAnimationFrame(step);return 900}
 // Start: the view rushes up from the observatory into the night sky. The home page (title, buttons, hills and
 // observatory) is copied into a layer that sinks away, and the whole sky, stars and tonight's constellations together,
 // slides down from above at the same speed until the constellations settle in place: slowly at first, fast, then easing in
@@ -823,7 +797,7 @@ const gget=k=>{try{return localStorage.getItem('cn-'+k)}catch(e){return null}},g
 const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||'direct';gset('ref',v)}return v})();
 // your own devices: open the site once with ?me=1 and this browser's plays stop counting toward the nightly numbers (?me=0 undoes it)
 const SELF=(()=>{const q=new URLSearchParams(location.search).get('me');if(q==='1'||q==='0')gset('me',q);return gget('me')==='1'})();
-const dayBefore=d=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()-1);return `${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}`};
+const dayBefore=d=>addDay(d,-1);
 // ---------- Your stats: how many stars you light in each topic, night by night, kept on this device and, if you sign in, in one account shared with Black Sheep ----------
 // Black Sheep's server keeps the accounts, so sign-in and syncing go to sleepblacksheep.org (it allows this site's requests)
 const ACCT_API='https://sleepblacksheep.org';
@@ -953,8 +927,8 @@ async function flock(tot,share){const c=$('flC');if(!c)return;
  show(flockEst(),false,0);
  let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
  if(!d||!Array.isArray(d.h)||!$('flC'))return;
- const h=d.h.slice(0,MAXPTS+1);while(h.length<=MAXPTS)h.push(0);const others=d.n-(NIGHT===TODAY?1:0);
- if(NIGHT===TODAY&&h[tot]>0)h[tot]--;
+ const h=d.h.slice(0,MAXPTS+1);while(h.length<=MAXPTS)h.push(0);const others=d.n-(Number.isInteger(d.me)?1:0);
+ if(h[d.me]>0)h[d.me]--; // compare against everyone else
  if(others<FLOCK_MIN){$('flS').textContent=`Estimated from how often each star is lit${others>0?`, with ${others} other players so far`:''}.`;return}
  const p=show(h,true,others);share&&share(p>=50?`Top ${Math.max(1,100-p)}% of stargazers`:`Brighter than ${p}% of stargazers`)}
 
@@ -1023,7 +997,7 @@ function saveDuel(k,n,m,o,same){if(!Array.isArray(m)||m.length!==P.length||!Arra
 const NBANK={};
 function nightPrompts(d,a){const all=NBANK[d]?BANK.concat(NBANK[d]):BANK;if(a&&Array.isArray(a.q)&&a.q.length){const m=new Map(all.map(c=>[qh(c),c])),pp=a.q.map(x=>m.get(x));if(pp.every(Boolean))return pp}
  return d===NIGHT?P:pickNight(NBANK[d]||BANK,d)}
-let REVFROM=null;
+let REVFROM=null,REVQ=''; // REVQ: the night being fetched, so a slow one never opens over a newer tap or after the panel is closed
 // a night you haven't played stays hidden until you play it: a short note, and a button that opens that night to play
 function revMode(empty,d){const x=$('revX'),box=x.closest('.revbox'),old=$('revPlay');if(old)old.remove();box.classList.toggle('revempty',empty);
  const play=empty&&d!==TODAY;x.classList.toggle('ghost',play);x.classList.toggle('primary',!play);
@@ -1033,7 +1007,7 @@ function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null
  $('revBody').innerHTML=`<p class="revicon" aria-hidden="true">✦</p><p class="revcap">${d===TODAY?'Tonight':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p><p class="revmsg">${d===TODAY?"You haven't played tonight yet. Its constellations show here once you do.":"You haven't played this night yet. Play it to see its constellations, stars and pearls here."}</p>`;
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');($('revPlay')||$('revX')).focus({preventScroll:true});return}
  revMode(false,d);
- if(d!==NIGHT&&!NBANK[d]&&!BANK.some(c=>c.date===d)){fetch('/api/night/'+d).then(r=>r.ok?r.text():Promise.reject()).then(t=>{NBANK[d]=parseBank(t);revOpen(d,from)},()=>{NBANK[d]=[];revOpen(d,from);delete NBANK[d]});return}
+ if(d!==NIGHT&&!NBANK[d]&&!BANK.some(c=>c.date===d)){const q=REVQ=d,go=()=>{if(REVQ===q&&!$('stats').hidden)revOpen(d,from)};fetch('/api/night/'+d).then(r=>r.ok?r.text():Promise.reject()).then(t=>{NBANK[d]=parseBank(t);go()},()=>{NBANK[d]=[];go();delete NBANK[d]});return}
  const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,same=!!a&&a.h===strHash(PP.map(c=>c.c).join('|')).toString(36);
  const fix=(r,ok)=>ok&&Array.isArray(r)&&r.length===n?r.map(([m,k],i)=>({m:+m||0,n:+k||PP[i].s.length})):null,sum=res=>res.reduce((x,r)=>x+pop(r.m),0);
  const secs=[],solo=a&&fix(a.r,same);
@@ -1127,17 +1101,21 @@ function zsvg(z,cls=''){const P=z.p.map(([x,y,m])=>[10+x*80,10+y*80,Math.max(1.3
 const LV={ws:null,st:null,off:0,tries:0,got:false,dead:false,cd:0,ping:0,last:''};
 const liveURL=()=>`${SITE}?room=${ROOM.c}&ref=room`;
 function liveSend(m){try{if(LV.ws&&LV.ws.readyState===1)LV.ws.send(JSON.stringify(m))}catch(e){}}
-function liveConnect(){if(LV.dead)return;
+function liveConnect(){if(LV.dead||(LV.ws&&LV.ws.readyState<2))return;clearTimeout(LV.re); // never two connections at once
  let w;try{w=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/api/room/${ROOM.c}?id=${ME}&n=${encodeURIComponent(MYNAME)}&d=${NIGHT}`)}catch(e){return liveDown()}
- LV.ws=w;w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+ LV.ws=w;LV.seen=performance.now();w.onmessage=e=>{if(LV.ws!==w)return;LV.seen=performance.now();let m;try{m=JSON.parse(e.data)}catch(x){return}
   if(m.t==='full'){LV.dead=true;return liveFull()}
   if(m.t==='state'){LV.got=true;LV.tries=0;LV.st=m;LV.off=m.now-Date.now();liveState()}};
- w.onclose=()=>{if(LV.dead)return;LV.tries++;if(!LV.got&&LV.tries>=3)return liveDown();setTimeout(liveConnect,Math.min(10000,800*2**LV.tries))};
- clearInterval(LV.ping);LV.ping=setInterval(()=>liveSend({t:'ping'}),25000)}
+ w.onclose=()=>{if(LV.dead||LV.ws!==w)return;LV.tries++;if(!LV.got&&LV.tries>=3)return liveDown();LV.re=setTimeout(liveConnect,Math.min(10000,800*2**LV.tries))};
+ // a connection that has gone silent (a phone that changed networks) is replaced instead of waiting for the browser to notice
+ clearInterval(LV.ping);LV.ping=setInterval(()=>{if(performance.now()-LV.seen>130000){LV.ws=null;try{w.close()}catch(e){}liveConnect()}else liveSend({t:'ping'})},25000)}
 document.addEventListener('visibilitychange',()=>{if(LIVE&&!document.hidden&&LV.ws&&LV.ws.readyState>1)liveConnect()});
 const liveMe=()=>LV.st?.players.find(p=>p.you),liveOpp=()=>LV.st?.players.find(p=>!p.you);
 function liveInit(){resetScreen();document.documentElement.classList.add('home');S.phase='lobby';liveLobby();liveConnect()}
 function liveState(){const m=LV.st,me=liveMe();if(!me)return;
+ // constellations finished, and stars lit, while the connection was down: the room is still missing them
+ if(m.start){for(let i=me.r.length;i<S.res.length;i++){const r=S.res[i];liveSend({t:'ans',i,m:r.m,s:r.t,n:r.n})}
+  if(S.phase==='ask'&&S.m&&!(me.c&&me.c[0]===S.i&&me.c[1]===S.m))liveSend({t:'lit',i:S.i,m:S.m})}
  if(m.night&&m.night!==NIGHT&&S.phase==='lobby'){location.replace(`${location.pathname}?room=${ROOM.c}&d=${m.night}`);return}
  if(m.start&&S.phase==='lobby'){
   if(me.r.length>S.res.length){S.res=resOf({r:me.r});S.i=S.res.length} // back after a reload: pick up where you were

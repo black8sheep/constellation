@@ -79,12 +79,10 @@ html.playing .prompt,html.ending .prompt{flex:0 0 var(--ph,128px);overflow:visib
 @keyframes draw{to{stroke-dashoffset:0}}
 .cst.complete .halo{animation:breathe 2.6s ease-in-out infinite alternate}
 .figart{transition:opacity 1.6s ease-out;pointer-events:none}
-@keyframes figin{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.figart{transition:none}}
 @keyframes breathe{to{opacity:.6}}
 .captbox{text-align:center;padding:8px 0 0}
 .skyname{margin:4px 0 0;color:var(--gilt);font:600 13px/1.2 var(--serif);letter-spacing:.06em;opacity:.85}
-.shards{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.shards span{position:absolute;white-space:pre;will-change:transform,opacity;text-shadow:0 0 6px rgba(255,214,140,.5)}.shards i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff8e6;box-shadow:0 0 5px #f3d993;will-change:transform,opacity}.shards img{position:absolute;will-change:transform,opacity}
 /* text over the brighter sky keeps a soft dark edge so it stays readable on any nebula */
 .intro,.prompt .sub,.prompt .syn{text-shadow:0 1px 10px rgba(5,9,24,.9),0 0 3px rgba(5,9,24,.7)}.intro .night,.intro .lede,.intro .links,.intro .foot{text-shadow:0 0 6px rgba(5,9,24,.95),0 0 14px rgba(5,9,24,.8),0 1px 2px rgba(5,9,24,.9)}.intro button,.intro .primary,.intro .begin,.intro .ghost{text-shadow:none}.intro .night{color:#c9d3ec}
 .captbox .label{font:italic 600 clamp(19px,2.2vw,24px)/1.2 var(--serif);color:var(--gilt);margin:0}
@@ -301,10 +299,8 @@ html.home .top .mark{visibility:hidden}
 .q4 .coffee-big .cup{font-size:48px}.q4 .coffee-big .ct{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
 .q4 .coffee-big{align-items:center}.q4 .coffee-big b{font-size:24px}.q4 .coffee-big .ct span{font-size:17px;line-height:1.3}.q4 .coffee-big i{margin:0;padding:9px 20px;flex:none;font-size:17px;border-radius:999px;font-family:var(--serif);font-weight:600;letter-spacing:.06em}
 @media (max-width:700px){.q4 .coffee-big{gap:12px;padding:14px 16px}.q4 .coffee-big .cup{font-size:30px}.q4 .coffee-big b{font-size:18px}.q4 .coffee-big .ct{gap:3px}.q4 .coffee-big .ct span{font-size:14px}.q4 .coffee-big i{font-size:14px;padding:8px 16px}}
-.sibrow{display:flex;justify-content:center;margin-top:22px}
 /* the coffee link is a short row, like Black Sheep's, not a box that fills the quadrant */
-.q4{justify-content:space-evenly}.q4 .box{flex:none;margin:0}.q4 .box h3{font-size:30px}.q4 .box p{font-size:18px}.q4 .sibrow{margin-top:0}.q4 .sib{justify-content:center}.q4 .sib{gap:16px;font-size:19px}.q4 .sib img{width:104px}.q4 .sib b{font-size:21px}.q4 .coffee-big{flex:none;padding:14px 18px;gap:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:20px}.q4 .coffee-big .ct span{font-size:15px}.q4 .coffee-big i{font-size:15px;padding:8px 16px}
-.sibrow .sib{display:inline-flex;margin:0}
+.q4{justify-content:space-evenly}.q4 .box{flex:none;margin:0}.q4 .box h3{font-size:30px}.q4 .box p{font-size:18px}.q4 .sib{justify-content:center}.q4 .sib{gap:16px;font-size:19px}.q4 .sib img{width:104px}.q4 .sib b{font-size:21px}.q4 .coffee-big{flex:none;padding:14px 18px;gap:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:20px}.q4 .coffee-big .ct span{font-size:15px}.q4 .coffee-big i{font-size:15px;padding:8px 16px}
 /* lower right: Share the sky on top, then two matching tiles (coffee, Black Sheep) side by side */
 .q4{justify-content:flex-start}.q4 .box{flex:none;margin:0}
 .q4foot{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -598,10 +594,6 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @media (max-height:620px){.scene .scorp{width:min(30vw,10vh)}}
 /* the Ophiuchus logo hangs high in the sky above the title, faint, as one more constellation up there */
 .intro{padding-top:calc(clamp(6px,2vh,24px) + env(safe-area-inset-top))}
-.skylogo{display:flex;justify-content:center;margin:0 0 4px}
-.skylogo .scorp{width:min(34vw,15vh,210px);margin:0;opacity:1;filter:drop-shadow(0 0 2px rgba(255,244,220,.7)) drop-shadow(0 0 8px rgba(255,236,200,.3))}
-.skylogo .scorp g[stroke],.skylogo .scorp g[fill="none"]{opacity:.85}.skylogo .scorp line,.skylogo .scorp polyline{stroke-width:1.6}
-@media (max-height:620px){.skylogo .scorp{width:min(28vw,12vh)}}
 /* the Black Sheep link scales with the screen so it never crowds a phone's top corner */
 @media (max-width:480px){.sib.corner{top:calc(6px + env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));padding:2px}.sib.corner img{width:clamp(36px,11vw,52px)}.sib.corner small{font-size:clamp(9px,2.6vw,11px)}.sib.corner .bst{font-size:clamp(11px,3.3vw,13px)}}
 @media (max-height:600px){.sib.corner{top:calc(30px + env(safe-area-inset-top))}}
@@ -623,15 +615,13 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @media (max-height:700px){.duelroom .seat .zod{width:min(34vw,17vh)}.duelroom .dsay{margin-top:8px}}
 /* the room's controls need the sky: its hills sit lower, the logo and signs are a little smaller */
 .duelroom .scenebox{height:clamp(170px,28vh,300px)}
-.duelroom .skylogo .scorp{width:min(22vw,9vh,140px)}
 .duelroom .dhead{font-size:clamp(30px,8vw,52px)}
 .duelroom .dsub{margin-top:4px}
 .duelroom .seat .zod{width:min(30vw,13vh,170px)}
 .duelroom .seat b{font-size:18px;margin-top:0}.duelroom .seat .zn{font-size:13px}
 .duelroom .dsay{margin-top:8px;min-height:0}
 .duelroom .dname{margin-top:8px}.duelroom .dgo{margin-top:10px}
-@media (max-height:700px){.duelroom .seat .zod{width:min(26vw,11vh)}.duelroom .skylogo .scorp{width:min(18vw,8vh)}.duelroom .dname input{padding:9px 12px}}
-@media (max-height:600px){.duelroom .skylogo{display:none}}
+@media (max-height:700px){.duelroom .seat .zod{width:min(26vw,11vh)}.duelroom .dname input{padding:9px 12px}}
 /* duel room, laid out so nothing sits on the scenery: every control lives in the sky above the hills, spaced evenly,
    and only the two small links sit down on the dark ground */
 .duelroom{--sceneH:clamp(150px,max(26vh,21vw),300px);min-height:100%;box-sizing:border-box;padding-top:calc(clamp(14px,4vh,40px) + env(safe-area-inset-top));padding-bottom:calc(var(--sceneH) + 6px);justify-content:space-evenly}
@@ -667,7 +657,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 
 .archrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:16px auto 0;position:relative;z-index:2}.archrow .ghost.archlink{margin:0}
 .ghost.acctlink{color:#f3d993;border-color:rgba(243,217,147,.6)}
-.dlgbox.statbox{text-align:left}.revbox{max-width:620px}.dlg>.dlgbox.revbox{width:min(620px,100%)}.revbox .rvb{grid-template-columns:minmax(0,1fr);padding:12px}.revbox .mini{max-width:320px;margin:0 auto;width:100%}.revcap{color:var(--mist);font-size:15px;margin:0 0 12px}.revrow{text-align:center;margin:10px 0 0}.revjump{text-align:center;margin:12px 0 0}.statbox .row{justify-content:center;margin-top:6px}.statbox .row .primary{min-width:140px}
+.dlgbox.statbox{text-align:left}.revbox{max-width:620px}.dlg>.dlgbox.revbox{width:min(620px,100%)}.revbox .rvb{grid-template-columns:minmax(0,1fr);padding:12px}.revbox .mini{max-width:320px;margin:0 auto;width:100%}.revcap{color:var(--mist);font-size:15px;margin:0 0 12px}.revjump{text-align:center;margin:12px 0 0}.statbox .row{justify-content:center;margin-top:6px}.statbox .row .primary{min-width:140px}
 .st-top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px;text-align:center}.st-top div{background:rgba(9,19,44,.55);border:1px solid var(--line);border-radius:8px;padding:8px 4px}.st-top b{display:block;font:600 26px var(--serif);color:var(--gilt-hi)}.st-top span{font-size:13px;color:var(--mist)}
 .st-sub{font-size:15px;color:var(--mist)}.st-sub b{color:#9be2b8}.st-sub b.dn{color:#f0a3a3}
 .st-lab{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px!important;font-weight:700;color:var(--star)}.st-lab span{font-weight:400;font-size:13px;color:var(--mist)}
@@ -676,7 +666,6 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .st-v{text-align:right;font-weight:700}.st-v small{display:block;font-weight:400;font-size:11px;color:var(--mist)}
 #sndL{display:none}html.home #sndL{display:inline-block;position:relative;z-index:6;background:rgba(10,21,48,.55)}@media (orientation:landscape) and (max-height:520px){html.home #sndL{position:fixed;top:8px;right:max(16px,env(safe-area-inset-right))}}
 .st-ch{display:flex;gap:3px;overflow-x:auto;overflow-y:hidden;padding:0 0 22px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-overflow-scrolling:touch}.st-c{flex:1 0 14px;height:70px;position:relative;display:flex;align-items:flex-end;padding:0;margin:0;border:0;border-bottom:1px solid var(--line);background:none;cursor:default}button.st-c{cursor:pointer}button.st-c:focus-visible{outline:2px solid var(--gilt-hi);outline-offset:2px}.st-c i{display:block;width:100%;background:#f3d993;border-radius:2px 2px 0 0;min-height:2px;opacity:.85}.st-c i.e{background:rgba(169,183,214,.15);height:4px!important;opacity:1}button.st-c:hover i,button.st-c:focus-visible i{opacity:1;background:#fff3c4}.st-c s.l{left:0;right:auto}.st-c s{position:absolute;top:75px;right:0;text-decoration:none;white-space:nowrap;font-size:12px;line-height:1;color:var(--mist)}details.rv summary .ks{display:flex;flex-direction:column;align-items:flex-end;gap:2px}details.rv summary .k.them{color:var(--rose)}.slist li em.them{font-style:normal;color:var(--rose);font-size:13px;white-space:nowrap}.revsh{margin:16px 0 6px;font:600 17px/1.3 var(--sans);color:var(--gilt-hi)}
-.st-chx{display:flex;justify-content:space-between;font-size:12px;color:var(--mist);margin:4px 0 0}
 .st-acct{margin-top:16px;padding:14px 12px 12px;background:rgba(9,19,44,.55);border:1px solid var(--line);border-radius:10px;text-align:center}.st-acct p{font-size:15px;margin:0 0 12px!important}.st-acct .row{justify-content:center;gap:10px;margin:0}.st-acct .ghost{flex:1;min-width:0;font-size:14px;padding:10px 12px}
 #gbtn{display:flex;justify-content:center;min-height:44px;color-scheme:light}.st-msg{min-height:1em;font-size:14px;color:var(--mist);margin:8px 0 0!important}
 .si{text-align:center}.si p{margin:0}.si-lead{font-size:16px;line-height:1.45;color:var(--star);margin:0 0 14px!important}

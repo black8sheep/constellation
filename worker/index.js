@@ -12,7 +12,11 @@ const KEEP = 2 * 24 * 3600 * 1000; // rooms clear themselves after two days
 const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
 
 export class Room {
-  constructor(ctx, env) { this.ctx = ctx; this.env = env; }
+  constructor(ctx, env) {
+    this.ctx = ctx; this.env = env;
+    // keep-alive pings are answered without waking the room
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('{"t":"ping"}', '{"t":"pong"}'));
+  }
 
   async fetch(req) {
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
@@ -23,7 +27,7 @@ export class Room {
     let room = await this.ctx.storage.get('room');
     const pair = new WebSocketPair(), [client, server] = Object.values(pair);
     if (!room) {
-      if (!/^\d{4}-\d\d-\d\d$/.test(night)) return new Response('No such room', { status: 404 });
+      if (!okDay(night)) return new Response('No such room', { status: 404 });
       room = { night, host: id, start: 0, players: {}, made: Date.now() };
       await this.ctx.storage.setAlarm(Date.now() + KEEP);
     }
@@ -115,13 +119,16 @@ export class Day {
     const path = new URL(req.url).pathname;
     if (!path.startsWith('/api/')) return dayInternal(this.ctx.storage, path, req); // only other Durable Objects reach these
     const night = (path.match(SCORES) || [])[1];
-    let h = await this.ctx.storage.get('h');
+    let h, me;
     if (req.method === 'POST') {
       let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad body' }, 400); }
+      h = await this.ctx.storage.get('h'); // read after the body has arrived: two players finishing together must not overwrite each other's count
       const id = pid(b && b.id), s = Math.round(Number(b && b.s));
       if (!id || !Number.isFinite(s) || s < 0 || s > MAXPTS) return json({ error: 'bad score' }, 400);
       const key = 'p:' + id;
-      if ((await this.ctx.storage.get(key)) === undefined) {
+      me = await this.ctx.storage.get(key);
+      if (me === undefined) {
+        me = s;
         if (!h) { h = new Array(MAXPTS + 1).fill(0); await this.ctx.storage.setAlarm(Date.now() + KEEP_SCORES); }
         h[s]++;
         // which link brought this player (first tag they arrived with); capped at 50 tags a night
@@ -132,11 +139,13 @@ export class Day {
         if (night) await countReturning(this.env, this.ctx.storage, id, night);
       }
     } else if (req.method !== 'GET') return json({ error: 'method' }, 405);
+    else h = await this.ctx.storage.get('h');
     h = h || [];
     const refs = (await this.ctx.storage.get('refs')) || {};
     const n = h.reduce((a, c) => a + c, 0);
     // new vs returning players (counted since the first kept night, see worker/returning.js)
-    return json({ n, h, refs, ...(await returningFields(this.env, this.ctx.storage, n)) });
+    // me: the score this player is counted with tonight (their first), so the page can leave it out of "everyone else"
+    return json({ n, h, refs, me, ...(await returningFields(this.env, this.ctx.storage, n)) });
   }
 
   async alarm() { await this.ctx.storage.deleteAll(); }
@@ -168,6 +177,8 @@ function parseBank(txt) {
 const BANK = parseBank(BANK_TXT);
 const dayNum = d => Math.max(1, Math.round((new Date(d + 'T12:00') - new Date(LAUNCH + 'T12:00')) / 864e5) + 1);
 const strHash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return x >>> 0; };
+// the bank in rotation order, sorted once
+const ORDER = BANK.map(c => [strHash(c.c), c]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const SIZE = c => c.n <= 3 ? 0 : c.n === 4 ? 1 : c.n === 5 ? 2 : c.n === 6 ? 3 : 4, NSIZE = 5;
 // Before ROT_FROM the old day-number rotation (past nights replay unchanged); from then on each open slot takes, of its size,
 // the constellation shown longest ago. Must give exactly what build/game.js pickNight gives.
@@ -177,45 +188,64 @@ function fillNight(day, choose) {
   const slot = new Array(NSIZE).fill(null), extra = [];
   BANK.filter(c => c.date === day).forEach(c => { const z = SIZE(c); if (!slot[z]) slot[z] = c; else extra.push(c); });
   const used = new Set(slot.filter(Boolean)), pools = [];
-  const from = z => { const pl = pools[z] || (pools[z] = BANK.filter(c => SIZE(c) === z && (!c.date || c.date < day)).sort((x, y) => strHash(x.c) - strHash(y.c))); if (!pl.length) return null; const c = choose(pl, used); if (c) used.add(c); return c || null; };
+  const from = z => { const pl = pools[z] || (pools[z] = ORDER.filter(c => SIZE(c) === z && (!c.date || c.date < day))); if (!pl.length) return null; const c = choose(pl, used); if (c) used.add(c); return c || null; };
   for (let z = 0; z < NSIZE; z++) if (!slot[z]) slot[z] = extra.shift() || from(z);
   for (let z = 0; z < NSIZE; z++) if (!slot[z]) for (const d of [1, -1, 2, -2, 3, -3, 4, -4]) { const y = z + d; if (y >= 0 && y < NSIZE) { const c = from(y); if (c) { slot[z] = c; break; } } }
   return slot.filter(Boolean).slice(0, 5);
 }
 const oldPick = day => fillNight(day, (pl, used) => { const st = (dayNum(day) - 1) % pl.length; for (let i = 0; i < pl.length; i++) { const c = pl[(st + i) % pl.length]; if (!used.has(c)) return c; } return null; });
 const lru = (pl, used, last) => { let best = null, bt = '~'; for (const c of pl) { if (used.has(c)) continue; const t = last.get(c) || ''; if (t < bt) { best = c; bt = t; } } return best; };
-let SHOWN = null;
-function shownBefore(day) {
-  if (!SHOWN || SHOWN.upto > day) SHOWN = { upto: LAUNCH, last: new Map() };
-  while (SHOWN.upto < day) { const d = SHOWN.upto, L = SHOWN.last; (d < ROT_FROM ? oldPick(d) : fillNight(d, (pl, used) => lru(pl, used, L))).forEach(c => L.set(c, d)); SHOWN.upto = addDay(d, 1); }
-  return SHOWN.last;
-}
+// Nights from launch on are worked out once, in order, and kept; later requests only add the nights still missing
+const PICKS = new Map(), SHOWN = new Map(); // SHOWN: the night each constellation was last shown
+let UPTO = LAUNCH;
 function pickNight(day) {
-  let last = null;
-  return day < ROT_FROM ? oldPick(day) : fillNight(day, (pl, used) => lru(pl, used, last || (last = shownBefore(day))));
+  while (UPTO <= day) {
+    const d = UPTO, n = d < ROT_FROM ? oldPick(d) : fillNight(d, (pl, used) => lru(pl, used, SHOWN));
+    n.forEach(c => SHOWN.set(c, d));
+    PICKS.set(d, n.sort((a, b) => a.n - b.n || strHash(a.c) - strHash(b.c)));
+    UPTO = addDay(d, 1);
+  }
+  return PICKS.get(day) || [];
 }
 const isoDay = t => new Date(t).toISOString().slice(0, 10);
 const DAY_RE = /^\d{4}-\d\d-\d\d$/;
+// a real calendar date, so a link with 2026-11-99 in it can't break the page
+const okDay = d => { if (typeof d !== 'string' || !DAY_RE.test(d)) return false; const t = Date.parse(d + 'T12:00:00Z'); return !isNaN(t) && isoDay(t) === d; };
 function nightsFor(url) {
   const now = Date.now(), last = isoDay(now + 864e5), set = new Set([isoDay(now - 864e5), isoDay(now), last]);
   const q = url.searchParams; let d = q.get('d') || '';
   const vs = q.get('vs');
-  if (vs && !q.get('room')) { try { d = JSON.parse(decodeURIComponent(escape(atob(vs.replace(/-/g, '+').replace(/_/g, '/'))))).d || ''; } catch (e) {} }
-  if (DAY_RE.test(d) && d >= LAUNCH && d <= last) set.add(d);
+  if (vs && !q.get('room')) { try { d = JSON.parse(decodeURIComponent(escape(atob(vs.replace(/-/g, '+').replace(/_/g, '/'))))).d; } catch (e) {} }
+  if (okDay(d) && d >= LAUNCH && d <= last) set.add(d);
   return [...set].sort();
 }
-const nightBank = nights => nights.map(n => pickNight(n).map(c => [c.lines[0], 'DATE: ' + n, ...c.lines.slice(1)].join('\n')).join('\n\n')).join('\n\n');
+const NIGHTS = new Map(); // a night's text never changes while this version runs, so it is written once
+function nightText(n) {
+  let t = NIGHTS.get(n);
+  if (t === undefined) { t = pickNight(n).map(c => [c.lines[0], 'DATE: ' + n, ...c.lines.slice(1)].join('\n')).join('\n\n'); NIGHTS.set(n, t); }
+  return t;
+}
+const nightBank = nights => nights.map(nightText).join('\n\n');
+// The page's HTML around the bank block, kept as bytes: each visit asks the assets only whether the file changed, and the
+// night's text is dropped into the gap, so nothing re-reads 300 KB of HTML per visit
+let SHELL = null;
+const enc = new TextEncoder();
 async function page(req, env) {
-  const url = new URL(req.url), res = await env.ASSETS.fetch(new Request(new URL('/', url), req));
-  if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
-  const html = await res.text(), a = html.indexOf(BANK_TAG);
-  if (a < 0) return new Response(html, res);
-  const b = html.indexOf('</script>', a);
-  const out = html.slice(0, a + BANK_TAG.length) + '\n' + nightBank(nightsFor(new URL(req.url))) + '\n' + html.slice(b);
-  const gcid = String(env.GOOGLE_CLIENT_ID || '').replace(/[^A-Za-z0-9._-]/g, '');
-  const out2 = out.replace('<meta name="gcid" content="">', `<meta name="gcid" content="${gcid}">`);
-  const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
-  return new Response(out2, { status: 200, headers: h });
+  const url = new URL(req.url);
+  const res = await env.ASSETS.fetch(new Request(new URL('/', url), SHELL && SHELL.etag ? { headers: { 'if-none-match': SHELL.etag } } : {}));
+  let sh = SHELL;
+  if (res.status !== 304 || !sh) {
+    if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+    const gcid = String(env.GOOGLE_CLIENT_ID || '').replace(/[^\w.-]/g, '');
+    const html = (await res.text()).replace('<meta name="gcid" content="">', `<meta name="gcid" content="${gcid}">`), a = html.indexOf(BANK_TAG);
+    if (a < 0) return new Response(html, res);
+    const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
+    sh = SHELL = { etag: res.headers.get('etag'), head: enc.encode(html.slice(0, a + BANK_TAG.length) + '\n'), tail: enc.encode('\n' + html.slice(html.indexOf('</script>', a))), h };
+  }
+  if (req.method === 'HEAD') return new Response(null, { status: 200, headers: sh.h });
+  const mid = enc.encode(nightBank(nightsFor(url))), out = new Uint8Array(sh.head.length + mid.length + sh.tail.length);
+  out.set(sh.head); out.set(mid, sh.head.length); out.set(sh.tail, sh.head.length + mid.length);
+  return new Response(out, { status: 200, headers: sh.h });
 }
 
 export default {
@@ -224,6 +254,7 @@ export default {
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
     const sc = new URL(req.url).pathname.match(SCORES);
     if (sc) {
+      if (!okDay(sc[1])) return json({ error: 'bad night' }, 400);
       if (req.method === 'POST' && !nearToday(sc[1])) return json({ error: 'not tonight' }, 400);
       return env.DAYS.get(env.DAYS.idFromName(sc[1])).fetch(req);
     }
@@ -231,7 +262,7 @@ export default {
     const nq = path.match(NIGHTQ);
     if (nq) {
       const d = nq[1];
-      if (d < LAUNCH || d > isoDay(Date.now() + 864e5)) return new Response('', { status: 404 });
+      if (!okDay(d) || d < LAUNCH || d > isoDay(Date.now() + 864e5)) return new Response('', { status: 404 });
       return new Response(nightBank([d]), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     }
     if ((path === '/' || path === '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);
