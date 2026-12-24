@@ -585,9 +585,10 @@ function narrate(main){const cur=prompt.querySelector('.captbox .main');if(cur&&
 // between constellations and at the end: a quiet heading in the title's place
 function caption(big,small){prompt.innerHTML=`<h1 class="syn capt">${big}</h1><p class="sub">${small}</p>`}
 
+// Skip sits at the far left of the timer row, away from Light on the right, so a missed tap on Light never skips
 function buildDock(){if($('f'))return;
  dock.innerHTML=`<form class="form" id="f" autocomplete="off"><span class="field"><input id="ans" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name a feature"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></span><button class="primary" id="go" aria-label="Light" data-ic="✦"><span class="gl">Light</span></button></form>
- <div class="timer" id="tm"><div class="bar"><i id="tb"></i></div><span class="tleft" id="tl"></span><button type="button" class="skip" id="skip" tabindex="-1">Skip</button></div><p class="fb" id="fb" aria-live="polite"></p>`;
+ <div class="timer" id="tm"><button type="button" class="skip" id="skip" tabindex="-1">Skip</button><div class="bar"><i id="tb"></i></div><span class="tleft" id="tl"></span></div><p class="fb" id="fb" aria-live="polite"></p>`;
  const inp=$('ans');
  ['pointerdown','mousedown'].forEach(t=>$('go').addEventListener(t,e=>e.preventDefault()));$('go').addEventListener('click',()=>{if(!TOUCH)inp.focus({preventScroll:true})});
  // a quick way to start over: the x in the box, or Escape. Neither moves focus, so a phone keyboard stays open
