@@ -1014,7 +1014,7 @@ const newDay=()=>ymd(new Date())!==TODAY;
 const S={i:0,res:[],phase:'start',m:0,t0:0,dead:0};
 const total=()=>totOf(S.res)+pop(S.m)*STAR_PTS*(S.phase==='ask'?1:0);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),SHARE_OK=!!navigator.share&&TOUCH;
+const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),SHARE_OK=!!navigator.share&&(TOUCH||IOS||/Android/i.test(navigator.userAgent)); // phones and tablets, also with a keyboard, trackpad or pen attached: every share button opens the share menu
 setInterval(()=>{if(newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&S.phase==='start'&&!VS&&!LIVE)location.reload()});
 // phones: keep the game exactly inside the visible area, above the keyboard
@@ -1556,7 +1556,7 @@ function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentE
   <p class="lede">Relight the night sky.</p>
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${ARCH?', '+NIGHT.slice(0,4):''}${VS&&!VS.s?', a duel':''}</p>
   ${vsIntro()}
-  <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">Copy the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START THE NIGHT<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
+  <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">${SHARE_OK?'Share':'Copy'} the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START THE NIGHT<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="sw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${ARCH?'<div class="archrow"><button class="ghost archlink" id="archL">✦ Back to tonight</button></div>':''}
   <div class="scene"></div><div class="scenebox">${SCENERY}<div class="skyfig" aria-hidden="true">${TITLEFIG}</div></div><div class="moonbox">${MOONSVG}</div>
   <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
@@ -1810,7 +1810,7 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
  rvWire(R,S.res);saveAns();
  flock(tot);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,t,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
  vsWire(!side?'':ch?'back':solo?'new':'reply');if(LIVE)liveEnd();if(ch)sendDuel();if(MINE)rivals();
- $('cp').onclick=()=>{const txt=say();if(!SHARE_OK)return copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');const copied=clip(txt);sfx('blip');
+ $('cp').onclick=()=>{const txt=say();if(!SHARE_OK)return copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');const copied=clip(txt,1);sfx('blip');
   navigator.share({text:txt}).then(()=>{$('cpm').textContent='Sent. See you under tomorrow\'s sky.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copyText(txt,$('cp'),$('cpm'),$('bub'),'Share result')})};
  $('revJump').onclick=()=>{sfx('blip');$('review').scrollIntoView({behavior:'smooth'})};
  $('again').onclick=()=>{if(VS||LIVE||newDay())location.href=location.pathname;else{S.i=0;S.res=[];intro();scrollTo(0,0)}};
@@ -1869,7 +1869,8 @@ function reviewBody(bd,i,them,res=S.res,PP=P,op=null){const c=PP[i],r=res[i]||{m
  const box=bd.querySelector('.mini'),W=400,H=320,f=figure(c,W,H,40,36),svg=box.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);drawFigure(svg,c,f,r.m,{miss:true,small:true,id:'r'+i});
  f.pts.forEach(([x,y],k)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x+10);t.setAttribute('y',y-8);t.setAttribute('fill',r.m>>k&1?'#f3d993':'#e0a3bf');t.setAttribute('font-family','"Atkinson Hyperlegible", system-ui, sans-serif');t.setAttribute('font-size','20');t.textContent=GREEK[k];svg.appendChild(t)})}
 // copy text to the clipboard. The old textarea way runs at once, inside the tap (Safari needs that); the modern way backs it up
-function clip(t){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+function clip(t,lite){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+ if(ok&&lite)return Promise.resolve(true); // before the share menu: nothing else may use up the tap
  const api=navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);return ok?(api.catch(()=>{}),Promise.resolve(true)):api}
 const selectAll=el=>{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)};
 async function copyText(txt,btn,msg,box,label){let ok=false;
@@ -1920,10 +1921,10 @@ function vsWire(kind){if(!kind)return;const inp=$('vsName'),go=$('vsGo'),msg=$('
   vsShare(wonText(),wonLink(),go,msg)}}
 function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
  // copy first, inside the tap and without waiting: the share sheet still opens from the tap, and the link is a backup
- const all=`${text}\n${url}`,copied=clip(all);
+ const all=`${text}\n${url}`,copied=clip(all,SHARE_OK);
  const fallback=()=>copied.then(ok=>{if(ok){const o=btn.textContent;btn.textContent='Link copied';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
   else if(msg){msg.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;msg.appendChild(box);selectAll(box)}});
- if(navigator.share&&(TOUCH||navigator.maxTouchPoints>0)){navigator.share({title:'Constellation duel',text,url}).then(()=>say(VS&&VS.mode==='challenge'?'Sent.':'Sent. Open your link again to see how they did.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your friend.');else fallback()});return}
+ if(SHARE_OK){navigator.share({title:'Constellation duel',text,url}).then(()=>say(VS&&VS.mode==='challenge'?'Sent.':'Sent. Open your link again to see how they did.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your friend.');else fallback()});return}
  fallback()}
 // a finished challenge goes to the server, so the friend who sent the link sees both nights when they open it again
 function sendDuel(){if(!VS||VS.back||!VSSAME||VS.mode!=='challenge')return;const k=VS.hid?VS.p[0].i:hashId(VS.p[0].i);
