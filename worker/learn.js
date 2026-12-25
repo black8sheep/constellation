@@ -57,7 +57,7 @@ export function learnRoute(req, pick, first, isoDay) {
   if (path === '/learn') {
     const g = new Map(); for (const e of list) (g.get(e.p.topic) || g.set(e.p.topic, []).get(e.p.topic)).push(e);
     return html(page({ title: 'Classic features, triads and mnemonics by organ system | Constellation', desc: `${list.length} syndromes, triads and mnemonic sets with their classic features and a teaching pearl, from past nights of Constellation.`, path,
-      body: `<h1>Classic features, one constellation at a time</h1><p class="sub">${list.length} syndromes, triads and mnemonic sets from past nights, each with its classic features and a teaching pearl. More are added every day.</p>${[...g].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([t, es]) => `<h2>${esc(t)}</h2><ul>${es.map(e => `<li><a href="/learn/${e.slug}">${esc(e.h)}</a></li>`).join('')}</ul>`).join('')}${PLAY}` }));
+      body: `<h1>Classic features, one constellation at a time</h1><p class="sub">${list.length} syndromes, triads and mnemonic sets from past nights, each with its classic features and a teaching pearl. More are added every day.</p>${[...g].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([t, es]) => `<h2>${esc(t)}</h2><ul>${es.map(e => `<li><a href="/learn/${e.slug}">${esc(e.h)}</a></li>`).join('')}</ul>`).join('')}${PLAY}<p>Want more to play? See <a href="https://sleepblacksheep.org/daily-medical-games">daily medical games, compared</a>.</p>` }));
   }
   const e = by.get(path.slice(7));
   if (!e) return html(page({ title: 'Not found | Constellation', desc: '', path: '/learn', body: `<h1>That page isn't here</h1><p><a href="/learn">See every past constellation</a></p>${PLAY}` }), 404);
