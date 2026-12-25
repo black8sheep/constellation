@@ -1,4 +1,4 @@
-// Cloudflare: serve this folder as a static site, plus the live duel rooms, the nightly score curve and the page with tonight's bank (worker/index.js)
+// Cloudflare: serve this folder as a static site, plus the live duel rooms, the nightly ranking and the page with tonight's bank (worker/index.js)
 {
   "name": "constellation",
   "compatibility_date": "2026-11-01",

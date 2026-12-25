@@ -179,16 +179,8 @@ html.home .top .mark{visibility:hidden}
 /* the start page: everything centered in the screen, the coffee link alone at the very bottom */
 .prompt:has(.intro){align-items:stretch}
 /* the sibling game: Black Sheep's sheep, kept at its pixel size, hops a little and bleats on hover */
-.sib{display:inline-flex;align-items:center;gap:12px;color:var(--mist);font-size:15px;text-decoration:none}
-.sib img{width:52px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(243,217,147,.18));transition:transform .2s ease}
-.sib b{color:var(--star);font-weight:600;border-bottom:1px solid rgba(169,183,214,.35)}
-.sib:hover b,.sib:focus-visible b{border-color:var(--star)}
-.sib:hover img,.sib:focus-visible img{transform:translateY(-3px) rotate(-4deg)}
-@media (prefers-reduced-motion:reduce){.sib:hover img{transform:none}}
-.results .sib{display:flex;justify-content:center;margin-top:16px}
+
 /* on the start page Black Sheep's sheep dozes in the top-left corner, tipped over, z's drifting up, its name underneath */
-.sib .bst,.bst{font:600 15px/1.1 var(--serif);color:#f0c674;letter-spacing:.03em;text-shadow:0 2px 0 #0a101c;white-space:nowrap;border:0!important}
-@media (min-width:900px) and (min-height:601px){.bst{font-size:19px}}
 .scorp{display:block;width:min(clamp(190px,52vw,290px),30vh);height:auto;margin:0 auto 6px;overflow:visible}
 /* the logo sits in the sky like any constellation: fine, faint lines and stars that glow rather than dots */
 .scorp g[stroke],.scorp g[fill="none"]{opacity:.55}.scorp line,.scorp polyline{stroke-width:1}.scorp{filter:drop-shadow(0 0 2px rgba(255,244,220,.55)) drop-shadow(0 0 7px rgba(255,236,200,.25))}
@@ -239,54 +231,20 @@ html.home .top .mark{visibility:hidden}
 @keyframes nudge{50%{transform:translateY(3px)}}
 .coffee{display:inline-block;margin-top:18px;color:var(--gilt);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(220,181,96,.35);padding-bottom:2px}
 .coffee:hover{color:var(--gilt-hi);border-color:var(--gilt)}
-.coffee-big{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:var(--star);background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
-.coffee-big:hover{border-color:var(--gilt)}
-.coffee-big .cup{font-size:40px;line-height:1}
-.coffee-big b{font:600 22px/1.1 var(--serif);color:var(--gilt-hi);letter-spacing:.04em}
-.coffee-big span{color:var(--mist);font-size:15px;max-width:32ch}
+
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:20px;align-items:stretch}
-/* four equal quadrants: your night, the ranking, share, and head to head with the coffee link */
+/* four equal quadrants: your night, the ranking, share, and head to head */
 .q{display:flex;flex-direction:column;min-width:0;font-size:17px}
-.q .flock{margin:0;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start;flex:1}.q .fw{flex:1;position:relative;min-height:190px;margin:8px 0 4px}.q .fw canvas{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.q .flock{margin:0;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start;flex:1}.q .flock .pod{width:100%;margin-top:auto!important;margin-bottom:auto!important;padding-top:18px}.flock .ft,.flock .fs{text-align:center}.flock .fs:empty{display:none}
 .q .qh{margin:0;color:var(--mist);font-size:17px}.q .box h3{font-size:28px}.q .box p{font-size:17px}.q .vsmsg{font-size:16px}.q .rhead{font-size:17px}.q .bdesc{font-size:17px}.q .tally span{font-size:16px}.q .tally b{font-size:38px}.q .srow{font-size:17px}.q .srow .st{font-size:18px}.q .flock .ft{font-size:26px}.q .flock .fs{font-size:16px;color:var(--mist)}
 .q3 .bubble{margin:12px 0 16px;flex:1;display:block;padding:16px 20px;font-size:19px;line-height:1.5;color:var(--star)}.q3 .row{gap:14px}
-.q4 .box{max-width:none;border:0;background:none;padding:0}
-.q4 .coffee-big{margin-top:0;flex-direction:row;justify-content:center;text-align:left;background:rgba(9,19,44,.6)}.q4 .coffee-big .ct{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
-.q4 .coffee-big{align-items:center}.q4 .coffee-big .ct span{line-height:1.3}@media (max-width:700px){.q4 .coffee-big .ct{gap:3px}}
-/* the coffee link is a short row, like Black Sheep's, not a box that fills the quadrant */.q4 .sib{justify-content:center}.q4 .sib{gap:16px;font-size:19px}.q4 .sib img{width:104px}.q4 .sib b{font-size:21px}.q4 .coffee-big{flex:none;padding:14px 18px;gap:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:20px}.q4 .coffee-big .ct span{font-size:15px}/* lower right: Share the sky on top, then two matching tiles (coffee, Black Sheep) side by side */.q4 .box{flex:none;margin:0}
-.q4foot{display:grid;grid-template-columns:1fr 1fr}
-.q4foot>a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:1px solid var(--line);background:rgba(9,19,44,.6);margin:0;min-width:0}
-.q4foot>a:hover{border-color:var(--gilt)}
-.q4 .q4foot .coffee-big{flex:none;flex-direction:column;gap:8px;padding:16px 12px}.q4 .q4foot .coffee-big .ct{flex:none;align-items:center;gap:4px}
-.q4 .q4foot .sib{margin:0}
-.q4foot .sib{gap:8px;line-height:1.3}
-.q4foot .sib>span{display:flex;flex-direction:column;align-items:center}.q4foot .sib .bst,.q4foot .sib b{font-size:18px}
+
 /* themed tiles: a warm coffee card and a night-sky sheep card */
-.q4foot{border-top:0;gap:16px}
-.q4foot>a{border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.q4foot>a:hover,.q4foot>a:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 1px rgba(236,200,116,.35),0 0 24px rgba(236,200,116,.18)}
-.q4 .q4foot .coffee-big{background:radial-gradient(120% 90% at 50% 0%,rgba(236,200,116,.22),transparent 60%),linear-gradient(165deg,#3b2a16 0%,#21170b 100%);border:1px solid rgba(236,200,116,.55)}
-.q4 .q4foot .coffee-big .cup{filter:drop-shadow(0 4px 10px rgba(236,200,116,.35))}
-.q4 .q4foot .coffee-big b{color:#f3d68e}.q4 .q4foot .coffee-big .ct span{color:#d8c39a}
-.q4 .q4foot .sib{background:radial-gradient(2px 2px at 18% 22%,#fff8,transparent),radial-gradient(1.5px 1.5px at 78% 30%,#fff7,transparent),radial-gradient(1.5px 1.5px at 62% 80%,#fff6,transparent),radial-gradient(120% 90% at 50% 0%,rgba(150,160,255,.22),transparent 60%),linear-gradient(165deg,#1d2458 0%,#0b1030 100%);border:1px solid rgba(160,170,240,.45);color:#c9d0f2}
-.q4foot .sib img{filter:drop-shadow(0 6px 12px rgba(120,130,255,.35))}
-.q4foot .sib .bst{color:#f3d68e}
-@media (prefers-reduced-motion:reduce){.q4foot>a:hover{transform:none}}
+
 /* layout: one centered column; name box sits over the coffee tile, button over the sheep tile */
-.q4 .box{text-align:center}.q4 .box p{margin-left:auto;margin-right:auto}
-.q4 .vsform{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.q4 .vsform input{width:100%;box-sizing:border-box;text-align:center}.q4 .vsform button{width:100%}
-.q4 .box p:empty{display:none}
-.q4foot{margin-top:0;padding-top:0}
+
 /* fill the quadrant: content grows, tiles take the rest of the height */
-.q4{justify-content:flex-start;gap:22px}
-.q4 .box h3{font-size:36px;margin-bottom:10px}.q4 .box p{font-size:18px;max-width:38ch;margin-bottom:18px}
-.q4 .vsform input,.q4 .vsform button{min-height:54px;font-size:17px}
-.q4foot{flex:1;align-items:stretch}
-.q4foot>a{padding:22px 16px;gap:12px}
-.q4 .q4foot .coffee-big .cup{font-size:56px}.q4 .q4foot .coffee-big .ct span{font-size:16px}
-.q4foot .sib img{width:116px}
-.q4 .q4foot .coffee-big .ct{text-align:center}.q4 .q4foot .coffee-big b{font-size:19px;white-space:nowrap}.q4foot .sib>span{white-space:nowrap}.q4foot .sib{font-size:15px}.q4foot .sib .bst{font-size:22px}
+
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--mist);font-size:15px}
 .rhead b{font:italic 600 22px var(--serif);color:var(--star)}
@@ -305,7 +263,7 @@ html.home .top .mark{visibility:hidden}
 .srow.done .nm{color:var(--star)}
 .flock{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .flock p{margin:0}.flock .ft{font:italic 600 22px var(--serif)}.flock .ft b{color:var(--gilt-hi)}
-.flock canvas{width:100%;height:auto;display:block;margin:8px 0 4px}
+.pdn.anon{color:var(--mist);font-weight:400}
 .flock .fs{color:var(--dim);font-size:13px}
 .intro .menub{position:fixed!important;z-index:4!important;margin:0!important;top:calc(14px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));width:auto}
 .menub{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 13px;background:rgba(9,19,44,.7);border:1px solid rgba(169,183,214,.5);border-radius:8px;font:600 14px/1 var(--sans);color:#fff;text-shadow:none;cursor:pointer}.menub svg{width:14px;height:11px}.menub:hover{border-color:var(--gilt-hi)}
@@ -376,8 +334,8 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .panel{padding:18px}
 }
 @media (max-width:380px){.mark{font-size:14px}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}}
-@media (max-height:700px){.scorp{width:min(150px,24vh)}.sib img{width:44px}.night{margin-top:22px;margin-bottom:10px}.links{margin-top:18px}}
-@media (max-height:600px){.bst{font-size:13px}.scorp{width:min(112px,19vh)}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
+@media (max-height:700px){.scorp{width:min(150px,24vh)}.night{margin-top:22px;margin-bottom:10px}.links{margin-top:18px}}
+@media (max-height:600px){.scorp{width:min(112px,19vh)}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 /* keyboard up on a phone: the sky stays as it is under the keyboard; the answer box lifts to sit just above it */
 html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--kbH,0px)))}
@@ -457,7 +415,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .more{font:700 17px/1.15 var(--sans);border-radius:14px;padding:12px 22px;background:rgba(12,22,48,.7);border:1px solid rgba(236,200,116,.55);color:#f6dfa3;box-shadow:none;text-shadow:none!important;transition:background-color .15s ease,border-color .15s ease}
 .more:hover{background:rgba(236,200,116,.12);border-color:#ecc874;transform:none}.more:active{transform:scale(.98)}.more i{font-size:13px}
 /* ---------- one modern face throughout: headings in the sans, upright, with modest tracking ---------- */
-.title,h1,h2,h3,.syn,.dhead,.mark,.lede,.zn,.mininame,.skyname,.qh,.rhead,.coffee-big b,.mapname,.lbl,svg text{font-style:normal!important}.dhead{letter-spacing:.03em}.lede{letter-spacing:.03em}.mark{letter-spacing:.04em}
+.title,h1,h2,h3,.syn,.dhead,.mark,.lede,.zn,.mininame,.skyname,.qh,.rhead,.mapname,.lbl,svg text{font-style:normal!important}.dhead{letter-spacing:.03em}.lede{letter-spacing:.03em}.mark{letter-spacing:.04em}
 /* ---------- the pixel face for display, the hyperlegible face for reading ---------- */
 .syn,.lbl b,.slist li b,.captbox .main,.mn,.inscr{font-family:var(--sans)!important}
 .syn{font-weight:700;letter-spacing:0}
@@ -491,7 +449,8 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 /* ---------- home scenery along the bottom ---------- */
 .scenebox{position:fixed;left:0;right:0;bottom:0;height:max(clamp(250px,46vh,420px),min(20.9vw,58vh)); /* 20.9vw is the scenery's own proportions: on a wide screen it grows with the width so the telescope's top is never cropped */z-index:0;pointer-events:none}
 .scenery{display:block;width:100%;height:100%;image-rendering:pixelated}
-.intro>*:not(.scenebox):not(.sib):not(.moonbox):not(.dlg){position:relative;z-index:1}.intro>.dlg{z-index:20}
+.intro>*:not(.scenebox):not(.moonbox):not(.dlg){position:relative;z-index:1}.intro>.dlg{z-index:20}
+.intro>*.intro>.dlg{z-index:20}
 .scene{min-height:40px}
 .scenery .tw{animation:stw 3.6s ease-in-out infinite}
 @keyframes stw{0%,100%{opacity:1}45%{opacity:.25}55%{opacity:.2}}
@@ -590,8 +549,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @media (orientation:landscape) and (min-width:700px){.intro:not(.duelroom){padding-top:calc(clamp(4px,1.2vh,14px) + env(safe-area-inset-top))}.intro:not(.duelroom) .night{margin:4px 0 8px}.intro:not(.duelroom) .lede{margin-top:2px}.ghost.archlink{margin-top:8px}}
 @media (orientation:landscape) and (max-height:520px){.intro:not(.duelroom) .scenebox{height:20.9vw}.intro:not(.duelroom){padding-top:calc(8px + env(safe-area-inset-top))}.intro:not(.duelroom) .title{font-size:clamp(26px,9vh,40px)}.intro:not(.duelroom) .lede{margin-top:2px;font-size:14px}.intro:not(.duelroom) .night{margin:4px 0 8px;font-size:13px}.intro:not(.duelroom) .row.pair .begin,.intro:not(.duelroom) .duel{padding-top:9px;padding-bottom:9px;font-size:15px}.ghost.archlink{margin-top:8px;padding:7px 20px;font-size:14px}}
 @media (orientation:landscape) and (max-height:520px){html.home .top{padding:0;height:0;overflow:hidden}.intro:not(.duelroom) .links{position:fixed!important;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));justify-content:center;z-index:2!important;margin:0}}
-@media (max-width:350px){.q4 .vsform{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px}.q4 .vsform button{white-space:normal;padding-left:8px;padding-right:8px;line-height:1.2}.q .box h3{font-size:26px!important}}
-@media (max-width:520px){.q4foot{gap:12px}.q4foot>a{padding:16px 8px;gap:8px}.q4 .q4foot .coffee-big .cup{font-size:40px}.q4 .q4foot .coffee-big b{font-size:clamp(11px,3.4vw,14px);white-space:nowrap}.q4 .q4foot .coffee-big .ct span{font-size:13px}.q4foot .sib img{width:84px}.q4foot .sib{font-size:12px;line-height:1.3}.q4foot .sib>span{white-space:normal}.q4foot .sib .bst{font-size:clamp(13px,4vw,17px);white-space:nowrap}}
+@media (max-width:350px){.q .box h3{font-size:26px!important}}
 .q3 .row{justify-content:center;align-items:center}.q3 .vsmsg{text-align:center}.cb{text-align:center}.cb .row,.cb p{justify-content:center}
 @media (max-width:520px){.q3 .row{flex-direction:column}.q3 .row button{width:min(100%,320px)}}
 html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!important}
@@ -604,15 +562,15 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
 .rank{background:rgba(9,19,44,.86);border:1px solid var(--gilt);border-radius:10px;padding:22px 22px 14px;margin-bottom:20px}
 .rkh{margin:18px 0 0;font:600 26px/1.2 var(--serif);color:var(--gilt-hi);text-align:center;text-wrap:balance}.rkp{margin:6px 0 0;text-wrap:balance;color:var(--mist);text-align:center;font-size:16px}
 .rank button{font:inherit;color:inherit;background:none;border:0;box-shadow:none;margin:0;cursor:pointer;min-width:0;text-align:center}
-.pod{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 4px}.pdl{position:absolute;left:0;top:0;width:100%;height:100px}.pdl path{fill:none;stroke:#e9c878;stroke-opacity:.45;stroke-width:1.5}
-.rank .pd{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 4px 10px;border-radius:10px}
+.pod{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 4px}
+.pod .pd{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 4px 10px;border-radius:10px}
 .pds{position:relative;display:grid;place-items:center;width:100%;height:100px;margin-bottom:6px}.pds svg{position:absolute;left:50%;top:var(--y);width:var(--z);height:var(--z);transform:translate(-50%,-50%);overflow:visible;fill:var(--c);filter:drop-shadow(0 0 var(--g) var(--c))}
 .pds i{position:absolute;left:50%;top:var(--y);transform:translate(-50%,-50%);font:600 17px/1 var(--serif);color:#1b1405}
 .p1{--y:34px;--z:84px;--c:#ffe39a;--g:12px}.p2{--y:62px;--z:66px;--c:#dfe6fa;--g:7px}.p3{--y:74px;--z:56px;--c:#e3b48c;--g:4px}.p2 .pds i,.p3 .pds i{font-size:15px}
 .pdn{max-width:100%;font-weight:600;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* on a wide screen the ranking keeps to the middle, so names and scores stay close */.pod,.rkl,.rkd{max-width:600px;margin-left:auto!important;margin-right:auto!important}
 .rkl{margin-top:10px;border-top:1px solid rgba(42,62,108,.7);padding-top:6px}.rank .rk{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;box-sizing:border-box;min-height:46px;padding:4px 12px;border-radius:8px}
-.rank button:hover,.rank [aria-expanded=true]{background:rgba(42,62,108,.35)}.rank .rk.me{background:rgba(220,181,96,.13)}.rank .me .pdn,.rk.me .rkw{color:var(--gilt-hi)}
+.rank button:hover,.rank [aria-expanded=true]{background:rgba(42,62,108,.35)}.rank .rk.me{background:rgba(220,181,96,.13)}.pod .me .pdn,.rk.me .rkw{color:var(--gilt-hi)}
 .rkn{font:600 18px/1 var(--serif);color:var(--dim);text-align:center}.rkw{font-weight:600;font-size:17px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rks{font:600 22px/1 var(--serif)}.rks small{font-size:14px;color:var(--dim)}
 .rank:not(.all) .xt,.rank.all .rkall{display:none}.rank:not(.all) .rk.far:not(:first-child){margin-top:14px;position:relative}.rank:not(.all) .rk.far:not(:first-child)::before{content:"";position:absolute;top:-8px;left:12px;right:12px;border-top:2px dotted var(--line)}
@@ -639,6 +597,15 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
 @media (min-width:700px) and (min-height:600px) and (orientation:portrait){.intro:not(.duelroom){padding-top:calc(clamp(112px,12.5vh,170px) + env(safe-area-inset-top))}}
 #revBody details.rv summary{grid-template-columns:minmax(0,1fr) minmax(0,auto)}#revBody .ks{min-width:0;max-width:150px;text-align:right}#revBody .ks .k{white-space:normal}@media (max-width:420px){#revBody details.rv summary:has(.ks .k:nth-child(3)){grid-template-columns:minmax(0,1fr)}#revBody summary:has(.ks .k:nth-child(3)) .ks{max-width:none;text-align:left;align-items:flex-start}}@media (max-width:350px){#revBody details.rv summary:has(.ks){grid-template-columns:minmax(0,1fr);gap:6px}#revBody .ks{max-width:none;text-align:left;align-items:flex-start}}
 .revch{flex:1 0 100%;margin:0}.revch input{width:100%;box-sizing:border-box}.revch .vsmsg{margin:0;font-size:15px;line-height:1.35}.revch .vsmsg:empty{display:none}.revch input+.vsmsg:not(:empty){margin-top:8px}.revch input[hidden]{display:none}.revch:not(:has(input:not([hidden]))):has(.vsmsg:empty){display:none}#rev .row #revGo{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px}#rev .row:has(#revGo){flex-wrap:wrap;gap:10px}#rev .row:has(#revGo) #revX{flex:0 0 auto;min-width:0;padding-left:16px;padding-right:16px}@media (max-width:380px){.revaf{display:none}#rev details.rv summary .k{white-space:normal;text-align:right}}.revch input{background:var(--ink);color:inherit;border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:46px;font-size:16px}
+/* the very last line of the results: the coffee and the other game, as quiet as the terms link */
+.endlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 44px;margin:34px auto 12px}
+.endlinks a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font:400 15px/1.2 var(--sans);color:var(--mist);text-decoration:none}
+.endlinks a span:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(169,183,214,.35)}.endlinks a:hover,.endlinks a:focus-visible{color:var(--star)}
+.endlinks .pic{display:grid;place-items:center;width:26px;height:24px;font-size:18px;line-height:1}.endlinks .sib img{width:26px;height:auto;image-rendering:pixelated}
+/* Share the sky: the same measures as Duel on Black Sheep */
+.q4{justify-content:center}.q4 .box{max-width:none;border:0;background:none;margin:0;padding:0;text-align:center}.q4 .box h3{font-size:34px!important;line-height:40px;margin:0 0 6px}.q4 .box p{font-size:17px;line-height:24px;margin:0 auto 16px}.q4 .box p.vsmsg{margin:10px 0 0}.q4 .box p:empty{display:none}
+.q4 .vsform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:12px}.q4 .vsform>*{box-sizing:border-box;width:100%;height:54px;min-height:0;margin:0}.q4 .vsform input{text-align:center;font-size:17px;padding:0 8px}.q4 .vsform button{font-size:16px;line-height:1.15;padding:0 8px;white-space:normal}
+.rgrid>.q3:last-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -714,9 +681,9 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
  <h3>Privacy</h3>
  <p>Accounts are optional. No ads, no tracking cookies and no third-party analytics. Fonts and images are served from this site.</p>
  <p>Your browser keeps a few small items for this site: a random player ID made on your first visit, the name you type for a duel, whether sound is on or off, your nightly streak, the tag of the link you first arrived from (such as a newsletter), if any, and your stats: for each night you finish, your score and how many stars you lit in each topic. It does not keep your typed answers.</p>
- <p>If you sign in with Google (optional, from Star chart): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. One account covers Constellation and Black Sheep, so sign-in and stats are handled by sleepblacksheep.org. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Star chart, which removes it and its stats from the server.</p>
+ <p>If you sign in with Google (optional, from Star chart): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. One account covers Constellation and Black Sheep, so sign-in and stats are handled by sleepblacksheep.org. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. If you turn on Show my name, everyone who plays sees your first name whenever your score is in a night's top three, here and on Black Sheep; it is off unless you turn it on, and turning it off hides it everywhere. Otherwise you appear as Anonymous. Delete your account anytime from Star chart, which removes it and its stats from the server.</p>
  <p>Daily reminder (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
- <p>When you finish tonight's constellations, your total score, your link tag and your random player ID go to the server to rank the night's players without names and count which links bring players. The server also keeps which nights each random player ID finished, to count how many players come back. Each night's scores, and these records, are deleted 60 days later.</p>
+ <p>When you finish tonight's constellations, your total score, your link tag and your random player ID go to the server to rank the night's players and count which links bring players. The server also keeps which nights each random player ID finished, to count how many players come back. Each night's scores, and these records, are deleted 60 days later.</p>
  <p>In a live duel, the server receives your random player ID, your duel name, and the stars you light and the time you take on each constellation, so your friend can follow along. A duel room deletes itself two days after it is made. A duel link you send to a friend carries your name, your results and a scrambled ID made for that one night inside the link itself. A shared result's link carries your results and a scrambled ID made for that one night, but no name. The links themselves are not stored on the server.</p>
  <p>When you finish a friend's challenge, your result, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it, and anyone else who finished the same challenge, can see the ranking. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
  <p>The site runs on Cloudflare, which handles standard request data such as IP addresses. Clearing this site's data in your browser removes everything stored on your device.</p>

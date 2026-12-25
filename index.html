@@ -179,16 +179,8 @@ html.home .top .mark{visibility:hidden}
 /* the start page: everything centered in the screen, the coffee link alone at the very bottom */
 .prompt:has(.intro){align-items:stretch}
 /* the sibling game: Black Sheep's sheep, kept at its pixel size, hops a little and bleats on hover */
-.sib{display:inline-flex;align-items:center;gap:12px;color:var(--mist);font-size:15px;text-decoration:none}
-.sib img{width:52px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(243,217,147,.18));transition:transform .2s ease}
-.sib b{color:var(--star);font-weight:600;border-bottom:1px solid rgba(169,183,214,.35)}
-.sib:hover b,.sib:focus-visible b{border-color:var(--star)}
-.sib:hover img,.sib:focus-visible img{transform:translateY(-3px) rotate(-4deg)}
-@media (prefers-reduced-motion:reduce){.sib:hover img{transform:none}}
-.results .sib{display:flex;justify-content:center;margin-top:16px}
+
 /* on the start page Black Sheep's sheep dozes in the top-left corner, tipped over, z's drifting up, its name underneath */
-.sib .bst,.bst{font:600 15px/1.1 var(--serif);color:#f0c674;letter-spacing:.03em;text-shadow:0 2px 0 #0a101c;white-space:nowrap;border:0!important}
-@media (min-width:900px) and (min-height:601px){.bst{font-size:19px}}
 .scorp{display:block;width:min(clamp(190px,52vw,290px),30vh);height:auto;margin:0 auto 6px;overflow:visible}
 /* the logo sits in the sky like any constellation: fine, faint lines and stars that glow rather than dots */
 .scorp g[stroke],.scorp g[fill="none"]{opacity:.55}.scorp line,.scorp polyline{stroke-width:1}.scorp{filter:drop-shadow(0 0 2px rgba(255,244,220,.55)) drop-shadow(0 0 7px rgba(255,236,200,.25))}
@@ -239,54 +231,20 @@ html.home .top .mark{visibility:hidden}
 @keyframes nudge{50%{transform:translateY(3px)}}
 .coffee{display:inline-block;margin-top:18px;color:var(--gilt);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(220,181,96,.35);padding-bottom:2px}
 .coffee:hover{color:var(--gilt-hi);border-color:var(--gilt)}
-.coffee-big{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:var(--star);background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
-.coffee-big:hover{border-color:var(--gilt)}
-.coffee-big .cup{font-size:40px;line-height:1}
-.coffee-big b{font:600 22px/1.1 var(--serif);color:var(--gilt-hi);letter-spacing:.04em}
-.coffee-big span{color:var(--mist);font-size:15px;max-width:32ch}
+
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:20px;align-items:stretch}
-/* four equal quadrants: your night, the ranking, share, and head to head with the coffee link */
+/* four equal quadrants: your night, the ranking, share, and head to head */
 .q{display:flex;flex-direction:column;min-width:0;font-size:17px}
-.q .flock{margin:0;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start;flex:1}.q .fw{flex:1;position:relative;min-height:190px;margin:8px 0 4px}.q .fw canvas{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.q .flock{margin:0;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start;flex:1}.q .flock .pod{width:100%;margin-top:auto!important;margin-bottom:auto!important;padding-top:18px}.flock .ft,.flock .fs{text-align:center}.flock .fs:empty{display:none}
 .q .qh{margin:0;color:var(--mist);font-size:17px}.q .box h3{font-size:28px}.q .box p{font-size:17px}.q .vsmsg{font-size:16px}.q .rhead{font-size:17px}.q .bdesc{font-size:17px}.q .tally span{font-size:16px}.q .tally b{font-size:38px}.q .srow{font-size:17px}.q .srow .st{font-size:18px}.q .flock .ft{font-size:26px}.q .flock .fs{font-size:16px;color:var(--mist)}
 .q3 .bubble{margin:12px 0 16px;flex:1;display:block;padding:16px 20px;font-size:19px;line-height:1.5;color:var(--star)}.q3 .row{gap:14px}
-.q4 .box{max-width:none;border:0;background:none;padding:0}
-.q4 .coffee-big{margin-top:0;flex-direction:row;justify-content:center;text-align:left;background:rgba(9,19,44,.6)}.q4 .coffee-big .ct{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
-.q4 .coffee-big{align-items:center}.q4 .coffee-big .ct span{line-height:1.3}@media (max-width:700px){.q4 .coffee-big .ct{gap:3px}}
-/* the coffee link is a short row, like Black Sheep's, not a box that fills the quadrant */.q4 .sib{justify-content:center}.q4 .sib{gap:16px;font-size:19px}.q4 .sib img{width:104px}.q4 .sib b{font-size:21px}.q4 .coffee-big{flex:none;padding:14px 18px;gap:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:20px}.q4 .coffee-big .ct span{font-size:15px}/* lower right: Share the sky on top, then two matching tiles (coffee, Black Sheep) side by side */.q4 .box{flex:none;margin:0}
-.q4foot{display:grid;grid-template-columns:1fr 1fr}
-.q4foot>a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:1px solid var(--line);background:rgba(9,19,44,.6);margin:0;min-width:0}
-.q4foot>a:hover{border-color:var(--gilt)}
-.q4 .q4foot .coffee-big{flex:none;flex-direction:column;gap:8px;padding:16px 12px}.q4 .q4foot .coffee-big .ct{flex:none;align-items:center;gap:4px}
-.q4 .q4foot .sib{margin:0}
-.q4foot .sib{gap:8px;line-height:1.3}
-.q4foot .sib>span{display:flex;flex-direction:column;align-items:center}.q4foot .sib .bst,.q4foot .sib b{font-size:18px}
+
 /* themed tiles: a warm coffee card and a night-sky sheep card */
-.q4foot{border-top:0;gap:16px}
-.q4foot>a{border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.q4foot>a:hover,.q4foot>a:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 1px rgba(236,200,116,.35),0 0 24px rgba(236,200,116,.18)}
-.q4 .q4foot .coffee-big{background:radial-gradient(120% 90% at 50% 0%,rgba(236,200,116,.22),transparent 60%),linear-gradient(165deg,#3b2a16 0%,#21170b 100%);border:1px solid rgba(236,200,116,.55)}
-.q4 .q4foot .coffee-big .cup{filter:drop-shadow(0 4px 10px rgba(236,200,116,.35))}
-.q4 .q4foot .coffee-big b{color:#f3d68e}.q4 .q4foot .coffee-big .ct span{color:#d8c39a}
-.q4 .q4foot .sib{background:radial-gradient(2px 2px at 18% 22%,#fff8,transparent),radial-gradient(1.5px 1.5px at 78% 30%,#fff7,transparent),radial-gradient(1.5px 1.5px at 62% 80%,#fff6,transparent),radial-gradient(120% 90% at 50% 0%,rgba(150,160,255,.22),transparent 60%),linear-gradient(165deg,#1d2458 0%,#0b1030 100%);border:1px solid rgba(160,170,240,.45);color:#c9d0f2}
-.q4foot .sib img{filter:drop-shadow(0 6px 12px rgba(120,130,255,.35))}
-.q4foot .sib .bst{color:#f3d68e}
-@media (prefers-reduced-motion:reduce){.q4foot>a:hover{transform:none}}
+
 /* layout: one centered column; name box sits over the coffee tile, button over the sheep tile */
-.q4 .box{text-align:center}.q4 .box p{margin-left:auto;margin-right:auto}
-.q4 .vsform{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.q4 .vsform input{width:100%;box-sizing:border-box;text-align:center}.q4 .vsform button{width:100%}
-.q4 .box p:empty{display:none}
-.q4foot{margin-top:0;padding-top:0}
+
 /* fill the quadrant: content grows, tiles take the rest of the height */
-.q4{justify-content:flex-start;gap:22px}
-.q4 .box h3{font-size:36px;margin-bottom:10px}.q4 .box p{font-size:18px;max-width:38ch;margin-bottom:18px}
-.q4 .vsform input,.q4 .vsform button{min-height:54px;font-size:17px}
-.q4foot{flex:1;align-items:stretch}
-.q4foot>a{padding:22px 16px;gap:12px}
-.q4 .q4foot .coffee-big .cup{font-size:56px}.q4 .q4foot .coffee-big .ct span{font-size:16px}
-.q4foot .sib img{width:116px}
-.q4 .q4foot .coffee-big .ct{text-align:center}.q4 .q4foot .coffee-big b{font-size:19px;white-space:nowrap}.q4foot .sib>span{white-space:nowrap}.q4foot .sib{font-size:15px}.q4foot .sib .bst{font-size:22px}
+
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;color:var(--mist);font-size:15px}
 .rhead b{font:italic 600 22px var(--serif);color:var(--star)}
@@ -305,7 +263,7 @@ html.home .top .mark{visibility:hidden}
 .srow.done .nm{color:var(--star)}
 .flock{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .flock p{margin:0}.flock .ft{font:italic 600 22px var(--serif)}.flock .ft b{color:var(--gilt-hi)}
-.flock canvas{width:100%;height:auto;display:block;margin:8px 0 4px}
+.pdn.anon{color:var(--mist);font-weight:400}
 .flock .fs{color:var(--dim);font-size:13px}
 .intro .menub{position:fixed!important;z-index:4!important;margin:0!important;top:calc(14px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));width:auto}
 .menub{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 13px;background:rgba(9,19,44,.7);border:1px solid rgba(169,183,214,.5);border-radius:8px;font:600 14px/1 var(--sans);color:#fff;text-shadow:none;cursor:pointer}.menub svg{width:14px;height:11px}.menub:hover{border-color:var(--gilt-hi)}
@@ -376,8 +334,8 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
  .panel{padding:18px}
 }
 @media (max-width:380px){.mark{font-size:14px}.hud{gap:8px}.pips{gap:2px;font-size:16px}.score small{display:none}.snd{padding:3px 7px}}
-@media (max-height:700px){.scorp{width:min(150px,24vh)}.sib img{width:44px}.night{margin-top:22px;margin-bottom:10px}.links{margin-top:18px}}
-@media (max-height:600px){.bst{font-size:13px}.scorp{width:min(112px,19vh)}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}.sib img{width:40px}}
+@media (max-height:700px){.scorp{width:min(150px,24vh)}.night{margin-top:22px;margin-bottom:10px}.links{margin-top:18px}}
+@media (max-height:600px){.scorp{width:min(112px,19vh)}.lede{margin:6px auto 12px}.links{margin-top:10px}.foot{margin-top:10px}}
 @media (max-height:560px){.syn{font-size:26px}.prompt{padding-top:2px}.sub{margin-top:2px}}
 /* keyboard up on a phone: the sky stays as it is under the keyboard; the answer box lifts to sit just above it */
 html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--kbH,0px)))}
@@ -457,7 +415,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .more{font:700 17px/1.15 var(--sans);border-radius:14px;padding:12px 22px;background:rgba(12,22,48,.7);border:1px solid rgba(236,200,116,.55);color:#f6dfa3;box-shadow:none;text-shadow:none!important;transition:background-color .15s ease,border-color .15s ease}
 .more:hover{background:rgba(236,200,116,.12);border-color:#ecc874;transform:none}.more:active{transform:scale(.98)}.more i{font-size:13px}
 /* ---------- one modern face throughout: headings in the sans, upright, with modest tracking ---------- */
-.title,h1,h2,h3,.syn,.dhead,.mark,.lede,.zn,.mininame,.skyname,.qh,.rhead,.coffee-big b,.mapname,.lbl,svg text{font-style:normal!important}.dhead{letter-spacing:.03em}.lede{letter-spacing:.03em}.mark{letter-spacing:.04em}
+.title,h1,h2,h3,.syn,.dhead,.mark,.lede,.zn,.mininame,.skyname,.qh,.rhead,.mapname,.lbl,svg text{font-style:normal!important}.dhead{letter-spacing:.03em}.lede{letter-spacing:.03em}.mark{letter-spacing:.04em}
 /* ---------- the pixel face for display, the hyperlegible face for reading ---------- */
 .syn,.lbl b,.slist li b,.captbox .main,.mn,.inscr{font-family:var(--sans)!important}
 .syn{font-weight:700;letter-spacing:0}
@@ -491,7 +449,8 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 /* ---------- home scenery along the bottom ---------- */
 .scenebox{position:fixed;left:0;right:0;bottom:0;height:max(clamp(250px,46vh,420px),min(20.9vw,58vh)); /* 20.9vw is the scenery's own proportions: on a wide screen it grows with the width so the telescope's top is never cropped */z-index:0;pointer-events:none}
 .scenery{display:block;width:100%;height:100%;image-rendering:pixelated}
-.intro>*:not(.scenebox):not(.sib):not(.moonbox):not(.dlg){position:relative;z-index:1}.intro>.dlg{z-index:20}
+.intro>*:not(.scenebox):not(.moonbox):not(.dlg){position:relative;z-index:1}.intro>.dlg{z-index:20}
+.intro>*.intro>.dlg{z-index:20}
 .scene{min-height:40px}
 .scenery .tw{animation:stw 3.6s ease-in-out infinite}
 @keyframes stw{0%,100%{opacity:1}45%{opacity:.25}55%{opacity:.2}}
@@ -590,8 +549,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @media (orientation:landscape) and (min-width:700px){.intro:not(.duelroom){padding-top:calc(clamp(4px,1.2vh,14px) + env(safe-area-inset-top))}.intro:not(.duelroom) .night{margin:4px 0 8px}.intro:not(.duelroom) .lede{margin-top:2px}.ghost.archlink{margin-top:8px}}
 @media (orientation:landscape) and (max-height:520px){.intro:not(.duelroom) .scenebox{height:20.9vw}.intro:not(.duelroom){padding-top:calc(8px + env(safe-area-inset-top))}.intro:not(.duelroom) .title{font-size:clamp(26px,9vh,40px)}.intro:not(.duelroom) .lede{margin-top:2px;font-size:14px}.intro:not(.duelroom) .night{margin:4px 0 8px;font-size:13px}.intro:not(.duelroom) .row.pair .begin,.intro:not(.duelroom) .duel{padding-top:9px;padding-bottom:9px;font-size:15px}.ghost.archlink{margin-top:8px;padding:7px 20px;font-size:14px}}
 @media (orientation:landscape) and (max-height:520px){html.home .top{padding:0;height:0;overflow:hidden}.intro:not(.duelroom) .links{position:fixed!important;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));justify-content:center;z-index:2!important;margin:0}}
-@media (max-width:350px){.q4 .vsform{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px}.q4 .vsform button{white-space:normal;padding-left:8px;padding-right:8px;line-height:1.2}.q .box h3{font-size:26px!important}}
-@media (max-width:520px){.q4foot{gap:12px}.q4foot>a{padding:16px 8px;gap:8px}.q4 .q4foot .coffee-big .cup{font-size:40px}.q4 .q4foot .coffee-big b{font-size:clamp(11px,3.4vw,14px);white-space:nowrap}.q4 .q4foot .coffee-big .ct span{font-size:13px}.q4foot .sib img{width:84px}.q4foot .sib{font-size:12px;line-height:1.3}.q4foot .sib>span{white-space:normal}.q4foot .sib .bst{font-size:clamp(13px,4vw,17px);white-space:nowrap}}
+@media (max-width:350px){.q .box h3{font-size:26px!important}}
 .q3 .row{justify-content:center;align-items:center}.q3 .vsmsg{text-align:center}.cb{text-align:center}.cb .row,.cb p{justify-content:center}
 @media (max-width:520px){.q3 .row{flex-direction:column}.q3 .row button{width:min(100%,320px)}}
 html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!important}
@@ -604,15 +562,15 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
 .rank{background:rgba(9,19,44,.86);border:1px solid var(--gilt);border-radius:10px;padding:22px 22px 14px;margin-bottom:20px}
 .rkh{margin:18px 0 0;font:600 26px/1.2 var(--serif);color:var(--gilt-hi);text-align:center;text-wrap:balance}.rkp{margin:6px 0 0;text-wrap:balance;color:var(--mist);text-align:center;font-size:16px}
 .rank button{font:inherit;color:inherit;background:none;border:0;box-shadow:none;margin:0;cursor:pointer;min-width:0;text-align:center}
-.pod{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 4px}.pdl{position:absolute;left:0;top:0;width:100%;height:100px}.pdl path{fill:none;stroke:#e9c878;stroke-opacity:.45;stroke-width:1.5}
-.rank .pd{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 4px 10px;border-radius:10px}
+.pod{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 4px}
+.pod .pd{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 4px 10px;border-radius:10px}
 .pds{position:relative;display:grid;place-items:center;width:100%;height:100px;margin-bottom:6px}.pds svg{position:absolute;left:50%;top:var(--y);width:var(--z);height:var(--z);transform:translate(-50%,-50%);overflow:visible;fill:var(--c);filter:drop-shadow(0 0 var(--g) var(--c))}
 .pds i{position:absolute;left:50%;top:var(--y);transform:translate(-50%,-50%);font:600 17px/1 var(--serif);color:#1b1405}
 .p1{--y:34px;--z:84px;--c:#ffe39a;--g:12px}.p2{--y:62px;--z:66px;--c:#dfe6fa;--g:7px}.p3{--y:74px;--z:56px;--c:#e3b48c;--g:4px}.p2 .pds i,.p3 .pds i{font-size:15px}
 .pdn{max-width:100%;font-weight:600;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* on a wide screen the ranking keeps to the middle, so names and scores stay close */.pod,.rkl,.rkd{max-width:600px;margin-left:auto!important;margin-right:auto!important}
 .rkl{margin-top:10px;border-top:1px solid rgba(42,62,108,.7);padding-top:6px}.rank .rk{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;box-sizing:border-box;min-height:46px;padding:4px 12px;border-radius:8px}
-.rank button:hover,.rank [aria-expanded=true]{background:rgba(42,62,108,.35)}.rank .rk.me{background:rgba(220,181,96,.13)}.rank .me .pdn,.rk.me .rkw{color:var(--gilt-hi)}
+.rank button:hover,.rank [aria-expanded=true]{background:rgba(42,62,108,.35)}.rank .rk.me{background:rgba(220,181,96,.13)}.pod .me .pdn,.rk.me .rkw{color:var(--gilt-hi)}
 .rkn{font:600 18px/1 var(--serif);color:var(--dim);text-align:center}.rkw{font-weight:600;font-size:17px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rks{font:600 22px/1 var(--serif)}.rks small{font-size:14px;color:var(--dim)}
 .rank:not(.all) .xt,.rank.all .rkall{display:none}.rank:not(.all) .rk.far:not(:first-child){margin-top:14px;position:relative}.rank:not(.all) .rk.far:not(:first-child)::before{content:"";position:absolute;top:-8px;left:12px;right:12px;border-top:2px dotted var(--line)}
@@ -639,6 +597,15 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
 @media (min-width:700px) and (min-height:600px) and (orientation:portrait){.intro:not(.duelroom){padding-top:calc(clamp(112px,12.5vh,170px) + env(safe-area-inset-top))}}
 #revBody details.rv summary{grid-template-columns:minmax(0,1fr) minmax(0,auto)}#revBody .ks{min-width:0;max-width:150px;text-align:right}#revBody .ks .k{white-space:normal}@media (max-width:420px){#revBody details.rv summary:has(.ks .k:nth-child(3)){grid-template-columns:minmax(0,1fr)}#revBody summary:has(.ks .k:nth-child(3)) .ks{max-width:none;text-align:left;align-items:flex-start}}@media (max-width:350px){#revBody details.rv summary:has(.ks){grid-template-columns:minmax(0,1fr);gap:6px}#revBody .ks{max-width:none;text-align:left;align-items:flex-start}}
 .revch{flex:1 0 100%;margin:0}.revch input{width:100%;box-sizing:border-box}.revch .vsmsg{margin:0;font-size:15px;line-height:1.35}.revch .vsmsg:empty{display:none}.revch input+.vsmsg:not(:empty){margin-top:8px}.revch input[hidden]{display:none}.revch:not(:has(input:not([hidden]))):has(.vsmsg:empty){display:none}#rev .row #revGo{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px}#rev .row:has(#revGo){flex-wrap:wrap;gap:10px}#rev .row:has(#revGo) #revX{flex:0 0 auto;min-width:0;padding-left:16px;padding-right:16px}@media (max-width:380px){.revaf{display:none}#rev details.rv summary .k{white-space:normal;text-align:right}}.revch input{background:var(--ink);color:inherit;border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:46px;font-size:16px}
+/* the very last line of the results: the coffee and the other game, as quiet as the terms link */
+.endlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 44px;margin:34px auto 12px}
+.endlinks a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font:400 15px/1.2 var(--sans);color:var(--mist);text-decoration:none}
+.endlinks a span:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(169,183,214,.35)}.endlinks a:hover,.endlinks a:focus-visible{color:var(--star)}
+.endlinks .pic{display:grid;place-items:center;width:26px;height:24px;font-size:18px;line-height:1}.endlinks .sib img{width:26px;height:auto;image-rendering:pixelated}
+/* Share the sky: the same measures as Duel on Black Sheep */
+.q4{justify-content:center}.q4 .box{max-width:none;border:0;background:none;margin:0;padding:0;text-align:center}.q4 .box h3{font-size:34px!important;line-height:40px;margin:0 0 6px}.q4 .box p{font-size:17px;line-height:24px;margin:0 auto 16px}.q4 .box p.vsmsg{margin:10px 0 0}.q4 .box p:empty{display:none}
+.q4 .vsform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:12px}.q4 .vsform>*{box-sizing:border-box;width:100%;height:54px;min-height:0;margin:0}.q4 .vsform input{text-align:center;font-size:17px;padding:0 8px}.q4 .vsform button{font-size:16px;line-height:1.15;padding:0 8px;white-space:normal}
+.rgrid>.q3:last-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -714,9 +681,9 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
  <h3>Privacy</h3>
  <p>Accounts are optional. No ads, no tracking cookies and no third-party analytics. Fonts and images are served from this site.</p>
  <p>Your browser keeps a few small items for this site: a random player ID made on your first visit, the name you type for a duel, whether sound is on or off, your nightly streak, the tag of the link you first arrived from (such as a newsletter), if any, and your stats: for each night you finish, your score and how many stars you lit in each topic. It does not keep your typed answers.</p>
- <p>If you sign in with Google (optional, from Star chart): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. One account covers Constellation and Black Sheep, so sign-in and stats are handled by sleepblacksheep.org. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Star chart, which removes it and its stats from the server.</p>
+ <p>If you sign in with Google (optional, from Star chart): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. One account covers Constellation and Black Sheep, so sign-in and stats are handled by sleepblacksheep.org. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. If you turn on Show my name, everyone who plays sees your first name whenever your score is in a night's top three, here and on Black Sheep; it is off unless you turn it on, and turning it off hides it everywhere. Otherwise you appear as Anonymous. Delete your account anytime from Star chart, which removes it and its stats from the server.</p>
  <p>Daily reminder (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
- <p>When you finish tonight's constellations, your total score, your link tag and your random player ID go to the server to rank the night's players without names and count which links bring players. The server also keeps which nights each random player ID finished, to count how many players come back. Each night's scores, and these records, are deleted 60 days later.</p>
+ <p>When you finish tonight's constellations, your total score, your link tag and your random player ID go to the server to rank the night's players and count which links bring players. The server also keeps which nights each random player ID finished, to count how many players come back. Each night's scores, and these records, are deleted 60 days later.</p>
  <p>In a live duel, the server receives your random player ID, your duel name, and the stars you light and the time you take on each constellation, so your friend can follow along. A duel room deletes itself two days after it is made. A duel link you send to a friend carries your name, your results and a scrambled ID made for that one night inside the link itself. A shared result's link carries your results and a scrambled ID made for that one night, but no name. The links themselves are not stored on the server.</p>
  <p>When you finish a friend's challenge, your result, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it, and anyone else who finished the same challenge, can see the ranking. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
  <p>The site runs on Cloudflare, which handles standard request data such as IP addresses. Clearing this site's data in your browser removes everything stored on your device.</p>
@@ -742,8 +709,7 @@ const LAUNCH='2026-12-03'; // Constellation #1
 const skyOf=share=>{const p=Math.min(100,Math.round(share*100));return {p,line:p>=100?'Every star is shining.':p>=85?'A clear, dark sky. Almost every star is back.':p>=65?'The Milky Way is back.':p>=45?'Half the sky is lit.':p>=25?'A few constellations shine through.':'The sky is still mostly dark.'}};
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
 // the sibling game: its sheep, cut from its icon at the sprite's own pixel size, bleats like it does in Black Sheep
-const BSTITLE=`<b class="bst">Black Sheep</b>`;
-const SIB_URL='https://sleepblacksheep.org/?ref=cn',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>${BSTITLE}</span></a>`;
+const SIB_URL='https://sleepblacksheep.org/?ref=cn';
 function bleat(f,dur,fall){const a=audio();if(!a)return;const t0=a.currentTime+.01,o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*fall,t0+dur);lf.frequency.value=19;lg.gain.value=f*.05;lf.connect(lg).connect(o.frequency);
  flt.type='bandpass';flt.frequency.value=f*2.4;flt.Q.value=1.4;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.03);g.gain.setValueAtTime(.07,t0+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
@@ -1538,7 +1504,7 @@ function menuOpen(){acctBtn();$('menu').hidden=false;sfx('blip');$('menu').query
 function menuClose(){$('menu').hidden=true;$('menuB')?.focus({preventScroll:true})}
 $('menuBS').href=SIB_URL;$('menuTip').href=COFFEE_URL;$('menuX').onclick=menuClose;$('pastL').onclick=()=>{menuClose();pastOpen()};
 $('menu').addEventListener('click',e=>{if(e.target.id==='menu')menuClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)menuClose()});
-function pastClose(){$('past').hidden=true;($('menuB')||$('cbP'))?.focus({preventScroll:true})}
+function pastClose(){$('past').hidden=true;$('menuB')?.focus({preventScroll:true})}
 $('pastX').onclick=pastClose;$('past').addEventListener('click',e=>{if(e.target.id==='past')pastClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('past').hidden)pastClose()});
 $('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 function howOpen(){$('howto').hidden=false;sfx('blip');$('howX').focus()}
@@ -1548,16 +1514,9 @@ $('home').onclick=e=>{if(S.phase==='ask'||S.phase==='reveal'){if(!confirm('Leave
 
 /* ---------- the field: my place among everyone who played the same 5 ----------
    The worker keeps one histogram per night (a slot per point, 0 to 500); each player counts once, with their first night.
-   It holds no names, so the ranking is anonymous: a field of stars in order, brightest first, with mine in gold. */
-// CROWD at most: past that, each one stands for several players
-const CROWD=60,placeOf=(h,s)=>h.reduce((t,c,i)=>i>s?t+c:t,1); // h: everyone else's scores
-function fieldGrid(W,H,n,asp,most){const N=Math.min(n,CROWD);let best=[0];for(let k=1;k<=N;k++){const w=Math.min(W/k,H/Math.ceil(N/k)*asp,most);if(w>best[0]+.01)best=[w,k]}
- const [w,k]=best,h=w/asp,rows=Math.ceil(N/k),top=(H-rows*h)/2;return {w,at:[...Array(N)].map((_,i)=>{const r=Math.floor(i/k),inRow=r===rows-1?N-r*k:k;return [(W-inRow*w)/2+(i%k+.5)*w,top+(r+.5)*h]})}}
-const fieldMe=(rank,n)=>n<=CROWD?rank-1:Math.min(CROWD-1,Math.floor((rank-1)/n*CROWD));
-function drawField(c,rank,n){const wr=c.parentNode;if(wr&&wr.classList.contains('fw')&&wr.clientWidth>0){c.width=1000;c.height=Math.max(260,Math.min(900,Math.round(1000*wr.clientHeight/wr.clientWidth)))}const x=c.getContext('2d'),W=c.width,H=c.height,mi=fieldMe(rank,n),{w,at}=fieldGrid(W,H,n,1,170),r=rng(7);x.clearRect(0,0,W,H);
- const star=(cx,cy,R,col,glow)=>{x.save();x.translate(cx,cy);x.shadowColor=col;x.shadowBlur=glow;x.fillStyle=col;x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,q=i%2?R*.24:R;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath();x.fill();x.restore()};
- at.forEach(([cx,cy],i)=>{const f=1-i/Math.max(1,at.length-1),dx=(r()-.5)*w*.22,dy=(r()-.5)*w*.22;if(i!==mi)star(cx+dx,cy+dy,w*(.2+.17*f),`rgba(201,212,245,${(.4+.55*f).toFixed(2)})`,w*.1*f)});
- const [cx,cy]=at[mi];star(cx,cy,w*.56,'#f3c96a',w*.45);star(cx,cy,w*.3,'#fff6dc',0)}
+   It holds scores, not names: a first name shows only for a signed-in player who chose to show it, everyone else is Anonymous. */
+const placeOf=(h,s)=>h.reduce((t,c,i)=>i>s?t+c:t,1); // h: everyone else's scores
+const ENDLINKS=`<div class="endlinks"><a href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="pic" aria-hidden="true">☕</span><span>Buy me a coffee</span></a><a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><span class="pic" aria-hidden="true"><img src="icons/black-sheep.png" width="79" height="65" alt=""></span><span>Black Sheep</span></a></div>`;
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('cn-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('cn-'+k,v)}catch(e){}};
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
@@ -1605,7 +1564,7 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  const chart=`<p class="st-lab">Points by night<span>tap a bar to see that night</span></p><div class="st-ch" id="stCh">${days.map(col).join('')}</div>`;
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>stars</span></div><div><b>${pctOf(tot)}%</b><span>lit</span></div></div>${trend}<p class="st-lab">Stars lit by topic<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}${chart}`}
 function acctHtml(){
- if(ACCT&&TOK())return `<details class="st-acct st-set"><summary>Settings</summary><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p>${remHtml()}<div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></details>`;
+ if(ACCT&&TOK())return `<details class="st-acct st-set"><summary>Settings</summary><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p>${ACCT.n?`<div class="rem"><div class="rem-r"><label class="rem-c"><input type="checkbox" id="pubOn"${ACCT.pr?' checked':''}> Show my name</label></div><p class="rem-f">When you're in the nightly top three, everyone who plays sees <b>${esc(ACCT.n)}</b>. Off means Anonymous.</p></div>`:''}${remHtml()}<div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></details>`;
  if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>${remHtml()}`;
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>${remHtml()}`}
 const signedIn=()=>!!(ACCT&&TOK());
@@ -1650,6 +1609,7 @@ function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('st
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
+ const pb=$('pubOn');if(pb)pb.onchange=()=>{sfx('blip');nameShow(pb.checked).catch(()=>{pb.checked=!pb.checked;msg('Could not change that right now. Try again later.')})};
  if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');gdel('ids');ACCT=null;statsRender()};
  if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This deletes your account and the stats saved with it, for both games. Stats in this browser stay.');return}
   try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;gdel('tok');gdel('acct');gdel('ids');ACCT=null;statsRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
@@ -1665,7 +1625,7 @@ function gsiButton(){const el=$('gbtn');if(!el)return;
  .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
 async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
  try{const r=await fetch(ACCT_API+'/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
-  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();statsRender()}
+  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e,pr:d.pr};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();statsRender();if(FLOCKT!==null)flock(FLOCKT)}
  catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
 async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
  if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
@@ -1683,16 +1643,24 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}Tomorrow's sky in <b id="cbT">${untilNext()}</b></p>`+
   (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">Add to home screen</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'')+
-  (DUEL?'':'<p class="cb-p"><button class="linkbtn" id="cbP">✦ Past skies</button><button class="linkbtn" id="cbR">'+(PUSH_OK?'🔔':'📅')+' Daily reminder</button></p><div id="cbRem" hidden></div>');
- const pb=$('cbP');if(pb)pb.onclick=pastOpen;const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
+  (DUEL?'':'<p class="cb-p"><button class="linkbtn" id="cbR">'+(PUSH_OK?'🔔':'📅')+' Daily reminder</button></p><div id="cbRem" hidden></div>');
+ const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
-async function flock(tot){const c=$('flC');if(!c)return;
- let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
- if(!$('flC'))return;if(!d||!Array.isArray(d.h)){$('flT').textContent="Couldn't load the ranking";return}
- const h=d.h.slice();if(h[d.me]>0)h[d.me]--; // everyone else
- const n=h.reduce((a,b)=>a+b,0)+1,rank=placeOf(h,tot),when=NIGHT===TODAY?' tonight':'';
- $('flT').innerHTML=n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers${when}`:`You're the first stargazer${when}`;
- $('flS').textContent=n>1?`Brightest skies first. Yours is the gold star.${n>CROWD?` Each star is about ${Math.round(n/CROWD)} player${Math.round(n/CROWD)>1?'s':''}.`:''}`:'Everyone else is still looking up.';drawField(c,rank,n)}
+let FLOCKT=null,FLOCKW; // my total on the results page, and what this night's saved total was before it
+async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed()[NIGHT];FLOCKT=tot;const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?cleanName(ACCT.n):'';
+ let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
+ const el=$('flP');if(!el)return;const h=d&&Array.isArray(d.h)?d.h.slice():null,past=NIGHT!==TODAY;if(!h||past&&!h.some(Boolean)){$('flock').style.display='none';return}
+ const c=Number.isInteger(d.me)?d.me:past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
+ const n=h.reduce((a,b)=>a+b,0)+1,rank=placeOf(h,tot),top=(Array.isArray(d.top)?d.top:[]).map(x=>({t:+x.s||0,n:cleanName(x.n)}));
+ let k=pr?top.findIndex(x=>x.t===c&&x.n===nm):-1;if(k<0)k=top.findIndex(x=>x.t===c&&!x.n);if(k>=0)top.splice(k,1);
+ const l=[...top,{t:tot,me:true}].sort((a,b)=>b.t-a.t||!!b.me-!!a.me).slice(0,3);l.forEach((x,i)=>x.rank=i&&l[i-1].t===x.t?l[i-1].rank:i+1);
+ $('flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers`:`You're the first stargazer`)+(past?'':' tonight');
+ el.innerHTML=podRow(l,x=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x)}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></div>`);
+ // in the top three without a name showing: offer to show it
+ const ask=!pr&&l.some(x=>x.me)&&(nm||!signedIn()&&GCID);$('flS').innerHTML=ask?`<button class="linkbtn" id="flN">${nm?`Show my name, ${esc(nm)}`:'Sign in to show your name'}</button>`:'';
+ if(ask)$('flN').onclick=()=>{sfx('blip');nm?nameShow(true).catch(()=>{$('flS').textContent='Could not do that right now. Try again later.'}):statsOpen()}}
+// show or hide my first name in the public top three, in both games
+async function nameShow(on){const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKT!==null)flock(FLOCKT)}
 
 /* ---------- results ---------- */
 // (the star rows live on the results page)
@@ -1724,13 +1692,13 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
   <div class="tally"><div><b>${tot}</b><span>points</span></div><div><b>${doneOf(S.res)}/${P.length}</b><span>constellations</span></div><div><b>${starsOf(S.res)}</b><span>of ${P.reduce((t,c)=>t+c.s.length,0)} stars</span></div></div>
   <div class="rows">${S.res.map((r,i)=>`<div class="srow${r.m===full(r.n)?' done':''}"><span class="st">${'★'.repeat(pop(r.m))}<i>${'☆'.repeat(r.n-pop(r.m))}</i></span><span class="nm">${esc(P[i].c)}</span></div>`).join('')}</div>
  </div>
- <div class="panel q q2"><div class="flock"><p class="ft" id="flT">&nbsp;</p><div class="fw"><canvas id="flC" width="1000" height="380" aria-hidden="true"></canvas></div><p class="fs" id="flS">&nbsp;</p></div><div class="cb" id="cb"></div>
+ <div class="panel q q2"><div class="flock" id="flock"><p class="ft" id="flT">&nbsp;</p><div class="pod" id="flP"></div><p class="fs" id="flS"></p></div><div class="cb" id="cb"></div>
 </div>
  <div class="panel q q3"><p class="qh">What your friends will see</p><p class="qsub">${ch?'The preview shows your result. Opening the link shows who won.':'The link lets them play your night, then compare skies.'}</p><div class="bubble" id="bub">${esc(say())}</div>
   <div class="row"><button class="primary" id="cp">${SHARE_OK?'Share result':'Copy result'}</button><button class="ghost" id="again">${DONE?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p><p class="revjump"><button class="linkbtn" id="revJump">Every constellation and star ▾</button></p></div>
- <div class="panel q q4">${side}<div class="q4foot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b></span></a>${SIB}</div></div>
+${side?`<div class="panel q q4">${side}</div>`:''}
  </div>
- <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>`;
+ <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>${ENDLINKS}`;
  rvWire(R,S.res);saveAns();
  flock(tot);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
  vsWire(!side?'':ch?'back':solo?'new':'reply');if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();
@@ -1873,18 +1841,21 @@ async function sendDuel(){if(!VS||VS.back||!VSSAME||VS.mode!=='challenge')return
 // ---------- group ranking: three or more players on one night ----------
 // The top three stand on a podium, everyone else gets one plain line; tapping a name compares that night with mine. Past
 // RANKTOP players the rest wait behind a button, with my own line always in view
-const PODY=[0,34,62,74],RANKTOP=5,ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const RANKTOP=5,ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 // the order of a duel: constellations completed, then stars, then time. Nights sent from the Star chart have no times, so a tie with one of them stays a tie
 function ranked(all){const tie=(a,b)=>doneOf(a.res)===doneOf(b.res)&&starsOf(a.res)===starsOf(b.res),t=a=>all.some(x=>tie(a,x)&&!timeOf(x.res))?0:timeOf(a.res);
  const s=all.map(x=>({...x,t:t(x)})).sort((a,b)=>doneOf(b.res)-doneOf(a.res)||starsOf(b.res)-starsOf(a.res)||a.t-b.t||!!b.me-!!a.me);
  s.forEach((x,i)=>{const p=s[i-1];x.rank=p&&tie(p,x)&&p.t===x.t?p.rank:i+1});return s}
+// one place on the podium: a star, brighter for a better place. podRow: second, first, third, left to right
+const podArt=x=>`<span class="pds"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-48 9-13 34-34 13-9 48 0 13 9 34 34 9 13 0 48-9 13-34 34-13 9-48 0-13-9-34-34-9-13Z"/><circle r="17"/></svg><i>${x.rank}</i></span>`;
+const podRow=(l,f)=>[1,0,2].map(j=>l[j]?f(l[j],j):'<div class="pd"></div>').join('');
 function rankHtml(s,night=DAYN,flat){const n=s.length,me=s.find(x=>x.me),top=s.filter(x=>x.rank===1),long=n>RANKTOP+1;
  const head=top.length>2?`${top.length} players share the brightest sky`:top.length>1?`${vsName(top[0])} and ${vsName(top[1])} share the brightest sky`:`${vsName(top[0])} ${top[0].me?'have':'has'} the brightest sky`;
  const ent=(x,j,cls,html)=>{const tap=me&&!x.me&&!flat;return `<${tap?'button':'div'} class="${cls}${x.me?' me':''}"${tap?` data-j="${j}" aria-expanded="false"`:''}>${html}</${tap?'button':'div'}>`},score=x=>`${doneOf(x.res)}<small>/${x.res.length}</small>`;
- const pod=[1,0,2].map(j=>{const x=s[j];return ent(x,j,'pd p'+x.rank,`<span class="pds"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-48 9-13 34-34 13-9 48 0 13 9 34 34 9 13 0 48-9 13-34 34-13 9-48 0-13-9-34-34-9-13Z"/><circle r="17"/></svg><i>${x.rank}</i></span><b class="pdn">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
+ const pod=podRow(s,(x,j)=>ent(x,j,'pd p'+x.rank,`${podArt(x)}<b class="pdn">${vsName(x)}</b><span class="rks">${score(x)}</span>`));
  const rows=s.slice(3).map((x,i)=>{const far=long&&i+3>=RANKTOP;return ent(x,i+3,'rk'+(far?x.me?' far':' xt':''),`<span class="rkn">${x.rank}</span><b class="rkw">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
  return `<div class="rank" role="group" aria-label="Group ranking"><div class="rhead"><b>Night ${night} ranking</b><span>${n} players</span></div>
- <p class="rkh">${head}</p>${me&&(me.rank>1||!flat)?`<p class="rkp">${me.rank>1?`You're ${ord(me.rank)} of ${n}. `:''}${flat?'':'Tap to compare.'}</p>`:''}<div class="pod"><svg class="pdl" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 ${PODY[s[1].rank]} 150 ${PODY[1]} 250 ${PODY[s[2].rank]}" vector-effect="non-scaling-stroke"/></svg>${pod}</div>${rows?`<div class="rkl">${rows}</div>`:''}${long?`<button class="linkbtn rkall">Show all ${n}</button>`:''}</div>`}
+ <p class="rkh">${head}</p>${me&&(me.rank>1||!flat)?`<p class="rkp">${me.rank>1?`You're ${ord(me.rank)} of ${n}. `:''}${flat?'':'Tap to compare.'}</p>`:''}<div class="pod">${pod}</div>${rows?`<div class="rkl">${rows}</div>`:''}${long?`<button class="linkbtn rkall">Show all ${n}</button>`:''}</div>`}
 function rankWire(root,s){const A=s.find(x=>x.me),box=root.querySelector('.rank'),all=box.querySelector('.rkall');if(all)all.onclick=()=>{sfx('blip');box.classList.add('all')};
  box.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{sfx('blip');const was=b.getAttribute('aria-expanded')==='true',old=box.querySelector('.rkd');if(old)old.remove();
   box.querySelectorAll('[aria-expanded]').forEach(x=>x.setAttribute('aria-expanded','false'));if(was)return;b.setAttribute('aria-expanded','true');

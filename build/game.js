@@ -7,8 +7,7 @@ const LAUNCH='2026-12-03'; // Constellation #1
 const skyOf=share=>{const p=Math.min(100,Math.round(share*100));return {p,line:p>=100?'Every star is shining.':p>=85?'A clear, dark sky. Almost every star is back.':p>=65?'The Milky Way is back.':p>=45?'Half the sky is lit.':p>=25?'A few constellations shine through.':'The sky is still mostly dark.'}};
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
 // the sibling game: its sheep, cut from its icon at the sprite's own pixel size, bleats like it does in Black Sheep
-const BSTITLE=`<b class="bst">Black Sheep</b>`;
-const SIB_URL='https://sleepblacksheep.org/?ref=cn',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>${BSTITLE}</span></a>`;
+const SIB_URL='https://sleepblacksheep.org/?ref=cn';
 function bleat(f,dur,fall){const a=audio();if(!a)return;const t0=a.currentTime+.01,o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*fall,t0+dur);lf.frequency.value=19;lg.gain.value=f*.05;lf.connect(lg).connect(o.frequency);
  flt.type='bandpass';flt.frequency.value=f*2.4;flt.Q.value=1.4;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.03);g.gain.setValueAtTime(.07,t0+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
@@ -803,7 +802,7 @@ function menuOpen(){acctBtn();$('menu').hidden=false;sfx('blip');$('menu').query
 function menuClose(){$('menu').hidden=true;$('menuB')?.focus({preventScroll:true})}
 $('menuBS').href=SIB_URL;$('menuTip').href=COFFEE_URL;$('menuX').onclick=menuClose;$('pastL').onclick=()=>{menuClose();pastOpen()};
 $('menu').addEventListener('click',e=>{if(e.target.id==='menu')menuClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)menuClose()});
-function pastClose(){$('past').hidden=true;($('menuB')||$('cbP'))?.focus({preventScroll:true})}
+function pastClose(){$('past').hidden=true;$('menuB')?.focus({preventScroll:true})}
 $('pastX').onclick=pastClose;$('past').addEventListener('click',e=>{if(e.target.id==='past')pastClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('past').hidden)pastClose()});
 $('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 function howOpen(){$('howto').hidden=false;sfx('blip');$('howX').focus()}
@@ -813,16 +812,9 @@ $('home').onclick=e=>{if(S.phase==='ask'||S.phase==='reveal'){if(!confirm('Leave
 
 /* ---------- the field: my place among everyone who played the same 5 ----------
    The worker keeps one histogram per night (a slot per point, 0 to 500); each player counts once, with their first night.
-   It holds no names, so the ranking is anonymous: a field of stars in order, brightest first, with mine in gold. */
-// CROWD at most: past that, each one stands for several players
-const CROWD=60,placeOf=(h,s)=>h.reduce((t,c,i)=>i>s?t+c:t,1); // h: everyone else's scores
-function fieldGrid(W,H,n,asp,most){const N=Math.min(n,CROWD);let best=[0];for(let k=1;k<=N;k++){const w=Math.min(W/k,H/Math.ceil(N/k)*asp,most);if(w>best[0]+.01)best=[w,k]}
- const [w,k]=best,h=w/asp,rows=Math.ceil(N/k),top=(H-rows*h)/2;return {w,at:[...Array(N)].map((_,i)=>{const r=Math.floor(i/k),inRow=r===rows-1?N-r*k:k;return [(W-inRow*w)/2+(i%k+.5)*w,top+(r+.5)*h]})}}
-const fieldMe=(rank,n)=>n<=CROWD?rank-1:Math.min(CROWD-1,Math.floor((rank-1)/n*CROWD));
-function drawField(c,rank,n){const wr=c.parentNode;if(wr&&wr.classList.contains('fw')&&wr.clientWidth>0){c.width=1000;c.height=Math.max(260,Math.min(900,Math.round(1000*wr.clientHeight/wr.clientWidth)))}const x=c.getContext('2d'),W=c.width,H=c.height,mi=fieldMe(rank,n),{w,at}=fieldGrid(W,H,n,1,170),r=rng(7);x.clearRect(0,0,W,H);
- const star=(cx,cy,R,col,glow)=>{x.save();x.translate(cx,cy);x.shadowColor=col;x.shadowBlur=glow;x.fillStyle=col;x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,q=i%2?R*.24:R;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath();x.fill();x.restore()};
- at.forEach(([cx,cy],i)=>{const f=1-i/Math.max(1,at.length-1),dx=(r()-.5)*w*.22,dy=(r()-.5)*w*.22;if(i!==mi)star(cx+dx,cy+dy,w*(.2+.17*f),`rgba(201,212,245,${(.4+.55*f).toFixed(2)})`,w*.1*f)});
- const [cx,cy]=at[mi];star(cx,cy,w*.56,'#f3c96a',w*.45);star(cx,cy,w*.3,'#fff6dc',0)}
+   It holds scores, not names: a first name shows only for a signed-in player who chose to show it, everyone else is Anonymous. */
+const placeOf=(h,s)=>h.reduce((t,c,i)=>i>s?t+c:t,1); // h: everyone else's scores
+const ENDLINKS=`<div class="endlinks"><a href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="pic" aria-hidden="true">☕</span><span>Buy me a coffee</span></a><a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><span class="pic" aria-hidden="true"><img src="icons/black-sheep.png" width="79" height="65" alt=""></span><span>Black Sheep</span></a></div>`;
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('cn-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('cn-'+k,v)}catch(e){}};
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
@@ -870,7 +862,7 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  const chart=`<p class="st-lab">Points by night<span>tap a bar to see that night</span></p><div class="st-ch" id="stCh">${days.map(col).join('')}</div>`;
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>stars</span></div><div><b>${pctOf(tot)}%</b><span>lit</span></div></div>${trend}<p class="st-lab">Stars lit by topic<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}${chart}`}
 function acctHtml(){
- if(ACCT&&TOK())return `<details class="st-acct st-set"><summary>Settings</summary><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p>${remHtml()}<div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></details>`;
+ if(ACCT&&TOK())return `<details class="st-acct st-set"><summary>Settings</summary><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p>${ACCT.n?`<div class="rem"><div class="rem-r"><label class="rem-c"><input type="checkbox" id="pubOn"${ACCT.pr?' checked':''}> Show my name</label></div><p class="rem-f">When you're in the nightly top three, everyone who plays sees <b>${esc(ACCT.n)}</b>. Off means Anonymous.</p></div>`:''}${remHtml()}<div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></details>`;
  if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>${remHtml()}`;
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>${remHtml()}`}
 const signedIn=()=>!!(ACCT&&TOK());
@@ -915,6 +907,7 @@ function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('st
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
+ const pb=$('pubOn');if(pb)pb.onchange=()=>{sfx('blip');nameShow(pb.checked).catch(()=>{pb.checked=!pb.checked;msg('Could not change that right now. Try again later.')})};
  if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');gdel('ids');ACCT=null;statsRender()};
  if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This deletes your account and the stats saved with it, for both games. Stats in this browser stay.');return}
   try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;gdel('tok');gdel('acct');gdel('ids');ACCT=null;statsRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
@@ -930,7 +923,7 @@ function gsiButton(){const el=$('gbtn');if(!el)return;
  .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
 async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
  try{const r=await fetch(ACCT_API+'/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
-  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();statsRender()}
+  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e,pr:d.pr};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();statsRender();if(FLOCKT!==null)flock(FLOCKT)}
  catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
 async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
  if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
@@ -948,16 +941,24 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}Tomorrow's sky in <b id="cbT">${untilNext()}</b></p>`+
   (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">Add to home screen</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'')+
-  (DUEL?'':'<p class="cb-p"><button class="linkbtn" id="cbP">✦ Past skies</button><button class="linkbtn" id="cbR">'+(PUSH_OK?'🔔':'📅')+' Daily reminder</button></p><div id="cbRem" hidden></div>');
- const pb=$('cbP');if(pb)pb.onclick=pastOpen;const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
+  (DUEL?'':'<p class="cb-p"><button class="linkbtn" id="cbR">'+(PUSH_OK?'🔔':'📅')+' Daily reminder</button></p><div id="cbRem" hidden></div>');
+ const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
-async function flock(tot){const c=$('flC');if(!c)return;
- let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
- if(!$('flC'))return;if(!d||!Array.isArray(d.h)){$('flT').textContent="Couldn't load the ranking";return}
- const h=d.h.slice();if(h[d.me]>0)h[d.me]--; // everyone else
- const n=h.reduce((a,b)=>a+b,0)+1,rank=placeOf(h,tot),when=NIGHT===TODAY?' tonight':'';
- $('flT').innerHTML=n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers${when}`:`You're the first stargazer${when}`;
- $('flS').textContent=n>1?`Brightest skies first. Yours is the gold star.${n>CROWD?` Each star is about ${Math.round(n/CROWD)} player${Math.round(n/CROWD)>1?'s':''}.`:''}`:'Everyone else is still looking up.';drawField(c,rank,n)}
+let FLOCKT=null,FLOCKW; // my total on the results page, and what this night's saved total was before it
+async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed()[NIGHT];FLOCKT=tot;const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?cleanName(ACCT.n):'';
+ let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
+ const el=$('flP');if(!el)return;const h=d&&Array.isArray(d.h)?d.h.slice():null,past=NIGHT!==TODAY;if(!h||past&&!h.some(Boolean)){$('flock').style.display='none';return}
+ const c=Number.isInteger(d.me)?d.me:past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
+ const n=h.reduce((a,b)=>a+b,0)+1,rank=placeOf(h,tot),top=(Array.isArray(d.top)?d.top:[]).map(x=>({t:+x.s||0,n:cleanName(x.n)}));
+ let k=pr?top.findIndex(x=>x.t===c&&x.n===nm):-1;if(k<0)k=top.findIndex(x=>x.t===c&&!x.n);if(k>=0)top.splice(k,1);
+ const l=[...top,{t:tot,me:true}].sort((a,b)=>b.t-a.t||!!b.me-!!a.me).slice(0,3);l.forEach((x,i)=>x.rank=i&&l[i-1].t===x.t?l[i-1].rank:i+1);
+ $('flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers`:`You're the first stargazer`)+(past?'':' tonight');
+ el.innerHTML=podRow(l,x=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x)}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></div>`);
+ // in the top three without a name showing: offer to show it
+ const ask=!pr&&l.some(x=>x.me)&&(nm||!signedIn()&&GCID);$('flS').innerHTML=ask?`<button class="linkbtn" id="flN">${nm?`Show my name, ${esc(nm)}`:'Sign in to show your name'}</button>`:'';
+ if(ask)$('flN').onclick=()=>{sfx('blip');nm?nameShow(true).catch(()=>{$('flS').textContent='Could not do that right now. Try again later.'}):statsOpen()}}
+// show or hide my first name in the public top three, in both games
+async function nameShow(on){const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKT!==null)flock(FLOCKT)}
 
 /* ---------- results ---------- */
 // (the star rows live on the results page)
@@ -989,13 +990,13 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
   <div class="tally"><div><b>${tot}</b><span>points</span></div><div><b>${doneOf(S.res)}/${P.length}</b><span>constellations</span></div><div><b>${starsOf(S.res)}</b><span>of ${P.reduce((t,c)=>t+c.s.length,0)} stars</span></div></div>
   <div class="rows">${S.res.map((r,i)=>`<div class="srow${r.m===full(r.n)?' done':''}"><span class="st">${'★'.repeat(pop(r.m))}<i>${'☆'.repeat(r.n-pop(r.m))}</i></span><span class="nm">${esc(P[i].c)}</span></div>`).join('')}</div>
  </div>
- <div class="panel q q2"><div class="flock"><p class="ft" id="flT">&nbsp;</p><div class="fw"><canvas id="flC" width="1000" height="380" aria-hidden="true"></canvas></div><p class="fs" id="flS">&nbsp;</p></div><div class="cb" id="cb"></div>
+ <div class="panel q q2"><div class="flock" id="flock"><p class="ft" id="flT">&nbsp;</p><div class="pod" id="flP"></div><p class="fs" id="flS"></p></div><div class="cb" id="cb"></div>
 </div>
  <div class="panel q q3"><p class="qh">What your friends will see</p><p class="qsub">${ch?'The preview shows your result. Opening the link shows who won.':'The link lets them play your night, then compare skies.'}</p><div class="bubble" id="bub">${esc(say())}</div>
   <div class="row"><button class="primary" id="cp">${SHARE_OK?'Share result':'Copy result'}</button><button class="ghost" id="again">${DONE?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p><p class="revjump"><button class="linkbtn" id="revJump">Every constellation and star ▾</button></p></div>
- <div class="panel q q4">${side}<div class="q4foot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b></span></a>${SIB}</div></div>
+${side?`<div class="panel q q4">${side}</div>`:''}
  </div>
- <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>`;
+ <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>${ENDLINKS}`;
  rvWire(R,S.res);saveAns();
  flock(tot);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
  vsWire(!side?'':ch?'back':solo?'new':'reply');if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();
@@ -1138,18 +1139,21 @@ async function sendDuel(){if(!VS||VS.back||!VSSAME||VS.mode!=='challenge')return
 // ---------- group ranking: three or more players on one night ----------
 // The top three stand on a podium, everyone else gets one plain line; tapping a name compares that night with mine. Past
 // RANKTOP players the rest wait behind a button, with my own line always in view
-const PODY=[0,34,62,74],RANKTOP=5,ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const RANKTOP=5,ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 // the order of a duel: constellations completed, then stars, then time. Nights sent from the Star chart have no times, so a tie with one of them stays a tie
 function ranked(all){const tie=(a,b)=>doneOf(a.res)===doneOf(b.res)&&starsOf(a.res)===starsOf(b.res),t=a=>all.some(x=>tie(a,x)&&!timeOf(x.res))?0:timeOf(a.res);
  const s=all.map(x=>({...x,t:t(x)})).sort((a,b)=>doneOf(b.res)-doneOf(a.res)||starsOf(b.res)-starsOf(a.res)||a.t-b.t||!!b.me-!!a.me);
  s.forEach((x,i)=>{const p=s[i-1];x.rank=p&&tie(p,x)&&p.t===x.t?p.rank:i+1});return s}
+// one place on the podium: a star, brighter for a better place. podRow: second, first, third, left to right
+const podArt=x=>`<span class="pds"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-48 9-13 34-34 13-9 48 0 13 9 34 34 9 13 0 48-9 13-34 34-13 9-48 0-13-9-34-34-9-13Z"/><circle r="17"/></svg><i>${x.rank}</i></span>`;
+const podRow=(l,f)=>[1,0,2].map(j=>l[j]?f(l[j],j):'<div class="pd"></div>').join('');
 function rankHtml(s,night=DAYN,flat){const n=s.length,me=s.find(x=>x.me),top=s.filter(x=>x.rank===1),long=n>RANKTOP+1;
  const head=top.length>2?`${top.length} players share the brightest sky`:top.length>1?`${vsName(top[0])} and ${vsName(top[1])} share the brightest sky`:`${vsName(top[0])} ${top[0].me?'have':'has'} the brightest sky`;
  const ent=(x,j,cls,html)=>{const tap=me&&!x.me&&!flat;return `<${tap?'button':'div'} class="${cls}${x.me?' me':''}"${tap?` data-j="${j}" aria-expanded="false"`:''}>${html}</${tap?'button':'div'}>`},score=x=>`${doneOf(x.res)}<small>/${x.res.length}</small>`;
- const pod=[1,0,2].map(j=>{const x=s[j];return ent(x,j,'pd p'+x.rank,`<span class="pds"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-48 9-13 34-34 13-9 48 0 13 9 34 34 9 13 0 48-9 13-34 34-13 9-48 0-13-9-34-34-9-13Z"/><circle r="17"/></svg><i>${x.rank}</i></span><b class="pdn">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
+ const pod=podRow(s,(x,j)=>ent(x,j,'pd p'+x.rank,`${podArt(x)}<b class="pdn">${vsName(x)}</b><span class="rks">${score(x)}</span>`));
  const rows=s.slice(3).map((x,i)=>{const far=long&&i+3>=RANKTOP;return ent(x,i+3,'rk'+(far?x.me?' far':' xt':''),`<span class="rkn">${x.rank}</span><b class="rkw">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
  return `<div class="rank" role="group" aria-label="Group ranking"><div class="rhead"><b>Night ${night} ranking</b><span>${n} players</span></div>
- <p class="rkh">${head}</p>${me&&(me.rank>1||!flat)?`<p class="rkp">${me.rank>1?`You're ${ord(me.rank)} of ${n}. `:''}${flat?'':'Tap to compare.'}</p>`:''}<div class="pod"><svg class="pdl" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 ${PODY[s[1].rank]} 150 ${PODY[1]} 250 ${PODY[s[2].rank]}" vector-effect="non-scaling-stroke"/></svg>${pod}</div>${rows?`<div class="rkl">${rows}</div>`:''}${long?`<button class="linkbtn rkall">Show all ${n}</button>`:''}</div>`}
+ <p class="rkh">${head}</p>${me&&(me.rank>1||!flat)?`<p class="rkp">${me.rank>1?`You're ${ord(me.rank)} of ${n}. `:''}${flat?'':'Tap to compare.'}</p>`:''}<div class="pod">${pod}</div>${rows?`<div class="rkl">${rows}</div>`:''}${long?`<button class="linkbtn rkall">Show all ${n}</button>`:''}</div>`}
 function rankWire(root,s){const A=s.find(x=>x.me),box=root.querySelector('.rank'),all=box.querySelector('.rkall');if(all)all.onclick=()=>{sfx('blip');box.classList.add('all')};
  box.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{sfx('blip');const was=b.getAttribute('aria-expanded')==='true',old=box.querySelector('.rkd');if(old)old.remove();
   box.querySelectorAll('[aria-expanded]').forEach(x=>x.setAttribute('aria-expanded','false'));if(was)return;b.setAttribute('aria-expanded','true');
