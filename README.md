@@ -9,6 +9,7 @@ A daily medical trivia game. Each constellation is anything with a classic, fixe
 - Link challenges (`/?c=...`; older ones `/?vs=...`): the results travel inside the link. When a friend finishes one, `worker/duel.js` keeps their result for 60 days, so the sender's own link opens on the comparison. With three or more players, everyone who finished sees one shared ranking.
 - Live duel rooms and the nightly ranking: `worker/index.js` (Durable Objects). Links look like `/?room=ABC234`.
 - `/learn` and `/sitemap.xml` (`worker/learn.js`): one page per past constellation, for search engines. They build themselves from `build/bank.txt` and show a constellation only once its first night is over everywhere.
+- `/groups` (`worker/learn.js`): how to play one round with a class or team, using a challenge link. Its picture is `icons/groups-hero.webp`.
 - Pushing to `main` deploys the Cloudflare Worker `constellation`, served at medconstellation.org (and www.medconstellation.org).
 - `node tools/validate.js index.html 2026-12-10 7` checks the bank and lists the next 7 nights.
 
