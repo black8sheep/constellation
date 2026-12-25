@@ -629,6 +629,7 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
 }
 /* a tablet held upright: the title starts below the moon */
 @media (min-width:700px) and (min-height:600px) and (orientation:portrait){.intro:not(.duelroom){padding-top:calc(clamp(112px,12.5vh,170px) + env(safe-area-inset-top))}}
+.revch{flex:1 0 100%;margin:0}.revch input{width:100%;box-sizing:border-box}.revch .vsmsg{margin:0;font-size:15px;line-height:1.35}.revch .vsmsg:empty{display:none}.revch input+.vsmsg:not(:empty){margin-top:8px}.revch:not(:has(input)):has(.vsmsg:empty){display:none}#rev .row #revGo{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px}#rev .row:has(#revGo){flex-wrap:wrap;gap:10px}#rev .row:has(#revGo) #revX{flex:0 0 auto;min-width:0;padding-left:16px;padding-right:16px}@media (max-width:380px){.revaf{display:none}#rev details.rv summary .k{white-space:normal;text-align:right}}.revch input{background:var(--ink);color:inherit;border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:46px;font-size:16px}
 </style>
 </head>
 <body>
@@ -820,7 +821,7 @@ function packC(){const o=[16,DAYN>>8,DAYN&255],u4=x=>o.push(x>>>24,x>>>16&255,x>
  S.res.forEach(r=>{const t=Math.max(0,Math.min(1200,Math.round(r.t)||0));o.push(r.m,t>>8,t&255,r.n)});return btoa(String.fromCharCode(...o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 /* a challenge sent to a friend, or a finished duel: ?c= again, with names. Bytes: 18, night number (2), fingerprint (4),
    then for each player (one = a challenge, two = the result, challenger first) id hash (4), name length, name, their rows */
-function packD(pl){const o=[18,DAYN>>8,DAYN&255],u4=x=>o.push(x>>>24,x>>>16&255,x>>>8&255,x&255);u4(parseInt(PH,36));
+function packD(pl,no=DAYN,h=PH){const o=[18,no>>8,no&255],u4=x=>o.push(x>>>24,x>>>16&255,x>>>8&255,x&255);u4(parseInt(h,36));
  pl.forEach(p=>{const n=new TextEncoder().encode(p.n||'');u4(parseInt(p.i,36));o.push(n.length,...n);p.r.forEach(([m,t,k])=>o.push(m,t>>8,t&255,k))});return btoa(String.fromCharCode(...o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function unpackC(q){const b=[...atob(q.replace(/-/g,'+').replace(/_/g,'/'))].map(c=>c.charCodeAt(0));if(b[0]!==18&&(b[0]!==16||b.length!==11+4*PER_NIGHT))return null;
  const u4=i=>(b[i]*16777216+(b[i+1]<<16|b[i+2]<<8|b[i+3])).toString(36),r=[],rows=(i,z)=>{const r=[];for(;i<z;i+=4)r.push([b[i],b[i+1]<<8|b[i+2],b[i+3]]);return r};
@@ -1776,9 +1777,18 @@ function nightPrompts(d,a){const all=NBANK[d]?BANK.concat(NBANK[d]):BANK;if(a&&A
  return d===NIGHT?P:pickNight(NBANK[d]||BANK,d)}
 let REVFROM=null,REVQ=''; // REVQ: the night being fetched, so a slow one never opens over a newer tap or after the panel is closed
 // a night you haven't played stays hidden until you play it: a short note, and a button that opens that night to play
-function revMode(empty,d){const x=$('revX'),box=x.closest('.revbox'),old=$('revPlay');if(old)old.remove();box.classList.toggle('revempty',empty);
+function revMode(empty,d){['revCh','revGo'].forEach(i=>{const e=$(i);if(e)e.remove()});const x=$('revX'),box=x.closest('.revbox'),old=$('revPlay');if(old)old.remove();box.classList.toggle('revempty',empty);
  const play=empty&&d!==TODAY;x.classList.toggle('ghost',play);x.classList.toggle('primary',!play);
  if(play){const pb=document.createElement('button');pb.id='revPlay';pb.className='primary';pb.textContent='Play this night';pb.onclick=()=>{location.href='?d='+d};x.before(pb)}}
+// a played night can be sent to a friend from its review, as a challenge with that night's saved answers. A night whose answers
+// were never saved has only its points, so its link opens the night to play, with no comparison after
+function revChal(d){const a=readAns()[d],n=dayNum(d),N=PER_NIGHT,ok=r=>Array.isArray(r)&&r.length===N;
+ const mine=a&&a.h?(ok(a.r)?a.r:((Array.isArray(a.d)?a.d:[]).find(e=>ok(e.m))||{}).m):null,pts=readPlayed()[d]??(readHist()[d]||{}).p;if(!mine&&pts==null)return;
+ const x=$('revX'),row=x.closest('.row'),w=document.createElement('div'),b=document.createElement('button');w.id='revCh';w.className='revch';b.id='revGo';b.className='primary';b.innerHTML='Challenge<span class="revaf"> a friend</span>';
+ w.innerHTML=`${MYNAME||!mine?'':'<input id="revNm" maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">'}<p class="vsmsg" id="revMsg" aria-live="polite">${mine?'':"Answers weren't saved for this night, so no comparison after."}</p>`;
+ row.prepend(w);x.before(b);x.classList.add('ghost');x.classList.remove('primary');const nm=$('revNm');if(nm)nm.addEventListener('input',()=>{MYNAME=cleanName(nm.value);store.set('cn-name',MYNAME)});
+ $('revGo').onclick=()=>{if(!mine)return vsShare(`Can you beat my ${pts} pts? Constellation #${n} ✨`,`${SITE}?d=${d}`,$('revGo'),null);
+  vsShare(`Can you beat my sky? Constellation #${n} ✨`,`${SITE}?c=${packD([{i:nightId(d),n:MYNAME,r:mine.map(([m,k])=>[+m||0,0,+k||3])}],n,a.h)}`,$('revGo'),$('revMsg'))}}
 function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null){
  $('revH').textContent=d===TODAY?"Tonight's sky":`Night ${dayNum(d)}`;revMode(true,d);
  $('revBody').innerHTML=`<p class="revicon" aria-hidden="true">✦</p><p class="revcap">${d===TODAY?'Tonight':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p><p class="revmsg">${d===TODAY?"You haven't played tonight yet. Its constellations show here once you do.":"You haven't played this night yet. Play it to see its constellations, stars and pearls here."}</p>`;
@@ -1793,7 +1803,7 @@ function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null
  $('revH').textContent=d===TODAY?"Tonight's sky":`Night ${dayNum(d)}`;
  const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a constellation for its stars, mnemonic and pearl.':(readHist()[d]||readPlayed()[d]!=null)?"Your stars weren't saved for this night. Tap a constellation to see its stars, mnemonic and pearl.":"Tap a constellation to see its stars, mnemonic and pearl.");
  $('revBody').innerHTML=`<p class="revcap">${n?cap:"Couldn't load this night. Check your connection and try again."}</p>`+secs.map(x=>`<div class="revsec">${secs.length>1||x.op?`<p class="revsh">${x.h}</p>`:''}${rvList(x.res,PP,x.op)}</div>`).join('');
- $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;
+ $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;revChal(d);
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
 function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}
 $('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
@@ -1819,7 +1829,7 @@ const resOf=pl=>pl.r.map(([m,t,n])=>({m,t,n}));
 const vsName=x=>x.me?'You':esc(x.n||'Your friend');
 // most constellations completed wins; stars lit break a tie; then the faster night
 function vsOutcome(A,B){const da=doneOf(A.res),db=doneOf(B.res),sa=starsOf(A.res),sb=starsOf(B.res),ta=timeOf(A.res),tb=timeOf(B.res);
- const out=da!==db?Math.sign(da-db):sa!==sb?Math.sign(sa-sb):ta!==tb?Math.sign(tb-ta):0;
+ const out=da!==db?Math.sign(da-db):sa!==sb?Math.sign(sa-sb):ta!==tb&&ta&&tb?Math.sign(tb-ta):0; // a night sent from the Star chart has no times (0), so a full tie stays a tie
  const sub=da!==db?`${Math.max(da,db)} to ${Math.min(da,db)} constellations`:sa!==sb?`tied at ${da} constellations, ${Math.max(sa,sb)} to ${Math.min(sa,sb)} stars`:out?`tied on constellations and stars, faster by ${(Math.abs(ta-tb)/10).toFixed(1)} s`:`${da} constellations and ${sa} stars each`;
  return {out,sub,da,db,sa,sb}}
 function vsCard(A,B){const o=vsOutcome(A,B),W=o.out>0?A:B;
