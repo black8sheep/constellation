@@ -1028,9 +1028,9 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
 // cn-ans: { night: { h: constellation-set hash, q: [hash of each constellation], r: [[lit mask, stars]] from the first solo play,
 //   d: [{k: friend or room, n: their name, m: my [[mask, stars]], o: theirs, s: 1 when theirs fit these constellations}] } }, last 90 nights
 const qh=c=>strHash(c.c).toString(36);
-const rvK=(r,c,who)=>r?`<span class="k${r.m===full(r.n)?' done':''}${who?' them':''}">${who?esc(who)+' ':''}${pop(r.m)} of ${r.n}${r.m===full(r.n)&&!who?', complete':''}</span>`:`<span class="k">${c.s.length} stars</span>`;
-const rvList=(res,PP=P,op=null)=>PP.map((c,i)=>`<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span>${op?`<span class="ks">${rvK(res[i],c,'You')}${rvK(op.res[i],c,op.n)}</span>`:rvK(res[i],c)}</summary><div class="rvb" data-i="${i}"></div></details>`).join('');
-function rvWire(root,res,PP=P,op=null){root.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i,0,res,PP,op)}))}
+const rvK=(r,c,who,me)=>r?`<span class="k${r.m===full(r.n)?' done':''}${who&&!me?' them':''}">${who?esc(who)+' ':''}${pop(r.m)} of ${r.n}${r.m===full(r.n)&&!who?', complete':''}</span>`:`<span class="k">${c.s.length} stars</span>`;
+const rvList=(res,PP=P,ops=null)=>PP.map((c,i)=>`<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span>${ops?`<span class="ks">${rvK(res[i],c,'You',1)}${ops.map(o=>rvK(o.res[i],c,o.n,o.me)).join('')}</span>`:rvK(res[i],c)}</summary><div class="rvb" data-i="${i}"></div></details>`).join('');
+function rvWire(root,res,PP=P,ops=null){root.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i,0,res,PP,ops)}))}
 function readAns(){try{return JSON.parse(gget('ans')||'{}')||{}}catch(e){return {}}}
 function writeAns(a){const ks=Object.keys(a).sort();while(ks.length>90)delete a[ks.shift()];gset('ans',JSON.stringify(a))}
 // fold two saved copies of a night together: the first solo play stays, duels add up by key
@@ -1074,17 +1074,21 @@ function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null
  const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,same=!!a&&a.h===strHash(PP.map(c=>c.c).join('|')).toString(36);
  const fix=(r,ok)=>ok&&Array.isArray(r)&&r.length===n?r.map(([m,k],i)=>({m:+m||0,n:+k||PP[i].s.length})):null,sum=res=>res.reduce((x,r)=>x+pop(r.m),0);
  const secs=[],solo=a&&fix(a.r,same);
- (a&&Array.isArray(a.d)?a.d:[]).forEach(e=>{const m=fix(e.m,same),o=fix(e.o,same&&e.s===1),nm=e.n||'Your friend';if(m&&o)secs.push({h:`Duel with ${esc(nm)}: you lit ${sum(m)} stars, ${esc(nm)} lit ${sum(o)}`,res:m,op:{n:nm,res:o}})});
+ (a&&Array.isArray(a.d)?a.d:[]).forEach(e=>{const m=fix(e.m,same),o=fix(e.o,same&&e.s===1),nm=e.n||'Your friend';if(m&&o)secs.push({h:`Duel with ${esc(nm)}: ${sum(m)} to ${sum(o)} stars`,res:m,op:{n:nm,res:o}})});
  if(solo||!secs.length)secs.unshift({h:solo?`Your night: ${sum(solo)} stars`:'',res:solo||PP.map(()=>null)});
+ // one list for the whole night: my answers, then under each of them what every friend I dueled had. ops: those extra lines.
+ // A duel I played differently from my own night adds my answers in it too
+ const base=secs[0].res,duels=secs.filter(x=>x.op),alike=x=>x.res.every((r,i)=>{const y=base;return r.m===y[i].m}),ops=duels.flatMap(x=>[...(alike(x)?[]:[{n:`You (vs ${x.op.n})`,res:x.res,me:1}]),x.op]),
+  heads=secs.filter(x=>x.op||!duels.some(alike)).map(x=>x.h);
  $('revH').textContent=d===TODAY?"Tonight's sky":`Night ${dayNum(d)}`;
  const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a constellation for its stars, mnemonic and pearl.':(readHist()[d]||readPlayed()[d]!=null)?"Your stars weren't saved for this night. Tap a constellation to see its stars, mnemonic and pearl.":"Tap a constellation to see its stars, mnemonic and pearl.");
- $('revBody').innerHTML=`<p class="revcap">${n?cap:"Couldn't load this night. Check your connection and try again."}</p>`+secs.map(x=>`<div class="revsec">${secs.length>1||x.op?`<p class="revsh">${x.h}</p>`:''}${rvList(x.res,PP,x.op)}</div>`).join('');
- $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;revChal(d);
+ $('revBody').innerHTML=`<p class="revcap">${n?cap:"Couldn't load this night. Check your connection and try again."}</p>`+(ops.length?heads.map(h=>`<p class="revsh">${h}</p>`).join(''):'')+`<div class="revsec">${rvList(base,PP,ops.length?ops:null)}</div>`;
+ rvWire($('revBody'),base,PP,ops.length?ops:null);$('revBody').scrollTop=0;revChal(d);
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
 function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}
 $('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
-function reviewBody(bd,i,them,res=S.res,PP=P,op=null){const c=PP[i],r=res[i]||{m:full(c.s.length),n:c.s.length,u:1},o=op&&op.res[i];
- bd.innerHTML=`<div class="mini"><span class="mininame">✦ ${esc((s=>s?s.n[0].toUpperCase()+s.n.slice(1):'')(skyOfC(c)))}</span><svg></svg></div><div><ul class="slist">${c.s.map((s,k)=>{const on=r.m>>k&1;return `<li class="${on?'':'miss'}"><b>${GREEK[k]}</b><span>${esc(s[0])}${on?'':' (missed)'}${o&&o.m>>k&1?` <em class="them">${esc(op.n)} lit it</em>`:''}</span><span class="p">${s[1]}% light it</span></li>`}).join('')}</ul>
+function reviewBody(bd,i,them,res=S.res,PP=P,ops=null){const c=PP[i],r=res[i]||{m:full(c.s.length),n:c.s.length,u:1},lit=k=>(ops||[]).filter(o=>o.res[i].m>>k&1).map(o=>esc(o.n)).join(', ');
+ bd.innerHTML=`<div class="mini"><span class="mininame">✦ ${esc((s=>s?s.n[0].toUpperCase()+s.n.slice(1):'')(skyOfC(c)))}</span><svg></svg></div><div><ul class="slist">${c.s.map((s,k)=>{const on=r.m>>k&1;return `<li class="${on?'':'miss'}"><b>${GREEK[k]}</b><span>${esc(s[0])}${on?'':' (missed)'}${lit(k)?` <em class="them">${lit(k)} lit it</em>`:''}</span><span class="p">${s[1]}% light it</span></li>`}).join('')}</ul>
  ${c.mn?`<p class="lab">Mnemonic</p><p class="mn">${esc(c.mn)}</p>`:''}<p class="lab">Pearl</p><p class="pearl">${esc(c.pearl)}</p></div>`;
  const box=bd.querySelector('.mini'),W=400,H=320,f=figure(c,W,H,40,36),svg=box.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);drawFigure(svg,c,f,r.m,{miss:true,small:true,id:'r'+i});
  f.pts.forEach(([x,y],k)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x+10);t.setAttribute('y',y-8);t.setAttribute('fill',r.m>>k&1?'#f3d993':'#e0a3bf');t.setAttribute('font-family','"Atkinson Hyperlegible", system-ui, sans-serif');t.setAttribute('font-size','20');t.textContent=GREEK[k];svg.appendChild(t)})}
