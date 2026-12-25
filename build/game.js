@@ -85,12 +85,10 @@ let MYNAME=(store.get('cn-name')||'').slice(0,16);
 const cleanName=x=>String(x||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,16);
 const okRes=a=>Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>=0&&a[0]<=255&&Number.isInteger(a[1])&&a[1]>=0&&a[1]<=1200&&Number.isInteger(a[2])&&a[2]>=3&&a[2]<=8;
 const QS=new URLSearchParams(location.search);
-/* a shared result is a challenge too: ?c=<base64url bytes>, short enough for a group chat. It holds no name, and the player id only as a
+/* a result shared before Dec 26, 2026 (the results page now only sends challenges) still opens as one: ?c=<base64url bytes>. It holds no name, and the player id only as a
    one-way hash for that night. worker/share.js reads the same bytes for the link's preview card. Bytes: 16, night number (2),
    fingerprint of the constellations (4), id hash (4), then per constellation [stars lit as bits, tenths of a second (2), stars] */
 const nightId=d=>strHash(IDS[0]+'|'+d).toString(36),hashId=i=>strHash(i+'|'+NIGHT).toString(36); // hashId: the same scramble for a friend's plain id
-function packC(){const o=[16,DAYN>>8,DAYN&255],u4=x=>o.push(x>>>24,x>>>16&255,x>>>8&255,x&255);u4(parseInt(PH,36));u4(parseInt(myKey(),36));
- S.res.forEach(r=>{const t=Math.max(0,Math.min(1200,Math.round(r.t)||0));o.push(r.m,t>>8,t&255,r.n)});return btoa(String.fromCharCode(...o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 /* a challenge sent to a friend, or a finished duel: ?c= again, with names. Bytes: 18, night number (2), fingerprint (4),
    then for each player (one = a challenge, two = the result, challenger first) id hash (4), name length, name, their rows */
 function packD(pl,no=DAYN,h=PH){const o=[18,no>>8,no&255],u4=x=>o.push(x>>>24,x>>>16&255,x>>>8&255,x&255);u4(parseInt(h,36));
@@ -991,11 +989,9 @@ async function nameShow(on){if(on&&ACCT.pn!==MYNAME)await nameSync();const r=awa
 
 /* ---------- results ---------- */
 // (the star rows live on the results page)
-// a shared result: the number and how many constellations were completed. The link's preview picture shows the sky
-function shareText(){return `Constellation #${DAYN}: ${doneOf(S.res)}/${P.length}\n${SITE}?c=${packC()}`}
 // after a friend's challenge: nothing about how it went, the link shows who won
-const wonText=()=>VS.back?'See who won our Constellation duel ✨':'I finished your Constellation challenge. See who won ✨';
-function wonLink(){const me=meP(),t=VS.p[0],them={...t,i:VS.hid?t.i:hashId(t.i)};return duelLink(VS.back&&VS.them===1?[me,them]:[them,me])}
+const wonText=()=>'I finished your Constellation challenge. See who won ✨';
+function wonLink(){const me=meP(),t=VS.p[0],them={...t,i:VS.hid?t.i:hashId(t.i)};return duelLink([them,me])}
 
 function end(){const solo=!VS||MINE; // my own night, not one played against a friend's link
  S.phase='end';cancelAnimationFrame(raf);clearInterval(tick);CAMA=null;S.adv=null;$('opp')?.remove();
@@ -1010,7 +1006,6 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
  const tot=total(),ch=VS&&VS.mode==='challenge';
  const mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0]),me:false}:null;
  const side=LIVE?'':ch?(VS.back?'':vsBox('back')):solo?vsBox('new'):VS.mode==='invite'?vsBox('reply'):'';
- const say=()=>ch?wonText()+'\n'+wonLink():shareText();
  R.innerHTML=`${LIVE?'<div id="liveVs"></div>':ch||solo?`<div id="rivals">${ch?vsCard(mine,them):''}</div>`:''}
  <div class="rgrid">
  <div class="panel q q1">
@@ -1021,17 +1016,13 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
  </div>
  <div class="panel q q2"><div class="flock" id="flock"><p class="ft" id="flT">&nbsp;</p><div class="pod" id="flP"></div><ol class="fll" id="flL" tabindex="0" aria-label="Ranking from 4th place" hidden></ol><p class="fs" id="flS"></p></div><div class="cb" id="cb"></div>
 </div>
- <div class="panel q q3"><p class="qh">What your friends will see</p><p class="qsub">${ch?'The preview shows your result. Opening the link shows who won.':'The link lets them play your night, then compare skies.'}</p><div class="bubble" id="bub">${esc(say())}</div>
-  <div class="row"><button class="primary" id="cp">${SHARE_OK?'Share result':'Copy result'}</button><button class="ghost" id="again">${DONE?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p><p class="revjump"><button class="linkbtn" id="revJump">Every constellation and star ▾</button></p></div>
 ${side?`<div class="panel q q4">${side}</div>`:''}
  </div>
+ <div class="row endhome"><button class="ghost" id="again">${DONE?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div>
  <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>${ENDLINKS}`;
  rvWire(R,S.res);saveAns();
  flock(tot);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
  vsWire(!side?'':ch?'back':solo?'new':'reply');if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();
- $('cp').onclick=()=>{const txt=say();if(!SHARE_OK)return copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');const copied=clip(txt,1);sfx('blip');
-  navigator.share({text:txt}).then(()=>{$('cpm').textContent='Sent. See you under tomorrow\'s sky.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copyText(txt,$('cp'),$('cpm'),$('bub'),'Share result')})};
- $('revJump').onclick=()=>{sfx('blip');$('review').scrollIntoView({behavior:'smooth'})};
  $('again').onclick=()=>{if(VS||LIVE||newDay())location.href=location.pathname;else{S.i=0;S.res=[];intro();scrollTo(0,0)}};
  }
 // ---------- each night's constellations and every star, kept so a player can look back after leaving the results ----------
@@ -1111,9 +1102,6 @@ function clip(t,lite){let ok=false;try{const ta=document.createElement('textarea
  if(ok&&lite)return Promise.resolve(true); // before the share menu: nothing else may use up the tap
  const api=navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);return ok?(api.catch(()=>{}),Promise.resolve(true)):api}
 const selectAll=el=>{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)};
-async function copyText(txt,btn,msg,box,label){const ok=await clip(txt);
- if(ok){btn.textContent='Copied';sfx('blip');msg.textContent='Paste it into your group chat.';setTimeout(()=>btn.textContent=label,2000)}
- else if(box){selectAll(box);msg.textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}}
 
 /* ---------- duel ---------- */
 const meP=()=>({i:myKey(),n:MYNAME,r:S.res.map(r=>[r.m,r.t,r.n])});
@@ -1149,7 +1137,7 @@ const VSBOX={new:['Share the sky','Can a friend beat your sky?','Challenge a fri
 function vsBox(kind){const who=VS?esc(VS.p[0].n||'your friend'):'',[hd,tx,bt]=VSBOX[kind].map(x=>x.replace('WHO',who));
  return `<div class="box"><h3>${hd}</h3><p>${tx}</p><div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="vsGo" class="primary">${bt}</button></div><p class="vsmsg" id="vsMsg2" aria-live="polite"></p></div>`}
 function vsWire(kind){if(!kind)return;const inp=$('vsName'),go=$('vsGo'),msg=$('vsMsg2');if(!inp||!go)return;
- inp.addEventListener('input',()=>{setName(inp.value)});if(kind==='back'){inp.addEventListener('change',sendDuel);inp.addEventListener('input',()=>{$('bub').textContent=wonText()+'\n'+wonLink()})}
+ inp.addEventListener('input',()=>{setName(inp.value)});if(kind==='back')inp.addEventListener('change',sendDuel);
  go.onclick=()=>{setName(inp.value);
   if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}`;return}
   if(kind==='reply')return vsShare(`Your turn! Can you beat my sky? Constellation #${DAYN} ✨`,duelLink([meP()]),go,msg);

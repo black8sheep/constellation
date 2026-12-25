@@ -236,8 +236,7 @@ html.home .top .mark{visibility:hidden}
 /* four equal quadrants: your night, the ranking, share, and head to head */
 .q{display:flex;flex-direction:column;min-width:0;font-size:17px}
 .q .flock{margin:0;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start;flex:1}.q .flock .pod{width:100%;margin-top:auto!important;margin-bottom:auto!important;padding-top:18px}.flock .ft,.flock .fs{text-align:center}.flock .fs:empty{display:none}.fll{list-style:none;position:relative;width:100%;max-width:600px;max-height:232px;box-sizing:border-box;margin:12px auto 0;padding:0;overflow-y:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}.fll li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;height:42px;margin:0;padding:0 14px;border-radius:8px}.fll .rks{font-size:19px;color:var(--mist)}.fll .anon .rkw{font-weight:400;color:var(--mist)}.fll .me{background:rgba(220,181,96,.13)}.fll .me .rkw{display:flex;align-items:center;gap:9px}.fll svg{width:24px;height:24px;overflow:visible;fill:#ffe39a;filter:drop-shadow(0 0 4px #f3c96a)}.fll .me :is(.rkw,.rks,.fmp){color:var(--gilt-hi)}.fmp{font-size:16px;color:var(--mist)}
-.q .qh{margin:0;color:var(--mist);font-size:17px}.q .box h3{font-size:28px}.q .box p{font-size:17px}.q .vsmsg{font-size:16px}.q .rhead{font-size:17px}.q .bdesc{font-size:17px}.q .tally span{font-size:16px}.q .tally b{font-size:38px}.q .srow{font-size:17px}.q .srow .st{font-size:18px}.q .flock .ft{font-size:26px}.q .flock .fs{font-size:16px;color:var(--mist)}
-.q3 .bubble{margin:12px 0 16px;flex:1;display:block;padding:16px 20px;font-size:19px;line-height:1.5;color:var(--star)}.q3 .row{gap:14px}
+.q .box h3{font-size:28px}.q .box p{font-size:17px}.q .vsmsg{font-size:16px}.q .rhead{font-size:17px}.q .bdesc{font-size:17px}.q .tally span{font-size:16px}.q .tally b{font-size:38px}.q .srow{font-size:17px}.q .srow .st{font-size:18px}.q .flock .ft{font-size:26px}.q .flock .fs{font-size:16px;color:var(--mist)}
 
 /* themed tiles: a warm coffee card and a night-sky sheep card */
 
@@ -270,7 +269,6 @@ html.home .top .mark{visibility:hidden}
 html.home .top .snd{position:fixed!important;z-index:4;top:calc(14px + env(safe-area-inset-top))!important;left:max(16px,env(safe-area-inset-left))!important;right:auto!important;margin:0!important;min-height:36px;padding:0 13px;background:rgba(9,19,44,.7);border-color:rgba(169,183,214,.5);font:600 14px/1 var(--sans);color:#fff}
 .menubox h2{text-align:center}.menubox .row{justify-content:center}.moonbox{margin-top:46px}@media(max-width:620px) and (max-height:700px){.moonbox{margin-top:42px}}.menubox{outline:none}.mrow{--c:#a9b7f0;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;margin:0 0 12px;padding:13px 15px;text-align:left;text-decoration:none;background:rgba(255,255,255,.05);border:1.5px solid var(--c);border-radius:14px;box-shadow:0 8px 18px -10px rgba(0,0,0,.7);color:#fff;cursor:pointer}.mrow.c2{--c:#8fcbb0}.mrow.c3{--c:#e7a6c3}.mrow.c4{--c:#ecc874}.mrow.c5{--c:#c9b6f2}
 .mrow:hover{background:rgba(255,255,255,.11)}.mrow:active{transform:scale(.98)}.mrow svg{flex:none;width:28px;height:26px;color:var(--c)}.mt{flex:1;min-width:0}.mt b{display:block;font:600 19px/1.15 var(--serif);letter-spacing:.03em;color:var(--c)}.mt small{display:block;margin-top:5px;font:400 15px/1.3 var(--sans);color:#fff}.mrow img{flex:none;width:32px;height:auto;margin:0 -2px;image-rendering:pixelated;filter:brightness(1.9)}.mrow i{flex:none;font:normal 20px/1 var(--serif);color:var(--c)}
-.qsub{margin:4px 0 0;font-size:15px;color:var(--mist)}
 .bubble{overflow-wrap:anywhere;white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--mist);margin:14px 0 12px;user-select:all}
 .side{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
 .side .box{margin:0;max-width:none}
@@ -415,7 +413,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .more{font:700 17px/1.15 var(--sans);border-radius:14px;padding:12px 22px;background:rgba(12,22,48,.7);border:1px solid rgba(236,200,116,.55);color:#f6dfa3;box-shadow:none;text-shadow:none!important;transition:background-color .15s ease,border-color .15s ease}
 .more:hover{background:rgba(236,200,116,.12);border-color:#ecc874;transform:none}.more:active{transform:scale(.98)}.more i{font-size:13px}
 /* ---------- one modern face throughout: headings in the sans, upright, with modest tracking ---------- */
-.title,h1,h2,h3,.syn,.dhead,.mark,.lede,.zn,.mininame,.skyname,.qh,.rhead,.mapname,.lbl,svg text{font-style:normal!important}.dhead{letter-spacing:.03em}.lede{letter-spacing:.03em}.mark{letter-spacing:.04em}
+.title,h1,h2,h3,.syn,.dhead,.mark,.lede,.zn,.mininame,.skyname,.rhead,.mapname,.lbl,svg text{font-style:normal!important}.dhead{letter-spacing:.03em}.lede{letter-spacing:.03em}.mark{letter-spacing:.04em}
 /* ---------- the pixel face for display, the hyperlegible face for reading ---------- */
 .syn,.lbl b,.slist li b,.captbox .main,.mn,.inscr{font-family:var(--sans)!important}
 .syn{font-weight:700;letter-spacing:0}
@@ -516,7 +514,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .skyfig .scorp line,.skyfig .scorp polyline{stroke-width:1.2}
 @keyframes figglow{0%,100%{opacity:.62}50%{opacity:.85}}
 .archrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:16px auto 0;position:relative;z-index:2}.archrow .ghost.archlink{margin:0}
-.dlgbox.statbox{text-align:left}.revbox{max-width:620px}.dlg>.dlgbox.revbox{width:min(620px,100%)}.revbox .rvb{grid-template-columns:minmax(0,1fr);padding:12px}.revbox .mini{max-width:320px;margin:0 auto;width:100%}.revcap{color:var(--mist);font-size:15px;margin:0 0 12px}.revjump{text-align:center;margin:12px 0 0}.statbox .row{justify-content:center;margin-top:6px}.statbox .row .primary{min-width:140px}
+.dlgbox.statbox{text-align:left}.revbox{max-width:620px}.dlg>.dlgbox.revbox{width:min(620px,100%)}.revbox .rvb{grid-template-columns:minmax(0,1fr);padding:12px}.revbox .mini{max-width:320px;margin:0 auto;width:100%}.revcap{color:var(--mist);font-size:15px;margin:0 0 12px}.statbox .row{justify-content:center;margin-top:6px}.statbox .row .primary{min-width:140px}
 .st-top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px;text-align:center}.st-top div{background:rgba(9,19,44,.55);border:1px solid var(--line);border-radius:8px;padding:8px 4px}.st-top b{display:block;font:600 26px var(--serif);color:var(--gilt-hi)}.st-top span{font-size:13px;color:var(--mist)}
 .st-sub{font-size:15px;color:var(--mist)}.st-sub b{color:#9be2b8}.st-sub b.dn{color:#f0a3a3}
 .st-lab{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px!important;font-weight:700;color:var(--star)}.st-lab span{font-weight:400;font-size:13px;color:var(--mist)}
@@ -558,8 +556,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @media (orientation:landscape) and (max-height:520px){.intro:not(.duelroom) .scenebox{height:20.9vw}.intro:not(.duelroom){padding-top:calc(8px + env(safe-area-inset-top))}.intro:not(.duelroom) .title{font-size:clamp(26px,9vh,40px)}.intro:not(.duelroom) .lede{margin-top:2px;font-size:14px}.intro:not(.duelroom) .night{margin:4px 0 8px;font-size:13px}.intro:not(.duelroom) .row.pair .begin,.intro:not(.duelroom) .duel{padding-top:9px;padding-bottom:9px;font-size:15px}.ghost.archlink{margin-top:8px;padding:7px 20px;font-size:14px}}
 @media (orientation:landscape) and (max-height:520px){html.home .top{padding:0;height:0;overflow:hidden}.intro:not(.duelroom) .links{position:fixed!important;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));justify-content:center;z-index:2!important;margin:0}}
 @media (max-width:350px){.q .box h3{font-size:26px!important}}
-.q3 .row{justify-content:center;align-items:center}.q3 .vsmsg{text-align:center}.cb{text-align:center}.cb .row,.cb p{justify-content:center}
-@media (max-width:520px){.q3 .row{flex-direction:column}.q3 .row button{width:min(100%,320px)}}
+.cb{text-align:center}.cb .row,.cb p{justify-content:center}
 html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!important}
 .intro .night{font-family:var(--serif);letter-spacing:.04em}.intro .row.pair .begin{white-space:nowrap}@media (max-width:760px){.intro .row.pair{max-width:460px}.intro .row.pair>.begin{flex:1.75 1 0}.intro .row.pair>.duel{flex:1 1 0}.intro .row.pair .begin .bst4{display:none}.intro .row.pair .begin,.intro .row.pair .duel{padding-left:10px;padding-right:10px}}@media (max-width:420px){.intro .row.pair .begin,.intro .row.pair .duel{font-size:15px;letter-spacing:.03em}}.dlgbox.statbox{width:min(560px,100%);max-width:560px}.revempty #revH{text-align:center}.revempty .revicon{text-align:center;font-size:36px;line-height:1;margin:4px 0 12px;color:var(--gilt-hi)}.revempty .revcap{text-align:center!important;margin:0 0 6px!important}.revempty .revmsg{text-align:center;margin:0 auto 6px;max-width:32ch;line-height:1.5}.revempty>.row{display:flex!important;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px!important}
 /* a challenge page: Start is solid, below the observatory on the dark hill, so nothing shows through or behind its words */
@@ -613,7 +610,7 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
 /* Share the sky: the same measures as Duel on Black Sheep */
 .q4{justify-content:center}.q4 .box{max-width:none;border:0;background:none;margin:0;padding:0;text-align:center}.q4 .box h3{font-size:34px!important;line-height:40px;margin:0 0 6px}.q4 .box p{font-size:17px;line-height:24px;margin:0 auto 16px}.q4 .box p.vsmsg{margin:10px 0 0}.q4 .box p:empty{display:none}
 .q4 .vsform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:12px}.q4 .vsform>*{box-sizing:border-box;width:100%;height:54px;min-height:0;margin:0}.q4 .vsform input{text-align:center;font-size:17px;padding:0 8px}.q4 .vsform button{font-size:16px;line-height:1.15;padding:0 8px;white-space:normal}
-.rgrid>.q3:last-child{grid-column:1/-1}
+.q4{grid-column:1/-1}.q4 .box{width:min(560px,100%);align-self:center;margin:0 auto!important}.endhome{justify-content:center;margin:20px 0 0}
 </style>
 </head>
 <body>
