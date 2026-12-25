@@ -111,7 +111,7 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 
 import { learnRoute } from './learn.js';
 import { DUEL, duelStore } from './duel.js';
-import { sharedNight, shareTags } from './share.js';
+import { sharedNight, shareTags, isGroup, groupTags } from './share.js';
 import { cardRoute, cardImage } from './card.js';
 import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
 export { Seen };
@@ -266,7 +266,8 @@ async function page(req, env) {
   if (req.method === 'HEAD') return new Response(null, { status: 200, headers: sh.h });
   // a shared result or a challenge gets a preview card of its own
   const night = sharedNight(url.searchParams), own = night && night.done !== undefined;
-  const parts = own ? [sh.head.subarray(0, sh.o0), enc.encode(shareTags(sh.og, night, url)), sh.head.subarray(sh.o1)] : [sh.head];
+  const grp = !night && isGroup(url.searchParams);
+  const parts = own || grp ? [sh.head.subarray(0, sh.o0), enc.encode(grp ? groupTags(sh.og, url) : shareTags(sh.og, night, url)), sh.head.subarray(sh.o1)] : [sh.head];
   parts.push(enc.encode(nightBank(nightsFor(url))), sh.tail);
   const out = new Uint8Array(parts.reduce((t, x) => t + x.length, 0)); let at = 0;
   for (const x of parts) { out.set(x, at); at += x.length; }

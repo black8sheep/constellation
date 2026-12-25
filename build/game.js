@@ -125,6 +125,7 @@ const DONE=!!VS&&VSSAME&&!!VS.me;
 if(DONE&&VS.mode==='match'){VS.back=true;VS.mk=VS.p[1-VS.them].i;VS.bk=VS.them&&!VS.hid?hashId(VS.p[1].i):VS.p[VS.them].i;VS.p=[VS.p[VS.them]];VS.mode='challenge'}
 else if(VS&&!DONE&&VS.me&&VS.mode==='challenge'){VS.p=[{i:ME,n:MYNAME,r:VS.me},VS.p[0]];VS.mode='match'}
 const MINE=!!VS&&/^mine/.test(VS.mode);
+const GRP=(()=>{const g=(new URLSearchParams(location.search).get('g')||'').toLowerCase();return !VS&&!LIVE&&!ARCH&&/^[a-z2-9]{8}$/.test(g)?g:null})(); // a group round: /?g=<8 letters>
 // my scrambled ID for this night. A link of my own keeps the ID it was sent with, so friends' results stay together
 const myKey=()=>{const k=MINE?VS.p[0].i:VS&&VS.mk;return k?VS.hid?k:hashId(k):nightId(NIGHT)};
 const NIGHTMAX=P.reduce((t,c)=>t+c.s.length*STAR_PTS+DONE_PTS,0)||1;
@@ -755,23 +756,26 @@ const dateLong=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'lo
 function resetScreen(){dock.style.minHeight='';VIEW.cx=VIEW.cy=VIEW.rot=0;VIEW.z=1;clearTimeout(S.lookT);S.look=false;chart.querySelector('.lookn')?.remove();chart.hidden=true;SVG?.remove();SVG=null;WD=null;CAMA=null;S.adv=null;document.documentElement.classList.remove('home');cancelAnimationFrame(raf);clearInterval(tick);document.documentElement.classList.remove('playing','ending','scr');$('results').hidden=true;$('app').hidden=false;$('hud').hidden=true;prompt.innerHTML='';chart.innerHTML='';dock.innerHTML='';dock.classList.remove('away')}
 function intro(){resetScreen();S.phase='start';setLife(1,.03);document.documentElement.classList.add('home');
  const mineV=MINE;
- prompt.innerHTML=`<div class="intro${VS?' vsp':''}" id="intro">
+ prompt.innerHTML=`<div class="intro${VS||GRP?' vsp':''}" id="intro">
   <h1 class="title">Constellation</h1>
   <p class="lede">Relight the night sky.</p>
   <p class="night">Night ${DAYN}, ${dateLong(NIGHT)}${ARCH?', '+NIGHT.slice(0,4):''}${VS&&!VS.s?', a duel':''}</p>
   ${vsIntro()}
-  <div class="row${VS?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">${SHARE_OK?'Share':'Copy'} the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START THE NIGHT<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="dsw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
+  <div class="row${VS||GRP?'':' pair'}">${mineV?`<button class="primary" id="vsCopy">${SHARE_OK?'Share':'Copy'} the challenge link</button><button class="ghost" id="vsHome">Play tonight</button>`:`<button class="begin" id="play"><span class="bw"><svg class="bst4" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>START THE NIGHT<svg class="bst4 r" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z"/><path class="sm" d="M20 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span></button>`}${GRP?`<button class="ghost" id="gShare">${SHARE_OK?'Share link':'Copy link'}</button>`:VS?'':'<button class="duel" id="vsStart" aria-expanded="false" aria-label="Duel a friend"><span class="dsw" aria-hidden="true">⚔</span><span>DUEL</span></button>'}</div>
   <p class="vsmsg" id="vsMsg" aria-live="polite"></p>${ARCH?'<div class="archrow"><button class="ghost archlink" id="archL">✦ Back to tonight</button></div>':''}
   <div class="scene"></div><div class="scenebox">${SCENERY}<div class="skyfig" aria-hidden="true">${TITLEFIG}</div></div><div class="moonbox">${MOONSVG}</div>
   <div class="links"><button class="linkbtn" id="how">How to play</button><button class="linkbtn" id="termsL">Terms &amp; privacy</button></div>
-  ${VS?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
-  ${VS?'':'<button class="menub" id="menuB" aria-haspopup="dialog"><svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h9v1H0zM0 3h9v1H0zM0 6h9v1H0z" fill="currentColor"/></svg>Menu</button>'}${VS?'<button class="menub" id="homeB">Home</button>':''}</div>`;if($('homeB'))$('homeB').onclick=()=>location.href=location.pathname;
+  ${VS||GRP?'':`<div class="dlg" id="vsStartBox" hidden role="dialog" aria-modal="true"><div class="dlgbox">${vsBox('live')}<div class="row vsX"><button class="ghost" id="vsX">Close</button></div></div></div>`}
+  ${VS||GRP?'':'<button class="menub" id="menuB" aria-haspopup="dialog"><svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h9v1H0zM0 3h9v1H0zM0 6h9v1H0z" fill="currentColor"/></svg>Menu</button>'}${VS||GRP?'<button class="menub" id="homeB">Home</button>':''}</div>`;if($('homeB'))$('homeB').onclick=()=>location.href=location.pathname;
  $('how').onclick=howOpen;$('termsL').onclick=termsOpen;$('sndL').onclick=sndToggle;sndBtn();if($('menuB'))$('menuB').onclick=menuOpen;if($('archL'))$('archL').onclick=()=>location.href=location.pathname;acctBtn();
- if(!VS){const bx=$('vsStartBox'),shut=()=>{bx.hidden=true;$('vsStart').setAttribute('aria-expanded','false');$('vsStart').focus({preventScroll:true})};
-  $('vsStart').onclick=()=>{bx.hidden=false;$('vsStart').setAttribute('aria-expanded','true');sfx('blip');if(!TOUCH)$('vsName').focus({preventScroll:true})};
-  $('vsX').onclick=shut;bx.addEventListener('click',e=>{if(e.target===bx)shut()});bx.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});vsWire('live')}
+ if(GRP){grpLobby(begin);return}
+ if(!VS){const bx=$('vsStartBox'),shut=()=>{bx.hidden=true;$('vsStart').setAttribute('aria-expanded','false');modeOpen()};
+  $('vsStart').onclick=modeOpen;$('mD').onclick=()=>{$('mode').hidden=true;bx.hidden=false;$('vsStart').setAttribute('aria-expanded','true');sfx('blip');if(!TOUCH)$('vsName').focus({preventScroll:true})};
+  $('vsX').onclick=shut;bx.addEventListener('click',e=>{if(e.target===bx)shut()});bx.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});vsWire('live');
+  }
  if(mineV){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?`Duel me on Constellation #${DAYN} ✨`:`Can you beat my sky? Constellation #${DAYN} ✨`,location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
- $('play').onclick=begin;if(!TOUCH)$('play').focus({preventScroll:true})}
+ if(!VS&&!window.grpAuto&&QS.has('group')){window.grpAuto=1;history.replaceState(null,'','/');grpOpen()}
+ $('play').onclick=begin;if(!TOUCH&&$('grp').hidden)$('play').focus({preventScroll:true})}
 // Start: the view rushes up from the observatory into the night sky. The home page (title, buttons, hills and
 // observatory) is copied into a layer that sinks away, and the whole sky, stars and tonight's constellations together,
 // slides down from above at the same speed until the constellations settle in place: slowly at first, fast, then easing in
@@ -800,7 +804,7 @@ function menuOpen(){acctBtn();$('rankB').hidden=myPts()==null;$('menu').hidden=f
 function menuClose(){$('menu').hidden=true;$('menuB')?.focus({preventScroll:true})}
 $('menuBS').href=SIB_URL;$('menuTip').href=COFFEE_URL;$('menuX').onclick=menuClose;$('pastL').onclick=()=>{menuClose();pastOpen()};
 $('menu').addEventListener('click',e=>{if(e.target.id==='menu')menuClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)menuClose()});
-function pastClose(){$('past').hidden=true;$('menuB')?.focus({preventScroll:true})}
+function pastClose(){$('past').hidden=true;menuOpen()} // every panel opened from the menu goes back to it when closed
 $('pastX').onclick=pastClose;$('past').addEventListener('click',e=>{if(e.target.id==='past')pastClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('past').hidden)pastClose()});
 $('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 function howOpen(){$('howto').hidden=false;sfx('blip');$('howX').focus()}
@@ -815,7 +819,7 @@ const ENDLINKS=`<div class="endlinks"><a href="${COFFEE_URL}" target="_blank" re
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('cn-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('cn-'+k,v)}catch(e){}};
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
-const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||(VS?VS.s?'share':'duel':'direct');gset('ref',v)}return v})();
+const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||(VS?VS.s?'share':'duel':GRP?'group':'direct');gset('ref',v)}return v})();
 // your own devices: open the site once with ?me=1 and this browser's plays stop counting toward the nightly numbers (?me=0 undoes it)
 const SELF=(()=>{const q=new URLSearchParams(location.search).get('me');if(q==='1'||q==='0')gset('me',q);return gget('me')==='1'})();
 const dayBefore=d=>addDay(d,-1);
@@ -950,7 +954,7 @@ async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…
  catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
 async function statsOpen(){LOCALVIEW=false;$('setBody').innerHTML='';statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
  if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
-function statsClose(){$('stats').hidden=true;acctBtn();const l=$('menuB');if(l)l.focus({preventScroll:true})}
+function statsClose(){$('stats').hidden=true;menuOpen()}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
 const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
 // finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again
@@ -994,7 +998,7 @@ async function flock(tot,root,view){const at0=q=>root.querySelector(q);if(!at0('
 // show or hide my name in the nightly ranking, in both games
 // from the menu, once tonight is played. Closing it goes back to the menu, like Settings
 function rankOpen(){const b=$('rkB');b.innerHTML=FLOCKH;$('rk').hidden=false;sfx('blip');$('rkX').focus({preventScroll:true});flock(myPts(),b,()=>{b.innerHTML='<p class="revmsg">Couldn\'t load the ranking. Check your connection and try again.</p>'})}
-function rankClose(){$('rk').hidden=true;$('rkB').innerHTML='';menuOpen()}
+function rankClose(){$('rk').hidden=true;$('rkB').innerHTML='';if(!GRP)menuOpen()}
 $('rankB').onclick=()=>{menuClose();rankOpen()};$('rkX').onclick=rankClose;$('rk').addEventListener('click',e=>{if(e.target.id==='rk')rankClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rk').hidden)rankClose()});
 // my place on an earlier night, for a challenge sent from the Star chart
 async function nightRank(d,s){try{const r=await fetch('/api/scores/'+d),h=r.ok&&(await r.json()).h;if(!Array.isArray(h)||!h.some(Boolean))return '';return rankLine(h.reduce((t,c,i)=>i>s?t+c:t,1),h.reduce((a,b)=>a+b,0)+(h[s]?0:1))}catch(e){return ''}}
@@ -1018,7 +1022,7 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
  dock.innerHTML=`<button class="more" id="more">${!solo||LIVE?'Your duel':'Your night'} <i aria-hidden="true">▾</i></button>`;$('more').onclick=()=>R.scrollIntoView({behavior:'smooth'});dock.classList.remove('away');
  const tot=total(),ch=VS&&VS.mode==='challenge';
  const mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0]),me:false}:null;
- const side=LIVE?'':ch?(VS.back?'':vsBox('back')):solo?vsBox('new'):VS.mode==='invite'?vsBox('reply'):'';
+ const side=LIVE?'':GRP?grpBox():ch?(VS.back?'':vsBox('back')):solo?vsBox('new'):VS.mode==='invite'?vsBox('reply'):'';
  R.innerHTML=`${LIVE?'<div id="liveVs"></div>':ch||solo?`<div id="rivals">${ch?vsCard(mine,them):''}</div>`:''}
  <div class="rgrid">
  <div class="panel q q1">
@@ -1031,12 +1035,12 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
 </div>
 ${side?`<div class="panel q q4">${side}</div>`:''}
  </div>
- <div class="row endhome"><button class="ghost" id="again">${DONE?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div>
+ <div class="row endhome"><button class="ghost" id="again">${DONE||GRP?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div>
  <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>${ENDLINKS}`;
  rvWire(R,S.res);saveAns();
  MYRANK='';flock(tot,R);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
- vsWire(!side?'':ch?'back':solo?'new':'reply');if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();
- $('again').onclick=()=>{if(VS||LIVE||newDay())location.href=location.pathname;else{S.i=0;S.res=[];intro();scrollTo(0,0)}};
+ vsWire(!side||GRP?'':ch?'back':solo?'new':'reply');if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();else if(GRP)grpEnd();
+ $('again').onclick=()=>{if(VS||LIVE||GRP||newDay())location.href=location.pathname;else{S.i=0;S.res=[];intro();scrollTo(0,0)}};
  }
 // ---------- each night's constellations and every star, kept so a player can look back after leaving the results ----------
 // cn-ans: { night: { h: constellation-set hash, q: [hash of each constellation], r: [[lit mask, stars]] from the first solo play,
@@ -1135,7 +1139,7 @@ function vsCard(A,B){const o=vsOutcome(A,B),W=o.out>0?A:B;
  <div class="vshead">${pl(A,o.da,o.sa,o.out)}<span class="vsmid">vs</span>${pl(B,o.db,o.sb,-o.out)}</div>
  <p class="vsres">${head}</p><p class="vssub">${o.sub}</p>${rows}
  ${VS&&!VSSAME&&!LIVE?'<p class="vssub" style="margin-top:12px">The constellations changed after this challenge was made, so only the counts are compared.</p>':''}</div>`}
-function vsIntro(){if(!VS)return '';const who=esc(VS.p[0].n||'A friend');
+function vsIntro(){if(GRP)return grpIntro();if(!VS)return '';const who=esc(VS.p[0].n||'A friend');
  if(VS.mode==='mineinv')return `<div class="vsin"><p class="t">This is your duel invite</p><p class="s">Send it to a friend. They play first and send their night back; then you play it and you both see who won.</p></div>`;
  if(VS.mode==='invite')return `<div class="vsin"><p class="t">${who} invited you to a duel</p><p class="s">You go first. Play the 5 constellations${NIGHT<TODAY?` from night ${DAYN}`:''}, then send your night back.</p></div>`;
  if(VS.mode==='mine'&&VS.s)return `<div class="vsin"><p class="t">This is your shared result</p><p class="s">Friends who open it play the same 5 constellations, then see who won.</p></div>`;
@@ -1183,7 +1187,7 @@ function rankHtml(s,night=DAYN,flat){const n=s.length,me=s.find(x=>x.me),top=s.f
  const ent=(x,j,cls,html)=>{const tap=me&&!x.me&&!flat;return `<${tap?'button':'div'} class="${cls}${x.me?' me':''}"${tap?` data-j="${j}" aria-expanded="false"`:''}>${html}</${tap?'button':'div'}>`},score=x=>`${doneOf(x.res)}<small>/${x.res.length}</small>`;
  const pod=podRow(s,(x,j)=>ent(x,j,'pd p'+x.rank,`${podArt(x)}<b class="pdn">${vsName(x)}</b><span class="rks">${score(x)}</span>`));
  const rows=s.slice(3).map((x,i)=>{const far=long&&i+3>=RANKTOP;return ent(x,i+3,'rk'+(far?x.me?' far':' xt':''),`<span class="rkn">${x.rank}</span><b class="rkw">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
- return `<div class="rank" role="group" aria-label="Group ranking"><div class="rhead"><b>Night ${night} ranking</b><span>${n} players</span></div>
+ return `<div class="rank" role="group" aria-label="Group ranking"><div class="rhead"><b>Night ${night} ranking</b><span>${n} player${n===1?'':'s'}</span></div>
  <p class="rkh">${head}</p>${me&&(me.rank>1||!flat)?`<p class="rkp">${me.rank>1?`You're ${ord(me.rank)} of ${n}. `:''}${flat?'':'Tap to compare.'}</p>`:''}<div class="pod">${pod}</div>${rows?`<div class="rkl">${rows}</div>`:''}${long?`<button class="linkbtn rkall">Show all ${n}</button>`:''}</div>`}
 function rankWire(root,s){const A=s.find(x=>x.me),box=root.querySelector('.rank'),all=box.querySelector('.rkall');if(all)all.onclick=()=>{sfx('blip');box.classList.add('all')};
  box.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{sfx('blip');const was=b.getAttribute('aria-expanded')==='true',old=box.querySelector('.rkd');if(old)old.remove();
@@ -1200,8 +1204,51 @@ async function rivals(){const ch=VS&&/^(challenge|match)$/.test(VS.mode),fin=S.p
  if(s.length>2){el.innerHTML=rankHtml(s);rankWire(el,s)}else if(MINE&&fr.length)el.innerHTML=vsCard(A,Bs[0]);else return;
  el.dataset.k=key;if(!fin)return;saveDuels(fr.map(x=>['c'+x.i,x.n,mn(S.res),x.r.map(([m,,n])=>[m,n])]));const mb=$('more');if(mb)mb.firstChild.textContent=s.length>2?'Ranking ':'Your duel '}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)rivals()}); // back from sending the link: a friend may have finished
+// ---------- group round: one link, made before anyone plays. /?g=<8 letters> plays tonight's night, and everyone who finishes it is in one
+// ranking. The same link works every night, each night with a ranking of its own (kept like a finished challenge, worker/duel.js) ----------
+let GCODE='';const newCode=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789',b=new Uint8Array(8);crypto.getRandomValues(b);GCODE=[...b].map(x=>A[x%A.length]).join('');gset('grp',GCODE);return GCODE};
+const myGroup=()=>GCODE||(/^[a-z2-9]{8}$/.test(gget('grp')||'')?GCODE=gget('grp'):newCode()),grpURL=c=>`${location.origin}/?g=${c}`;
+function grpShare(c,btn,msg){sfx('blip');const say=t=>{msg.textContent=t},url=grpURL(c),text=`Play Constellation with us. Same 5 constellations, one ranking ✨`,all=`${text}\n${url}`,copied=clip(all,SHARE_OK);
+ const flash=()=>{const o=btn.dataset.l||(btn.dataset.l=btn.textContent);btn.textContent='Link copied';setTimeout(()=>btn.textContent=o,2000)};
+ const fallback=()=>copied.then(ok=>{if(ok){flash();say('Paste it to your group.')}else say('Copy this link: '+url)});
+ if(SHARE_OK){navigator.share({title:'Constellation',text,url}).then(()=>say('Sent.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your group.');else fallback()});return}
+ fallback()}
+// the window with my group's link: from Duel on the home page, or from the group page. Closing it goes back to where it was opened
+let GBACK=null;function grpShow(){$('grpL').textContent=grpURL(myGroup()).replace(/^https?:\/\//,'');$('grpM').textContent=''}
+function grpOpen(back){GBACK=back||null;grpShow();$('grp').hidden=false;sfx('blip');$('grpC').focus({preventScroll:true})}
+function grpClose(){$('grp').hidden=true;if(GBACK)GBACK();else $('menuB')?.focus({preventScroll:true})}
+$('grpC').textContent=SHARE_OK?'Share link':'Copy link';$('grpC').onclick=()=>grpShare(myGroup(),$('grpC'),$('grpM'));$('grpP').onclick=()=>location.href='/?g='+myGroup();$('grpN').onclick=()=>{sfx('blip');newCode();grpShow();$('grpM').textContent='New link ready. The old one still works.'};
+// Duel opens a choice first: one friend, live, or a whole group. Closing either goes back to it
+function modeOpen(){$('mode').hidden=false;sfx('blip');$('mode').querySelector('.dlgbox').focus({preventScroll:true})}
+function modeClose(){$('mode').hidden=true;$('vsStart')?.focus({preventScroll:true})}
+$('mG').onclick=()=>{$('mode').hidden=true;grpOpen(modeOpen)};$('mX').onclick=modeClose;$('mode').addEventListener('click',e=>{if(e.target.id==='mode')modeClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mode').hidden)modeClose()});
+$('grpX').onclick=grpClose;$('grp').addEventListener('click',e=>{if(e.target.id==='grp')grpClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('grp').hidden)grpClose()});
+// the page a group link opens on
+const grpName=`<input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">`;
+const grpIntro=()=>`<div class="vsin gin"><p class="t">Group round</p><p class="s">Everyone plays the same 5 constellations, then sees one ranking.</p>${grpName}<p class="vsmsg" id="gMsg" aria-live="polite"></p><button class="linkbtn" id="gSee" hidden></button></div>`;
+function grpLobby(go){$('gShare').onclick=()=>grpShare(GRP,$('gShare'),$('gMsg'));$('gSee').onclick=()=>{grpBoard();$('rk').hidden=false;sfx('blip');$('rkX').focus({preventScroll:true})};
+ const inp=$('vsName'),start=()=>{const v=cleanName(inp.value);if(!v){$('gMsg').textContent='Add your name for the ranking.';inp.focus();return}if(v!==MYNAME)setName(v);inp.blur();go()};
+ $('play').onclick=start;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();start()}});grpRank()}
+// tonight's own play, already finished before the link was opened, counts for the group too
+const grpMine=()=>{const a=readAns()[NIGHT];return a&&a.h===PH&&Array.isArray(a.r)&&a.r.length===P.length?a.r.map(([m,n])=>[m,0,n]):null};
+let GPS=[],GTICK=0;const grpAll=()=>{let me=false;const l=GPS.map(x=>{const m=!me&&isMe(x.i,NIGHT);me=me||m;return {i:x.i,n:x.n,r:x.r,res:resOf(x,true),me:m}});if(!me&&S.phase==='end')l.push({n:MYNAME,res:S.res,me:true});return l};
+const grpBoard=()=>{const l=grpAll();$('rkB').innerHTML=l.length?rankHtml(ranked(l),DAYN,true):''};
+async function grpRank(send){if(!GRP)return;const u=`/api/duel/${NIGHT}/c/${GRP}`;let d;
+ try{if(send)await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:nightId(NIGHT),n:MYNAME,r:meP().r})});const r=await fetch(u);if(!r.ok)return;d=await r.json()}catch(e){return}
+ if(!Array.isArray(d.p))return;GPS=d.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,8),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).filter(okRes)})).filter(x=>x.r.length===P.length);
+ const b=$('gSee');if(b){b.hidden=!GPS.length;b.textContent=`See the ranking (${GPS.length} finished)`}
+ if(S.phase!=='end'){if(!$('rk').hidden)grpBoard();return}
+ const el=$('rivals'),key=JSON.stringify(GPS);if(!el||el.dataset.k===key||el.querySelector('.rkd,details[open]'))return;const open=!!el.querySelector('.rank.all');
+ const s=ranked(grpAll()),A=s.find(x=>x.me),fr=s.filter(x=>!x.me);
+ if(s.length>2){el.innerHTML=rankHtml(s);rankWire(el,s);if(open)el.querySelector('.rank').classList.add('all')}else if(fr.length){el.innerHTML=vsCard(A,fr[0])}
+ else el.innerHTML=`<div class="vs"><p class="vsres">You're first to finish</p><p class="vssub">The ranking fills in here as others finish.</p></div>`;
+ el.dataset.k=key;const m=$('more');if(m&&s.length>2)m.firstChild.textContent='Ranking ';if(S.res.length===P.length)saveDuels(fr.slice(0,40).map(x=>['c'+x.i,x.n,mn(S.res),x.r.map(([m,,n])=>[m,n])]))}
+// under the ranking: my name in it, and the link again
+const grpBox=()=>`<div class="box"><h3>Your group</h3><p class="">The same link works every night.</p><div class="vsform">${grpName}<button id="gShare" class="primary">${SHARE_OK?'Share link':'Copy link'}</button></div><p class="vsmsg" id="gMsg" aria-live="polite"></p></div>`;
+function grpEnd(){const inp=$('vsName');inp.addEventListener('change',()=>{setName(inp.value);grpRank(true)});$('gShare').onclick=()=>grpShare(GRP,$('gShare'),$('gMsg'));grpRank(true)}
+if(GRP){document.addEventListener('visibilitychange',()=>{if(!document.hidden)grpRank()});setInterval(()=>{if(!document.hidden&&/^(start|end)$/.test(S.phase)&&GTICK++<60)grpRank()},15000)} // fills in as others finish, for 15 minutes
 // my finished night, opened from its link
-function doneView(){resetScreen();S.res=resOf({r:VS.me});S.i=P.length-1;end()}
+function doneView(r=VS.me){resetScreen();S.res=resOf({r});S.i=P.length-1;end()}
 // a finished match link: straight to the comparison, no night to play
 function matchView(){resetScreen();S.phase='match';const pl=VS.p,mi=pl.findIndex(x=>isMe(x.i,NIGHT)),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a),me:mi>=0},B={n:b.n,res:resOf(b),me:false};if(mi>=0&&VSSAME)saveDuel('m'+b.i,b.n,mn(A.res),mn(B.res),true);
@@ -1302,5 +1349,6 @@ const whenKnown=f=>TOK()&&VS.mode==='challenge'&&!VS.back?Promise.race([WHO,new 
 if(LIVE)liveInit();
 else if(DONE)whenKnown(doneView);
 else if(VS&&VS.mode==='match')matchView();
+else if(GRP&&grpMine())doneView(grpMine());
 else intro();
 }

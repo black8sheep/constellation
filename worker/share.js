@@ -40,3 +40,10 @@ export function shareTags(og, s, url) {
     'og:image': `https://medconstellation.org${cardPath(s.n, s.rows)}`, 'og:image:width': SIZE, 'og:image:height': SIZE };
   return og.replace(/(<meta property="(og:[a-z:]+)" content=")[^"]*/g, (m, a, k) => set[k] ? a + set[k] : m).replace('summary_large_image', 'summary'); // a square picture
 }
+
+// a group link, /?g=<8 letters>: its card invites the group to play
+export const isGroup = q => /^[a-z2-9]{8}$/.test((q.get('g') || '').toLowerCase());
+export function groupTags(og, url) {
+  const set = { 'og:title': 'Play Constellation with your group', 'og:description': 'Five medical constellations, everyone on their own phone, one ranking. Free, with no accounts.', 'og:url': `${url.origin}/?g=${url.searchParams.get('g').toLowerCase()}`, 'og:image': 'https://medconstellation.org/icons/share-groups.png' };
+  return og.replace(/(<meta property="(og:[a-z]+)" content=")[^"]*/g, (m, a, k) => set[k] ? a + set[k] : m);
+}
