@@ -212,9 +212,10 @@ html.home .top .mark{visibility:hidden}
 .lookn b{font:italic 600 clamp(64px,22vw,104px)/1 var(--serif);color:var(--gilt-hi);opacity:.62;text-shadow:0 0 26px rgba(243,217,147,.45),0 2px 14px rgba(10,21,48,.9);animation:lookn 1s ease-out both}
 @keyframes lookn{0%{opacity:0;transform:scale(1.18)}25%{opacity:.62}100%{opacity:.46;transform:scale(.94)}}
 /* ---------- how to play ---------- */
-.dlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(4,9,22,.7);padding:16px}
+/* a page over the game is as tall as what the browser really shows (--appH, see fitApp), never the full screen: Chrome's and Safari's bars cover the bottom of that. The shadow dims what lies behind the bars */
+.dlg{position:fixed;left:0;right:0;top:0;height:var(--appH,100dvh);box-sizing:border-box;z-index:20;display:grid;place-items:center;background:rgba(4,9,22,.7);box-shadow:0 0 0 100vmax rgba(4,9,22,.7);--pb:max(16px,env(safe-area-inset-bottom));--dlgH:calc(var(--appH,100dvh) - 16px - var(--pb));padding:16px 16px var(--pb)}
 .dlg[hidden]{display:none}
-.dlgbox{background:var(--plate);border:1px solid var(--line);border-radius:10px;max-width:470px;padding:24px 24px 20px;max-height:90vh;overflow:auto}
+.dlgbox{background:var(--plate);border:1px solid var(--line);border-radius:10px;max-width:470px;padding:24px 24px 20px;max-height:var(--dlgH);overflow:auto}
 /* the close row stays pinned to the bottom of every window, however long it is, like Black Sheep */
 .dlgbox>.row:last-child{position:sticky;bottom:-20px;z-index:3;margin:14px -24px -20px;padding:12px 24px 18px;background:var(--plate);border-top:1px solid var(--line)}
 .dlgbox.terms>.row:last-child,.dlgbox.pastbox>.row:last-child{position:static;margin:0;border-top:0;padding:0}
@@ -339,7 +340,7 @@ details.rv[open] summary{border-bottom:1px solid var(--line)}
 html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--kbH,0px)))}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---------- terms ---------- */
-.dlgbox.terms{display:flex;flex-direction:column;padding:0;overflow:hidden;max-height:min(90vh,90dvh);max-width:560px;width:min(560px,100%);box-sizing:border-box;text-align:left}
+.dlgbox.terms{display:flex;flex-direction:column;padding:0;overflow:hidden;max-width:560px;width:min(560px,100%);box-sizing:border-box;text-align:left}
 .terms .tbody{overflow:auto;padding:22px 24px 10px;overscroll-behavior:contain;outline:none}
 .terms h2{margin-bottom:2px}.terms .fine{margin-bottom:16px}
 .terms h3{font:600 16px/1.3 var(--serif);letter-spacing:.05em;color:var(--gilt-hi);margin:18px 0 6px}
@@ -540,9 +541,9 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .set-m{margin:0!important;padding:0 0 10px;font:400 14px/1.35 var(--sans)!important;color:var(--gilt-hi)!important}.set-m:empty{display:none}.set-g{border-top:1px solid var(--line);padding-top:16px;text-align:center}.set-g p{margin:0 0 12px!important;font:400 15px/1.4 var(--sans)!important;color:var(--mist)!important}.set-g .st-msg:empty{display:none}.set-d{margin:10px 0 0!important;text-align:center}.set-d button{font-size:14px!important}.set-x .rem{margin:0;padding:14px 0;border-top:1px solid var(--line)}
 .sw{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:46px;height:26px;min-height:0;margin:0;padding:0;border:0;cursor:pointer;background:#2a3e6c;border-radius:13px}.sw::after{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;transition:left .15s;background:var(--mist);border-radius:50%}.sw:checked{background:var(--gilt)}.sw:checked::after{left:24px;background:#1b1405}.sw:disabled{opacity:.5;cursor:default}.sw:focus-visible{outline:2px solid var(--gilt-hi);outline-offset:3px}
 .set-r #setNm{background:var(--ink);color:inherit;border:1px solid var(--line);border-radius:8px}.set-r select{padding:0 8px;background:var(--ink);color:inherit;border:1px solid var(--line);border-radius:8px;font:500 15px/1 var(--sans)}.setbox h2{text-align:center;margin-bottom:8px}.setbox>.row{justify-content:center;margin-top:18px}
-@media (max-height:820px){.dlgbox.menubox{padding-top:14px;max-height:calc(100dvh - 20px)}.menubox h2{margin-bottom:6px}.menubox .mrow{padding-top:8px;padding-bottom:8px;margin-bottom:8px}.menubox .mt small{margin-top:2px}.menubox>.row:last-child{margin-top:10px;padding-top:8px;padding-bottom:10px}}
+@media (max-height:820px){.dlgbox.menubox{padding-top:14px}.menubox h2{margin-bottom:6px}.menubox .mrow{padding-top:8px;padding-bottom:8px;margin-bottom:8px}.menubox .mt small{margin-top:2px}.menubox>.row:last-child{margin-top:10px;padding-top:8px;padding-bottom:10px}}
 @media (max-height:600px){.menubox .mt small{display:none}}
-.mrow.c6{--c:#f0b48c}.dlg>.dlgbox.rkbox{width:min(500px,100%)}.rkbox .flock{margin:0;padding:0;border:0}.rkbox .flock .ft{font-size:24px}.rkbox .row{justify-content:center;margin-top:18px}.rkbox .fll{max-height:clamp(126px,calc(100svh - 505px),232px)}@media (max-width:350px){.rkbox .flock .ft{font-size:20px}}
+.mrow.c6{--c:#f0b48c}.dlg>.dlgbox.rkbox{width:min(500px,100%)}.rkbox .flock{margin:0;padding:0;border:0}.rkbox .flock .ft{font-size:24px}.rkbox .row{justify-content:center;margin-top:18px}.rkbox .fll{max-height:clamp(126px,calc(var(--appH,100svh) - 505px),232px)}@media (max-width:350px){.rkbox .flock .ft{font-size:20px}}
 .rem{margin:0 0 12px;padding:12px 0 0;border-top:1px solid var(--line)}.rem-r{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.rem-c{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--star);cursor:pointer}.rem-c input{width:20px;height:20px;margin:0;accent-color:var(--gilt)}
 .rem select{min-height:38px;padding:0 10px;background:var(--plate);color:var(--star);border:1px solid var(--line);border-radius:8px;font:500 15px/1 var(--sans)}.rem p{margin:6px 0 0!important;font-size:13px!important;line-height:1.4;color:var(--mist)!important;text-align:center}.rem .st-msg{color:var(--gilt)!important}
 .dlgbox.pastbox{display:flex;flex-direction:column;overflow:hidden}.pastbox>h2,.pastbox>p,.pastbox>.row{flex:none}.pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
