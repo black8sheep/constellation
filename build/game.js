@@ -8,7 +8,7 @@ const skyOf=share=>{const p=Math.min(100,Math.round(share*100));return {p,line:p
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
 // the sibling game: its sheep, cut from its icon at the sprite's own pixel size, bleats like it does in Black Sheep
 const BSTITLE=`<b class="bst">Black Sheep</b>`;
-const SIB_URL='https://sleepblacksheep.org/?ref=cn',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>Can't sleep? ${BSTITLE}</span></a>`;
+const SIB_URL='https://sleepblacksheep.org/?ref=cn',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>${BSTITLE}</span></a>`;
 function bleat(f,dur,fall){const a=audio();if(!a)return;const t0=a.currentTime+.01,o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*fall,t0+dur);lf.frequency.value=19;lg.gain.value=f*.05;lf.connect(lg).connect(o.frequency);
  flt.type='bandpass';flt.frequency.value=f*2.4;flt.Q.value=1.4;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.03);g.gain.setValueAtTime(.07,t0+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
