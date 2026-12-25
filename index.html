@@ -1870,7 +1870,7 @@ function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textCont
  const all=`${text}\n${url}`,copied=clip(all,SHARE_OK);
  const fallback=()=>copied.then(ok=>{if(ok){const o=btn.textContent;btn.textContent='Link copied';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
   else if(msg){msg.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;msg.appendChild(box);selectAll(box)}});
- if(SHARE_OK){navigator.share({title:'Constellation duel',text,url}).then(()=>say(VS&&VS.mode==='challenge'?'Sent.':'Sent. Open your link again to see how they did.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your friend.');else fallback()});return}
+ if(SHARE_OK){navigator.share({title:'Constellation duel',text,url}).then(()=>say(LIVE?'Sent. Waiting for your friend to join.':VS&&VS.mode==='challenge'?'Sent.':'Sent. Open your link again to see how they did.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your friend.');else fallback()});return}
  fallback()}
 // a finished challenge goes to the server, so the friend who sent the link sees both nights when they open it again
 async function sendDuel(){if(!VS||VS.back||!VSSAME||VS.mode!=='challenge')return;if(await WHO){location.reload();return}const k=VS.hid?VS.p[0].i:hashId(VS.p[0].i);
