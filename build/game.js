@@ -981,8 +981,8 @@ async function flock(tot,share){const c=$('flC');if(!c)return;
 
 /* ---------- results ---------- */
 // (the star rows live on the results page)
-// what goes out: short, and no answers. ✨ a whole constellation, ⭐ part of one, 🌑 none of it
-function shareText(){return `Constellation #${DAYN} · ${doneOf(S.res)}/${P.length} ✨\n${S.res.map(r=>r.m===full(r.n)?'✨':r.m?'⭐':'🌑').join('')}\nBeat my sky: ${SITE}?c=${packC()}`}
+// a shared result: the number and how many constellations were completed. The link's preview picture shows the sky
+function shareText(){return `Constellation #${DAYN}: ${doneOf(S.res)}/${P.length}\n${SITE}?c=${packC()}`}
 // after a friend's challenge: nothing about how it went, the link shows who won
 const wonText=()=>VS.back?'See who won our Constellation duel ✨':'I finished your Constellation challenge. See who won ✨';
 function wonLink(){const me=meP(),t=VS.p[0],them={...t,i:VS.hid?t.i:hashId(t.i)};return duelLink(VS.back&&VS.them===1?[me,them]:[them,me])}
@@ -1112,7 +1112,7 @@ function vsIntro(){if(!VS)return '';const who=esc(VS.p[0].n||'A friend');
  if(VS.mode==='mine'&&VS.s)return `<div class="vsin"><p class="t">This is your shared result</p><p class="s">Friends who open it play the same 5 constellations, then see who won.</p></div>`;
  if(VS.mode==='mine')return `<div class="vsin"><p class="t">This is your duel link</p><p class="s">Send it to a friend. They play the same 5 constellations, then send their result back to you.</p></div>`;
  if(VS.mode==='challenge'&&VS.s){const r=resOf(VS.p[0]);return `<div class="vsin"><p class="t">Beat ${doneOf(r)?`${doneOf(r)} of ${r.length} constellations`:`${starsOf(r)} star${starsOf(r)===1?'':'s'}`}</p><p class="s">A friend ${doneOf(r)?`completed ${doneOf(r)} and `:''}lit ${starsOf(r)} star${starsOf(r)===1?'':'s'}${NIGHT<TODAY?` on night ${DAYN}`:' tonight'}. Play the same 5 constellations and see who wins.</p></div>`} // their score is in the message already, so it is the one to beat
- if(VS.mode==='challenge')return `<div class="vsin"><p class="t">${who} challenged you to a duel</p><p class="s">Same 5 constellations${NIGHT<TODAY?` from night ${DAYN}`:''}. Most constellations completed wins; stars break a tie. Their score stays hidden until you finish.</p></div>`;
+ if(VS.mode==='challenge'){const r=resOf(VS.p[0]),d=doneOf(r),n=starsOf(r);return `<div class="vsin"><p class="t">${who} challenged you to a duel</p><p class="s">Beat ${d} of ${r.length} constellations and ${n} star${n===1?'':'s'}${NIGHT<TODAY?` from night ${DAYN}`:''}. Most constellations completed wins; stars break a tie.</p></div>`}
  return ''}
 const VSBOX={new:['Share the sky','Send tonight to a friend. They play the same 5 constellations, then you both see who completed more.','Challenge a friend'],
  invite:['Share the sky',"Your friend plays tonight's constellations first and sends you their night. You play it next.",'Send invite'],

@@ -18,8 +18,14 @@ export function sharedNight(q) {
     }
     if (!c || c.length > 260) return null;
     const b = [...raw(c)].map(x => x.charCodeAt(0)), n = b[1] << 8 | b[2], rows = [];
-    // 18: a challenge to one friend, or a finished duel. The preview gives nothing away: only which of the two it is
-    if (b[0] === 18 && n) { let i = 7, k = 0; while (i < b.length) { i += 5 + b[i + 4] + 4 * SETS; k++; } return i === b.length && (k === 1 || k === 2) ? { ...night(new Date(day0 + (n - 1) * 864e5).toISOString().slice(0, 10), n), k } : null; }
+    // 18: a challenge to one friend, or a finished duel. A challenge shows the sender's sky, like a shared result; a finished duel
+    // gives nothing away, since opening it is what reveals who won
+    if (b[0] === 18 && n) {
+      let i = 7, k = 0;
+      while (i < b.length) { i += 5 + b[i + 4]; if (!k++) for (let j = 0; j < SETS; j++) rows.push([b[i + 4 * j], b[i + 4 * j + 3]]); i += 4 * SETS; }
+      const d = new Date(day0 + (n - 1) * 864e5).toISOString().slice(0, 10);
+      return i !== b.length || k > 2 ? null : k === 2 ? { ...night(d, n), k } : k ? night(d, n, rows) : null;
+    }
     if (b[0] !== 16 || !n || b.length !== 11 + 4 * SETS) return null;
     for (let i = 11; i < b.length; i += 4) rows.push([b[i], b[i + 3]]);
     return night(new Date(day0 + (n - 1) * 864e5).toISOString().slice(0, 10), n, rows);
@@ -30,7 +36,7 @@ export function sharedNight(q) {
 export function shareTags(og, s, url) {
   const key = url.searchParams.get('c') ? 'c' : 'vs', self = `${url.origin}/?${key}=${url.searchParams.get(key).replace(/[^\w-]/g, '')}`;
   if (s.k) {
-    const plain = { 'og:title': s.k === 2 ? 'See who won' : 'You have been challenged', 'og:description': `Constellation #${s.n}: ${s.k === 2 ? 'a duel between two stargazers.' : `the same ${SETS} constellations for both of you.`}`, 'og:url': self };
+    const plain = { 'og:title': 'See who won', 'og:description': `Constellation #${s.n}: a duel between two stargazers.`, 'og:url': self };
     return og.replace(/(<meta property="(og:[a-z:]+)" content=")[^"]*/g, (m, a, k) => plain[k] ? a + plain[k] : m);
   }
   const set = { 'og:title': s.done ? `I relit ${s.done} of ${SETS} constellations. Can you ${s.done === SETS ? 'match that' : 'beat it'}?` : `I lit ${s.stars} star${s.stars === 1 ? '' : 's'} tonight. Can you beat it?`,
