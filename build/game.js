@@ -993,7 +993,7 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
 </div>
  <div class="panel q q3"><p class="qh">What your friends will see</p><p class="qsub">${ch?'The preview shows your result. Opening the link shows who won.':'The link lets them play your night, then compare skies.'}</p><div class="bubble" id="bub">${esc(say())}</div>
   <div class="row"><button class="primary" id="cp">${SHARE_OK?'Share result':'Copy result'}</button><button class="ghost" id="again">${DONE?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p><p class="revjump"><button class="linkbtn" id="revJump">Every constellation and star ▾</button></p></div>
- <div class="panel q q4">${side}<div class="q4foot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b></span><i>Tip</i></a>${SIB}</div></div>
+ <div class="panel q q4">${side}<div class="q4foot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b></span></a>${SIB}</div></div>
  </div>
  <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>`;
  rvWire(R,S.res);saveAns();

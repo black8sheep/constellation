@@ -244,7 +244,6 @@ html.home .top .mark{visibility:hidden}
 .coffee-big .cup{font-size:40px;line-height:1}
 .coffee-big b{font:600 22px/1.1 var(--serif);color:var(--gilt-hi);letter-spacing:.04em}
 .coffee-big span{color:var(--mist);font-size:15px;max-width:32ch}
-.coffee-big i{font-style:normal;margin-top:6px;padding:10px 20px}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:20px;align-items:stretch}
 /* four equal quadrants: your night, the ranking, share, and head to head with the coffee link */
 .q{display:flex;flex-direction:column;min-width:0;font-size:17px}
@@ -253,10 +252,8 @@ html.home .top .mark{visibility:hidden}
 .q3 .bubble{margin:12px 0 16px;flex:1;display:block;padding:16px 20px;font-size:19px;line-height:1.5;color:var(--star)}.q3 .row{gap:14px}
 .q4 .box{max-width:none;border:0;background:none;padding:0}
 .q4 .coffee-big{margin-top:0;flex-direction:row;justify-content:center;text-align:left;background:rgba(9,19,44,.6)}.q4 .coffee-big .ct{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
-.q4 .coffee-big{align-items:center}.q4 .coffee-big .ct span{line-height:1.3}.q4 .coffee-big i{margin:0;flex:none}
-@media (max-width:700px){.q4 .coffee-big .ct{gap:3px}}
-/* the coffee link is a short row, like Black Sheep's, not a box that fills the quadrant */.q4 .sib{justify-content:center}.q4 .sib{gap:16px;font-size:19px}.q4 .sib img{width:104px}.q4 .sib b{font-size:21px}.q4 .coffee-big{flex:none;padding:14px 18px;gap:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:20px}.q4 .coffee-big .ct span{font-size:15px}.q4 .coffee-big i{font-size:15px;padding:8px 16px}
-/* lower right: Share the sky on top, then two matching tiles (coffee, Black Sheep) side by side */.q4 .box{flex:none;margin:0}
+.q4 .coffee-big{align-items:center}.q4 .coffee-big .ct span{line-height:1.3}@media (max-width:700px){.q4 .coffee-big .ct{gap:3px}}
+/* the coffee link is a short row, like Black Sheep's, not a box that fills the quadrant */.q4 .sib{justify-content:center}.q4 .sib{gap:16px;font-size:19px}.q4 .sib img{width:104px}.q4 .sib b{font-size:21px}.q4 .coffee-big{flex:none;padding:14px 18px;gap:14px}.q4 .coffee-big .cup{font-size:34px}.q4 .coffee-big b{font-size:20px}.q4 .coffee-big .ct span{font-size:15px}/* lower right: Share the sky on top, then two matching tiles (coffee, Black Sheep) side by side */.q4 .box{flex:none;margin:0}
 .q4foot{display:grid;grid-template-columns:1fr 1fr}
 .q4foot>a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:1px solid var(--line);background:rgba(9,19,44,.6);margin:0;min-width:0}
 .q4foot>a:hover{border-color:var(--gilt)}
@@ -288,7 +285,6 @@ html.home .top .mark{visibility:hidden}
 .q4foot{flex:1;align-items:stretch}
 .q4foot>a{padding:22px 16px;gap:12px}
 .q4 .q4foot .coffee-big .cup{font-size:56px}.q4 .q4foot .coffee-big .ct span{font-size:16px}
-.q4 .q4foot .coffee-big i{font-size:16px;padding:9px 26px}
 .q4foot .sib img{width:116px}
 .q4 .q4foot .coffee-big .ct{text-align:center}.q4 .q4foot .coffee-big b{font-size:19px;white-space:nowrap}.q4foot .sib>span{white-space:nowrap}.q4foot .sib{font-size:15px}.q4foot .sib .bst{font-size:22px}
 .panel{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;padding:22px}
@@ -456,7 +452,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .skip{font:700 13px/1 var(--sans);letter-spacing:.02em;border-radius:8px;padding:5px 11px;border-color:rgba(169,183,214,.3)}
 .form #go{letter-spacing:.01em;border-radius:12px}
 @media (max-width:600px){.form #go{font-size:15px;letter-spacing:.01em;padding:0 14px}.form #go[data-ic]:not([data-ic=""])::before{font:700 13px/1 var(--sans)}}
-.coffee-big i,.q4 .coffee-big i{letter-spacing:.01em;border-radius:10px;background:#ecc874;color:#1b1405}
+
 .snd{border-radius:8px;border-color:rgba(169,183,214,.3)}
 .more{font:700 17px/1.15 var(--sans);border-radius:14px;padding:12px 22px;background:rgba(12,22,48,.7);border:1px solid rgba(236,200,116,.55);color:#f6dfa3;box-shadow:none;text-shadow:none!important;transition:background-color .15s ease,border-color .15s ease}
 .more:hover{background:rgba(236,200,116,.12);border-color:#ecc874;transform:none}.more:active{transform:scale(.98)}.more i{font-size:13px}
@@ -465,7 +461,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 /* ---------- the pixel face for display, the hyperlegible face for reading ---------- */
 .syn,.lbl b,.slist li b,.captbox .main,.mn,.inscr{font-family:var(--sans)!important}
 .syn{font-weight:700;letter-spacing:0}
-.primary,.begin,.duel,.ghost,.more,.skip,.form #go,.coffee-big i,.q4 .coffee-big i,.form #go[data-ic]:not([data-ic=""])::before{font-family:var(--serif)!important;font-weight:600}
+.primary,.begin,.duel,.ghost,.more,.skip,.form #go,.form #go[data-ic]:not([data-ic=""])::before{font-family:var(--serif)!important;font-weight:600}
 .primary,.ghost,.more{letter-spacing:.03em}
 .title{letter-spacing:.03em;text-shadow:0 4px 0 rgba(5,9,24,.7)}
 .intro .row.pair{width:100%;max-width:380px;margin-left:auto;margin-right:auto}.intro .row.pair>.begin,.intro .row.pair>.duel{flex:1 1 0;min-width:0;padding-left:16px;padding-right:16px}
@@ -594,7 +590,8 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 @media (orientation:landscape) and (min-width:700px){.intro:not(.duelroom){padding-top:calc(clamp(4px,1.2vh,14px) + env(safe-area-inset-top))}.intro:not(.duelroom) .night{margin:4px 0 8px}.intro:not(.duelroom) .lede{margin-top:2px}.ghost.archlink{margin-top:8px}}
 @media (orientation:landscape) and (max-height:520px){.intro:not(.duelroom) .scenebox{height:20.9vw}.intro:not(.duelroom){padding-top:calc(8px + env(safe-area-inset-top))}.intro:not(.duelroom) .title{font-size:clamp(26px,9vh,40px)}.intro:not(.duelroom) .lede{margin-top:2px;font-size:14px}.intro:not(.duelroom) .night{margin:4px 0 8px;font-size:13px}.intro:not(.duelroom) .row.pair .begin,.intro:not(.duelroom) .duel{padding-top:9px;padding-bottom:9px;font-size:15px}.ghost.archlink{margin-top:8px;padding:7px 20px;font-size:14px}}
 @media (orientation:landscape) and (max-height:520px){html.home .top{padding:0;height:0;overflow:hidden}.intro:not(.duelroom) .links{position:fixed!important;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));justify-content:center;z-index:2!important;margin:0}}
-@media (max-width:520px){.q4foot{gap:12px}.q4foot>a{padding:16px 8px;gap:8px}.q4 .q4foot .coffee-big .cup{font-size:40px}.q4 .q4foot .coffee-big b{font-size:clamp(11px,3.4vw,14px);white-space:nowrap}.q4 .q4foot .coffee-big .ct span{font-size:13px}.q4 .q4foot .coffee-big i{font-size:14px;padding:8px 22px}.q4foot .sib img{width:84px}.q4foot .sib{font-size:12px;line-height:1.3}.q4foot .sib>span{white-space:normal}.q4foot .sib .bst{font-size:clamp(13px,4vw,17px);white-space:nowrap}}
+@media (max-width:350px){.q4 .vsform{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px}.q4 .vsform button{white-space:normal;padding-left:8px;padding-right:8px;line-height:1.2}.q .box h3{font-size:26px!important}}
+@media (max-width:520px){.q4foot{gap:12px}.q4foot>a{padding:16px 8px;gap:8px}.q4 .q4foot .coffee-big .cup{font-size:40px}.q4 .q4foot .coffee-big b{font-size:clamp(11px,3.4vw,14px);white-space:nowrap}.q4 .q4foot .coffee-big .ct span{font-size:13px}.q4foot .sib img{width:84px}.q4foot .sib{font-size:12px;line-height:1.3}.q4foot .sib>span{white-space:normal}.q4foot .sib .bst{font-size:clamp(13px,4vw,17px);white-space:nowrap}}
 .q3 .row{justify-content:center;align-items:center}.q3 .vsmsg{text-align:center}.cb{text-align:center}.cb .row,.cb p{justify-content:center}
 @media (max-width:520px){.q3 .row{flex-direction:column}.q3 .row button{width:min(100%,320px)}}
 html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!important}
@@ -699,7 +696,7 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
 <div class="dlg" id="terms" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="dlgbox terms">
  <div class="tbody" tabindex="0">
  <h2 id="termsH">Terms &amp; privacy</h2>
- <p class="fine">Last updated December 24, 2026</p>
+ <p class="fine">Last updated December 25, 2026</p>
  <section class="tnote"><h3>Not medical advice</h3>
  <p>Constellation is a free trivia game for study and fun. Nothing in it is medical advice, a diagnosis or a treatment recommendation. It does not replace clinical judgment, supervision, official board materials, or care from a qualified professional. Never use it to make a decision about a patient or your own health. In an emergency, call your local emergency number.</p></section>
  <h3>No guarantees</h3>
@@ -1731,7 +1728,7 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
 </div>
  <div class="panel q q3"><p class="qh">What your friends will see</p><p class="qsub">${ch?'The preview shows your result. Opening the link shows who won.':'The link lets them play your night, then compare skies.'}</p><div class="bubble" id="bub">${esc(say())}</div>
   <div class="row"><button class="primary" id="cp">${SHARE_OK?'Share result':'Copy result'}</button><button class="ghost" id="again">${DONE?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p><p class="revjump"><button class="linkbtn" id="revJump">Every constellation and star ▾</button></p></div>
- <div class="panel q q4">${side}<div class="q4foot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b></span><i>Tip</i></a>${SIB}</div></div>
+ <div class="panel q q4">${side}<div class="q4foot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b></span></a>${SIB}</div></div>
  </div>
  <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>`;
  rvWire(R,S.res);saveAns();
