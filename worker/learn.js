@@ -49,6 +49,8 @@ export function learnRoute(req, pick, first, isoDay) {
   const path = new URL(req.url).pathname.replace(/(.)\/$/, '$1');
   if (path !== '/sitemap.xml' && path !== '/learn' && !path.startsWith('/learn/')) return null;
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('', { status: 405 });
+  const from = /^[a-z0-9-]{2,24}$/.exec(new URL(req.url).searchParams.get('ref') || '')?.[0]; // a shared link to a past page keeps its source on the play button
+  const out = s => html(from ? s.replaceAll('/?ref=learn', '/?ref=' + from) : s);
   const { list, by } = entries(pick, first, isoDay);
   if (path === '/sitemap.xml') {
     const u = (loc, mod) => `  <url><loc>${SITE}${loc}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`;
@@ -56,13 +58,13 @@ export function learnRoute(req, pick, first, isoDay) {
   }
   if (path === '/learn') {
     const g = new Map(); for (const e of list) (g.get(e.p.topic) || g.set(e.p.topic, []).get(e.p.topic)).push(e);
-    return html(page({ title: 'Classic features, triads and mnemonics by organ system | Constellation', desc: `${list.length} syndromes, triads and mnemonic sets with their classic features and a teaching pearl, from past nights of Constellation.`, path,
+    return out(page({ title: 'Classic features, triads and mnemonics by organ system | Constellation', desc: `${list.length} syndromes, triads and mnemonic sets with their classic features and a teaching pearl, from past nights of Constellation.`, path,
       body: `<h1>Classic features, one constellation at a time</h1><p class="sub">${list.length} syndromes, triads and mnemonic sets from past nights, each with its classic features and a teaching pearl. More are added every day.</p>${[...g].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([t, es]) => `<h2>${esc(t)}</h2><ul>${es.map(e => `<li><a href="/learn/${e.slug}">${esc(e.h)}</a></li>`).join('')}</ul>`).join('')}${PLAY}<p>Want more to play? See <a href="https://sleepblacksheep.org/daily-medical-games">daily medical games, compared</a>.</p>` }));
   }
   const e = by.get(path.slice(7));
   if (!e) return html(page({ title: 'Not found | Constellation', desc: '', path: '/learn', body: `<h1>That page isn't here</h1><p><a href="/learn">See every past constellation</a></p>${PLAY}` }), 404);
   const o = e.p, rel = list.filter(x => x !== e && x.p.topic === o.topic).slice(0, 6), lead = [o.aka, o.focus && o.focus[0].toUpperCase() + o.focus.slice(1), o.topic].filter(Boolean).join('. ');
-  return html(page({ title: `${e.h}: classic features${o.mn ? ' and mnemonic' : ''} | Constellation`, desc: `The ${o.s.length} classic features of ${e.h}${o.focus ? ' (' + o.focus + ')' : ''}: ${o.s.join(', ')}.`.slice(0, 300), path,
+  return out(page({ title: `${e.h}: classic features${o.mn ? ' and mnemonic' : ''} | Constellation`, desc: `The ${o.s.length} classic features of ${e.h}${o.focus ? ' (' + o.focus + ')' : ''}: ${o.s.join(', ')}.`.slice(0, 300), path,
     ld: { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${e.h}: classic features`, url: SITE + path, learningResourceType: 'Study list', isAccessibleForFree: true, inLanguage: 'en', about: e.h, datePublished: e.d, publisher: { '@type': 'Organization', name: 'Constellation', url: SITE } },
     body: `<h1>${esc(e.h)}</h1><p class="sub">${esc(lead)}.</p><h2>Classic features</h2><ul>${o.s.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${o.mn ? `<h2>Mnemonic</h2><p>${esc(o.mn)}</p>` : ''}<h2>Teaching pearl</h2><p class="pearl">${esc(o.pearl)}</p>${o.d.length ? `<h2>Related, but not in the set</h2><ul>${o.d.map(([n, t]) => `<li><b>${esc(n)}.</b> ${esc(t)}</li>`).join('')}</ul>` : ''}${PLAY}${rel.length ? `<h2>More in ${esc(o.topic)}</h2><ul>${rel.map(x => `<li><a href="/learn/${x.slug}">${esc(x.h)}</a></li>`).join('')}</ul>` : ''}` }));
 }
