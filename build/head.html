@@ -246,7 +246,7 @@ html.home .top .mark{visibility:hidden}
 .coffee-big span{color:var(--mist);font-size:15px;max-width:32ch}
 .coffee-big i{font-style:normal;margin-top:6px;padding:10px 20px}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:20px;align-items:stretch}
-/* four equal quadrants: your night, the curve, share, and head to head with the coffee link */
+/* four equal quadrants: your night, the ranking, share, and head to head with the coffee link */
 .q{display:flex;flex-direction:column;min-width:0;font-size:17px}
 .q .flock{margin:0;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start;flex:1}.q .fw{flex:1;position:relative;min-height:190px;margin:8px 0 4px}.q .fw canvas{position:absolute;inset:0;width:100%;height:100%;margin:0}
 .q .qh{margin:0;color:var(--mist);font-size:17px}.q .box h3{font-size:28px}.q .box p{font-size:17px}.q .vsmsg{font-size:16px}.q .rhead{font-size:17px}.q .bdesc{font-size:17px}.q .tally span{font-size:16px}.q .tally b{font-size:38px}.q .srow{font-size:17px}.q .srow .st{font-size:18px}.q .flock .ft{font-size:26px}.q .flock .fs{font-size:16px;color:var(--mist)}
@@ -603,7 +603,24 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
 .intro.vsp .begin{background:#ecc874;color:#1b1405;border-color:rgba(255,240,200,.6);box-shadow:0 10px 28px -10px rgba(5,9,24,.9)}.intro.vsp .begin:hover{background:#f4d690}.intro.vsp .begin:active{background:#e0b95f}.intro.vsp .begin .bst4{fill:#1b1405}
 @media (min-height:521px){.intro.vsp>.row{order:1;margin-bottom:6px}.intro.vsp>.vsmsg{order:2;margin-bottom:12px}.intro.vsp>.links{order:3}}
 .intro.vsp .vsin{background:rgba(9,19,44,.72);padding:12px 14px}
-.rival{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;margin:0 0 12px}.rival>summary{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;cursor:pointer;font-size:17px}.rival>summary span{color:var(--mist)}.rival .vs{border:0;margin:0;background:none}#rivals:not(:empty){margin-bottom:20px}#rivals>.vs{margin-bottom:12px}
+/* group ranking */
+.rank{background:rgba(9,19,44,.86);border:1px solid var(--gilt);border-radius:10px;padding:22px 22px 14px;margin-bottom:20px}
+.rkh{margin:18px 0 0;font:600 26px/1.2 var(--serif);color:var(--gilt-hi);text-align:center;text-wrap:balance}.rkp{margin:6px 0 0;text-wrap:balance;color:var(--mist);text-align:center;font-size:16px}
+.rank button{font:inherit;color:inherit;background:none;border:0;box-shadow:none;margin:0;cursor:pointer;min-width:0;text-align:center}
+.pod{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 4px}.pdl{position:absolute;left:0;top:0;width:100%;height:100px}.pdl path{fill:none;stroke:#e9c878;stroke-opacity:.45;stroke-width:1.5}
+.rank .pd{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 4px 10px;border-radius:10px}
+.pds{position:relative;display:grid;place-items:center;width:100%;height:100px;margin-bottom:6px}.pds svg{position:absolute;left:50%;top:var(--y);width:var(--z);height:var(--z);transform:translate(-50%,-50%);overflow:visible;fill:var(--c);filter:drop-shadow(0 0 var(--g) var(--c))}
+.pds i{position:absolute;left:50%;top:var(--y);transform:translate(-50%,-50%);font:600 17px/1 var(--serif);color:#1b1405}
+.p1{--y:34px;--z:84px;--c:#ffe39a;--g:12px}.p2{--y:62px;--z:66px;--c:#dfe6fa;--g:7px}.p3{--y:74px;--z:56px;--c:#e3b48c;--g:4px}.p2 .pds i,.p3 .pds i{font-size:15px}
+.pdn{max-width:100%;font-weight:600;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* on a wide screen the ranking keeps to the middle, so names and scores stay close */.pod,.rkl,.rkd{max-width:600px;margin-left:auto!important;margin-right:auto!important}
+.rkl{margin-top:10px;border-top:1px solid rgba(42,62,108,.7);padding-top:6px}.rank .rk{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;box-sizing:border-box;min-height:46px;padding:4px 12px;border-radius:8px}
+.rank button:hover,.rank [aria-expanded=true]{background:rgba(42,62,108,.35)}.rank .rk.me{background:rgba(220,181,96,.13)}.rank .me .pdn,.rk.me .rkw{color:var(--gilt-hi)}
+.rkn{font:600 18px/1 var(--serif);color:var(--dim);text-align:center}.rkw{font-weight:600;font-size:17px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rks{font:600 22px/1 var(--serif)}.rks small{font-size:14px;color:var(--dim)}
+.rank:not(.all) .xt,.rank.all .rkall{display:none}.rank:not(.all) .rk.far:not(:first-child){margin-top:14px;position:relative}.rank:not(.all) .rk.far:not(:first-child)::before{content:"";position:absolute;top:-8px;left:12px;right:12px;border-top:2px dotted var(--line)}
+.rank .rkall{display:block;margin:8px auto 0;min-height:40px;text-decoration:underline;color:var(--mist)}.rank.all .rkall{display:none}.rkd .vs{border:0;background:none;margin:0;padding:4px 10px 16px}.rkd .vs .rhead{display:none}
+#revBody .rank{padding:16px 12px 10px;margin:14px 0 18px}#revBody .rkh{margin:12px 0 0;font:600 22px/1.2 var(--serif);color:var(--gilt-hi)}#revBody .rkp{margin:4px 0 0}
 /* on a phone Skip keeps clear of the answer box above it too */
 @media (max-width:760px) and (pointer:coarse){html.playing .timer{margin-top:16px}}
 /* computers and tablets: larger words, and Start and Duel the same width with open sky around them */
@@ -702,9 +719,9 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
  <p>Your browser keeps a few small items for this site: a random player ID made on your first visit, the name you type for a duel, whether sound is on or off, your nightly streak, the tag of the link you first arrived from (such as a newsletter), if any, and your stats: for each night you finish, your score and how many stars you lit in each topic. It does not keep your typed answers.</p>
  <p>If you sign in with Google (optional, from Star chart): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. One account covers Constellation and Black Sheep, so sign-in and stats are handled by sleepblacksheep.org. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Star chart, which removes it and its stats from the server.</p>
  <p>Daily reminder (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
- <p>When you finish tonight's constellations, your total score, your link tag and your random player ID go to the server to build the nightly score curve and count which links bring players. The server also keeps which nights each random player ID finished, to count how many players come back. Each night's scores, and these records, are deleted 60 days later.</p>
+ <p>When you finish tonight's constellations, your total score, your link tag and your random player ID go to the server to rank the night's players without names and count which links bring players. The server also keeps which nights each random player ID finished, to count how many players come back. Each night's scores, and these records, are deleted 60 days later.</p>
  <p>In a live duel, the server receives your random player ID, your duel name, and the stars you light and the time you take on each constellation, so your friend can follow along. A duel room deletes itself two days after it is made. A duel link you send to a friend carries your name, your results and a scrambled ID made for that one night inside the link itself. A shared result's link carries your results and a scrambled ID made for that one night, but no name. The links themselves are not stored on the server.</p>
- <p>When you finish a friend's challenge, your result, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it can see who won. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
+ <p>When you finish a friend's challenge, your result, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it, and anyone else who finished the same challenge, can see the ranking. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
  <p>The site runs on Cloudflare, which handles standard request data such as IP addresses. Clearing this site's data in your browser removes everything stored on your device.</p>
  <p>Constellation is meant for adults in medical training. It is not directed at children under 13.</p>
  <h3>Changes and law</h3>

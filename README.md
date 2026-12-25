@@ -6,8 +6,8 @@ A daily medical trivia game. Each constellation is anything with a classic, fixe
 - Each night serves 5 constellations climbing in size: one each of 3, 4, 5 and 6 stars, then one of 7 or 8. Never more than two with the same number of stars. A constellation dated for tonight takes its own size's slot; a rotation within each size fills the rest. Same 5 for everyone on the same date.
 - The night opens on all 5 constellations lit in a ring; they flicker out, then the camera zooms into each in turn and back out to the ring after it. Timer: 30 seconds for the first star; each star lit adds 10 seconds. Score: 10 per star, plus 30 for each completed constellation. The result is the share of tonight's sky relit (points as a share of the night's maximum).
 - Duel: most constellations completed wins; stars lit break a tie, then total time.
-- Link challenges (`/?c=...`; older ones `/?vs=...`): the results travel inside the link. When a friend finishes one, `worker/duel.js` keeps their result for 60 days, so the sender's own link opens on the comparison.
-- Live duel rooms and the nightly score curve: `worker/index.js` (Durable Objects). Links look like `/?room=ABC234`.
+- Link challenges (`/?c=...`; older ones `/?vs=...`): the results travel inside the link. When a friend finishes one, `worker/duel.js` keeps their result for 60 days, so the sender's own link opens on the comparison. With three or more players, everyone who finished sees one shared ranking.
+- Live duel rooms and the nightly ranking: `worker/index.js` (Durable Objects). Links look like `/?room=ABC234`.
 - `/learn` and `/sitemap.xml` (`worker/learn.js`): one page per past constellation, for search engines. They build themselves from `build/bank.txt` and show a constellation only once its first night is over everywhere.
 - Pushing to `main` deploys the Cloudflare Worker `constellation`, served at medconstellation.org (and www.medconstellation.org).
 - `node tools/validate.js index.html 2026-12-10 7` checks the bank and lists the next 7 nights.

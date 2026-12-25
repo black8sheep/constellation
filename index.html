@@ -246,7 +246,7 @@ html.home .top .mark{visibility:hidden}
 .coffee-big span{color:var(--mist);font-size:15px;max-width:32ch}
 .coffee-big i{font-style:normal;margin-top:6px;padding:10px 20px}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:20px;align-items:stretch}
-/* four equal quadrants: your night, the curve, share, and head to head with the coffee link */
+/* four equal quadrants: your night, the ranking, share, and head to head with the coffee link */
 .q{display:flex;flex-direction:column;min-width:0;font-size:17px}
 .q .flock{margin:0;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start;flex:1}.q .fw{flex:1;position:relative;min-height:190px;margin:8px 0 4px}.q .fw canvas{position:absolute;inset:0;width:100%;height:100%;margin:0}
 .q .qh{margin:0;color:var(--mist);font-size:17px}.q .box h3{font-size:28px}.q .box p{font-size:17px}.q .vsmsg{font-size:16px}.q .rhead{font-size:17px}.q .bdesc{font-size:17px}.q .tally span{font-size:16px}.q .tally b{font-size:38px}.q .srow{font-size:17px}.q .srow .st{font-size:18px}.q .flock .ft{font-size:26px}.q .flock .fs{font-size:16px;color:var(--mist)}
@@ -603,7 +603,24 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
 .intro.vsp .begin{background:#ecc874;color:#1b1405;border-color:rgba(255,240,200,.6);box-shadow:0 10px 28px -10px rgba(5,9,24,.9)}.intro.vsp .begin:hover{background:#f4d690}.intro.vsp .begin:active{background:#e0b95f}.intro.vsp .begin .bst4{fill:#1b1405}
 @media (min-height:521px){.intro.vsp>.row{order:1;margin-bottom:6px}.intro.vsp>.vsmsg{order:2;margin-bottom:12px}.intro.vsp>.links{order:3}}
 .intro.vsp .vsin{background:rgba(9,19,44,.72);padding:12px 14px}
-.rival{background:rgba(9,19,44,.86);border:1px solid var(--line);border-radius:10px;margin:0 0 12px}.rival>summary{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;cursor:pointer;font-size:17px}.rival>summary span{color:var(--mist)}.rival .vs{border:0;margin:0;background:none}#rivals:not(:empty){margin-bottom:20px}#rivals>.vs{margin-bottom:12px}
+/* group ranking */
+.rank{background:rgba(9,19,44,.86);border:1px solid var(--gilt);border-radius:10px;padding:22px 22px 14px;margin-bottom:20px}
+.rkh{margin:18px 0 0;font:600 26px/1.2 var(--serif);color:var(--gilt-hi);text-align:center;text-wrap:balance}.rkp{margin:6px 0 0;text-wrap:balance;color:var(--mist);text-align:center;font-size:16px}
+.rank button{font:inherit;color:inherit;background:none;border:0;box-shadow:none;margin:0;cursor:pointer;min-width:0;text-align:center}
+.pod{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 4px}.pdl{position:absolute;left:0;top:0;width:100%;height:100px}.pdl path{fill:none;stroke:#e9c878;stroke-opacity:.45;stroke-width:1.5}
+.rank .pd{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 4px 10px;border-radius:10px}
+.pds{position:relative;display:grid;place-items:center;width:100%;height:100px;margin-bottom:6px}.pds svg{position:absolute;left:50%;top:var(--y);width:var(--z);height:var(--z);transform:translate(-50%,-50%);overflow:visible;fill:var(--c);filter:drop-shadow(0 0 var(--g) var(--c))}
+.pds i{position:absolute;left:50%;top:var(--y);transform:translate(-50%,-50%);font:600 17px/1 var(--serif);color:#1b1405}
+.p1{--y:34px;--z:84px;--c:#ffe39a;--g:12px}.p2{--y:62px;--z:66px;--c:#dfe6fa;--g:7px}.p3{--y:74px;--z:56px;--c:#e3b48c;--g:4px}.p2 .pds i,.p3 .pds i{font-size:15px}
+.pdn{max-width:100%;font-weight:600;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* on a wide screen the ranking keeps to the middle, so names and scores stay close */.pod,.rkl,.rkd{max-width:600px;margin-left:auto!important;margin-right:auto!important}
+.rkl{margin-top:10px;border-top:1px solid rgba(42,62,108,.7);padding-top:6px}.rank .rk{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;box-sizing:border-box;min-height:46px;padding:4px 12px;border-radius:8px}
+.rank button:hover,.rank [aria-expanded=true]{background:rgba(42,62,108,.35)}.rank .rk.me{background:rgba(220,181,96,.13)}.rank .me .pdn,.rk.me .rkw{color:var(--gilt-hi)}
+.rkn{font:600 18px/1 var(--serif);color:var(--dim);text-align:center}.rkw{font-weight:600;font-size:17px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rks{font:600 22px/1 var(--serif)}.rks small{font-size:14px;color:var(--dim)}
+.rank:not(.all) .xt,.rank.all .rkall{display:none}.rank:not(.all) .rk.far:not(:first-child){margin-top:14px;position:relative}.rank:not(.all) .rk.far:not(:first-child)::before{content:"";position:absolute;top:-8px;left:12px;right:12px;border-top:2px dotted var(--line)}
+.rank .rkall{display:block;margin:8px auto 0;min-height:40px;text-decoration:underline;color:var(--mist)}.rank.all .rkall{display:none}.rkd .vs{border:0;background:none;margin:0;padding:4px 10px 16px}.rkd .vs .rhead{display:none}
+#revBody .rank{padding:16px 12px 10px;margin:14px 0 18px}#revBody .rkh{margin:12px 0 0;font:600 22px/1.2 var(--serif);color:var(--gilt-hi)}#revBody .rkp{margin:4px 0 0}
 /* on a phone Skip keeps clear of the answer box above it too */
 @media (max-width:760px) and (pointer:coarse){html.playing .timer{margin-top:16px}}
 /* computers and tablets: larger words, and Start and Duel the same width with open sky around them */
@@ -702,9 +719,9 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
  <p>Your browser keeps a few small items for this site: a random player ID made on your first visit, the name you type for a duel, whether sound is on or off, your nightly streak, the tag of the link you first arrived from (such as a newsletter), if any, and your stats: for each night you finish, your score and how many stars you lit in each topic. It does not keep your typed answers.</p>
  <p>If you sign in with Google (optional, from Star chart): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. One account covers Constellation and Black Sheep, so sign-in and stats are handled by sleepblacksheep.org. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Star chart, which removes it and its stats from the server.</p>
  <p>Daily reminder (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
- <p>When you finish tonight's constellations, your total score, your link tag and your random player ID go to the server to build the nightly score curve and count which links bring players. The server also keeps which nights each random player ID finished, to count how many players come back. Each night's scores, and these records, are deleted 60 days later.</p>
+ <p>When you finish tonight's constellations, your total score, your link tag and your random player ID go to the server to rank the night's players without names and count which links bring players. The server also keeps which nights each random player ID finished, to count how many players come back. Each night's scores, and these records, are deleted 60 days later.</p>
  <p>In a live duel, the server receives your random player ID, your duel name, and the stars you light and the time you take on each constellation, so your friend can follow along. A duel room deletes itself two days after it is made. A duel link you send to a friend carries your name, your results and a scrambled ID made for that one night inside the link itself. A shared result's link carries your results and a scrambled ID made for that one night, but no name. The links themselves are not stored on the server.</p>
- <p>When you finish a friend's challenge, your result, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it can see who won. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
+ <p>When you finish a friend's challenge, your result, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it, and anyone else who finished the same challenge, can see the ranking. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
  <p>The site runs on Cloudflare, which handles standard request data such as IP addresses. Clearing this site's data in your browser removes everything stored on your device.</p>
  <p>Constellation is meant for adults in medical training. It is not directed at children under 13.</p>
  <h3>Changes and law</h3>
@@ -729,7 +746,7 @@ const skyOf=share=>{const p=Math.min(100,Math.round(share*100));return {p,line:p
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep';
 // the sibling game: its sheep, cut from its icon at the sprite's own pixel size, bleats like it does in Black Sheep
 const BSTITLE=`<b class="bst">Black Sheep</b>`;
-const SIB_URL='https://sleepblacksheep.org/?ref=cn',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>Can't sleep? Try counting ${BSTITLE}</span></a>`;
+const SIB_URL='https://sleepblacksheep.org/?ref=cn',SIB=`<a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span>Can't sleep? ${BSTITLE}</span></a>`;
 function bleat(f,dur,fall){const a=audio();if(!a)return;const t0=a.currentTime+.01,o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*fall,t0+dur);lf.frequency.value=19;lg.gain.value=f*.05;lf.connect(lg).connect(o.frequency);
  flt.type='bandpass';flt.frequency.value=f*2.4;flt.Q.value=1.4;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.03);g.gain.setValueAtTime(.07,t0+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
@@ -1532,31 +1549,18 @@ function howClose(){$('howto').hidden=true;$('play')?.focus({preventScroll:true}
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
 $('home').onclick=e=>{if(S.phase==='ask'||S.phase==='reveal'){if(!confirm('Leave tonight\'s sky? Your progress will be lost.'))e.preventDefault()}};
 
-/* ---------- the flock: where tonight's total lands among everyone who played the same 5 ----------
+/* ---------- the field: my place among everyone who played the same 5 ----------
    The worker keeps one histogram per night (a slot per point, 0 to 500); each player counts once, with their first night.
-   Until enough people have played, the curve is estimated by simulating players of mixed skill at each star's own rate. */
-const FLOCK_MIN=20,MAXPTS=500;
-function flockEst(){const h=new Array(MAXPTS+1).fill(0),r=rng(strHash(NIGHT+'sky'));
- for(let k=0;k<4000;k++){const sk=.45+r()*.75;let s=0;for(const c of P){let m=0;c.s.forEach((st,i)=>{if(r()<Math.min(.98,st[1]/100*sk))m|=1<<i});s+=ptsOf({m,n:c.s.length})}h[Math.min(MAXPTS,s)]++}
- return h}
-function flockPct(h,s){let below=0,n=0;h.forEach((c,i)=>{n+=c;if(i<s)below+=c});return n?Math.round(100*(below+(h[s]||0)/2)/n):50}
-function drawFlock(c,h,s){const wr=c.parentNode;if(wr&&wr.classList.contains('fw')&&wr.clientWidth>0){c.width=1000;c.height=Math.max(260,Math.min(900,Math.round(1000*wr.clientHeight/wr.clientWidth)))}const x=c.getContext('2d'),W=c.width,H=c.height,B=46,Tp=46,n=h.reduce((a,b)=>a+b,0);x.clearRect(0,0,W,H);if(!n)return;
- let acc=0,lo=0,hi=MAXPTS;for(let i=0;i<=MAXPTS;i++){acc+=h[i];if(acc>=n*.01){lo=i;break}}acc=0;for(let i=MAXPTS;i>=0;i--){acc+=h[i];if(acc>=n*.01){hi=i;break}}
- lo=Math.max(0,Math.min(lo,s)-20);hi=Math.min(MAXPTS,Math.max(hi,s)+20);if(hi-lo<120){const m=(hi+lo)/2;lo=Math.max(0,Math.round(m-60));hi=Math.min(MAXPTS,lo+120)}
- let mu=0,v=0;h.forEach((c,i)=>mu+=c*i);mu/=n;h.forEach((c,i)=>v+=c*(i-mu)**2);const bw=Math.max(14,.6*(Math.sqrt(v/n)||30));
- const N=220,dens=[];for(let k=0;k<=N;k++){const xv=lo+k*(hi-lo)/N;let d=0;for(let i=0;i<=MAXPTS;i++)if(h[i])d+=h[i]*Math.exp(-.5*((xv-i)/bw)**2);dens.push(d)}
- const mx=Math.max(...dens)||1,X=k=>k/N*W,Y=k=>Tp+(H-Tp-B)*(1-dens[k]/mx),base=H-B,fy=Math.max(0,Math.min(N,(s-lo)/(hi-lo)*N)),px=Math.round(fy/N*W);
- x.save();x.beginPath();x.moveTo(0,base);for(let k=0;k<=N;k++)x.lineTo(X(k),Y(k));x.lineTo(W,base);x.closePath();x.clip();
- let g=x.createLinearGradient(0,Tp,0,base);g.addColorStop(0,'rgba(220,181,96,.5)');g.addColorStop(1,'rgba(220,181,96,.05)');x.fillStyle=g;x.fillRect(0,0,px,base);
- g=x.createLinearGradient(0,Tp,0,base);g.addColorStop(0,'rgba(115,131,168,.35)');g.addColorStop(1,'rgba(115,131,168,.04)');x.fillStyle=g;x.fillRect(px,0,W-px,base);x.restore();
- x.lineWidth=4;x.lineJoin='round';x.beginPath();for(let k=0;k<=N;k++)k?x.lineTo(X(k),Y(k)):x.moveTo(X(k),Y(k));
- g=x.createLinearGradient(0,0,W,0);const f=Math.min(1,px/W);g.addColorStop(0,'#dcb560');g.addColorStop(f,'#f3d993');g.addColorStop(Math.min(1,f+.001),'#7383a8');g.addColorStop(1,'#7383a8');x.strokeStyle=g;x.stroke();
- x.fillStyle='rgba(169,183,214,.3)';x.fillRect(0,base,W,2);
- const py=Y(Math.round(fy));x.fillStyle='#f3d993';x.fillRect(px-2,Tp-4,4,base-Tp+4);
- // you: a four-pointed star on the curve
- x.save();x.translate(px,py);x.fillStyle='#fff8e6';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?5:16;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.restore();
- x.font='700 31px "Atkinson Hyperlegible",system-ui,sans-serif';x.fillStyle='#f3d993';x.textBaseline='bottom';x.textAlign=px<70?'left':px>W-70?'right':'center';x.fillText('You',px<70?px-2:px>W-70?px+2:px,Tp-8);
- x.font='34px "Atkinson Hyperlegible",system-ui,sans-serif';x.fillStyle='rgba(169,183,214,.85)';x.textBaseline='top';x.textAlign='left';x.fillText(lo+' pts',0,H-B+10);x.textAlign='right';x.fillText(hi+' pts',W,H-B+10)}
+   It holds no names, so the ranking is anonymous: a field of stars in order, brightest first, with mine in gold. */
+// CROWD at most: past that, each one stands for several players
+const CROWD=60,placeOf=(h,s)=>h.reduce((t,c,i)=>i>s?t+c:t,1); // h: everyone else's scores
+function fieldGrid(W,H,n,asp,most){const N=Math.min(n,CROWD);let best=[0];for(let k=1;k<=N;k++){const w=Math.min(W/k,H/Math.ceil(N/k)*asp,most);if(w>best[0]+.01)best=[w,k]}
+ const [w,k]=best,h=w/asp,rows=Math.ceil(N/k),top=(H-rows*h)/2;return {w,at:[...Array(N)].map((_,i)=>{const r=Math.floor(i/k),inRow=r===rows-1?N-r*k:k;return [(W-inRow*w)/2+(i%k+.5)*w,top+(r+.5)*h]})}}
+const fieldMe=(rank,n)=>n<=CROWD?rank-1:Math.min(CROWD-1,Math.floor((rank-1)/n*CROWD));
+function drawField(c,rank,n){const wr=c.parentNode;if(wr&&wr.classList.contains('fw')&&wr.clientWidth>0){c.width=1000;c.height=Math.max(260,Math.min(900,Math.round(1000*wr.clientHeight/wr.clientWidth)))}const x=c.getContext('2d'),W=c.width,H=c.height,mi=fieldMe(rank,n),{w,at}=fieldGrid(W,H,n,1,170),r=rng(7);x.clearRect(0,0,W,H);
+ const star=(cx,cy,R,col,glow)=>{x.save();x.translate(cx,cy);x.shadowColor=col;x.shadowBlur=glow;x.fillStyle=col;x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,q=i%2?R*.24:R;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath();x.fill();x.restore()};
+ at.forEach(([cx,cy],i)=>{const f=1-i/Math.max(1,at.length-1),dx=(r()-.5)*w*.22,dy=(r()-.5)*w*.22;if(i!==mi)star(cx+dx,cy+dy,w*(.2+.17*f),`rgba(201,212,245,${(.4+.55*f).toFixed(2)})`,w*.1*f)});
+ const [cx,cy]=at[mi];star(cx,cy,w*.56,'#f3c96a',w*.45);star(cx,cy,w*.3,'#fff6dc',0)}
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('cn-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('cn-'+k,v)}catch(e){}};
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
@@ -1686,17 +1690,12 @@ function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  const pb=$('cbP');if(pb)pb.onclick=pastOpen;const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 async function flock(tot){const c=$('flC');if(!c)return;
- const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return 0;
-  t.innerHTML=`A brighter sky than <b>${Math.min(99,p)}%</b> of stargazers tonight`;
-  s.textContent=real?`${n.toLocaleString()} people played tonight's constellations.`:`Estimated from how often each star is lit${n?`, with ${n} players so far`:''}.`;
-  drawFlock(c,h,tot);return p};
- show(flockEst(),false,0);
  let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
- if(!d||!Array.isArray(d.h)||!$('flC'))return;
- const h=d.h.slice(0,MAXPTS+1);while(h.length<=MAXPTS)h.push(0);const others=d.n-(Number.isInteger(d.me)?1:0);
- if(h[d.me]>0)h[d.me]--; // compare against everyone else
- if(others<FLOCK_MIN){$('flS').textContent=`Estimated from how often each star is lit${others>0?`, with ${others} other players so far`:''}.`;return}
- show(h,true,others)}
+ if(!$('flC'))return;if(!d||!Array.isArray(d.h)){$('flT').textContent="Couldn't load the ranking";return}
+ const h=d.h.slice();if(h[d.me]>0)h[d.me]--; // everyone else
+ const n=h.reduce((a,b)=>a+b,0)+1,rank=placeOf(h,tot),when=NIGHT===TODAY?' tonight':'';
+ $('flT').innerHTML=n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers${when}`:`You're the first stargazer${when}`;
+ $('flS').textContent=n>1?`Brightest skies first. Yours is the gold star.${n>CROWD?` Each star is about ${Math.round(n/CROWD)} player${Math.round(n/CROWD)>1?'s':''}.`:''}`:'Everyone else is still looking up.';drawField(c,rank,n)}
 
 /* ---------- results ---------- */
 // (the star rows live on the results page)
@@ -1720,7 +1719,7 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
  const mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0]),me:false}:null;
  const side=LIVE?'':ch?(VS.back?'':vsBox('back')):solo?vsBox('new'):VS.mode==='invite'?vsBox('reply'):'';
  const say=()=>ch?wonText()+'\n'+wonLink():shareText();
- R.innerHTML=`${ch?vsCard(mine,them):''}${LIVE?'<div id="liveVs"></div>':solo?'<div id="rivals"></div>':''}
+ R.innerHTML=`${LIVE?'<div id="liveVs"></div>':ch||solo?`<div id="rivals">${ch?vsCard(mine,them):''}</div>`:''}
  <div class="rgrid">
  <div class="panel q q1">
   <div class="rhead"><b>Night ${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})}</span></div>
@@ -1732,12 +1731,12 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
 </div>
  <div class="panel q q3"><p class="qh">What your friends will see</p><p class="qsub">${ch?'The preview shows your result. Opening the link shows who won.':'The link lets them play your night, then compare skies.'}</p><div class="bubble" id="bub">${esc(say())}</div>
   <div class="row"><button class="primary" id="cp">${SHARE_OK?'Share result':'Copy result'}</button><button class="ghost" id="again">${DONE?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p><p class="revjump"><button class="linkbtn" id="revJump">Every constellation and star ▾</button></p></div>
- <div class="panel q q4">${side}<div class="q4foot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b><span>Keeps the sky free</span></span><i>Tip</i></a>${SIB}</div></div>
+ <div class="panel q q4">${side}<div class="q4foot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup" aria-hidden="true">☕</span><span class="ct"><b>Buy me a coffee</b></span><i>Tip</i></a>${SIB}</div></div>
  </div>
  <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>`;
  rvWire(R,S.res);saveAns();
  flock(tot);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
- vsWire(!side?'':ch?'back':solo?'new':'reply');if(LIVE)liveEnd();if(ch)sendDuel();if(MINE)rivals();
+ vsWire(!side?'':ch?'back':solo?'new':'reply');if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();
  $('cp').onclick=()=>{const txt=say();if(!SHARE_OK)return copyText(txt,$('cp'),$('cpm'),$('bub'),'Copy result');const copied=clip(txt,1);sfx('blip');
   navigator.share({text:txt}).then(()=>{$('cpm').textContent='Sent. See you under tomorrow\'s sky.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copyText(txt,$('cp'),$('cpm'),$('bub'),'Share result')})};
  $('revJump').onclick=()=>{sfx('blip');$('review').scrollIntoView({behavior:'smooth'})};
@@ -1748,20 +1747,22 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
 //   d: [{k: friend or room, n: their name, m: my [[mask, stars]], o: theirs, s: 1 when theirs fit these constellations}] } }, last 90 nights
 const qh=c=>strHash(c.c).toString(36);
 const rvK=(r,c,who,me)=>r?`<span class="k${r.m===full(r.n)?' done':''}${who&&!me?' them':''}">${who?esc(who)+' ':''}${pop(r.m)} of ${r.n}${r.m===full(r.n)&&!who?', complete':''}</span>`:`<span class="k">${c.s.length} stars</span>`;
-const rvList=(res,PP=P,ops=null)=>PP.map((c,i)=>`<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span>${ops?`<span class="ks">${rvK(res[i],c,'You',1)}${ops.map(o=>rvK(o.res[i],c,o.n,o.me)).join('')}</span>`:rvK(res[i],c)}</summary><div class="rvb" data-i="${i}"></div></details>`).join('');
+const rvDone=(all,i)=>all.filter(x=>x.res[i].m===full(x.res[i].n)); // in a group (ops.all: every player): who completed a constellation
+const rvList=(res,PP=P,ops=null)=>PP.map((c,i)=>`<details class="rv"><summary><span class="n">${esc(c.c)}${c.focus?`<small>${esc(c.focus)}</small>`:''}</span>${ops&&ops.all?`<span class="ks">${rvK(res[i],c)}<span class="k them">${rvDone(ops.all,i).length} of ${ops.all.length} completed it</span></span>`:ops?`<span class="ks">${rvK(res[i],c,'You',1)}${ops.map(o=>rvK(o.res[i],c,o.n,o.me)).join('')}</span>`:rvK(res[i],c)}</summary><div class="rvb" data-i="${i}"></div></details>`).join('');
 function rvWire(root,res,PP=P,ops=null){root.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rvb');if(!d.open||bd.childElementCount)return;reviewBody(bd,+bd.dataset.i,res,PP,ops)}))}
 function readAns(){try{return JSON.parse(gget('ans')||'{}')||{}}catch(e){return {}}}
 function writeAns(a){const ks=Object.keys(a).sort();while(ks.length>90)delete a[ks.shift()];gset('ans',JSON.stringify(a))}
 // fold two saved copies of a night together: the first solo play stays, duels add up by key
 function mergeAns(x,y){if(!x||typeof x!=='object')return y;if(!y||typeof y!=='object')return x;const o={...x};
  if(!(Array.isArray(o.r)&&o.r.length)&&Array.isArray(y.r)&&y.r.length){o.r=y.r;o.h=y.h;o.q=y.q}if(!o.q&&y.q&&y.h===o.h)o.q=y.q;if(!o.h)o.h=y.h;
- const d=[...(Array.isArray(o.d)?o.d:[])];(Array.isArray(y.d)?y.d:[]).forEach(e=>{if(e&&!d.some(f=>f.k===e.k))d.push(e)});if(d.length)o.d=d.slice(0,10);return o}
+ const d=[...(Array.isArray(o.d)?o.d:[])];(Array.isArray(y.d)?y.d:[]).forEach(e=>{if(e&&!d.some(f=>f.k===e.k))d.push(e)});if(d.length)o.d=d.slice(0,40);return o}
 const ansBase=()=>({h:PH,q:P.map(qh)}),mn=res=>res.map(r=>[r.m,r.n]);
 function saveAns(){if(DUEL||S.res.length!==P.length)return;const a=readAns(),o=a[NIGHT];if(o&&Array.isArray(o.r)&&o.r.length)return;
  a[NIGHT]=mergeAns({...ansBase(),r:mn(S.res)},o);writeAns(a)}
 // a duel's two sides, kept with its night so the Star chart shows both; one entry per friend or room
-function saveDuel(k,n,m,o,same){if(!Array.isArray(m)||m.length!==P.length||!Array.isArray(o)||o.length<P.length)return;const a=readAns(),x=a[NIGHT];k=String(k).slice(0,16);
- if(x&&Array.isArray(x.d)&&x.d.some(e=>e.k===k||(e.n===n&&JSON.stringify(e.o)===JSON.stringify(o.slice(0,P.length)))))return;a[NIGHT]=mergeAns(x||ansBase(),{d:[{k,n:String(n||'').slice(0,20),m,o:o.slice(0,P.length),s:same?1:0}]});writeAns(a);
+const saveDuels=l=>{if(l.map(([k,n,m,o])=>saveDuel(k,n,m,o,true,true)).some(Boolean)){const h=readHist()[NIGHT];if(h)acctSync({[NIGHT]:h})}}; // several at once: one trip to the account
+function saveDuel(k,n,m,o,same,quiet){if(!Array.isArray(m)||m.length!==P.length||!Array.isArray(o)||o.length<P.length)return;const a=readAns(),x=a[NIGHT];k=String(k).slice(0,16);
+ if(x&&Array.isArray(x.d)&&x.d.some(e=>e.k===k||(e.n===n&&JSON.stringify(e.o)===JSON.stringify(o.slice(0,P.length)))))return;a[NIGHT]=mergeAns(x||ansBase(),{d:[{k,n:String(n||'').slice(0,20),m,o:o.slice(0,P.length),s:same?1:0}]});writeAns(a);if(quiet)return true;
  const h=readHist()[NIGHT];if(h)acctSync({[NIGHT]:h})}
 // which constellations a past night had: the saved hashes find them in the bank even after new ones shift the rotation
 // the page holds only tonight's sky; an earlier night's constellations are fetched once when its review opens
@@ -1799,16 +1800,18 @@ function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null
  // A duel I played differently from my own night adds my answers in it too
  const base=secs[0].res,duels=secs.filter(x=>x.op),alike=x=>x.res.every((r,i)=>r.m===base[i].m),ops=duels.flatMap(x=>[...(alike(x)?[]:[{n:`You (vs ${x.op.n})`,res:x.res,me:1}]),x.op]),
   heads=secs.filter(x=>x.op||!duels.some(alike)).map(x=>x.h);
+ // three or more players: the ranking on top, and one line for the whole group under each constellation
+ const grp=duels.length>1?ranked([{n:MYNAME,res:base,me:true},...duels.map(x=>x.op)]):null;if(grp)ops.all=grp;
  $('revH').textContent=d===TODAY?"Tonight's sky":`Night ${dayNum(d)}`;
  const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a constellation for its stars, mnemonic and pearl.':(readHist()[d]||readPlayed()[d]!=null)?"Your stars weren't saved for this night. Tap a constellation to see its stars, mnemonic and pearl.":"Tap a constellation to see its stars, mnemonic and pearl.");
- $('revBody').innerHTML=`<p class="revcap">${n?cap:"Couldn't load this night. Check your connection and try again."}</p>`+(ops.length?heads.map(h=>`<p class="revsh">${h}</p>`).join(''):'')+`<div class="revsec">${rvList(base,PP,ops.length?ops:null)}</div>`;
- rvWire($('revBody'),base,PP,ops.length?ops:null);$('revBody').scrollTop=0;revChal(d);
+ $('revBody').innerHTML=`<p class="revcap">${n?cap:"Couldn't load this night. Check your connection and try again."}</p>`+(grp?rankHtml(grp,dayNum(d),true):ops.length?heads.map(h=>`<p class="revsh">${h}</p>`).join(''):'')+`<div class="revsec">${rvList(base,PP,ops.length?ops:null)}</div>`;
+ rvWire($('revBody'),base,PP,ops.length?ops:null);if(grp)rankWire($('revBody'),grp);$('revBody').scrollTop=0;revChal(d);
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
 function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}
 $('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
-function reviewBody(bd,i,res=S.res,PP=P,ops=null){const c=PP[i],r=res[i]||{m:full(c.s.length),n:c.s.length,u:1},lit=k=>(ops||[]).filter(o=>o.res[i].m>>k&1).map(o=>esc(o.n)).join(', ');
+function reviewBody(bd,i,res=S.res,PP=P,ops=null){const c=PP[i],r=res[i]||{m:full(c.s.length),n:c.s.length,u:1},all=ops&&ops.all,has=k=>(all||ops||[]).filter(o=>o.res[i].m>>k&1),lit=k=>all?`${has(k).length} of ${all.length}`:has(k).map(o=>esc(o.n)).join(', ');
  bd.innerHTML=`<div class="mini"><span class="mininame">✦ ${esc((s=>s?s.n[0].toUpperCase()+s.n.slice(1):'')(skyOfC(c)))}</span><svg></svg></div><div><ul class="slist">${c.s.map((s,k)=>{const on=r.m>>k&1;return `<li class="${on?'':'miss'}"><b>${GREEK[k]}</b><span>${esc(s[0])}${on?'':' (missed)'}${lit(k)?` <em class="them">${lit(k)} lit it</em>`:''}</span><span class="p">${s[1]}% light it</span></li>`}).join('')}</ul>
- ${c.mn?`<p class="lab">Mnemonic</p><p class="mn">${esc(c.mn)}</p>`:''}<p class="lab">Pearl</p><p class="pearl">${esc(c.pearl)}</p></div>`;
+ ${all&&rvDone(all,i).length?`<p class="lab">Completed by</p><p>${rvDone(all,i).map(vsName).join(', ')}</p>`:''}${c.mn?`<p class="lab">Mnemonic</p><p class="mn">${esc(c.mn)}</p>`:''}<p class="lab">Pearl</p><p class="pearl">${esc(c.pearl)}</p></div>`;
  const box=bd.querySelector('.mini'),W=400,H=320,f=figure(c,W,H,40,36),svg=box.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);drawFigure(svg,c,f,r.m,{miss:true,small:true,id:'r'+i});
  f.pts.forEach(([x,y],k)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x+10);t.setAttribute('y',y-8);t.setAttribute('fill',r.m>>k&1?'#f3d993':'#e0a3bf');t.setAttribute('font-family','"Atkinson Hyperlegible", system-ui, sans-serif');t.setAttribute('font-size','20');t.textContent=GREEK[k];svg.appendChild(t)})}
 // copy text to the clipboard. The old textarea way runs at once, inside the tap (Safari needs that); the modern way backs it up
@@ -1847,10 +1850,10 @@ function vsIntro(){if(!VS)return '';const who=esc(VS.p[0].n||'A friend');
  if(VS.mode==='challenge'&&VS.s){const r=resOf(VS.p[0]);return `<div class="vsin"><p class="t">Beat ${doneOf(r)?`${doneOf(r)} of ${r.length} constellations`:`${starsOf(r)} star${starsOf(r)===1?'':'s'}`}</p><p class="s">A friend ${doneOf(r)?`completed ${doneOf(r)} and `:''}lit ${starsOf(r)} star${starsOf(r)===1?'':'s'}${NIGHT<TODAY?` on night ${DAYN}`:' tonight'}. Play the same 5 constellations and see who wins.</p></div>`} // their score is in the message already, so it is the one to beat
  if(VS.mode==='challenge'){const r=resOf(VS.p[0]),d=doneOf(r),n=starsOf(r);return `<div class="vsin"><p class="t">${who} challenged you to a duel</p><p class="s">Beat ${d} of ${r.length} constellations and ${n} star${n===1?'':'s'}${NIGHT<TODAY?` from night ${DAYN}`:''}. Most constellations completed wins; stars break a tie.</p></div>`}
  return ''}
-const VSBOX={new:['Share the sky','Send tonight to a friend. They play the same 5 constellations, then you both see who completed more.','Challenge a friend'],
+const VSBOX={new:['Share the sky','Can a friend beat your sky?','Challenge a friend'],
  live:['Share the sky, live','Send a friend the link. Same 5 constellations, at the same time.','Create a room'],
- back:['Send it back','WHO sees who won when they open their challenge link again. You can also send it to them now.','Send result'],
- reply:['Your turn to send','Send your night to WHO. They play it next, then you both see who won.','Send to WHO']};
+ back:['Send it back','Let WHO see who won.','Send result'],
+ reply:['Your turn to send','WHO plays it next.','Send to WHO']};
 function vsBox(kind){const who=VS?esc(VS.p[0].n||'your friend'):'',[hd,tx,bt]=VSBOX[kind].map(x=>x.replace('WHO',who));
  return `<div class="box"><h3>${hd}</h3><p>${tx}</p><div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="vsGo" class="primary">${bt}</button></div><p class="vsmsg" id="vsMsg2" aria-live="polite"></p></div>`}
 function vsWire(kind){if(!kind)return;const inp=$('vsName'),go=$('vsGo'),msg=$('vsMsg2');if(!inp||!go)return;
@@ -1869,24 +1872,45 @@ function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textCont
  fallback()}
 // a finished challenge goes to the server, so the friend who sent the link sees both nights when they open it again
 async function sendDuel(){if(!VS||VS.back||!VSSAME||VS.mode!=='challenge')return;if(await WHO){location.reload();return}const k=VS.hid?VS.p[0].i:hashId(VS.p[0].i);
- fetch(`/api/duel/${NIGHT}/c/${k}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:nightId(NIGHT),n:MYNAME,r:meP().r})}).catch(()=>{})}
-// my own night's results: everyone who has finished my challenge, newest first, compared like a live duel
-async function rivals(){if(!$('rivals')||LIVE)return;let d;try{const r=await fetch(`/api/duel/${NIGHT}/c/${myKey()}`);if(!r.ok)return;d=await r.json()}catch(e){return}
- const el=$('rivals');if(!el||S.phase!=='end'||!Array.isArray(d.p))return;
- const ps=d.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,8),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).filter(okRes)})).filter(x=>x.r.length===PER_NIGHT&&!isMe(x.i,NIGHT));
- const key=JSON.stringify(ps);if(!ps.length||el.dataset.k===key)return;el.dataset.k=key;const A={n:MYNAME,res:S.res,me:true};
- el.innerHTML=ps.map((x,j)=>{const B={n:x.n,res:resOf(x),me:false},card=vsCard(A,B);if(!j)return card;const o=vsOutcome(A,B);
-  return `<details class="rival"><summary><b>${vsName(B)}</b><span>${o.out>0?'You win':o.out<0?'They win':'Dead even'}, ${o.da} to ${o.db}</span></summary>${card}</details>`}).join('');
- ps.forEach(x=>saveDuel('c'+x.i,x.n,mn(S.res),x.r.map(([m,,n])=>[m,n]),true));const mb=$('more');if(mb)mb.firstChild.textContent='Your duel '}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.phase==='end')rivals()}); // back from sending the link: a friend may have finished
+ return fetch(`/api/duel/${NIGHT}/c/${k}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:nightId(NIGHT),n:MYNAME,r:meP().r})}).catch(()=>{})}
+// ---------- group ranking: three or more players on one night ----------
+// The top three stand on a podium, everyone else gets one plain line; tapping a name compares that night with mine. Past
+// RANKTOP players the rest wait behind a button, with my own line always in view
+const PODY=[0,34,62,74],RANKTOP=5,ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+// the order of a duel: constellations completed, then stars, then time. Nights sent from the Star chart have no times, so a tie with one of them stays a tie
+function ranked(all){const tie=(a,b)=>doneOf(a.res)===doneOf(b.res)&&starsOf(a.res)===starsOf(b.res),t=a=>all.some(x=>tie(a,x)&&!timeOf(x.res))?0:timeOf(a.res);
+ const s=all.map(x=>({...x,t:t(x)})).sort((a,b)=>doneOf(b.res)-doneOf(a.res)||starsOf(b.res)-starsOf(a.res)||a.t-b.t||!!b.me-!!a.me);
+ s.forEach((x,i)=>{const p=s[i-1];x.rank=p&&tie(p,x)&&p.t===x.t?p.rank:i+1});return s}
+function rankHtml(s,night=DAYN,flat){const n=s.length,me=s.find(x=>x.me),top=s.filter(x=>x.rank===1),long=n>RANKTOP+1;
+ const head=top.length>2?`${top.length} players share the brightest sky`:top.length>1?`${vsName(top[0])} and ${vsName(top[1])} share the brightest sky`:`${vsName(top[0])} ${top[0].me?'have':'has'} the brightest sky`;
+ const ent=(x,j,cls,html)=>{const tap=me&&!x.me&&!flat;return `<${tap?'button':'div'} class="${cls}${x.me?' me':''}"${tap?` data-j="${j}" aria-expanded="false"`:''}>${html}</${tap?'button':'div'}>`},score=x=>`${doneOf(x.res)}<small>/${x.res.length}</small>`;
+ const pod=[1,0,2].map(j=>{const x=s[j];return ent(x,j,'pd p'+x.rank,`<span class="pds"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-48 9-13 34-34 13-9 48 0 13 9 34 34 9 13 0 48-9 13-34 34-13 9-48 0-13-9-34-34-9-13Z"/><circle r="17"/></svg><i>${x.rank}</i></span><b class="pdn">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
+ const rows=s.slice(3).map((x,i)=>{const far=long&&i+3>=RANKTOP;return ent(x,i+3,'rk'+(far?x.me?' far':' xt':''),`<span class="rkn">${x.rank}</span><b class="rkw">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
+ return `<div class="rank" role="group" aria-label="Group ranking"><div class="rhead"><b>Night ${night} ranking</b><span>${n} players</span></div>
+ <p class="rkh">${head}</p>${me&&(me.rank>1||!flat)?`<p class="rkp">${me.rank>1?`You're ${ord(me.rank)} of ${n}. `:''}${flat?'':'Tap to compare.'}</p>`:''}<div class="pod"><svg class="pdl" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 ${PODY[s[1].rank]} 150 ${PODY[1]} 250 ${PODY[s[2].rank]}" vector-effect="non-scaling-stroke"/></svg>${pod}</div>${rows?`<div class="rkl">${rows}</div>`:''}${long?`<button class="linkbtn rkall">Show all ${n}</button>`:''}</div>`}
+function rankWire(root,s){const A=s.find(x=>x.me),box=root.querySelector('.rank'),all=box.querySelector('.rkall');if(all)all.onclick=()=>{sfx('blip');box.classList.add('all')};
+ box.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{sfx('blip');const was=b.getAttribute('aria-expanded')==='true',old=box.querySelector('.rkd');if(old)old.remove();
+  box.querySelectorAll('[aria-expanded]').forEach(x=>x.setAttribute('aria-expanded','false'));if(was)return;b.setAttribute('aria-expanded','true');
+  const B=s[+b.dataset.j],d=document.createElement('div');d.className='rkd';d.innerHTML=vsCard(A,B);(b.closest('.pod')||b).after(d);})}
+// everyone who has finished this challenge. One friend: the two nights side by side, like a live duel. More: the ranking
+async function rivals(){const ch=VS&&/^(challenge|match)$/.test(VS.mode),fin=S.phase==='end';if(!$('rivals')||LIVE||!(MINE||ch&&VSSAME))return;
+ const kOf=p=>VS.hid?p.i:hashId(p.i);let d;try{const r=await fetch(`/api/duel/${NIGHT}/c/${MINE||fin&&VS.them===1?myKey():kOf(VS.p[0])}`);if(!r.ok)return;d=await r.json()}catch(e){return}
+ const el=$('rivals');if(!el||!Array.isArray(d.p))return;
+ const ps=d.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,8),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).filter(okRes)})).filter(x=>x.r.length===PER_NIGHT);
+ if(ch)VS.p.forEach(p=>{const i=kOf(p);if(!ps.some(x=>x.i===i))ps.push({i,n:p.n,r:p.r})});
+ const mi=ps.find(x=>isMe(x.i,NIGHT)),fr=ps.filter(x=>!isMe(x.i,NIGHT)),key=JSON.stringify(ps);if(el.dataset.k===key)return;
+ const A=fin?{n:MYNAME,res:S.res,me:true}:mi?{n:mi.n,res:resOf(mi),me:true}:null,Bs=fr.map(x=>({n:x.n,res:resOf(x),me:false})),s=ranked([...(A?[A]:[]),...Bs]);
+ if(s.length>2){el.innerHTML=rankHtml(s);rankWire(el,s)}else if(MINE&&fr.length)el.innerHTML=vsCard(A,Bs[0]);else return;
+ el.dataset.k=key;if(!fin)return;saveDuels(fr.map(x=>['c'+x.i,x.n,mn(S.res),x.r.map(([m,,n])=>[m,n])]));const mb=$('more');if(mb)mb.firstChild.textContent=s.length>2?'Ranking ':'Your duel '}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rivals()}); // back from sending the link: a friend may have finished
 // my finished night, opened from its link
 function doneView(){resetScreen();S.res=resOf({r:VS.me});S.i=P.length-1;end()}
 // a finished match link: straight to the comparison, no night to play
 function matchView(){resetScreen();S.phase='match';const pl=VS.p,mi=pl.findIndex(x=>isMe(x.i,NIGHT)),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a),me:mi>=0},B={n:b.n,res:resOf(b),me:false};if(mi>=0&&VSSAME)saveDuel('m'+b.i,b.n,mn(A.res),mn(B.res),true);
  document.documentElement.classList.add('ending');$('app').hidden=true;const R=$('results');R.hidden=false;setLife(.03+totOf(A.res)/NIGHTMAX);
- R.innerHTML=`<div class="top"><a class="mark" href="./">Constellation</a></div><div style="max-width:620px">${vsCard(A,B)}<div class="row"><button class="primary" id="vsHome">Play tonight</button></div><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Enjoyed it? Buy me a coffee</a></div>`;
- $('vsHome').onclick=()=>location.href=location.pathname}
+ R.innerHTML=`<div class="top"><a class="mark" href="./">Constellation</a></div><div style="max-width:620px"><div id="rivals">${vsCard(A,B)}</div><div class="row"><button class="primary" id="vsHome">Play tonight</button></div><a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ Enjoyed it? Buy me a coffee</a></div>`;
+ $('vsHome').onclick=()=>location.href=location.pathname;rivals()}
 
 // duel profiles: each player is one of the twelve zodiac constellations (Stellarium line figures, true star positions).
 // Picked from the room code and the order the two joined, so both players see the same pair and never the same sign.
