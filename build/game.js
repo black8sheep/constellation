@@ -838,7 +838,7 @@ const allNights=()=>{const h=readHist(),pl=readPlayed(),n={...h};for(const [d,p]
 async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'cn',i:ME,n:withAns(nights||allNights())})});
  if(!r.ok)return false;const d=await r.json(),h=readHist();for(const [k,v] of Object.entries(d.n||{}))if(!h[k]||(!(h[k].r||[]).length&&(v.r||[]).length))h[k]=v;gset('hist',JSON.stringify(h));
  {const a=readAns();let ch=0;for(const [k,v] of Object.entries(d.n||{}))if(v&&v.a){const m=mergeAns(a[k],v.a);if(JSON.stringify(m)!==JSON.stringify(a[k])){a[k]=m;ch=1}}if(ch)writeAns(a)}
- if(Array.isArray(d.i))gset('ids',JSON.stringify(d.i));if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u))}return true}catch(e){return false}}
+ if(Array.isArray(d.i))gset('ids',JSON.stringify(d.i));if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u));await nameMerge()}return true}catch(e){return false}}
 // the first time you finish a night (tonight, a past sky or a duel): each constellation's topic, stars lit and stars in all
 // each night sent to the account carries the player's own answers too, so the review shows them on any device
 function withAns(n){const a=readAns(),o={};for(const [d,v] of Object.entries(n))o[d]=a[d]?{...v,a:a[d]}:v;return o}
@@ -862,10 +862,18 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  const chart=`<p class="st-lab">Points by night<span>tap a bar to see that night</span></p><div class="st-ch" id="stCh">${days.map(col).join('')}</div>`;
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>stars</span></div><div><b>${pctOf(tot)}%</b><span>lit</span></div></div>${trend}<p class="st-lab">Stars lit by topic<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}${chart}`}
 function acctHtml(){
- if(ACCT&&TOK())return `<details class="st-acct st-set"><summary>Settings</summary><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p>${ACCT.n?`<div class="rem"><div class="rem-r"><label class="rem-c"><input type="checkbox" id="pubOn"${ACCT.pr?' checked':''}> Show my name</label></div><p class="rem-f">When you're in the nightly top three, everyone who plays sees <b>${esc(ACCT.n)}</b>. Off means Anonymous.</p></div>`:''}${remHtml()}<div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></details>`;
- if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>${remHtml()}`;
- return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>${remHtml()}`}
+ if(signedIn())return '';
+ if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p>${GBTN}</div>`;
+ return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them.</p></div>`}
+const GBTN='<div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p>';
 const signedIn=()=>!!(ACCT&&TOK());
+// the one name: friends see it in duels, everyone sees it in the top three if I turn that on. Signed in, it is kept with the account
+// for both games. nameq: changed here and not yet saved there
+let NAMET=0;
+function setName(v){MYNAME=cleanName(v);gset('name',MYNAME);if(!signedIn())return;gset('nameq','1');clearTimeout(NAMET);NAMET=setTimeout(()=>nameSync().catch(()=>{}),700)}
+async function nameSync(){clearTimeout(NAMET);const r=await acctApi('/api/me/name',{method:'POST',body:JSON.stringify({n:MYNAME})}),d=await r.json();if(r.ok||r.status===400)gdel('nameq');if(!r.ok)throw d.error;ACCT.pn=d.pn;ACCT.pr=d.pr;gset('acct',JSON.stringify(ACCT))}
+// after a sync the account's name wins, unless mine is newer or the account has none yet
+function nameMerge(){if(gget('nameq')==='1'||!ACCT.pn&&MYNAME)return nameSync().catch(()=>{});if(ACCT.pn&&ACCT.pn!==MYNAME){MYNAME=ACCT.pn;gset('name',MYNAME)}}
 // the home button beside Past skies (Sign in until signed in, then Star chart) opens the sign-in pitch when signed out, stats when signed in
 function acctBtn(){const b=$('acctL');if(!b)return;$('logB').onclick=()=>{menuClose();statsOpen()}}
 const GAME_ID='cn',GNAME='Constellation',REM_API=ACCT_API;
@@ -903,16 +911,33 @@ async function remDone(){if(!PUSH_OK||TOK()||gget('rem')!=='1')return;try{const 
 setTimeout(remRefresh,3000);
 let LOCALVIEW=false;
 function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent='Star chart';
- $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which systems you light up and which stay dark, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Cardiovascular</span><span class="st-bar"><i style="width:86%"></i></span><span class="st-v">86%<small>19/22</small></span></div><div class="st-row"><span class="st-n">Endocrine</span><span class="st-bar"><i style="width:61%"></i></span><span class="st-v">61%<small>11/18</small></span></div><div class="st-row low"><span class="st-n">Immune system</span><span class="st-bar"><i style="width:38%"></i></span><span class="st-v">38%<small>6/16</small></span></div></div><ul class="si-perks"><li>Stars lit by USMLE system, weakest first</li><li>Your points night by night</li><li>The same stats on your phone and laptop, here and on Black Sheep</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="linkbtn" id="stLocal">Not now, show stats from this browser</button></p>${remHtml()}</div>`:statsHtml()+acctHtml();
+ $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which systems you light up and which stay dark, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Cardiovascular</span><span class="st-bar"><i style="width:86%"></i></span><span class="st-v">86%<small>19/22</small></span></div><div class="st-row"><span class="st-n">Endocrine</span><span class="st-bar"><i style="width:61%"></i></span><span class="st-v">61%<small>11/18</small></span></div><div class="st-row low"><span class="st-n">Immune system</span><span class="st-bar"><i style="width:38%"></i></span><span class="st-v">38%<small>6/16</small></span></div></div><ul class="si-perks"><li>Stars lit by USMLE system, weakest first</li><li>Your points night by night</li><li>The same stats on your phone and laptop, here and on Black Sheep</li></ul>${GBTN}<p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="linkbtn" id="stLocal">Not now, show stats from this browser</button></p></div>`:statsHtml()+acctHtml();
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
- const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
- const pb=$('pubOn');if(pb)pb.onchange=()=>{sfx('blip');nameShow(pb.checked).catch(()=>{pb.checked=!pb.checked;msg('Could not change that right now. Try again later.')})};
- if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');gdel('ids');ACCT=null;statsRender()};
- if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This deletes your account and the stats saved with it, for both games. Stats in this browser stay.');return}
-  try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;gdel('tok');gdel('acct');gdel('ids');ACCT=null;statsRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
+ if($('gbtn'))gsiButton()}
+// ---------- settings: my name, the public top three, the reminder and the account. Opened from the menu ----------
+const pubNote=()=>!signedIn()?'Sign in first':MYNAME?'When you make the top three':'Add a name first';
+function setRender(){const si=signedIn(),can=si&&!!MYNAME;
+ $('setBody').innerHTML=`<label class="set-r"><span>Player name</span><input id="setNm" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false"></label><p class="set-m" id="setNf" aria-live="polite"></p>
+ <label class="set-r${can?'':' off'}"><span>Show name publicly<small id="pubF">${pubNote()}</small></span><input type="checkbox" class="sw" id="pubOn"${si&&ACCT.pr?' checked':''}${can?'':' disabled'}></label>
+ ${PUSH_OK?`<div class="set-r"><label for="remOn"><span>Daily reminder</span></label><select id="remH" aria-label="Reminder time">${REM_HRS.map(h=>`<option value="${h}"${h===remHr()?' selected':''}>${hrLab(h)}</option>`).join('')}</select><input type="checkbox" class="sw" id="remOn"${gget('rem')==='1'?' checked':''}></div><p class="set-m" id="remMsg" aria-live="polite"></p>`:`<div class="set-x">${remHtml()}</div>`}
+ ${si?`<div class="set-r"><span class="set-e">${esc(ACCT.e||'Signed in')}</span><button class="ghost" id="stOut">Sign out</button></div><p class="set-m" id="stMsg" aria-live="polite"></p><p class="set-d"><button class="linkbtn" id="stDel">Delete account</button></p>`:GCID?`<div class="set-g"><p>Sign in to keep your name and stats on every device.</p>${GBTN}</div>`:''}`;
+ const msg=t=>{const m=$('stMsg');if(m)m.textContent=t},nm=$('setNm'),nf=t=>{const e=$('setNf');if(e)e.textContent=t},pb=$('pubOn'),o=$('stOut'),dl=$('stDel');let nt=0;const done=()=>{nf('Saved');setTimeout(()=>{const e=$('setNf');if(e&&e.textContent==='Saved')e.textContent=''},1800)};
+ const save=async()=>{clearTimeout(nt);if(cleanName(nm.value)===MYNAME&&(!signedIn()||ACCT.pn===MYNAME))return;const was=ACCT&&ACCT.pn||'';setName(nm.value);if(!signedIn())return done();
+  try{await nameSync();done()}catch(e){if(e==='name'){MYNAME=was;gset('name',was);nf("That name can't be used. Try another.")}else return nf('Saved on this device. Your account updates when you are back online.')}
+  const c=!!MYNAME;pb.disabled=!c;pb.checked=!!ACCT.pr;pb.parentNode.classList.toggle('off',!c);$('pubF').textContent=pubNote();if(FLOCKT!==null)flock(FLOCKT)};
+ nm.addEventListener('input',()=>{nf('');clearTimeout(nt);nt=setTimeout(save,900)});nm.addEventListener('change',save);nm.addEventListener('keydown',e=>{if(e.key==='Enter')nm.blur()});
+ pb.onchange=()=>{sfx('blip');nameShow(pb.checked).catch(()=>{pb.checked=!pb.checked;$('pubF').textContent='Could not change that. Try again later.'})};
+ if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}acctGone();setRender()};
+ if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This also deletes the stats saved with it, for both games.');return}
+  try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;acctGone();setRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
  remWire();if($('gbtn'))gsiButton()}
-// Google's sign-in button loads only when a signed-out player opens their stats
+function acctGone(){['tok','acct','ids','nameq'].forEach(gdel);ACCT=null;if(FLOCKT!==null)flock(FLOCKT)}
+async function setOpen(){const x=$('cbRem');if(x){x.hidden=true;x.innerHTML=''}$('statBody').innerHTML='';setRender();$('sets').hidden=false;sfx('blip');$('setX').focus({preventScroll:true});
+ if(TOK()){const was=JSON.stringify(ACCT);await acctSync();if(!$('sets').hidden&&JSON.stringify(ACCT)!==was&&document.activeElement!==$('setNm'))setRender()}}
+function setClose(){$('sets').hidden=true;$('menuB')?.focus({preventScroll:true})}
+$('setX').onclick=setClose;$('sets').addEventListener('click',e=>{if(e.target.id==='sets')setClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sets').hidden)setClose()});$('setB').onclick=()=>{menuClose();setOpen()};
+// Google's sign-in button loads only when a signed-out player opens Settings or their stats
 let GSI=null;
 function gsiButton(){const el=$('gbtn');if(!el)return;
  GSI=GSI||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
@@ -923,9 +948,9 @@ function gsiButton(){const el=$('gbtn');if(!el)return;
  .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
 async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
  try{const r=await fetch(ACCT_API+'/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
-  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e,pr:d.pr};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();statsRender();if(FLOCKT!==null)flock(FLOCKT)}
+  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e,pn:d.pn,pr:d.pr};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();$('sets').hidden?statsRender():setRender();if(FLOCKT!==null)flock(FLOCKT)}
  catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
-async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
+async function statsOpen(){LOCALVIEW=false;$('setBody').innerHTML='';statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
  if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
 function statsClose(){$('stats').hidden=true;acctBtn();const l=$('menuB');if(l)l.focus({preventScroll:true})}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
@@ -945,7 +970,7 @@ function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 let FLOCKT=null,FLOCKW; // my total on the results page, and what this night's saved total was before it
-async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed()[NIGHT];FLOCKT=tot;const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?cleanName(ACCT.n):'';
+async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed()[NIGHT];FLOCKT=tot;const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?ACCT.pn||'':'';
  let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
  const el=$('flP');if(!el)return;const h=d&&Array.isArray(d.h)?d.h.slice():null,past=NIGHT!==TODAY;if(!h||past&&!h.some(Boolean)){$('flock').style.display='none';return}
  const c=Number.isInteger(d.me)?d.me:past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
@@ -955,10 +980,10 @@ async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed
  $('flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers`:`You're the first stargazer`)+(past?'':' tonight');
  el.innerHTML=podRow(l,x=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x)}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></div>`);
  // in the top three without a name showing: offer to show it
- const ask=!pr&&l.some(x=>x.me)&&(nm||!signedIn()&&GCID);$('flS').innerHTML=ask?`<button class="linkbtn" id="flN">${nm?`Show my name, ${esc(nm)}`:'Sign in to show your name'}</button>`:'';
- if(ask)$('flN').onclick=()=>{sfx('blip');nm?nameShow(true).catch(()=>{$('flS').textContent='Could not do that right now. Try again later.'}):statsOpen()}}
-// show or hide my first name in the public top three, in both games
-async function nameShow(on){const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKT!==null)flock(FLOCKT)}
+ const ask=!pr&&l.some(x=>x.me)&&(signedIn()||GCID);$('flS').innerHTML=ask?`<button class="linkbtn" id="flN">${signedIn()?'Show my name'+(MYNAME?', '+esc(MYNAME):''):'Sign in to show your name'}</button>`:'';
+ if(ask)$('flN').onclick=()=>{sfx('blip');signedIn()&&MYNAME?nameShow(true).catch(()=>setOpen()):setOpen()}}
+// show or hide my name in the public top three, in both games
+async function nameShow(on){if(on&&ACCT.pn!==MYNAME)await nameSync();const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKT!==null)flock(FLOCKT)}
 
 /* ---------- results ---------- */
 // (the star rows live on the results page)
@@ -1043,7 +1068,7 @@ function revChal(d){const a=readAns()[d],n=dayNum(d),N=PER_NIGHT,ok=r=>Array.isA
  const mine=a&&a.h?(ok(a.r)?a.r:((Array.isArray(a.d)?a.d:[]).find(e=>ok(e.m))||{}).m):null,pts=readPlayed()[d]??(readHist()[d]||{}).p;if(!mine&&pts==null)return;
  const x=$('revX'),row=x.closest('.row'),w=document.createElement('div'),b=document.createElement('button');w.id='revCh';w.className='revch';b.id='revGo';b.className='primary';b.innerHTML='Challenge<span class="revaf"> a friend</span>';
  w.innerHTML=`${MYNAME||!mine?'':'<input id="revNm" hidden maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">'}<p class="vsmsg" id="revMsg" aria-live="polite">${mine?'':"Answers weren't saved for this night, so no comparison after."}</p>`;
- row.prepend(w);x.before(b);x.classList.add('ghost');x.classList.remove('primary');const nm=$('revNm');if(nm)nm.addEventListener('input',()=>{MYNAME=cleanName(nm.value);store.set('cn-name',MYNAME)});
+ row.prepend(w);x.before(b);x.classList.add('ghost');x.classList.remove('primary');const nm=$('revNm');if(nm)nm.addEventListener('input',()=>{setName(nm.value)});
  if(nm)nm.addEventListener('keydown',e=>{if(e.key==='Enter')$('revGo').click()});
  $('revGo').onclick=()=>{if(nm&&nm.hidden){sfx('blip');nm.hidden=false;$('revGo').textContent='Send';nm.focus();return} // no name yet: the first tap asks for one, the next sends
   if(!mine)return vsShare(`Can you beat my ${pts} pts? Constellation #${n} ✨`,`${SITE}?d=${d}`,$('revGo'),null);
@@ -1120,8 +1145,8 @@ const VSBOX={new:['Share the sky','Can a friend beat your sky?','Challenge a fri
 function vsBox(kind){const who=VS?esc(VS.p[0].n||'your friend'):'',[hd,tx,bt]=VSBOX[kind].map(x=>x.replace('WHO',who));
  return `<div class="box"><h3>${hd}</h3><p>${tx}</p><div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="vsGo" class="primary">${bt}</button></div><p class="vsmsg" id="vsMsg2" aria-live="polite"></p></div>`}
 function vsWire(kind){if(!kind)return;const inp=$('vsName'),go=$('vsGo'),msg=$('vsMsg2');if(!inp||!go)return;
- inp.addEventListener('input',()=>{MYNAME=cleanName(inp.value);store.set('cn-name',MYNAME)});if(kind==='back'){inp.addEventListener('change',sendDuel);inp.addEventListener('input',()=>{$('bub').textContent=wonText()+'\n'+wonLink()})}
- go.onclick=()=>{MYNAME=cleanName(inp.value);store.set('cn-name',MYNAME);
+ inp.addEventListener('input',()=>{setName(inp.value)});if(kind==='back'){inp.addEventListener('change',sendDuel);inp.addEventListener('input',()=>{$('bub').textContent=wonText()+'\n'+wonLink()})}
+ go.onclick=()=>{setName(inp.value);
   if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}`;return}
   if(kind==='reply')return vsShare(`Your turn! Can you beat my sky? Constellation #${DAYN} ✨`,duelLink([meP()]),go,msg);
   if(kind==='new')return vsShare(`Can you beat my sky? Constellation #${DAYN} ✨`,duelLink([meP()]),go,msg);
@@ -1231,7 +1256,7 @@ function liveLobby(){const me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;if
  <div class="scenebox">${SCENERY}</div><div class="moonbox">${MOONSVG}</div></div>`;
  if(html===LV.last)return;LV.last=html;const focus=document.activeElement?.id==='vsName',val=$('vsName')?.value,msg=$('vsMsg2')?.textContent||'';
  prompt.innerHTML=html;if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}$('vsMsg2').textContent=msg;
- let nt=0;if($('vsName'))$('vsName').addEventListener('input',e=>{MYNAME=cleanName(e.target.value);store.set('cn-name',MYNAME);clearTimeout(nt);nt=setTimeout(()=>{liveSend({t:'name',n:MYNAME});const b=prompt.querySelector('.seat:not(.empty) b');if(b&&document.activeElement?.id==='vsName')b.textContent=MYNAME||'You'},400)});
+ let nt=0;if($('vsName'))$('vsName').addEventListener('input',e=>{setName(e.target.value);clearTimeout(nt);nt=setTimeout(()=>{liveSend({t:'name',n:MYNAME});const b=prompt.querySelector('.seat:not(.empty) b');if(b&&document.activeElement?.id==='vsName')b.textContent=MYNAME||'You'},400)});
  if($('lvGo'))$('lvGo').onclick=()=>{audio();sfx('blip');liveSend({t:'ready',on:!meR})};
  $('lvShare').onclick=()=>vsShare('Constellation live duel ✨',liveURL(),$('lvShare'),$('vsMsg2'));
  $('lvSolo').onclick=()=>location.href=location.pathname}

@@ -268,7 +268,7 @@ html.home .top .mark{visibility:hidden}
 .intro .menub{position:fixed!important;z-index:4!important;margin:0!important;top:calc(14px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));width:auto}
 .menub{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 13px;background:rgba(9,19,44,.7);border:1px solid rgba(169,183,214,.5);border-radius:8px;font:600 14px/1 var(--sans);color:#fff;text-shadow:none;cursor:pointer}.menub svg{width:14px;height:11px}.menub:hover{border-color:var(--gilt-hi)}
 html.home .top .snd{position:fixed!important;z-index:4;top:calc(14px + env(safe-area-inset-top))!important;left:max(16px,env(safe-area-inset-left))!important;right:auto!important;margin:0!important;min-height:36px;padding:0 13px;background:rgba(9,19,44,.7);border-color:rgba(169,183,214,.5);font:600 14px/1 var(--sans);color:#fff}
-.menubox h2{text-align:center}.menubox .row{justify-content:center}.moonbox{margin-top:46px}@media(max-width:620px) and (max-height:700px){.moonbox{margin-top:42px}}.menubox{outline:none}.mrow{--c:#a9b7f0;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;margin:0 0 12px;padding:13px 15px;text-align:left;text-decoration:none;background:rgba(255,255,255,.05);border:1.5px solid var(--c);border-radius:14px;box-shadow:0 8px 18px -10px rgba(0,0,0,.7);color:#fff;cursor:pointer}.mrow.c2{--c:#8fcbb0}.mrow.c3{--c:#e7a6c3}.mrow.c4{--c:#ecc874}
+.menubox h2{text-align:center}.menubox .row{justify-content:center}.moonbox{margin-top:46px}@media(max-width:620px) and (max-height:700px){.moonbox{margin-top:42px}}.menubox{outline:none}.mrow{--c:#a9b7f0;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;margin:0 0 12px;padding:13px 15px;text-align:left;text-decoration:none;background:rgba(255,255,255,.05);border:1.5px solid var(--c);border-radius:14px;box-shadow:0 8px 18px -10px rgba(0,0,0,.7);color:#fff;cursor:pointer}.mrow.c2{--c:#8fcbb0}.mrow.c3{--c:#e7a6c3}.mrow.c4{--c:#ecc874}.mrow.c5{--c:#c9b6f2}
 .mrow:hover{background:rgba(255,255,255,.11)}.mrow:active{transform:scale(.98)}.mrow svg{flex:none;width:28px;height:26px;color:var(--c)}.mt{flex:1;min-width:0}.mt b{display:block;font:600 19px/1.15 var(--serif);letter-spacing:.03em;color:var(--c)}.mt small{display:block;margin-top:5px;font:400 15px/1.3 var(--sans);color:#fff}.mrow img{flex:none;width:32px;height:auto;margin:0 -2px;image-rendering:pixelated;filter:brightness(1.9)}.mrow i{flex:none;font:normal 20px/1 var(--serif);color:var(--c)}
 .qsub{margin:4px 0 0;font-size:15px;color:var(--mist)}
 .bubble{overflow-wrap:anywhere;white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--mist);margin:14px 0 12px;user-select:all}
@@ -536,6 +536,14 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .si-ph{display:flex;align-items:center;justify-content:center;width:260px;height:40px;border-radius:20px;background:#fff;color:#3c4043;font:500 14px/1 system-ui,sans-serif;position:absolute}.si-g{position:relative}.si-gw{position:relative;z-index:1;display:flex;justify-content:center;opacity:0;transition:opacity .2s}.si-gw.on{opacity:1}
 .si .st-msg{text-align:center}.st-msg:empty{display:none}.si-fine{font-size:13px;line-height:1.4;color:var(--mist);margin:8px 0 6px!important}.si-alt{margin:0!important}
 .st-acct .si-g{margin-top:4px}
+/* settings: one row each, label left, control right */
+.set-r{display:flex;align-items:center;gap:12px;min-height:62px;box-sizing:border-box;padding:8px 0;border-top:1px solid var(--line)}#setBody>.set-r:first-child{border-top:0}.set-r>span,.set-r>label{flex:1;min-width:0;font:600 16px/1.25 var(--sans);color:var(--star)}.set-r label{cursor:pointer}
+.set-r small{display:block;margin-top:3px;font:400 14px/1.3 var(--sans);color:var(--mist)}.set-r.off>span{opacity:.6}.set-r>.set-e{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set-r #setNm{flex:0 1 178px;width:178px;min-width:0;box-sizing:border-box;height:44px;min-height:0;margin:0;padding:0 12px;font-size:16px}.set-r select{flex:none;height:40px}.set-r:not(:has(#remOn:checked)) select{display:none}.set-r button{flex:none;min-height:40px;margin:0;padding:0 16px;font-size:14px}
+.set-m{margin:0!important;padding:0 0 10px;font:400 14px/1.35 var(--sans)!important;color:var(--gilt-hi)!important}.set-m:empty{display:none}.set-g{border-top:1px solid var(--line);padding-top:16px;text-align:center}.set-g p{margin:0 0 12px!important;font:400 15px/1.4 var(--sans)!important;color:var(--mist)!important}.set-g .st-msg:empty{display:none}.set-d{margin:10px 0 0!important;text-align:center}.set-d button{font-size:14px!important}.set-x .rem{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.sw{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:46px;height:26px;min-height:0;margin:0;padding:0;border:0;cursor:pointer;background:#2a3e6c;border-radius:13px}.sw::after{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;transition:left .15s;background:var(--mist);border-radius:50%}.sw:checked{background:var(--gilt)}.sw:checked::after{left:24px;background:#1b1405}.sw:disabled{opacity:.5;cursor:default}.sw:focus-visible{outline:2px solid var(--gilt-hi);outline-offset:3px}
+.set-r #setNm{background:var(--ink);color:inherit;border:1px solid var(--line);border-radius:8px}.set-r select{padding:0 8px;background:var(--ink);color:inherit;border:1px solid var(--line);border-radius:8px;font:500 15px/1 var(--sans)}.setbox h2{text-align:center;margin-bottom:8px}.setbox>.row{justify-content:center;margin-top:18px}
+@media (max-height:600px){.menubox .mt small{display:none}}
 .rem{margin:0 0 12px;padding:12px 0 0;border-top:1px solid var(--line)}.rem-r{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.rem-c{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--star);cursor:pointer}.rem-c input{width:20px;height:20px;margin:0;accent-color:var(--gilt)}
 .rem select{min-height:38px;padding:0 10px;background:var(--plate);color:var(--star);border:1px solid var(--line);border-radius:8px;font:500 15px/1 var(--sans)}.rem p{margin:6px 0 0!important;font-size:13px!important;line-height:1.4;color:var(--mist)!important;text-align:center}.rem .st-msg{color:var(--gilt)!important}
 .dlgbox.pastbox{display:flex;flex-direction:column;overflow:hidden}.pastbox>h2,.pastbox>p,.pastbox>.row{flex:none}.pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
@@ -553,7 +561,7 @@ html.kb .dock{position:relative;z-index:6;transform:translateY(calc(-1 * var(--k
 .q3 .row{justify-content:center;align-items:center}.q3 .vsmsg{text-align:center}.cb{text-align:center}.cb .row,.cb p{justify-content:center}
 @media (max-width:520px){.q3 .row{flex-direction:column}.q3 .row button{width:min(100%,320px)}}
 html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!important}
-.intro .night{font-family:var(--serif);letter-spacing:.04em}.st-set{padding:0;margin-bottom:20px}.st-set>summary{list-style:none;cursor:pointer;padding:12px;font:500 15px/1.2 var(--serif);letter-spacing:.06em;text-transform:uppercase;color:#dfe6fa;display:flex;align-items:center;justify-content:center;gap:8px}.st-set>summary::-webkit-details-marker{display:none}.st-set>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}.st-set[open]>summary::after{transform:translateY(2px) rotate(-135deg)}.st-set[open]{padding:0 12px 12px}.st-set[open]>summary{margin:0 -12px}.intro .row.pair .begin{white-space:nowrap}@media (max-width:760px){.intro .row.pair{max-width:460px}.intro .row.pair>.begin{flex:1.75 1 0}.intro .row.pair>.duel{flex:1 1 0}.intro .row.pair .begin .bst4{display:none}.intro .row.pair .begin,.intro .row.pair .duel{padding-left:10px;padding-right:10px}}@media (max-width:420px){.intro .row.pair .begin,.intro .row.pair .duel{font-size:15px;letter-spacing:.03em}}.dlgbox.statbox{width:min(560px,100%);max-width:560px}.revempty #revH{text-align:center}.revempty .revicon{text-align:center;font-size:36px;line-height:1;margin:4px 0 12px;color:var(--gilt-hi)}.revempty .revcap{text-align:center!important;margin:0 0 6px!important}.revempty .revmsg{text-align:center;margin:0 auto 6px;max-width:32ch;line-height:1.5}.revempty>.row{display:flex!important;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px!important}
+.intro .night{font-family:var(--serif);letter-spacing:.04em}.intro .row.pair .begin{white-space:nowrap}@media (max-width:760px){.intro .row.pair{max-width:460px}.intro .row.pair>.begin{flex:1.75 1 0}.intro .row.pair>.duel{flex:1 1 0}.intro .row.pair .begin .bst4{display:none}.intro .row.pair .begin,.intro .row.pair .duel{padding-left:10px;padding-right:10px}}@media (max-width:420px){.intro .row.pair .begin,.intro .row.pair .duel{font-size:15px;letter-spacing:.03em}}.dlgbox.statbox{width:min(560px,100%);max-width:560px}.revempty #revH{text-align:center}.revempty .revicon{text-align:center;font-size:36px;line-height:1;margin:4px 0 12px;color:var(--gilt-hi)}.revempty .revcap{text-align:center!important;margin:0 0 6px!important}.revempty .revmsg{text-align:center;margin:0 auto 6px;max-width:32ch;line-height:1.5}.revempty>.row{display:flex!important;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px!important}
 /* a challenge page: Start is solid, below the observatory on the dark hill, so nothing shows through or behind its words */
 .intro.vsp .begin{background:#ecc874;color:#1b1405;border-color:rgba(255,240,200,.6);box-shadow:0 10px 28px -10px rgba(5,9,24,.9)}.intro.vsp .begin:hover{background:#f4d690}.intro.vsp .begin:active{background:#e0b95f}.intro.vsp .begin .bst4{fill:#1b1405}
 @media (min-height:521px){.intro.vsp>.row{order:1;margin-bottom:6px}.intro.vsp>.vsmsg{order:2;margin-bottom:12px}.intro.vsp>.links{order:3}}
@@ -628,7 +636,8 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
 <div class="dlg" id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="menuH"><div class="dlgbox menubox" tabindex="-1">
  <h2 id="menuH">Menu</h2>
  <button class="mrow c1" id="pastL"><svg viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg><span class="mt"><b>Past skies</b><small>Play earlier nights</small></span><i aria-hidden="true">▸</i></button>
- <button class="mrow c2" id="logB"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 5h2v4H0zM3 2h2v7H3zM6 0h2v9H6z" fill="currentColor"/></svg><span class="mt"><b><span id="acctL">Star chart</span></b><small>Stats, past answers, sign in</small></span><i aria-hidden="true">▸</i></button>
+ <button class="mrow c2" id="logB"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 5h2v4H0zM3 2h2v7H3zM6 0h2v9H6z" fill="currentColor"/></svg><span class="mt"><b><span id="acctL">Star chart</span></b><small>Stats and past answers</small></span><i aria-hidden="true">▸</i></button>
+ <button class="mrow c5" id="setB"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 1h9v1H0zM5 0h2v3H5zM0 4h9v1H0zM2 3h2v3H2zM0 7h9v1H0zM6 6h2v3H6z" fill="currentColor"/></svg><span class="mt"><b>Settings</b><small>Name, reminder, account</small></span><i aria-hidden="true">▸</i></button>
  <a class="mrow c3" id="menuBS" target="_blank" rel="noopener"><img src="icons/black-sheep.png" width="79" height="65" alt=""><span class="mt"><b>Black Sheep</b><small>Our other daily game</small></span><i aria-hidden="true">▸</i></a>
  <a class="mrow c4" id="menuTip" target="_blank" rel="noopener"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 0h1v1H2zM4 0h1v1H4zM0 2h7v5H0zM7 3h2v1H7zM8 4h1v1H8zM7 5h2v1H7zM1 7h5v1H1z" fill="currentColor"/></svg><span class="mt"><b>Buy me a coffee</b><small>Tips keep the sky free</small></span><i aria-hidden="true">▸</i></a>
  <div class="row"><button class="ghost" id="menuX">Close</button></div>
@@ -654,6 +663,11 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
   <h2 id="statsH">Star chart</h2>
   <div id="statBody"></div>
   <div class="row"><button class="primary" id="statsX">Close</button></div>
+</div></div>
+<div class="dlg" id="sets" hidden role="dialog" aria-modal="true" aria-labelledby="setH"><div class="dlgbox setbox">
+  <h2 id="setH">Settings</h2>
+  <div id="setBody"></div>
+  <div class="row"><button class="primary" id="setX">Close</button></div>
 </div></div>
 <div class="dlg" id="rev" hidden role="dialog" aria-modal="true" aria-labelledby="revH"><div class="dlgbox statbox revbox">
   <h2 id="revH">Tonight's sky</h2>
@@ -681,7 +695,7 @@ html.scr .world *,html.scr .dock *,html.scr .pips *{animation-play-state:paused!
  <h3>Privacy</h3>
  <p>Accounts are optional. No ads, no tracking cookies and no third-party analytics. Fonts and images are served from this site.</p>
  <p>Your browser keeps a few small items for this site: a random player ID made on your first visit, the name you type for a duel, whether sound is on or off, your nightly streak, the tag of the link you first arrived from (such as a newsletter), if any, and your stats: for each night you finish, your score and how many stars you lit in each topic. It does not keep your typed answers.</p>
- <p>If you sign in with Google (optional, from Star chart): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. One account covers Constellation and Black Sheep, so sign-in and stats are handled by sleepblacksheep.org. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. If you turn on Show my name, everyone who plays sees your first name whenever your score is in a night's top three, here and on Black Sheep; it is off unless you turn it on, and turning it off hides it everywhere. Otherwise you appear as Anonymous. Delete your account anytime from Star chart, which removes it and its stats from the server.</p>
+ <p>If you sign in with Google (optional, from Settings or Star chart): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. One account covers Constellation and Black Sheep, so sign-in and stats are handled by sleepblacksheep.org. We don't sell or share them. Google's sign-in script loads only when you open Settings or Star chart while signed out, and Google's privacy policy covers it. If you turn on Show my name, everyone who plays sees your player name whenever your score is in a night's top three, here and on Black Sheep; it is off unless you turn it on, and turning it off hides it everywhere. Otherwise you appear as Anonymous. Your player name is kept with the account so it follows you between devices and games. Delete your account anytime from Settings, which removes it and its stats from the server.</p>
  <p>Daily reminder (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
  <p>When you finish tonight's constellations, your total score, your link tag and your random player ID go to the server to rank the night's players and count which links bring players. The server also keeps which nights each random player ID finished, to count how many players come back. Each night's scores, and these records, are deleted 60 days later.</p>
  <p>In a live duel, the server receives your random player ID, your duel name, and the stars you light and the time you take on each constellation, so your friend can follow along. A duel room deletes itself two days after it is made. A duel link you send to a friend carries your name, your results and a scrambled ID made for that one night inside the link itself. A shared result's link carries your results and a scrambled ID made for that one night, but no name. The links themselves are not stored on the server.</p>
@@ -1540,7 +1554,7 @@ const allNights=()=>{const h=readHist(),pl=readPlayed(),n={...h};for(const [d,p]
 async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'cn',i:ME,n:withAns(nights||allNights())})});
  if(!r.ok)return false;const d=await r.json(),h=readHist();for(const [k,v] of Object.entries(d.n||{}))if(!h[k]||(!(h[k].r||[]).length&&(v.r||[]).length))h[k]=v;gset('hist',JSON.stringify(h));
  {const a=readAns();let ch=0;for(const [k,v] of Object.entries(d.n||{}))if(v&&v.a){const m=mergeAns(a[k],v.a);if(JSON.stringify(m)!==JSON.stringify(a[k])){a[k]=m;ch=1}}if(ch)writeAns(a)}
- if(Array.isArray(d.i))gset('ids',JSON.stringify(d.i));if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u))}return true}catch(e){return false}}
+ if(Array.isArray(d.i))gset('ids',JSON.stringify(d.i));if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u));await nameMerge()}return true}catch(e){return false}}
 // the first time you finish a night (tonight, a past sky or a duel): each constellation's topic, stars lit and stars in all
 // each night sent to the account carries the player's own answers too, so the review shows them on any device
 function withAns(n){const a=readAns(),o={};for(const [d,v] of Object.entries(n))o[d]=a[d]?{...v,a:a[d]}:v;return o}
@@ -1564,10 +1578,18 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  const chart=`<p class="st-lab">Points by night<span>tap a bar to see that night</span></p><div class="st-ch" id="stCh">${days.map(col).join('')}</div>`;
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>stars</span></div><div><b>${pctOf(tot)}%</b><span>lit</span></div></div>${trend}<p class="st-lab">Stars lit by topic<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}${chart}`}
 function acctHtml(){
- if(ACCT&&TOK())return `<details class="st-acct st-set"><summary>Settings</summary><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in, here and on Black Sheep.</p>${ACCT.n?`<div class="rem"><div class="rem-r"><label class="rem-c"><input type="checkbox" id="pubOn"${ACCT.pr?' checked':''}> Show my name</label></div><p class="rem-f">When you're in the nightly top three, everyone who plays sees <b>${esc(ACCT.n)}</b>. Off means Anonymous.</p></div>`:''}${remHtml()}<div class="row"><button class="ghost" id="stOut">Sign out</button><button class="ghost" id="stDel">Delete account</button></div><p class="st-msg" id="stMsg"></p></details>`;
- if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>${remHtml()}`;
- return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>${remHtml()}`}
+ if(signedIn())return '';
+ if(GCID)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p>${GBTN}</div>`;
+ return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them.</p></div>`}
+const GBTN='<div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p>';
 const signedIn=()=>!!(ACCT&&TOK());
+// the one name: friends see it in duels, everyone sees it in the top three if I turn that on. Signed in, it is kept with the account
+// for both games. nameq: changed here and not yet saved there
+let NAMET=0;
+function setName(v){MYNAME=cleanName(v);gset('name',MYNAME);if(!signedIn())return;gset('nameq','1');clearTimeout(NAMET);NAMET=setTimeout(()=>nameSync().catch(()=>{}),700)}
+async function nameSync(){clearTimeout(NAMET);const r=await acctApi('/api/me/name',{method:'POST',body:JSON.stringify({n:MYNAME})}),d=await r.json();if(r.ok||r.status===400)gdel('nameq');if(!r.ok)throw d.error;ACCT.pn=d.pn;ACCT.pr=d.pr;gset('acct',JSON.stringify(ACCT))}
+// after a sync the account's name wins, unless mine is newer or the account has none yet
+function nameMerge(){if(gget('nameq')==='1'||!ACCT.pn&&MYNAME)return nameSync().catch(()=>{});if(ACCT.pn&&ACCT.pn!==MYNAME){MYNAME=ACCT.pn;gset('name',MYNAME)}}
 // the home button beside Past skies (Sign in until signed in, then Star chart) opens the sign-in pitch when signed out, stats when signed in
 function acctBtn(){const b=$('acctL');if(!b)return;$('logB').onclick=()=>{menuClose();statsOpen()}}
 const GAME_ID='cn',GNAME='Constellation',REM_API=ACCT_API;
@@ -1605,16 +1627,33 @@ async function remDone(){if(!PUSH_OK||TOK()||gget('rem')!=='1')return;try{const 
 setTimeout(remRefresh,3000);
 let LOCALVIEW=false;
 function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent='Star chart';
- $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which systems you light up and which stay dark, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Cardiovascular</span><span class="st-bar"><i style="width:86%"></i></span><span class="st-v">86%<small>19/22</small></span></div><div class="st-row"><span class="st-n">Endocrine</span><span class="st-bar"><i style="width:61%"></i></span><span class="st-v">61%<small>11/18</small></span></div><div class="st-row low"><span class="st-n">Immune system</span><span class="st-bar"><i style="width:38%"></i></span><span class="st-v">38%<small>6/16</small></span></div></div><ul class="si-perks"><li>Stars lit by USMLE system, weakest first</li><li>Your points night by night</li><li>The same stats on your phone and laptop, here and on Black Sheep</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="linkbtn" id="stLocal">Not now, show stats from this browser</button></p>${remHtml()}</div>`:statsHtml()+acctHtml();
+ $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which systems you light up and which stay dark, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Cardiovascular</span><span class="st-bar"><i style="width:86%"></i></span><span class="st-v">86%<small>19/22</small></span></div><div class="st-row"><span class="st-n">Endocrine</span><span class="st-bar"><i style="width:61%"></i></span><span class="st-v">61%<small>11/18</small></span></div><div class="st-row low"><span class="st-n">Immune system</span><span class="st-bar"><i style="width:38%"></i></span><span class="st-v">38%<small>6/16</small></span></div></div><ul class="si-perks"><li>Stars lit by USMLE system, weakest first</li><li>Your points night by night</li><li>The same stats on your phone and laptop, here and on Black Sheep</li></ul>${GBTN}<p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="linkbtn" id="stLocal">Not now, show stats from this browser</button></p></div>`:statsHtml()+acctHtml();
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
- const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
- const pb=$('pubOn');if(pb)pb.onchange=()=>{sfx('blip');nameShow(pb.checked).catch(()=>{pb.checked=!pb.checked;msg('Could not change that right now. Try again later.')})};
- if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');gdel('ids');ACCT=null;statsRender()};
- if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This deletes your account and the stats saved with it, for both games. Stats in this browser stay.');return}
-  try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;gdel('tok');gdel('acct');gdel('ids');ACCT=null;statsRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
+ if($('gbtn'))gsiButton()}
+// ---------- settings: my name, the public top three, the reminder and the account. Opened from the menu ----------
+const pubNote=()=>!signedIn()?'Sign in first':MYNAME?'When you make the top three':'Add a name first';
+function setRender(){const si=signedIn(),can=si&&!!MYNAME;
+ $('setBody').innerHTML=`<label class="set-r"><span>Player name</span><input id="setNm" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false"></label><p class="set-m" id="setNf" aria-live="polite"></p>
+ <label class="set-r${can?'':' off'}"><span>Show name publicly<small id="pubF">${pubNote()}</small></span><input type="checkbox" class="sw" id="pubOn"${si&&ACCT.pr?' checked':''}${can?'':' disabled'}></label>
+ ${PUSH_OK?`<div class="set-r"><label for="remOn"><span>Daily reminder</span></label><select id="remH" aria-label="Reminder time">${REM_HRS.map(h=>`<option value="${h}"${h===remHr()?' selected':''}>${hrLab(h)}</option>`).join('')}</select><input type="checkbox" class="sw" id="remOn"${gget('rem')==='1'?' checked':''}></div><p class="set-m" id="remMsg" aria-live="polite"></p>`:`<div class="set-x">${remHtml()}</div>`}
+ ${si?`<div class="set-r"><span class="set-e">${esc(ACCT.e||'Signed in')}</span><button class="ghost" id="stOut">Sign out</button></div><p class="set-m" id="stMsg" aria-live="polite"></p><p class="set-d"><button class="linkbtn" id="stDel">Delete account</button></p>`:GCID?`<div class="set-g"><p>Sign in to keep your name and stats on every device.</p>${GBTN}</div>`:''}`;
+ const msg=t=>{const m=$('stMsg');if(m)m.textContent=t},nm=$('setNm'),nf=t=>{const e=$('setNf');if(e)e.textContent=t},pb=$('pubOn'),o=$('stOut'),dl=$('stDel');let nt=0;const done=()=>{nf('Saved');setTimeout(()=>{const e=$('setNf');if(e&&e.textContent==='Saved')e.textContent=''},1800)};
+ const save=async()=>{clearTimeout(nt);if(cleanName(nm.value)===MYNAME&&(!signedIn()||ACCT.pn===MYNAME))return;const was=ACCT&&ACCT.pn||'';setName(nm.value);if(!signedIn())return done();
+  try{await nameSync();done()}catch(e){if(e==='name'){MYNAME=was;gset('name',was);nf("That name can't be used. Try another.")}else return nf('Saved on this device. Your account updates when you are back online.')}
+  const c=!!MYNAME;pb.disabled=!c;pb.checked=!!ACCT.pr;pb.parentNode.classList.toggle('off',!c);$('pubF').textContent=pubNote();if(FLOCKT!==null)flock(FLOCKT)};
+ nm.addEventListener('input',()=>{nf('');clearTimeout(nt);nt=setTimeout(save,900)});nm.addEventListener('change',save);nm.addEventListener('keydown',e=>{if(e.key==='Enter')nm.blur()});
+ pb.onchange=()=>{sfx('blip');nameShow(pb.checked).catch(()=>{pb.checked=!pb.checked;$('pubF').textContent='Could not change that. Try again later.'})};
+ if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}acctGone();setRender()};
+ if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This also deletes the stats saved with it, for both games.');return}
+  try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;acctGone();setRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
  remWire();if($('gbtn'))gsiButton()}
-// Google's sign-in button loads only when a signed-out player opens their stats
+function acctGone(){['tok','acct','ids','nameq'].forEach(gdel);ACCT=null;if(FLOCKT!==null)flock(FLOCKT)}
+async function setOpen(){const x=$('cbRem');if(x){x.hidden=true;x.innerHTML=''}$('statBody').innerHTML='';setRender();$('sets').hidden=false;sfx('blip');$('setX').focus({preventScroll:true});
+ if(TOK()){const was=JSON.stringify(ACCT);await acctSync();if(!$('sets').hidden&&JSON.stringify(ACCT)!==was&&document.activeElement!==$('setNm'))setRender()}}
+function setClose(){$('sets').hidden=true;$('menuB')?.focus({preventScroll:true})}
+$('setX').onclick=setClose;$('sets').addEventListener('click',e=>{if(e.target.id==='sets')setClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sets').hidden)setClose()});$('setB').onclick=()=>{menuClose();setOpen()};
+// Google's sign-in button loads only when a signed-out player opens Settings or their stats
 let GSI=null;
 function gsiButton(){const el=$('gbtn');if(!el)return;
  GSI=GSI||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
@@ -1625,9 +1664,9 @@ function gsiButton(){const el=$('gbtn');if(!el)return;
  .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
 async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
  try{const r=await fetch(ACCT_API+'/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
-  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e,pr:d.pr};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();statsRender();if(FLOCKT!==null)flock(FLOCKT)}
+  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e,pn:d.pn,pr:d.pr};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();$('sets').hidden?statsRender():setRender();if(FLOCKT!==null)flock(FLOCKT)}
  catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
-async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
+async function statsOpen(){LOCALVIEW=false;$('setBody').innerHTML='';statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
  if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
 function statsClose(){$('stats').hidden=true;acctBtn();const l=$('menuB');if(l)l.focus({preventScroll:true})}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
@@ -1647,7 +1686,7 @@ function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 let FLOCKT=null,FLOCKW; // my total on the results page, and what this night's saved total was before it
-async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed()[NIGHT];FLOCKT=tot;const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?cleanName(ACCT.n):'';
+async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed()[NIGHT];FLOCKT=tot;const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?ACCT.pn||'':'';
  let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
  const el=$('flP');if(!el)return;const h=d&&Array.isArray(d.h)?d.h.slice():null,past=NIGHT!==TODAY;if(!h||past&&!h.some(Boolean)){$('flock').style.display='none';return}
  const c=Number.isInteger(d.me)?d.me:past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
@@ -1657,10 +1696,10 @@ async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed
  $('flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers`:`You're the first stargazer`)+(past?'':' tonight');
  el.innerHTML=podRow(l,x=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x)}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></div>`);
  // in the top three without a name showing: offer to show it
- const ask=!pr&&l.some(x=>x.me)&&(nm||!signedIn()&&GCID);$('flS').innerHTML=ask?`<button class="linkbtn" id="flN">${nm?`Show my name, ${esc(nm)}`:'Sign in to show your name'}</button>`:'';
- if(ask)$('flN').onclick=()=>{sfx('blip');nm?nameShow(true).catch(()=>{$('flS').textContent='Could not do that right now. Try again later.'}):statsOpen()}}
-// show or hide my first name in the public top three, in both games
-async function nameShow(on){const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKT!==null)flock(FLOCKT)}
+ const ask=!pr&&l.some(x=>x.me)&&(signedIn()||GCID);$('flS').innerHTML=ask?`<button class="linkbtn" id="flN">${signedIn()?'Show my name'+(MYNAME?', '+esc(MYNAME):''):'Sign in to show your name'}</button>`:'';
+ if(ask)$('flN').onclick=()=>{sfx('blip');signedIn()&&MYNAME?nameShow(true).catch(()=>setOpen()):setOpen()}}
+// show or hide my name in the public top three, in both games
+async function nameShow(on){if(on&&ACCT.pn!==MYNAME)await nameSync();const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKT!==null)flock(FLOCKT)}
 
 /* ---------- results ---------- */
 // (the star rows live on the results page)
@@ -1745,7 +1784,7 @@ function revChal(d){const a=readAns()[d],n=dayNum(d),N=PER_NIGHT,ok=r=>Array.isA
  const mine=a&&a.h?(ok(a.r)?a.r:((Array.isArray(a.d)?a.d:[]).find(e=>ok(e.m))||{}).m):null,pts=readPlayed()[d]??(readHist()[d]||{}).p;if(!mine&&pts==null)return;
  const x=$('revX'),row=x.closest('.row'),w=document.createElement('div'),b=document.createElement('button');w.id='revCh';w.className='revch';b.id='revGo';b.className='primary';b.innerHTML='Challenge<span class="revaf"> a friend</span>';
  w.innerHTML=`${MYNAME||!mine?'':'<input id="revNm" hidden maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">'}<p class="vsmsg" id="revMsg" aria-live="polite">${mine?'':"Answers weren't saved for this night, so no comparison after."}</p>`;
- row.prepend(w);x.before(b);x.classList.add('ghost');x.classList.remove('primary');const nm=$('revNm');if(nm)nm.addEventListener('input',()=>{MYNAME=cleanName(nm.value);store.set('cn-name',MYNAME)});
+ row.prepend(w);x.before(b);x.classList.add('ghost');x.classList.remove('primary');const nm=$('revNm');if(nm)nm.addEventListener('input',()=>{setName(nm.value)});
  if(nm)nm.addEventListener('keydown',e=>{if(e.key==='Enter')$('revGo').click()});
  $('revGo').onclick=()=>{if(nm&&nm.hidden){sfx('blip');nm.hidden=false;$('revGo').textContent='Send';nm.focus();return} // no name yet: the first tap asks for one, the next sends
   if(!mine)return vsShare(`Can you beat my ${pts} pts? Constellation #${n} ✨`,`${SITE}?d=${d}`,$('revGo'),null);
@@ -1822,8 +1861,8 @@ const VSBOX={new:['Share the sky','Can a friend beat your sky?','Challenge a fri
 function vsBox(kind){const who=VS?esc(VS.p[0].n||'your friend'):'',[hd,tx,bt]=VSBOX[kind].map(x=>x.replace('WHO',who));
  return `<div class="box"><h3>${hd}</h3><p>${tx}</p><div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="vsGo" class="primary">${bt}</button></div><p class="vsmsg" id="vsMsg2" aria-live="polite"></p></div>`}
 function vsWire(kind){if(!kind)return;const inp=$('vsName'),go=$('vsGo'),msg=$('vsMsg2');if(!inp||!go)return;
- inp.addEventListener('input',()=>{MYNAME=cleanName(inp.value);store.set('cn-name',MYNAME)});if(kind==='back'){inp.addEventListener('change',sendDuel);inp.addEventListener('input',()=>{$('bub').textContent=wonText()+'\n'+wonLink()})}
- go.onclick=()=>{MYNAME=cleanName(inp.value);store.set('cn-name',MYNAME);
+ inp.addEventListener('input',()=>{setName(inp.value)});if(kind==='back'){inp.addEventListener('change',sendDuel);inp.addEventListener('input',()=>{$('bub').textContent=wonText()+'\n'+wonLink()})}
+ go.onclick=()=>{setName(inp.value);
   if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}`;return}
   if(kind==='reply')return vsShare(`Your turn! Can you beat my sky? Constellation #${DAYN} ✨`,duelLink([meP()]),go,msg);
   if(kind==='new')return vsShare(`Can you beat my sky? Constellation #${DAYN} ✨`,duelLink([meP()]),go,msg);
@@ -1933,7 +1972,7 @@ function liveLobby(){const me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;if
  <div class="scenebox">${SCENERY}</div><div class="moonbox">${MOONSVG}</div></div>`;
  if(html===LV.last)return;LV.last=html;const focus=document.activeElement?.id==='vsName',val=$('vsName')?.value,msg=$('vsMsg2')?.textContent||'';
  prompt.innerHTML=html;if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}$('vsMsg2').textContent=msg;
- let nt=0;if($('vsName'))$('vsName').addEventListener('input',e=>{MYNAME=cleanName(e.target.value);store.set('cn-name',MYNAME);clearTimeout(nt);nt=setTimeout(()=>{liveSend({t:'name',n:MYNAME});const b=prompt.querySelector('.seat:not(.empty) b');if(b&&document.activeElement?.id==='vsName')b.textContent=MYNAME||'You'},400)});
+ let nt=0;if($('vsName'))$('vsName').addEventListener('input',e=>{setName(e.target.value);clearTimeout(nt);nt=setTimeout(()=>{liveSend({t:'name',n:MYNAME});const b=prompt.querySelector('.seat:not(.empty) b');if(b&&document.activeElement?.id==='vsName')b.textContent=MYNAME||'You'},400)});
  if($('lvGo'))$('lvGo').onclick=()=>{audio();sfx('blip');liveSend({t:'ready',on:!meR})};
  $('lvShare').onclick=()=>vsShare('Constellation live duel ✨',liveURL(),$('lvShare'),$('vsMsg2'));
  $('lvSolo').onclick=()=>location.href=location.pathname}
