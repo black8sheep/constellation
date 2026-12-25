@@ -1059,9 +1059,11 @@ function revMode(empty,d){['revCh','revGo'].forEach(i=>{const e=$(i);if(e)e.remo
 function revChal(d){const a=readAns()[d],n=dayNum(d),N=PER_NIGHT,ok=r=>Array.isArray(r)&&r.length===N;
  const mine=a&&a.h?(ok(a.r)?a.r:((Array.isArray(a.d)?a.d:[]).find(e=>ok(e.m))||{}).m):null,pts=readPlayed()[d]??(readHist()[d]||{}).p;if(!mine&&pts==null)return;
  const x=$('revX'),row=x.closest('.row'),w=document.createElement('div'),b=document.createElement('button');w.id='revCh';w.className='revch';b.id='revGo';b.className='primary';b.innerHTML='Challenge<span class="revaf"> a friend</span>';
- w.innerHTML=`${MYNAME||!mine?'':'<input id="revNm" maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">'}<p class="vsmsg" id="revMsg" aria-live="polite">${mine?'':"Answers weren't saved for this night, so no comparison after."}</p>`;
+ w.innerHTML=`${MYNAME||!mine?'':'<input id="revNm" hidden maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">'}<p class="vsmsg" id="revMsg" aria-live="polite">${mine?'':"Answers weren't saved for this night, so no comparison after."}</p>`;
  row.prepend(w);x.before(b);x.classList.add('ghost');x.classList.remove('primary');const nm=$('revNm');if(nm)nm.addEventListener('input',()=>{MYNAME=cleanName(nm.value);store.set('cn-name',MYNAME)});
- $('revGo').onclick=()=>{if(!mine)return vsShare(`Can you beat my ${pts} pts? Constellation #${n} ✨`,`${SITE}?d=${d}`,$('revGo'),null);
+ if(nm)nm.addEventListener('keydown',e=>{if(e.key==='Enter')$('revGo').click()});
+ $('revGo').onclick=()=>{if(nm&&nm.hidden){sfx('blip');nm.hidden=false;$('revGo').textContent='Send';nm.focus();return} // no name yet: the first tap asks for one, the next sends
+  if(!mine)return vsShare(`Can you beat my ${pts} pts? Constellation #${n} ✨`,`${SITE}?d=${d}`,$('revGo'),null);
   vsShare(`Can you beat my sky? Constellation #${n} ✨`,`${SITE}?c=${packD([{i:nightId(d),n:MYNAME,r:mine.map(([m,k])=>[+m||0,0,+k||3])}],n,a.h)}`,$('revGo'),$('revMsg'))}}
 function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null){
  $('revH').textContent=d===TODAY?"Tonight's sky":`Night ${dayNum(d)}`;revMode(true,d);
