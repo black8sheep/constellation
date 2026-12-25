@@ -796,7 +796,7 @@ function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDa
  $('pastList').innerHTML=row(TODAY,'./','Tonight')+pastDays().map(d=>row(d,'./?d='+d)).join('');
  $('past').hidden=false;sfx('blip');$('pastX').focus({preventScroll:true})}
 // the home page's menu: everything that isn't tonight's sky
-function menuOpen(){acctBtn();$('menu').hidden=false;sfx('blip');$('menu').querySelector('.dlgbox').focus({preventScroll:true})}
+function menuOpen(){acctBtn();$('rankB').hidden=myPts()==null;$('menu').hidden=false;sfx('blip');$('menu').querySelector('.dlgbox').focus({preventScroll:true})}
 function menuClose(){$('menu').hidden=true;$('menuB')?.focus({preventScroll:true})}
 $('menuBS').href=SIB_URL;$('menuTip').href=COFFEE_URL;$('menuX').onclick=menuClose;$('pastL').onclick=()=>{menuClose();pastOpen()};
 $('menu').addEventListener('click',e=>{if(e.target.id==='menu')menuClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)menuClose()});
@@ -922,14 +922,14 @@ function setRender(){const si=signedIn(),can=si&&!!MYNAME;
  const msg=t=>{const m=$('stMsg');if(m)m.textContent=t},nm=$('setNm'),nf=t=>{const e=$('setNf');if(e)e.textContent=t},pb=$('pubOn'),o=$('stOut'),dl=$('stDel');let nt=0;const done=()=>{nf('Saved');setTimeout(()=>{const e=$('setNf');if(e&&e.textContent==='Saved')e.textContent=''},1800)};
  const save=async()=>{clearTimeout(nt);if(cleanName(nm.value)===MYNAME&&(!signedIn()||ACCT.pn===MYNAME))return;const was=ACCT&&ACCT.pn||'';setName(nm.value);if(!signedIn())return done();
   try{await nameSync();done()}catch(e){if(e==='name'){MYNAME=was;gset('name',was);nf("That name can't be used. Try another.")}else return nf('Saved on this device. Your account updates when you are back online.')}
-  const c=!!MYNAME;pb.disabled=!c;pb.checked=!!ACCT.pr;pb.parentNode.classList.toggle('off',!c);$('pubF').textContent=pubNote();if(FLOCKT!==null)flock(FLOCKT)};
+  const c=!!MYNAME;pb.disabled=!c;pb.checked=!!ACCT.pr;pb.parentNode.classList.toggle('off',!c);$('pubF').textContent=pubNote();if(FLOCKR)FLOCKR()};
  nm.addEventListener('input',()=>{nf('');clearTimeout(nt);nt=setTimeout(save,900)});nm.addEventListener('change',save);nm.addEventListener('keydown',e=>{if(e.key==='Enter')nm.blur()});
  pb.onchange=()=>{sfx('blip');nameShow(pb.checked).catch(()=>{pb.checked=!pb.checked;$('pubF').textContent='Could not change that. Try again later.'})};
  if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}acctGone();setRender()};
  if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This also deletes the stats saved with it, for both games.');return}
   try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;acctGone();setRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
  remWire();if($('gbtn'))gsiButton()}
-function acctGone(){['tok','acct','ids','nameq'].forEach(gdel);ACCT=null;if(FLOCKT!==null)flock(FLOCKT)}
+function acctGone(){['tok','acct','ids','nameq'].forEach(gdel);ACCT=null;if(FLOCKR)FLOCKR()}
 let SETMENU; // Settings came from the menu, so closing it goes back there (from the results page it goes back to the results)
 async function setOpen(menu){SETMENU=menu;const x=$('cbRem');if(x){x.hidden=true;x.innerHTML=''}$('statBody').innerHTML='';setRender();$('sets').hidden=false;sfx('blip');$('setX').focus({preventScroll:true});
  if(TOK()){const was=JSON.stringify(ACCT);await acctSync();if(!$('sets').hidden&&JSON.stringify(ACCT)!==was&&document.activeElement!==$('setNm'))setRender()}}
@@ -946,7 +946,7 @@ function gsiButton(){const el=$('gbtn');if(!el)return;
  .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
 async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
  try{const r=await fetch(ACCT_API+'/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
-  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e,pn:d.pn,pr:d.pr};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();$('sets').hidden?statsRender():setRender();if(FLOCKT!==null)flock(FLOCKT)}
+  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e,pn:d.pn,pr:d.pr};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();$('sets').hidden?statsRender():setRender();if(FLOCKR)FLOCKR()}
  catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
 async function statsOpen(){LOCALVIEW=false;$('setBody').innerHTML='';statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
  if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
@@ -967,30 +967,43 @@ function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
   (DUEL?'':'<p class="cb-p"><button class="linkbtn" id="cbR">'+(PUSH_OK?'🔔':'📅')+' Daily reminder</button></p><div id="cbRem" hidden></div>');
  const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
-let FLOCKT=null,FLOCKW; // my total on the results page, and what this night's saved total was before it
-async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed()[NIGHT];FLOCKT=tot;const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?ACCT.pn||'':'';
- let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u+'?s='+tot);if(r.ok)d=await r.json()}catch(e){}
- const el=$('flP');if(!el)return;const h=d&&Array.isArray(d.h)?d.h.slice():null,past=NIGHT!==TODAY;if(!h||past&&!h.some(Boolean)){$('flock').style.display='none';return}
- const c=Number.isInteger(d.me)?d.me:past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
+const FLOCKH='<div class="flock" id="flock"><p class="ft" id="flT">&nbsp;</p><div class="pod" id="flP"></div><ol class="fll" id="flL" tabindex="0" aria-label="Ranking from 4th place" hidden></ol><p class="fs" id="flS"></p></div>';
+let FLOCKW,FLOCKR=null,MYRANK=''; // what this night's saved total was before this page's results; draws the ranking again; my place, for the challenge text
+// tonight's score as the ranking counts it: the one the server kept from this browser, or else the saved one (played on another device)
+const counted=()=>{try{const a=JSON.parse(gget('cnt'));return Array.isArray(a)&&a[0]===TODAY&&Number.isInteger(a[1])?a[1]:null}catch(e){return null}};
+const myPts=()=>counted()??readPlayed()[TODAY]??(readHist()[TODAY]||{}).p??null;
+const rankLine=(rank,n)=>n>1?`Ranked ${ord(rank)} of ${n.toLocaleString()} stargazers`:'';
+// the ranking of everyone: on the results page, or opened from the menu (view), which counts nobody anew
+async function flock(tot,root,view){const at0=q=>root.querySelector(q);if(!at0('#flP'))return;if(!FLOCKR)FLOCKW=readPlayed()[NIGHT];FLOCKR=()=>flock(tot,root,view);const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?ACCT.pn||'':'',night=view?TODAY:NIGHT;
+ let d=null;try{const u='/api/scores/'+night,r=(view?counted()!=null:NIGHT===TODAY&&!SELF)?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u+'?s='+tot);if(r.ok)d=await r.json()}catch(e){}
+ const el=at0('#flP');if(!el)return;const h=d&&Array.isArray(d.h)?d.h.slice():null,past=night!==TODAY;if(!h||past&&!h.some(Boolean)){at0('#flock').style.display='none';if(view)view();return}
+ if(!past&&Number.isInteger(d.me))gset('cnt',JSON.stringify([TODAY,d.me]));
+ const c=Number.isInteger(d.me)?d.me:view?(SELF?-1:tot):past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
  const who=(Array.isArray(d.who)?d.who:[]).map(x=>({t:+x.s||0,n:cleanName(x.n)})),mine=pr?who.findIndex(x=>x.t===c&&x.n===nm):-1;if(mine>=0)who.splice(mine,1);
  // everyone, best first, me ahead of those level with me. Tied players share a place
  const all=[];for(let t=Math.max(h.length-1,tot);t>=0;t--){if(t===tot)all.push({t,me:true});const w=who.filter(x=>x.t===t);for(let i=0;i<(h[t]||0);i++)all.push({t,n:(w[i]||{}).n})}
- all.forEach((x,i)=>x.rank=i&&all[i-1].t===x.t?all[i-1].rank:i+1);const n=all.length,at=all.findIndex(x=>x.me),rank=all[at].rank,l=all.slice(0,3);
- $('flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers`:`You're the first stargazer`)+(past?'':' tonight');
+ all.forEach((x,i)=>x.rank=i&&all[i-1].t===x.t?all[i-1].rank:i+1);const n=all.length,at=all.findIndex(x=>x.me),rank=all[at].rank,l=all.slice(0,3);if(!view)MYRANK=rankLine(rank,n);
+ at0('#flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers`:`You're the first stargazer`)+(past?'':' tonight');
  el.innerHTML=podRow(l,x=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x)}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></div>`);
  // everyone after the top three: a short list that scrolls, opened at my place (on a very busy night, the 300 players around me)
- const L=$('flL'),a0=Math.max(3,Math.min(at-150,n-300));L.hidden=n<4;L.innerHTML=all.slice(a0,a0+300).map(x=>`<li class="${x.me?'me':x.n?'':'anon'}"><span class="fmp">${ord(x.rank)}</span><b class="rkw">${x.me?`<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="${STAR8}"/></svg>You`:esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></li>`).join('');
+ const L=at0('#flL'),a0=Math.max(3,Math.min(at-150,n-300));L.hidden=n<4;L.innerHTML=all.slice(a0,a0+300).map(x=>`<li class="${x.me?'me':x.n?'':'anon'}"><span class="fmp">${ord(x.rank)}</span><b class="rkw">${x.me?`<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="${STAR8}"/></svg>You`:esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></li>`).join('');
  const my=L.querySelector('.me');if(my){L.scrollTop=my.offsetTop-(L.clientHeight-my.offsetHeight)/2}
  // in the top three without a name showing: offer to show it
- const ask=!pr&&l.some(x=>x.me)&&(signedIn()||GCID);$('flS').innerHTML=ask?`<button class="linkbtn" id="flN">${signedIn()?'Show my name'+(MYNAME?', '+esc(MYNAME):''):'Sign in to show your name'}</button>`:'';
- if(ask)$('flN').onclick=()=>{sfx('blip');signedIn()&&MYNAME?nameShow(true).catch(()=>setOpen()):setOpen()}}
+ const ask=!pr&&l.some(x=>x.me)&&(signedIn()||GCID);at0('#flS').innerHTML=ask?`<button class="linkbtn" id="flN">${signedIn()?'Show my name'+(MYNAME?', '+esc(MYNAME):''):'Sign in to show your name'}</button>`:'';
+ const sets=()=>{if(view)$('rk').hidden=true;setOpen(!!view)};if(ask)at0('#flN').onclick=()=>{sfx('blip');signedIn()&&MYNAME?nameShow(true).catch(sets):sets()}}
 // show or hide my name in the nightly ranking, in both games
-async function nameShow(on){if(on&&ACCT.pn!==MYNAME)await nameSync();const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKT!==null)flock(FLOCKT)}
+// from the menu, once tonight is played. Closing it goes back to the menu, like Settings
+function rankOpen(){const b=$('rkB');b.innerHTML=FLOCKH;$('rk').hidden=false;sfx('blip');$('rkX').focus({preventScroll:true});flock(myPts(),b,()=>{b.innerHTML='<p class="revmsg">Couldn\'t load the ranking. Check your connection and try again.</p>'})}
+function rankClose(){$('rk').hidden=true;$('rkB').innerHTML='';menuOpen()}
+$('rankB').onclick=()=>{menuClose();rankOpen()};$('rkX').onclick=rankClose;$('rk').addEventListener('click',e=>{if(e.target.id==='rk')rankClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rk').hidden)rankClose()});
+// my place on an earlier night, for a challenge sent from the Star chart
+async function nightRank(d,s){try{const r=await fetch('/api/scores/'+d),h=r.ok&&(await r.json()).h;if(!Array.isArray(h)||!h.some(Boolean))return '';return rankLine(h.reduce((t,c,i)=>i>s?t+c:t,1),h.reduce((a,b)=>a+b,0)+(h[s]?0:1))}catch(e){return ''}}
+async function nameShow(on){if(on&&ACCT.pn!==MYNAME)await nameSync();const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKR)FLOCKR()}
 
 /* ---------- results ---------- */
 // (the star rows live on the results page)
 // after a friend's challenge: nothing about how it went, the link shows who won
-const wonText=()=>'I finished your Constellation challenge. See who won ✨';
+const dareText=(n,rank)=>`Can you beat my sky? Constellation #${n} ✨${rank?'\n'+rank:''}`,wonText=()=>'I finished your Constellation challenge. See who won ✨';
 function wonLink(){const me=meP(),t=VS.p[0],them={...t,i:VS.hid?t.i:hashId(t.i)};return duelLink([them,me])}
 
 function end(){const solo=!VS||MINE; // my own night, not one played against a friend's link
@@ -1014,14 +1027,14 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
   <div class="tally"><div><b>${tot}</b><span>points</span></div><div><b>${doneOf(S.res)}/${P.length}</b><span>constellations</span></div><div><b>${starsOf(S.res)}</b><span>of ${P.reduce((t,c)=>t+c.s.length,0)} stars</span></div></div>
   <div class="rows">${S.res.map((r,i)=>`<div class="srow${r.m===full(r.n)?' done':''}"><span class="st">${'★'.repeat(pop(r.m))}<i>${'☆'.repeat(r.n-pop(r.m))}</i></span><span class="nm">${esc(P[i].c)}</span></div>`).join('')}</div>
  </div>
- <div class="panel q q2"><div class="flock" id="flock"><p class="ft" id="flT">&nbsp;</p><div class="pod" id="flP"></div><ol class="fll" id="flL" tabindex="0" aria-label="Ranking from 4th place" hidden></ol><p class="fs" id="flS"></p></div><div class="cb" id="cb"></div>
+ <div class="panel q q2">${FLOCKH}<div class="cb" id="cb"></div>
 </div>
 ${side?`<div class="panel q q4">${side}</div>`:''}
  </div>
  <div class="row endhome"><button class="ghost" id="again">${DONE?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div>
  <section class="review" id="review"><h2>Every constellation</h2>${rvList(S.res)}</section>${ENDLINKS}`;
  rvWire(R,S.res);saveAns();
- flock(tot);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
+ MYRANK='';flock(tot,R);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,mn(S.res),VS.p[0].r.map(([m,,n])=>[m,n]),VSSAME);recordHist(tot);comeBack();
  vsWire(!side?'':ch?'back':solo?'new':'reply');if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();
  $('again').onclick=()=>{if(VS||LIVE||newDay())location.href=location.pathname;else{S.i=0;S.res=[];intro();scrollTo(0,0)}};
  }
@@ -1060,14 +1073,14 @@ function revMode(empty,d){['revCh','revGo'].forEach(i=>{const e=$(i);if(e)e.remo
 // a played night can be sent to a friend from its review, as a challenge with that night's saved answers. A night whose answers
 // were never saved has only its points, so its link opens the night to play, with no comparison after
 function revChal(d){const a=readAns()[d],n=dayNum(d),N=PER_NIGHT,ok=r=>Array.isArray(r)&&r.length===N;
- const mine=a&&a.h?(ok(a.r)?a.r:((Array.isArray(a.d)?a.d:[]).find(e=>ok(e.m))||{}).m):null,pts=readPlayed()[d]??(readHist()[d]||{}).p;if(!mine&&pts==null)return;
+ const mine=a&&a.h?(ok(a.r)?a.r:((Array.isArray(a.d)?a.d:[]).find(e=>ok(e.m))||{}).m):null,pts=readPlayed()[d]??(readHist()[d]||{}).p;if(!mine&&pts==null)return;let rank='';if(pts!=null)nightRank(d,pts).then(x=>rank=x);
  const x=$('revX'),row=x.closest('.row'),w=document.createElement('div'),b=document.createElement('button');w.id='revCh';w.className='revch';b.id='revGo';b.className='primary';b.innerHTML='Challenge<span class="revaf"> a friend</span>';
  w.innerHTML=`${MYNAME||!mine?'':'<input id="revNm" hidden maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">'}<p class="vsmsg" id="revMsg" aria-live="polite">${mine?'':"Answers weren't saved for this night, so no comparison after."}</p>`;
  row.prepend(w);x.before(b);x.classList.add('ghost');x.classList.remove('primary');const nm=$('revNm');if(nm)nm.addEventListener('input',()=>{setName(nm.value)});
  if(nm)nm.addEventListener('keydown',e=>{if(e.key==='Enter')$('revGo').click()});
  $('revGo').onclick=()=>{if(nm&&nm.hidden){sfx('blip');nm.hidden=false;$('revGo').textContent='Send';nm.focus();return} // no name yet: the first tap asks for one, the next sends
   if(!mine)return vsShare(`Can you beat my ${pts} pts? Constellation #${n} ✨`,`${SITE}?d=${d}`,$('revGo'),null);
-  vsShare(`Can you beat my sky? Constellation #${n} ✨`,`${SITE}?c=${packD([{i:nightId(d),n:MYNAME,r:mine.map(([m,k])=>[+m||0,0,+k||3])}],n,a.h)}`,$('revGo'),$('revMsg'))}}
+  vsShare(dareText(n,rank),`${SITE}?c=${packD([{i:nightId(d),n:MYNAME,r:mine.map(([m,k])=>[+m||0,0,+k||3])}],n,a.h)}`,$('revGo'),$('revMsg'))}}
 function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null){
  $('revH').textContent=d===TODAY?"Tonight's sky":`Night ${dayNum(d)}`;revMode(true,d);
  $('revBody').innerHTML=`<p class="revicon" aria-hidden="true">✦</p><p class="revcap">${d===TODAY?'Tonight':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p><p class="revmsg">${d===TODAY?"You haven't played tonight yet. Its constellations show here once you do.":"You haven't played this night yet. Play it to see its constellations, stars and pearls here."}</p>`;
@@ -1140,8 +1153,8 @@ function vsWire(kind){if(!kind)return;const inp=$('vsName'),go=$('vsGo'),msg=$('
  inp.addEventListener('input',()=>{setName(inp.value)});if(kind==='back')inp.addEventListener('change',sendDuel);
  go.onclick=()=>{setName(inp.value);
   if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}`;return}
-  if(kind==='reply')return vsShare(`Your turn! Can you beat my sky? Constellation #${DAYN} ✨`,duelLink([meP()]),go,msg);
-  if(kind==='new')return vsShare(`Can you beat my sky? Constellation #${DAYN} ✨`,duelLink([meP()]),go,msg);
+  if(kind==='reply')return vsShare('Your turn! '+dareText(DAYN,MYRANK),duelLink([meP()]),go,msg);
+  if(kind==='new')return vsShare(dareText(DAYN,MYRANK),duelLink([meP()]),go,msg);
   vsShare(wonText(),wonLink(),go,msg)}}
 function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
  // copy first, inside the tap and without waiting: the share sheet still opens from the tap, and the link is a backup
