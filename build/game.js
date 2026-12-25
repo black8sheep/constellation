@@ -813,7 +813,6 @@ $('home').onclick=e=>{if(S.phase==='ask'||S.phase==='reveal'){if(!confirm('Leave
 /* ---------- the field: my place among everyone who played the same 5 ----------
    The worker keeps one histogram per night (a slot per point, 0 to 500); each player counts once, with their first night.
    It holds scores, not names: a first name shows only for a signed-in player who chose to show it, everyone else is Anonymous. */
-const placeOf=(h,s)=>h.reduce((t,c,i)=>i>s?t+c:t,1); // h: everyone else's scores
 const ENDLINKS=`<div class="endlinks"><a href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="pic" aria-hidden="true">☕</span><span>Buy me a coffee</span></a><a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><span class="pic" aria-hidden="true"><img src="icons/black-sheep.png" width="79" height="65" alt=""></span><span>Black Sheep</span></a></div>`;
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('cn-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('cn-'+k,v)}catch(e){}};
@@ -867,7 +866,7 @@ function acctHtml(){
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them.</p></div>`}
 const GBTN='<div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p>';
 const signedIn=()=>!!(ACCT&&TOK());
-// the one name: friends see it in duels, everyone sees it in the top three if I turn that on. Signed in, it is kept with the account
+// the one name: friends see it in duels, everyone sees it in the nightly ranking if I turn that on. Signed in, it is kept with the account
 // for both games. nameq: changed here and not yet saved there
 let NAMET=0;
 function setName(v){MYNAME=cleanName(v);gset('name',MYNAME);if(!signedIn())return;gset('nameq','1');clearTimeout(NAMET);NAMET=setTimeout(()=>nameSync().catch(()=>{}),700)}
@@ -915,8 +914,8 @@ function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('st
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
  if($('gbtn'))gsiButton()}
-// ---------- settings: my name, the public top three, the reminder and the account. Opened from the menu ----------
-const pubNote=()=>!signedIn()?'Sign in first':MYNAME?'When you make the top three':'Add a name first';
+// ---------- settings: my name, the public ranking, the reminder and the account. Opened from the menu ----------
+const pubNote=()=>!signedIn()?'Sign in first':MYNAME?'In the nightly ranking':'Add a name first';
 function setRender(){const si=signedIn(),can=si&&!!MYNAME;
  $('setBody').innerHTML=`<label class="set-r"><span>Player name</span><input id="setNm" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false"></label><p class="set-m" id="setNf" aria-live="polite"></p>
  <label class="set-r${can?'':' off'}"><span>Show name publicly<small id="pubF">${pubNote()}</small></span><input type="checkbox" class="sw" id="pubOn"${si&&ACCT.pr?' checked':''}${can?'':' disabled'}></label>
@@ -971,18 +970,22 @@ function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 let FLOCKT=null,FLOCKW; // my total on the results page, and what this night's saved total was before it
 async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed()[NIGHT];FLOCKT=tot;const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?ACCT.pn||'':'';
- let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
+ let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u+'?s='+tot);if(r.ok)d=await r.json()}catch(e){}
  const el=$('flP');if(!el)return;const h=d&&Array.isArray(d.h)?d.h.slice():null,past=NIGHT!==TODAY;if(!h||past&&!h.some(Boolean)){$('flock').style.display='none';return}
  const c=Number.isInteger(d.me)?d.me:past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
- const n=h.reduce((a,b)=>a+b,0)+1,rank=placeOf(h,tot),top=(Array.isArray(d.top)?d.top:[]).map(x=>({t:+x.s||0,n:cleanName(x.n)}));
- let k=pr?top.findIndex(x=>x.t===c&&x.n===nm):-1;if(k<0)k=top.findIndex(x=>x.t===c&&!x.n);if(k>=0)top.splice(k,1);
- const l=[...top,{t:tot,me:true}].sort((a,b)=>b.t-a.t||!!b.me-!!a.me).slice(0,3);l.forEach((x,i)=>x.rank=i&&l[i-1].t===x.t?l[i-1].rank:i+1);
+ const who=(Array.isArray(d.who)?d.who:[]).map(x=>({t:+x.s||0,n:cleanName(x.n)})),mine=pr?who.findIndex(x=>x.t===c&&x.n===nm):-1;if(mine>=0)who.splice(mine,1);
+ // everyone, best first, me ahead of those level with me. Tied players share a place
+ const all=[];for(let t=Math.max(h.length-1,tot);t>=0;t--){if(t===tot)all.push({t,me:true});const w=who.filter(x=>x.t===t);for(let i=0;i<(h[t]||0);i++)all.push({t,n:(w[i]||{}).n})}
+ all.forEach((x,i)=>x.rank=i&&all[i-1].t===x.t?all[i-1].rank:i+1);const n=all.length,at=all.findIndex(x=>x.me),rank=all[at].rank,l=all.slice(0,3);
  $('flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers`:`You're the first stargazer`)+(past?'':' tonight');
  el.innerHTML=podRow(l,x=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x)}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></div>`);
+ // everyone after the top three: a short list that scrolls, opened at my place (on a very busy night, the 300 players around me)
+ const L=$('flL'),a0=Math.max(3,Math.min(at-150,n-300));L.hidden=n<4;L.innerHTML=all.slice(a0,a0+300).map(x=>`<li class="${x.me?'me':x.n?'':'anon'}"><span class="fmp">${ord(x.rank)}</span><b class="rkw">${x.me?`<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="${STAR8}"/></svg>You`:esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></li>`).join('');
+ const my=L.querySelector('.me');if(my){L.scrollTop=my.offsetTop-(L.clientHeight-my.offsetHeight)/2}
  // in the top three without a name showing: offer to show it
  const ask=!pr&&l.some(x=>x.me)&&(signedIn()||GCID);$('flS').innerHTML=ask?`<button class="linkbtn" id="flN">${signedIn()?'Show my name'+(MYNAME?', '+esc(MYNAME):''):'Sign in to show your name'}</button>`:'';
  if(ask)$('flN').onclick=()=>{sfx('blip');signedIn()&&MYNAME?nameShow(true).catch(()=>setOpen()):setOpen()}}
-// show or hide my name in the public top three, in both games
+// show or hide my name in the nightly ranking, in both games
 async function nameShow(on){if(on&&ACCT.pn!==MYNAME)await nameSync();const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKT!==null)flock(FLOCKT)}
 
 /* ---------- results ---------- */
@@ -1015,7 +1018,7 @@ function end(){const solo=!VS||MINE; // my own night, not one played against a f
   <div class="tally"><div><b>${tot}</b><span>points</span></div><div><b>${doneOf(S.res)}/${P.length}</b><span>constellations</span></div><div><b>${starsOf(S.res)}</b><span>of ${P.reduce((t,c)=>t+c.s.length,0)} stars</span></div></div>
   <div class="rows">${S.res.map((r,i)=>`<div class="srow${r.m===full(r.n)?' done':''}"><span class="st">${'★'.repeat(pop(r.m))}<i>${'☆'.repeat(r.n-pop(r.m))}</i></span><span class="nm">${esc(P[i].c)}</span></div>`).join('')}</div>
  </div>
- <div class="panel q q2"><div class="flock" id="flock"><p class="ft" id="flT">&nbsp;</p><div class="pod" id="flP"></div><p class="fs" id="flS"></p></div><div class="cb" id="cb"></div>
+ <div class="panel q q2"><div class="flock" id="flock"><p class="ft" id="flT">&nbsp;</p><div class="pod" id="flP"></div><ol class="fll" id="flL" tabindex="0" aria-label="Ranking from 4th place" hidden></ol><p class="fs" id="flS"></p></div><div class="cb" id="cb"></div>
 </div>
  <div class="panel q q3"><p class="qh">What your friends will see</p><p class="qsub">${ch?'The preview shows your result. Opening the link shows who won.':'The link lets them play your night, then compare skies.'}</p><div class="bubble" id="bub">${esc(say())}</div>
   <div class="row"><button class="primary" id="cp">${SHARE_OK?'Share result':'Copy result'}</button><button class="ghost" id="again">${DONE?'Home page':VS||LIVE?'Play tonight solo':'Back to the start'}</button></div><p class="vsmsg" id="cpm"></p><p class="revjump"><button class="linkbtn" id="revJump">Every constellation and star ▾</button></p></div>
@@ -1170,7 +1173,8 @@ function ranked(all){const tie=(a,b)=>doneOf(a.res)===doneOf(b.res)&&starsOf(a.r
  const s=all.map(x=>({...x,t:t(x)})).sort((a,b)=>doneOf(b.res)-doneOf(a.res)||starsOf(b.res)-starsOf(a.res)||a.t-b.t||!!b.me-!!a.me);
  s.forEach((x,i)=>{const p=s[i-1];x.rank=p&&tie(p,x)&&p.t===x.t?p.rank:i+1});return s}
 // one place on the podium: a star, brighter for a better place. podRow: second, first, third, left to right
-const podArt=x=>`<span class="pds"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-48 9-13 34-34 13-9 48 0 13 9 34 34 9 13 0 48-9 13-34 34-13 9-48 0-13-9-34-34-9-13Z"/><circle r="17"/></svg><i>${x.rank}</i></span>`;
+const STAR8="M0-48 9-13 34-34 13-9 48 0 13 9 34 34 9 13 0 48-9 13-34 34-13 9-48 0-13-9-34-34-9-13Z";
+const podArt=x=>`<span class="pds"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="${STAR8}"/></svg></span><i class="pdr">${ord(x.rank)}</i>`;
 const podRow=(l,f)=>[1,0,2].map(j=>l[j]?f(l[j],j):'<div class="pd"></div>').join('');
 function rankHtml(s,night=DAYN,flat){const n=s.length,me=s.find(x=>x.me),top=s.filter(x=>x.rank===1),long=n>RANKTOP+1;
  const head=top.length>2?`${top.length} players share the brightest sky`:top.length>1?`${vsName(top[0])} and ${vsName(top[1])} share the brightest sky`:`${vsName(top[0])} ${top[0].me?'have':'has'} the brightest sky`;
