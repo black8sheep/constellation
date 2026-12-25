@@ -18,13 +18,13 @@ export function sharedNight(q) {
     }
     if (!c || c.length > 260) return null;
     const b = [...raw(c)].map(x => x.charCodeAt(0)), n = b[1] << 8 | b[2], rows = [];
-    // 18: a challenge to one friend, or a finished duel. A challenge shows the sender's sky, like a shared result; a finished duel
-    // gives nothing away, since opening it is what reveals who won
+    // 18: a challenge to one friend, or a finished duel. Both picture the sky of whoever sends the link: the challenger's, or for a
+    // finished duel the friend's who just played (the second player). Its title doesn't say who won: opening the link does
     if (b[0] === 18 && n) {
       let i = 7, k = 0;
-      while (i < b.length) { i += 5 + b[i + 4]; if (!k++) for (let j = 0; j < SETS; j++) rows.push([b[i + 4 * j], b[i + 4 * j + 3]]); i += 4 * SETS; }
+      while (i < b.length) { i += 5 + b[i + 4]; k++; rows.length = 0; for (let j = 0; j < SETS; j++) rows.push([b[i + 4 * j], b[i + 4 * j + 3]]); i += 4 * SETS; }
       const d = new Date(day0 + (n - 1) * 864e5).toISOString().slice(0, 10);
-      return i !== b.length || k > 2 ? null : k === 2 ? { ...night(d, n), k } : k ? night(d, n, rows) : null;
+      return i !== b.length || k > 2 ? null : k ? { ...night(d, n, rows), ...(k === 2 ? { k } : {}) } : null;
     }
     if (b[0] !== 16 || !n || b.length !== 11 + 4 * SETS) return null;
     for (let i = 11; i < b.length; i += 4) rows.push([b[i], b[i + 3]]);
@@ -35,12 +35,8 @@ export function sharedNight(q) {
 // the page's og: tags, rewritten for that night. s holds only numbers by now, so nothing from the link reaches the page as text
 export function shareTags(og, s, url) {
   const key = url.searchParams.get('c') ? 'c' : 'vs', self = `${url.origin}/?${key}=${url.searchParams.get(key).replace(/[^\w-]/g, '')}`;
-  if (s.k) {
-    const plain = { 'og:title': 'See who won', 'og:description': `Constellation #${s.n}: a duel between two stargazers.`, 'og:url': self };
-    return og.replace(/(<meta property="(og:[a-z:]+)" content=")[^"]*/g, (m, a, k) => plain[k] ? a + plain[k] : m);
-  }
-  const set = { 'og:title': s.done ? `I relit ${s.done} of ${SETS} constellations. Can you ${s.done === SETS ? 'match that' : 'beat it'}?` : `I lit ${s.stars} star${s.stars === 1 ? '' : 's'} tonight. Can you beat it?`,
-    'og:description': `Constellation #${s.n}. Play the same ${SETS} constellations, then see who won.`, 'og:url': self,
+  const set = { 'og:title': s.k ? 'See who won' : s.done ? `I relit ${s.done} of ${SETS} constellations. Can you ${s.done === SETS ? 'match that' : 'beat it'}?` : `I lit ${s.stars} star${s.stars === 1 ? '' : 's'} tonight. Can you beat it?`,
+    'og:description': s.k ? `Constellation #${s.n}: a duel between two stargazers.` : `Constellation #${s.n}. Play the same ${SETS} constellations, then see who won.`, 'og:url': self,
     'og:image': `https://medconstellation.org${cardPath(s.n, s.rows)}`, 'og:image:width': SIZE, 'og:image:height': SIZE };
   return og.replace(/(<meta property="(og:[a-z:]+)" content=")[^"]*/g, (m, a, k) => set[k] ? a + set[k] : m).replace('summary_large_image', 'summary'); // a square picture
 }
