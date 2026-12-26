@@ -836,7 +836,7 @@ $('home').onclick=e=>{if(S.phase==='ask'||S.phase==='reveal'){if(!confirm('Leave
 
 /* ---------- the field: my place among everyone who played the same 5 ----------
    The worker keeps one histogram per night (a slot per point, 0 to 500); each player counts once, with their first night.
-   It holds scores, not names: a first name shows only for a signed-in player who chose to show it, everyone else is Anonymous. */
+   It holds scores, not names: a first name shows only for a signed-in player who chose to show it, everyone else gets a nickname for the night (NICKS). */
 const ENDLINKS=`<div class="endlinks"><a href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="pic" aria-hidden="true">☕</span><span>Buy me a coffee</span></a><a class="sib" href="${SIB_URL}" target="_blank" rel="noopener"><span class="pic" aria-hidden="true"><img src="icons/black-sheep.png" width="79" height="65" alt=""></span><span>Black Sheep</span></a></div>`;
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('cn-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('cn-'+k,v)}catch(e){}};
@@ -999,6 +999,11 @@ let FLOCKW,FLOCKR=null,MYRANK=''; // what this night's saved total was before th
 const counted=()=>{try{const a=JSON.parse(gget('cnt'));return Array.isArray(a)&&a[0]===TODAY&&Number.isInteger(a[1])?a[1]:null}catch(e){return null}};
 const myPts=()=>counted()??readPlayed()[TODAY]??(readHist()[TODAY]||{}).p??null;
 const rankLine=(rank,n)=>n>1?`Ranked ${ord(rank)} of ${n.toLocaleString()} stargazers`:'';
+// players who don't show their name go by the name of a real star: picked by the night, the score and the place among those level on it, so it is
+// the same each time the ranking opens, and never twice on one ranking or the same as a name being shown
+const NICKS='Vega Rigel Altair Deneb Sirius Antares Spica Polaris Capella Procyon Castor Pollux Regulus Mizar Alcor Arcturus Algol Canopus Achernar Hadar Acrux Mimosa Shaula Alnitak Alnilam Mintaka Saiph Dubhe Merak Megrez Alioth Alkaid Thuban Kochab Schedar Caph Ruchbah Mirach Almach Markab Scheat Enif Algenib Hamal Sheratan Menkar Diphda Sadr Albireo Tarazed Sabik Nunki Izar Denebola Zosma Adhara Wezen Mirzam Alhena Elnath Alcyone Atlas Naos Avior'.split(' ');
+function nickAll(rows,key){const N=NICKS.length,used=new Set(rows.map(x=>(x.n||'').toLowerCase()));for(const x of rows)if(!x.me&&!x.n)for(let q=0,j=strHash(key+'|'+x.t+'|'+x.i)%N;;q++){
+ const a=NICKS[(j+q)%N]+(q<N?'':' '+(Math.floor(q/N)+1));if(!used.has(a.toLowerCase())){used.add(a.toLowerCase());x.a=a;break}}}
 // the ranking of everyone: on the results page, or opened from the menu (view), which counts nobody anew
 async function flock(tot,root,view){const at0=q=>root.querySelector(q);if(!at0('#flP'))return;if(!FLOCKR)FLOCKW=readPlayed()[NIGHT];FLOCKR=()=>flock(tot,root,view);const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?ACCT.pn||'':'',night=view?TODAY:NIGHT;
  let d=null;try{const u='/api/scores/'+night,r=(view?counted()!=null:NIGHT===TODAY&&!SELF)?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u+'?s='+tot);if(r.ok)d=await r.json()}catch(e){}
@@ -1007,12 +1012,12 @@ async function flock(tot,root,view){const at0=q=>root.querySelector(q);if(!at0('
  const c=Number.isInteger(d.me)?d.me:view?(SELF?-1:tot):past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
  const who=(Array.isArray(d.who)?d.who:[]).map(x=>({t:+x.s||0,n:cleanName(x.n)})),mine=pr?who.findIndex(x=>x.t===c&&x.n===nm):-1;if(mine>=0)who.splice(mine,1);
  // everyone, best first, me ahead of those level with me. Tied players share a place
- const all=[];for(let t=Math.max(h.length-1,tot);t>=0;t--){if(t===tot)all.push({t,me:true});const w=who.filter(x=>x.t===t);for(let i=0;i<(h[t]||0);i++)all.push({t,n:(w[i]||{}).n})}
- all.forEach((x,i)=>x.rank=i&&all[i-1].t===x.t?all[i-1].rank:i+1);const n=all.length,at=all.findIndex(x=>x.me),rank=all[at].rank,l=all.slice(0,3);if(!view)MYRANK=rankLine(rank,n);
+ const all=[];for(let t=Math.max(h.length-1,tot);t>=0;t--){if(t===tot)all.push({t,me:true});const w=who.filter(x=>x.t===t);for(let i=0;i<(h[t]||0);i++)all.push({t,i,n:(w[i]||{}).n})}
+ all.forEach((x,i)=>x.rank=i&&all[i-1].t===x.t?all[i-1].rank:i+1);const n=all.length,at=all.findIndex(x=>x.me),rank=all[at].rank,l=all.slice(0,3),a0=Math.max(3,Math.min(at-150,n-300)),rest=all.slice(a0,a0+300);nickAll([...l,...rest],night);if(!view)MYRANK=rankLine(rank,n);
  at0('#flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} stargazers`:`You're the first stargazer`)+(past?'':' tonight');
- el.innerHTML=podRow(l,x=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x)}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></div>`);
+ el.innerHTML=podRow(l,x=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x)}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||x.a)}</b><span class="rks">${x.t}</span></div>`);
  // everyone after the top three: a short list that scrolls, opened at my place (on a very busy night, the 300 players around me)
- const L=at0('#flL'),a0=Math.max(3,Math.min(at-150,n-300));L.hidden=n<4;L.innerHTML=all.slice(a0,a0+300).map(x=>`<li class="${x.me?'me':x.n?'':'anon'}"><span class="fmp">${ord(x.rank)}</span><b class="rkw">${x.me?`<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="${STAR8}"/></svg>You`:esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></li>`).join('');
+ const L=at0('#flL');L.hidden=n<4;L.innerHTML=rest.map(x=>`<li class="${x.me?'me':x.n?'':'anon'}"><span class="fmp">${ord(x.rank)}</span><b class="rkw">${x.me?`<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="${STAR8}"/></svg>You`:esc(x.n||x.a)}</b><span class="rks">${x.t}</span></li>`).join('');
  const my=L.querySelector('.me');if(my){L.scrollTop=my.offsetTop-(L.clientHeight-my.offsetHeight)/2}
  // in the top three without a name showing: offer to show it
  const ask=!pr&&l.some(x=>x.me)&&(signedIn()||GCID);at0('#flS').innerHTML=ask?`<button class="linkbtn" id="flN">${signedIn()?'Show my name'+(MYNAME?', '+esc(MYNAME):''):'Sign in to show your name'}</button>`:'';
