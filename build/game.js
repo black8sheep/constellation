@@ -401,12 +401,17 @@ function drawSky(t){let x=bx;x.setTransform(DPR,0,0,DPR,0,0);sx.setTransform(DL,
    x.fillStyle=`rgba(255,255,255,${f})`;x.beginPath();x.arc(hx2,hy2,1.3,0,6.283);x.fill();if(u>=1)SHOOT=null}}}
 // winter on the home page (WINTER): the northern lights are one tiny canvas stretched over the sky, redrawn 12 times a second, and the snow is a
 // canvas in front of the hills, redrawn when a flake moves a pixel. As five big animated layers they took most of the frame on a large screen
-let AUR=null;const SNOW=[[260,16.25,1,[22,30,3,148,12,4,210,96,3,84,118,4,36,190,3,166,176,3,236,222,4,112,236,3]],[190,6.55,.65,[16,22,2,108,9,3,153,70,2,61,86,3,26,139,2,121,129,2,172,162,3,82,172,2]]]; // tile, pixels a second, opacity, flakes (x, y, size)
+let AURT=0,AURL=0;const AUR=[[],[],[]],SNOW=[[260,16.25,1,[22,30,3,148,12,4,210,96,3,84,118,4,36,190,3,166,176,3,236,222,4,112,236,3]],[190,6.55,.65,[16,22,2,108,9,3,153,70,2,61,86,3,26,139,2,121,129,2,172,162,3,82,172,2]]]; // tile, pixels a second, opacity, flakes (x, y, size)
 const winterC=n=>document.getElementsByClassName(n)[0];
-function aurora(t){const c=winterC('aurora');if(!c||t&&t-(c._t||0)<80&&c._t)return;c._t=t||1;if(!AUR)AUR=['95,240,176','88,200,240','180,138,240'].map((c,k)=>{const a=document.createElement('canvas');a.width=240;a.height=110;const g=a.getContext('2d');
-  for(let i=0;i<240;i++){const u=i/240,y=22+k*7+Math.sin(u*7+k*1.4)*9+Math.sin(u*17+k)*3,h=26+Math.sin(u*23+k*2)*9+Math.sin(u*51)*5,top=y-h*.75+25,l=g.createLinearGradient(0,top,0,top+h);
-   l.addColorStop(0,`rgba(${c},0)`);l.addColorStop(.8,`rgb(${c})`);l.addColorStop(1,`rgba(${c},0)`);g.globalAlpha=Math.max(0,Math.sin(u*Math.PI)*(.55+.45*Math.sin(u*31+k*2)));g.fillStyle=l;g.fillRect(i,top,1,h)}return a});
- const x=c.getContext('2d');x.clearRect(0,0,240,110);AUR.forEach((a,k)=>{const p=((t/1000+[0,5,9][k])/[9,13,17][k])%2,e=.5-.5*Math.cos(Math.PI*(p>1?2-p:p));x.globalAlpha=.14+.3*e;x.drawImage(a,9.6*e-4.8,0)})}
+// each curtain is a loop of AN shapes, its folds a little further along in each, and one melts into the next. Nothing slides: moving a picture this
+// small by parts of its pixels, stretched over the screen, made the lights jump from side to side
+const AN=10,AURC=[['95,240,176',57],['88,200,240',70],['180,138,240',88]]; // color, seconds for the whole loop
+function curtain(k,n){const a=document.createElement('canvas');a.width=240;a.height=110;const g=a.getContext('2d'),c=AURC[k][0],f=n/AN*2*Math.PI*(k===1?-1:1);
+ for(let i=0;i<240;i++){const u=i/240,y=22+k*7+Math.sin(u*7+k*1.4+f)*9+Math.sin(u*17+k-f)*3,h=26+Math.sin(u*23+k*2+f)*9+Math.sin(u*51-f)*5,top=y-h*.75+25,l=g.createLinearGradient(0,top,0,top+h);
+  l.addColorStop(0,`rgba(${c},0)`);l.addColorStop(.8,`rgb(${c})`);l.addColorStop(1,`rgba(${c},0)`);g.globalAlpha=Math.max(0,Math.sin(u*Math.PI)*(.55+.45*Math.sin(u*31+k*2+f)));g.fillStyle=l;g.fillRect(i,top,1,h)}return a}
+function aurora(t){const c=winterC('aurora');if(!c||t&&t-(c._t||0)<80&&c._t)return;c._t=t||1;if(t){AURT+=Math.min(200,Math.max(0,t-AURL))/1000;AURL=t} // its own clock: after a pause it goes on from where it was
+ const x=c.getContext('2d');x.clearRect(0,0,240,110);x.globalCompositeOperation='lighter';AURC.forEach(([,len],k)=>{const q=(AURT/len*AN+k*3)%AN,n=q|0,w=q-n,b=.14+.3*(.5-.5*Math.cos(2*Math.PI*(AURT+[0,5,9][k])/[18,26,34][k]));
+  for(const [m,v] of [[n,1-w],[(n+1)%AN,w]]){x.globalAlpha=b*v;x.drawImage(AUR[k][m]||(AUR[k][m]=curtain(k,m)),0,0)}})}
 function snow(t){const c=winterC('snow');if(!c)return;const W=innerWidth,H=innerHeight,off=SNOW.map(([n,v])=>Math.floor(t/1000*v)%n),k=off+'|'+W+'|'+H;if(c._k===k)return;c._k=k;if(c.width!==W||c.height!==H){c.width=W;c.height=H}
  const x=c.getContext('2d');x.clearRect(0,0,W,H);x.fillStyle='#fff';SNOW.forEach(([n,,o,f],i)=>{x.globalAlpha=o;for(let a=0;a<W;a+=n)for(let b=off[i]-n;b<H;b+=n)for(let q=0;q<f.length;q+=3)x.fillRect(a+f[q],b+f[q+1],f[q+2],f[q+2])})}
 const winter=()=>{const t=still?0:performance.now();aurora(t);snow(t)}; // at once on a page just made; from then on skyLoop moves them (with reduced motion they hold still)
