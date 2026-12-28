@@ -949,7 +949,7 @@ function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('st
  const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
  if($('gbtn'))gsiButton()}
 // ---------- settings: my name, the public ranking, the reminder and the account. Opened from the menu ----------
-const pubNote=()=>!signedIn()?'Sign in first':MYNAME?'In the nightly ranking':'Add a name first';
+const pubNote=()=>!signedIn()?'Sign in first':MYNAME?'In the nightly ranking':'On when you add a name';
 function setRender(){const si=signedIn(),can=si&&!!MYNAME;
  $('setBody').innerHTML=`<label class="set-r"><span>Player name</span><input id="setNm" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false"></label><p class="set-m" id="setNf" aria-live="polite"></p>
  <label class="set-r${can?'':' off'}"><span>Show name publicly<small id="pubF">${pubNote()}</small></span><input type="checkbox" class="sw" id="pubOn"${si&&ACCT.pr?' checked':''}${can?'':' disabled'}></label>
