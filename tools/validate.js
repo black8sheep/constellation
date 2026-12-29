@@ -11,6 +11,10 @@ const seen=new Set();
 for(const c of B){
  if(seen.has(c.c.toLowerCase()))err(c.c,'duplicate C');seen.add(c.c.toLowerCase());
  if(!c.pearl)err(c.c,'no PEARL');
+ if(!c.hint&&c.date>='2026-12-28')err(c.c,'no HINT');
+ if(c.hint){if(c.hint.length>150)err(c.c,`HINT is ${c.hint.length} characters (150 at most)`);
+  const w=t=>' '+t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ',h=w(c.hint);
+  for(const [n,,al] of c.s)for(const a of [n,...al])if(h.includes(w(a)))err(c.c,`HINT gives away "${n}" ("${a}")`)}
  if(c.sky&&!(SKYLIB[c.s.length]||[]).some(s=>skyKey(s.n)===skyKey(c.sky)))err(c.c,`SKY "${c.sky}" is not a ${c.s.length}-star constellation in the game's list`);
  if(c.s.length<3||c.s.length>8)err(c.c,'star count '+c.s.length);
  if(c.date&&!/^\d{4}-\d\d-\d\d$/.test(c.date))err(c.c,'bad DATE');

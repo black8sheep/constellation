@@ -186,7 +186,7 @@ function parseBank(txt) {
   const out = []; let cur = null;
   for (const raw of txt.split('\n')) {
     const line = raw.trim(); if (!line || line[0] === '#') continue;
-    const m = line.match(/^(C|AKA|FOCUS|MNEMONIC|PEARL|DATE|SKY|TOPIC)\s*:\s*(.*)$/i);
+    const m = line.match(/^(C|AKA|FOCUS|MNEMONIC|HINT|PEARL|DATE|SKY|TOPIC)\s*:\s*(.*)$/i);
     if (m) { const k = m[1].toUpperCase(); if (k === 'C') { cur = { c: m[2], date: '', n: 0, lines: [line] }; out.push(cur); } else if (cur) { if (k === 'DATE') cur.date = m[2]; else cur.lines.push(line); } continue; }
     if (!cur) continue;
     if (line[0] === '*') { const [n] = line.slice(1).split('|').map(x => (x || '').trim()); if (n) cur.n++; cur.lines.push(line); }

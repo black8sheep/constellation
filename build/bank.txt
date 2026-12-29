@@ -10,6 +10,9 @@
 #   MNEMONIC: the standard mnemonic whenever one exists, always followed by what each letter or phrase stands for
 #             ("CRAB: Calcium high, Renal failure, Anemia, Bone lesions"). Shown once the constellation is finished, lit or not,
 #             and in the results. Leave it out when there is no widely taught one
+#   HINT:     one sentence of 150 characters or fewer: a short case of how it usually presents, shown when a player taps Hint.
+#             Describe the findings the way a patient or a bystander would see them; never use a star's name or alias.
+#             Required on everything dated 2026-12-28 or later. Without one, the Hint button is hidden
 #   PEARL:    one or two sentences, high-yield clinical teaching point, shown in the results
 #   TOPIC:    the constellation's topic, for each player's accuracy-by-topic stats. One of exactly these, the organ
 #             systems of the USMLE content outline: Nervous system | Behavioral health | Cardiovascular | Respiratory |
@@ -1545,6 +1548,7 @@ C: Congenital rubella
 TOPIC: Multisystem disorders
 FOCUS: the classic triad
 AKA: Gregg triad
+HINT: A mother had a rash early in pregnancy; her newborn does not startle to noise, has no red reflex and has a machine-like murmur.
 PEARL: Risk of defects is highest with maternal infection in the first trimester. Check rubella immunity before pregnancy and vaccinate then, since MMR is a live vaccine and is avoided in pregnancy.
 DATE: 2026-12-28
 SKY: Libra
@@ -1558,6 +1562,7 @@ C: Epiglottitis
 TOPIC: Respiratory
 FOCUS: the classic signs
 MNEMONIC: 4 D's: Drooling, Dysphagia, Dysphonia, respiratory Distress
+HINT: An unvaccinated 4-year-old with a sudden high fever sits leaning forward with his chin out, refuses his cup and sounds muffled.
 PEARL: Keep the child calm and upright, avoid examining the throat, and secure the airway in the operating room. Hib vaccination made it rare in children; a lateral neck x-ray shows the thumb sign.
 DATE: 2026-12-28
 SKY: Sagitta
@@ -1572,6 +1577,7 @@ C: Migraine
 TOPIC: Nervous system
 FOCUS: clinical features
 MNEMONIC: POUND: Pulsatile, One-day duration (4 to 72 hours), Unilateral, Nausea, Disabling
+HINT: A 28-year-old leaves work to lie in a dark, quiet room until the next day, one hand on her temple and a basin beside her.
 PEARL: Four of the five POUND features make migraine very likely. Avoid triptans in coronary or cerebrovascular disease; propranolol, topiramate or amitriptyline are options for prevention.
 DATE: 2026-12-28
 SKY: Cepheus
@@ -1587,6 +1593,7 @@ C: Neonatal hypothyroidism
 TOPIC: Endocrine
 FOCUS: congenital, the 6 P's
 MNEMONIC: 6 P's: Pot-bellied, Pale, Puffy-faced, Protruding umbilicus, Protuberant tongue, Poor brain development
+HINT: A 2-month-old who missed newborn screening feeds poorly, cries hoarsely, cannot keep her mouth closed and has a bulging navel.
 PEARL: Thyroid dysgenesis is the most common cause where iodine intake is adequate, and newborn screening catches it before signs appear. Start levothyroxine promptly, since delay causes permanent intellectual disability.
 DATE: 2026-12-28
 SKY: Cygnus
@@ -1604,6 +1611,7 @@ C: HAS-BLED
 TOPIC: Cardiovascular
 FOCUS: hemorrhage risk on anticoagulation
 MNEMONIC: HAS-BLED: Hypertension, Abnormal renal or liver function, Stroke, Bleeding history, Labile INR, Elderly (over 65), Drugs or alcohol
+HINT: Before a 78-year-old with atrial fibrillation starts warfarin, his doctor reviews his vitals, labs, past events, pill bottles and nightly whiskey.
 PEARL: A score of 3 or more marks high bleeding risk; it should prompt fixing modifiable factors (blood pressure, labile INR, NSAIDs, alcohol), not withholding anticoagulation in atrial fibrillation.
 DATE: 2026-12-28
 SKY: Little Dipper
@@ -1621,6 +1629,7 @@ C: Pellagra
 TOPIC: Multisystem disorders
 FOCUS: niacin (vitamin B3) deficiency
 MNEMONIC: 3 D's: Dermatitis, Diarrhea, Dementia
+HINT: A man who eats mostly corn has a scaly collar around his neck, keeps running to the toilet and no longer recognizes his neighbors.
 PEARL: Causes include alcoholism, isoniazid, carcinoid syndrome (tryptophan diverted to serotonin) and Hartnup disease. Untreated, the fourth D, death, follows; treat with niacin.
 DATE: 2026-12-29
 SKY: Triangulum
@@ -1633,6 +1642,7 @@ SKY: Triangulum
 C: Acute pericarditis
 TOPIC: Cardiovascular
 FOCUS: diagnostic criteria
+HINT: A week after a cold, a 30-year-old hurts more lying flat and less leaning forward, and his doctor hears a sound like creaking leather over the heart.
 PEARL: Two of the four criteria make the diagnosis. Treat with an NSAID or high-dose aspirin plus colchicine, which roughly halves recurrences.
 DATE: 2026-12-29
 SKY: Corvus
@@ -1647,6 +1657,7 @@ C: Apgar score
 TOPIC: Pregnancy & childbirth
 FOCUS: newborn assessment
 MNEMONIC: APGAR: Appearance (color), Pulse, Grimace (reflex irritability), Activity (muscle tone), Respiration
+HINT: One minute after birth, a newborn with blue hands and feet wails, kicks when her sole is flicked and has 130 beats a minute.
 PEARL: Scored at 1 and 5 minutes, 0 to 2 for each sign; 7 to 10 is reassuring. Resuscitation never waits for the 1-minute score, and a low score alone does not prove asphyxia.
 DATE: 2026-12-29
 SKY: Delphinus
@@ -1661,6 +1672,7 @@ SKY: Delphinus
 C: Bartter syndrome
 TOPIC: Renal & urinary
 FOCUS: classic findings
+HINT: A small, always thirsty 4-year-old has labs that look as if she takes a loop diuretic every day.
 PEARL: Bartter syndrome is a defect in the thick ascending limb (NKCC2 or related transporters), so it mimics chronic loop diuretic use with high urine calcium. Gitelman syndrome, the thiazide-like look-alike, has low urine calcium and low magnesium.
 DATE: 2026-12-29
 SKY: Pleiades
@@ -1676,6 +1688,7 @@ SKY: Pleiades
 C: Brain death
 TOPIC: Nervous system
 FOCUS: clinical exam findings
+HINT: After a massive brain bleed, two physicians examine a warm, ventilated patient, testing the brainstem level by level from top to bottom.
 PEARL: First exclude confounders such as hypothermia, sedating drugs, severe metabolic derangement and hypotension. Spinal reflexes such as triple flexion can persist and do not exclude brain death.
 DATE: 2026-12-29
 SKY: Big Dipper
@@ -1692,6 +1705,7 @@ SKY: Big Dipper
 C: Leriche syndrome
 TOPIC: Cardiovascular
 FOCUS: aortoiliac occlusive disease, the classic triad
+HINT: A 58-year-old smoker has to stop walking after one block because both hips ache, has cool legs and asks for sildenafil.
 PEARL: Atherosclerotic occlusion of the distal aorta or iliac arteries, usually in smokers. Confirm with the ankle-brachial index and CT angiography; treat with risk factor control, then endovascular or bypass revascularization.
 DATE: 2026-12-30
 SKY: Triangulum Australe
@@ -1703,6 +1717,7 @@ SKY: Triangulum Australe
 C: Graves disease
 TOPIC: Endocrine
 FOCUS: the distinctive findings
+HINT: A 32-year-old who cannot stand the heat has a startled stare, a collar that feels tight and thick, waxy shins.
 PEARL: Antibodies that stimulate the TSH receptor (TSI) cause the hyperthyroidism and goiter, and also activate orbital and pretibial fibroblasts. Radioactive iodine can worsen the eye disease, so steroids are given alongside it in active ophthalmopathy.
 DATE: 2026-12-30
 SKY: Crux
@@ -1716,6 +1731,7 @@ SKY: Crux
 C: Von Hippel-Lindau
 TOPIC: Multisystem disorders
 FOCUS: autosomal dominant tumor syndrome
+HINT: A 30-year-old with new clumsiness, blurry vision and spells of pounding headache has a father who lost a kidney to cancer.
 PEARL: Loss of the VHL tumor suppressor on chromosome 3p stabilizes HIF and drives VEGF. Clear cell renal cell carcinoma, often bilateral, is the leading cause of death, so patients get lifelong imaging surveillance.
 DATE: 2026-12-30
 SKY: Auriga
@@ -1730,6 +1746,7 @@ SKY: Auriga
 C: Dysthymia
 TOPIC: Behavioral health
 FOCUS: persistent depressive disorder, DSM-5-TR symptoms
+HINT: For three years a 35-year-old has felt down most days; she picks at meals, lies awake, drags through work and expects nothing to improve.
 PEARL: Depressed mood most days for at least 2 years (1 year in children and adolescents), with no symptom-free stretch longer than 2 months. Superimposed major depressive episodes (double depression) are common; treat with an SSRI plus psychotherapy.
 DATE: 2026-12-30
 SKY: Lyra
@@ -1746,6 +1763,7 @@ C: Glasgow-Imrie score
 TOPIC: Gastrointestinal
 FOCUS: acute pancreatitis severity, within 48 hours
 MNEMONIC: PANCREAS: PaO2 under 8 kPa (60 mmHg), Age over 55, Neutrophils (WBC over 15), Calcium under 2 mmol/L, Renal (urea over 16 mmol/L), Enzymes (LDH over 600 or AST over 200), Albumin under 32 g/L, Sugar (glucose over 10 mmol/L)
+HINT: Two days after gallstones set off severe epigastric pain, a 60-year-old has his blood gas, blood count and chemistry panel rechecked.
 PEARL: Three or more points within 48 hours predicts severe acute pancreatitis. Lipase level confirms the diagnosis but does not predict severity.
 DATE: 2026-12-30
 SKY: Leo
@@ -1763,6 +1781,7 @@ SKY: Leo
 C: Hereditary spherocytosis
 TOPIC: Blood & lymphoreticular
 FOCUS: the classic triad
+HINT: A tired child whose mother had gallstones at 20 has a yellowish tint, a full left upper belly and round red cells with no pale center.
 PEARL: Defects in spectrin, ankyrin or band 3 make spherocytes that the spleen destroys; MCHC is high and the EMA binding test confirms it. Watch for pigment gallstones and parvovirus B19 aplastic crises; splenectomy helps severe disease.
 DATE: 2026-12-31
 SKY: Libra
@@ -1775,6 +1794,7 @@ SKY: Libra
 C: Bacterial vaginosis
 TOPIC: Reproductive
 FOCUS: Amsel criteria
+HINT: A 26-year-old notices an odor after sex; her clinician reaches for a strip of test paper, a bottle of KOH and the microscope.
 PEARL: Three of the four Amsel criteria make the diagnosis; Gardnerella and anaerobes replace the normal lactobacilli. Treat symptomatic patients, including in pregnancy, with metronidazole or clindamycin; male partners do not need treatment.
 DATE: 2026-12-31
 SKY: Sagitta
@@ -1788,6 +1808,7 @@ SKY: Sagitta
 C: Child-Pugh score
 TOPIC: Gastrointestinal
 FOCUS: cirrhosis severity
+HINT: A man with cirrhosis has yellow eyes, tight trousers and flapping hands, and he bleeds a long time after a blood draw.
 PEARL: Each of the five parameters scores 1 to 3 points: class A is 5 to 6, B is 7 to 9 and C is 10 to 15. MELD (bilirubin, INR, creatinine, sodium) is used instead to rank patients for liver transplant.
 DATE: 2026-12-31
 SKY: Cassiopeia
@@ -1803,6 +1824,7 @@ SKY: Cassiopeia
 C: Cavernous sinus syndrome
 TOPIC: Nervous system
 FOCUS: structures in the sinus
+HINT: Days after squeezing a pimple by her nose, a feverish woman has a bulging eye that will not move and a numb forehead and cheek.
 PEARL: A mass or septic thrombosis (spread from facial or sinus infection) gives ophthalmoplegia with V1 and V2 sensory loss while sparing the optic nerve. CN VI, which runs free in the sinus, is often affected first.
 DATE: 2026-12-31
 SKY: Cygnus
@@ -1820,6 +1842,7 @@ C: Antisocial personality
 TOPIC: Behavioral health
 FOCUS: personality disorder, DSM-5-TR criteria
 MNEMONIC: CORRUPT: Cannot conform to law, Obligations ignored, Remorseless, Recklessness, Underhanded (deceitful), Planning insufficient (impulsive), Temper (irritable and aggressive)
+HINT: A 24-year-old who skipped school and set fires as a boy keeps losing jobs, drives drunk, cons his friends and shrugs when they are hurt.
 PEARL: Diagnosis needs age 18 or older, at least 3 of the 7 criteria, and evidence of conduct disorder before age 15. It is more common in men and strongly linked to substance use.
 DATE: 2026-12-31
 SKY: Corona Borealis
@@ -1836,6 +1859,7 @@ SKY: Corona Borealis
 C: Bacterial meningitis
 TOPIC: Nervous system
 FOCUS: the classic triad
+HINT: A college freshman living in a dorm is burning up, will not bend his chin to his chest and cannot say what day it is.
 PEARL: The full triad occurs in fewer than half of adults, but nearly all have at least two of headache, fever, neck stiffness and altered mental status. Never delay empiric antibiotics and dexamethasone for imaging or lumbar puncture.
 DATE: 2027-01-01
 SKY: Triangulum
@@ -1849,6 +1873,7 @@ SKY: Triangulum
 C: Pyloric stenosis
 TOPIC: Gastrointestinal
 FOCUS: infantile hypertrophic
+HINT: A hungry 5-week-old firstborn boy loses every feed across the room, and ripples cross his belly just before it happens.
 PEARL: Peaks at 2 to 6 weeks of age, more often in firstborn boys and after early macrolide exposure. Ultrasound confirms it; correct fluids and the alkalosis before pyloromyotomy.
 DATE: 2027-01-01
 SKY: Corvus
@@ -1862,6 +1887,7 @@ SKY: Corvus
 C: POEMS syndrome
 TOPIC: Blood & lymphoreticular
 MNEMONIC: POEMS: Polyneuropathy, Organomegaly, Endocrinopathy, Monoclonal plasma cell disorder, Skin changes
+HINT: A 55-year-old with tingling, weak feet looks tanned in winter, has new breast growth and a full belly, and his electrophoresis is abnormal.
 PEARL: A rare paraneoplastic syndrome of a plasma cell neoplasm, usually lambda light chain, driven by high VEGF. Sclerotic bone lesions and a demyelinating neuropathy often misdiagnosed as CIDP are clues.
 DATE: 2027-01-01
 SKY: Cepheus
@@ -1876,6 +1902,7 @@ SKY: Cepheus
 C: Stimulant withdrawal
 TOPIC: Behavioral health
 FOCUS: cocaine or amphetamine, DSM-5-TR signs
+HINT: Two days after a cocaine binge ends, a 27-year-old feels miserable, barely leaves the couch, raids the fridge and dreads going to bed.
 PEARL: Dysphoric mood plus at least two of the other signs within hours to days of stopping. Care is supportive; the main danger is severe depression with suicidality, not physical instability.
 DATE: 2027-01-01
 SKY: Sickle of Leo
@@ -1891,6 +1918,7 @@ SKY: Sickle of Leo
 C: Wells criteria
 TOPIC: Respiratory
 FOCUS: pulmonary embolism
+HINT: Ten days after a hip replacement, a woman on chemotherapy is suddenly breathless, with a racing heart and one calf larger than the other.
 PEARL: With PE unlikely (score 4 or less), a normal D-dimer rules it out; with PE likely, go straight to CT pulmonary angiography. Clinical signs of DVT and PE as the most likely diagnosis carry 3 points each.
 DATE: 2027-01-01
 SKY: Little Dipper
@@ -1908,6 +1936,7 @@ SKY: Little Dipper
 C: Ectopic pregnancy
 TOPIC: Pregnancy & childbirth
 FOCUS: the classic triad
+HINT: A 27-year-old with past chlamydia had a positive home test last week; now she doubles over on one side and sees stains on her underwear.
 PEARL: Any woman of reproductive age with abdominal pain or bleeding needs a pregnancy test. A beta-hCG above the discriminatory zone with no intrauterine pregnancy on transvaginal ultrasound suggests ectopic; methotrexate suits a stable patient, and rupture needs surgery.
 DATE: 2027-01-02
 SKY: Triangulum Australe
@@ -1920,6 +1949,7 @@ SKY: Triangulum Australe
 C: Bernard-Soulier syndrome
 TOPIC: Blood & lymphoreticular
 FOCUS: GpIb deficiency
+HINT: A boy whose parents are cousins oozes for hours after losing a tooth, and both his smear and his platelet function tests are abnormal.
 PEARL: Autosomal recessive loss of GpIb, the von Willebrand factor receptor, so platelets cannot adhere. Unlike von Willebrand disease, adding normal plasma does not fix ristocetin aggregation; Glanzmann thrombasthenia has normal-sized platelets and a normal ristocetin response.
 DATE: 2027-01-02
 SKY: Crux
@@ -1934,6 +1964,7 @@ C: Melanoma
 TOPIC: Musculoskeletal & skin
 FOCUS: warning signs in a mole
 MNEMONIC: ABCDE: Asymmetry, Border irregularity, Color variation, Diameter over 6 mm, Evolution
+HINT: A 45-year-old with bad sunburns as a child has a dark spot on his back that his wife says looks different from last year.
 PEARL: Breslow thickness is the most important prognostic factor. Biopsy a suspicious lesion by excision with narrow margins; BRAF V600E is the most common targetable mutation.
 DATE: 2027-01-02
 SKY: Delphinus
@@ -1947,6 +1978,7 @@ SKY: Delphinus
 C: SOFA score
 TOPIC: Multisystem disorders
 FOCUS: sequential organ failure assessment
+HINT: An ICU team grades a septic patient every morning, one organ system at a time, from the ventilator settings to the urine bag.
 PEARL: Sepsis is infection with an acute rise in SOFA of 2 or more points (Sepsis-3). qSOFA (respiratory rate 22 or more, altered mentation, systolic BP 100 or less) is a bedside screen, not a diagnostic criterion.
 DATE: 2027-01-02
 SKY: Lyra
@@ -1963,6 +1995,7 @@ SKY: Lyra
 C: TIMI score
 TOPIC: Cardiovascular
 FOCUS: NSTEMI risk
+HINT: A 70-year-old with an old stent and a full pillbox has had chest tightness twice since last night; his ECG and first blood draw are back.
 PEARL: One point each; a score of 3 or more marks a higher 14-day risk of death, MI or urgent revascularization and favors an early invasive strategy.
 DATE: 2027-01-02
 SKY: Big Dipper

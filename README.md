@@ -19,6 +19,7 @@ A daily medical trivia game. Each constellation is anything with a classic, fixe
     FOCUS: end-organ damage           (optional qualifier shown under the title; use it instead of a long title)
     AKA: Beck's triad                 (optional eponym shown under it; never a mnemonic that spells out the stars)
     MNEMONIC: CRAB                    (whenever a standard mnemonic exists; shown when the constellation is finished and in the results)
+    HINT: A one-sentence case.        (shown when a player taps Hint; 150 characters or fewer, never naming a star)
     PEARL: Teaching point shown in the results.
     DATE: 2026-12-10                  (optional; pins it to that night, hidden before it)
     SKY: Lyra                         (the real constellation the figure is drawn on, from the list in the bank header; starred ones carry a mythological figure)

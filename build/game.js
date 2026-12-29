@@ -19,8 +19,8 @@ addEventListener('click',e=>{if(e.target.closest?.('.sib'))sibBleat()});
 /* ---------- the bank: plain text in the #bank block above ---------- */
 function parseBank(txt){const out=[];let cur=null;
  for(const raw of txt.split('\n')){const line=raw.trim();if(!line||line[0]==='#')continue;
-  const m=line.match(/^(C|AKA|FOCUS|MNEMONIC|PEARL|DATE|SKY|TOPIC)\s*:\s*(.*)$/i);
-  if(m){const k=m[1].toUpperCase();if(k==='C'){cur={c:m[2],aka:'',focus:'',mn:'',pearl:'',date:'',sky:'',topic:'',s:[],d:[]};out.push(cur)}else if(cur)cur[{AKA:'aka',FOCUS:'focus',MNEMONIC:'mn',PEARL:'pearl',DATE:'date',SKY:'sky',TOPIC:'topic'}[k]]=m[2];continue}
+  const m=line.match(/^(C|AKA|FOCUS|MNEMONIC|HINT|PEARL|DATE|SKY|TOPIC)\s*:\s*(.*)$/i);
+  if(m){const k=m[1].toUpperCase();if(k==='C'){cur={c:m[2],aka:'',focus:'',mn:'',hint:'',pearl:'',date:'',sky:'',topic:'',s:[],d:[]};out.push(cur)}else if(cur)cur[{AKA:'aka',FOCUS:'focus',MNEMONIC:'mn',HINT:'hint',PEARL:'pearl',DATE:'date',SKY:'sky',TOPIC:'topic'}[k]]=m[2];continue}
   if(!cur)continue;
   if(line[0]==='*'){const [n,p,al]=line.slice(1).split('|').map(s=>(s||'').trim()),pct=parseFloat(p);if(n)cur.s.push([n,pct>=0?pct:50,(al||'').split(',').map(s=>s.trim()).filter(Boolean)])}
   else if(line[0]==='~'){const [n,al,note]=line.slice(1).split('|').map(s=>(s||'').trim());if(n)cur.d.push([n,0,(al||'').split(',').map(s=>s.trim()).filter(Boolean),note||''])}}
@@ -618,6 +618,9 @@ new ResizeObserver(()=>{if(!WD||chart.hidden)return;const W=chart.clientWidth,H=
 function header(c){const n=c.s.length;
  const lead=[c.aka&&`<b>${esc(c.aka)}</b>`,c.focus&&esc(c.focus[0].toUpperCase()+c.focus.slice(1))].filter(Boolean).join(', ');
  prompt.innerHTML=`<h1 class="syn" id="syn">${esc(c.c)}</h1><p class="sub">${lead?lead+'. ':''}${n} stars, ${S.i+1} of ${P.length}</p><p class="skyname">✦ ${skyName(c)}</p>`;fitSyn()}
+// Hint: a one-sentence case takes the place of the small lines under the title, so the sky never moves. Free, but the clock keeps running
+function showHint(){const c=P[S.i];if(S.phase!=='ask'||S.look||!c?.hint)return;$('hint').hidden=true;prompt.querySelectorAll('.sub,.skyname').forEach(e=>e.remove());
+ const p=document.createElement('p');p.className='sub case';p.setAttribute('role','status');prompt.appendChild(p);p.textContent=c.hint;sfx('blip')}
 // the title stays on one line: long names are set a little smaller rather than wrapping into the sky
 function fitSyn(){const el=$('syn');if(!el)return;el.classList.add('fit');el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&fs>16){fs-=1;el.style.fontSize=fs+'px'}}
 // the opening's narrative: centered over the sky, the line itself large; a new line fades in
@@ -632,7 +635,7 @@ function caption(big,small){prompt.innerHTML=`<h1 class="syn capt">${big}</h1><p
 // Skip sits at the far left of the timer row, away from Light on the right, so a missed tap on Light never skips
 function buildDock(){if($('f'))return;
  dock.innerHTML=`<form class="form" id="f" autocomplete="off"><span class="field"><input id="ans" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name a feature"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></span><button class="primary" id="go" aria-label="Light" data-ic="✦"><span class="gl">Light</span></button></form>
- <div class="timer" id="tm"><button type="button" class="skip" id="skip" tabindex="-1">Skip</button><div class="bar"><i id="tb"></i></div><span class="tleft" id="tl"></span></div><p class="fb" id="fb" aria-live="polite"></p>`;
+ <div class="timer" id="tm"><button type="button" class="skip" id="skip" tabindex="-1">Skip</button><button type="button" class="skip" id="hint" tabindex="-1" aria-label="Hint: show a short case">Hint</button><div class="bar"><i id="tb"></i></div><span class="tleft" id="tl"></span></div><p class="fb" id="fb" aria-live="polite"></p>`;
  const inp=$('ans');
  ['pointerdown','mousedown'].forEach(t=>$('go').addEventListener(t,e=>e.preventDefault()));$('go').addEventListener('click',()=>{if(!TOUCH)inp.focus({preventScroll:true})});
  // a quick way to start over: the x in the box, or Escape. Neither moves focus, so a phone keyboard stays open
@@ -643,6 +646,7 @@ function buildDock(){if($('f'))return;
  inp.addEventListener('input',()=>{if(pend>=0&&S.phase==='ask'){pend=-1;inp.classList.remove('pend');goLabel('Light')}});
  // one input for the whole night, so a phone keyboard stays open between constellations
  ['pointerdown','mousedown'].forEach(t=>$('skip').addEventListener(t,e=>e.preventDefault()));$('skip').addEventListener('click',()=>{if(S.phase==='ask'&&!S.look)finish()});
+ ['pointerdown','mousedown'].forEach(t=>$('hint').addEventListener(t,e=>e.preventDefault()));$('hint').addEventListener('click',showHint);
  $('f').onsubmit=e=>{e.preventDefault();if(S.phase==='reveal'||S.phase==='open')S.adv&&S.adv();else if(S.phase==='ask')submit(inp.value)}}
 // the dock between constellations: the input stays (and keeps the keyboard), the timer hides
 // the dock's main button: on a phone, Light and Confirm become a small round icon
@@ -697,7 +701,7 @@ function opening(){S.phase='open';document.documentElement.classList.remove('hom
 
 function ask(){document.documentElement.classList.remove('home');const c=P[S.i];if(!c){prompt.innerHTML='<h1 class="syn">No constellations in the bank tonight.</h1>';return}
  S.phase='ask';S.m=0;pend=-1;document.documentElement.classList.add('playing');$('hud').hidden=false;
- header(c);chart.hidden=false;buildDock();dock.classList.remove('away');if(!WD)buildWorld();if(CAMT!==S.i)camSnap(S.i);hud();
+ header(c);chart.hidden=false;buildDock();$('hint').hidden=!c.hint;dock.classList.remove('away');if(!WD)buildWorld();if(CAMT!==S.i)camSnap(S.i);hud();
  const inp=$('ans');inp.readOnly=false;inp.classList.remove('pend','bad');inp.placeholder='Name a feature'; // anything typed ahead is kept
  inp.setAttribute('aria-label',`Name a feature of ${c.c}${c.focus?', '+c.focus:''}`);
  goLabel('Light');$('go').disabled=false;$('go').style.visibility='';$('tm').style.visibility='';fb('');
