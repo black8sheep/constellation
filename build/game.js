@@ -840,11 +840,15 @@ $('pastX').onclick=pastClose;$('past').addEventListener('click',e=>{if(e.target.
 $('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 function howOpen(){$('howto').hidden=false;sfx('blip');$('howX').focus()}
 function howClose(){$('howto').hidden=true;$('play')?.focus({preventScroll:true})}
-// Gram Slam, the newest sibling game: one short note over the start page. It is marked as seen the moment it shows, so a browser never
-// gets it twice. Challenge, duel and group links skip it and leave it for a later visit
-function gsClose(){$('gs').hidden=true;$('play')?.focus({preventScroll:true})}
-function gsOnce(){if(TODAY>='2027-01-02'||VS||LIVE||GRP||ARCH||gget('gs'))return;gset('gs','1');$('gsP').innerHTML='<img src="icons/gram-slam.webp?v=3" width="960" height="504" alt="Gram Slam, beside a pixel person in a yellow suit aiming a syringe gun">';$('gs').hidden=false;$('gs').querySelector('.dlgbox').focus({preventScroll:true})}
-$('gsX').onclick=$('gsGo').onclick=gsClose;$('gs').addEventListener('click',e=>{if(e.target.id==='gs')gsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gs').hidden)gsClose()});
+// The tip note: once per browser, a few seconds after a player who has finished an earlier night finishes tonight's (see recordStreak). It is
+// marked as seen the moment it shows, so no way of closing it brings it back. Duels, challenges and groups skip it and leave it for a later night;
+// it waits while another window is open, while someone is typing, or while the tab is hidden
+let TIPF=null;
+function tipClose(){$('tip').hidden=true;TIPF?.focus?.({preventScroll:true})}
+function tipSoon(){if(VS||LIVE||GRP||ARCH||gget('tip'))return;const t=()=>{if(S.phase!=='end'||gget('tip'))return;
+ if(document.hidden||document.querySelector('[role="dialog"]:not([hidden])')||document.activeElement?.matches('input,select,textarea'))return setTimeout(t,4000);
+ gset('tip','1');TIPF=document.activeElement;$('tip').hidden=false;$('tip').querySelector('.dlgbox').focus({preventScroll:true})};setTimeout(t,6000)}
+$('tipGo').href=COFFEE_URL;$('tipGo').onclick=$('tipNo').onclick=$('tipX').onclick=tipClose;$('tip').addEventListener('click',e=>{if(e.target.id==='tip')tipClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tip').hidden)tipClose()});
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
 $('home').onclick=e=>{if(S.phase==='ask'||S.phase==='reveal'){if(!confirm('Leave tonight\'s sky? Your progress will be lost.'))e.preventDefault()}};
 
@@ -995,7 +999,7 @@ $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.targ
 const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
 // finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again
 function recordStreak(){if(NIGHT!==TODAY)return;let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}
- if(s&&s.d===TODAY)return;const n=s&&s.d===dayBefore(TODAY)?(s.n||0)+1:1;gset('streak',JSON.stringify({d:TODAY,n,b:Math.max(n,s&&s.b||0)}));remDone()}
+ if(s&&s.d===TODAY)return;if(s&&s.d)tipSoon();const n=s&&s.d===dayBefore(TODAY)?(s.n||0)+1:1;gset('streak',JSON.stringify({d:TODAY,n,b:Math.max(n,s&&s.b||0)}));remDone()}
 const untilNext=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,m-n),hh=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return hh?`${hh}h ${mm}m`:`${mm}m`};
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 
@@ -1392,5 +1396,5 @@ else if(DONE)whenKnown(doneView);
 else if(VS&&VS.mode==='match')matchView();
 else if(GRP&&grpMine())doneView(grpMine());
 else intro();
-gsOnce();
+gdel('gs'); // the flag of a pop-up that is gone
 }
