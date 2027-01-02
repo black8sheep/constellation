@@ -2008,3 +2008,533 @@ SKY: Big Dipper
 * Elevated cardiac markers | 86 | troponin, positive troponin, elevated troponin, cardiac enzymes, ckmb, positive cardiac markers, high troponin, cardiac biomarkers
 ~ Heart failure | killip class, chf | Part of the GRACE score, not TIMI.
 ~ Heart rate | tachycardia | Part of the GRACE score, not TIMI.
+
+C: TCA overdose
+TOPIC: Multisystem disorders
+FOCUS: tricyclic antidepressant toxicity
+MNEMONIC: 3 C's: Convulsions, Coma, Cardiotoxicity
+HINT: A 35-year-old with chronic pain is found beside an empty pill bottle, will not wake, starts shaking all over, and the monitor shows broad complexes.
+PEARL: Give IV sodium bicarbonate for a QRS over 100 ms or ventricular arrhythmias, and benzodiazepines for seizures. Avoid physostigmine and flumazenil, which can precipitate seizures or arrhythmias.
+DATE: 2027-01-03
+SKY: Libra
+* Convulsions | 84 | seizures, seizure, convulsion, fits, tonic clonic seizures, seizing, status epilepticus
+* Coma | 82 | unconsciousness, unresponsive, unresponsiveness, decreased consciousness, altered mental status, ams, obtundation, stupor, cns depression, sedation, drowsiness, lethargy
+* Cardiotoxicity | 90 | wide qrs, qrs widening, widened qrs, arrhythmias, arrhythmia, prolonged qrs, ventricular tachycardia, cardiac toxicity, terminal r wave in avr, r wave in avr, hypotension, qt prolongation, prolonged qt, sodium channel blockade, conduction delay, heart block
+~ Anticholinergic signs | dry mouth, mydriasis, urinary retention, anticholinergic, dilated pupils, flushing | True and common, but the classic 3 C's are convulsions, coma and cardiotoxicity.
+~ Respiratory depression | hypoventilation | Can occur, but it is not one of the 3 C's.
+
+C: Lewy body dementia
+TOPIC: Nervous system
+FOCUS: core clinical features
+HINT: A 74-year-old retired teacher sees small children in the garden, is sharp one day and muddled the next, and punches his wife in his sleep.
+PEARL: Dementia comes before or within a year of parkinsonism; if parkinsonism leads by more than a year, think Parkinson disease dementia. Avoid typical antipsychotics, which can cause severe, sometimes fatal reactions.
+DATE: 2027-01-03
+SKY: Sagitta
+* Fluctuating cognition | 82 | fluctuations, fluctuating attention, fluctuating alertness, waxing and waning cognition, fluctuating mental status, variable alertness, fluctuating consciousness, waxing and waning
+* Visual hallucinations | 90 | hallucinations, recurrent visual hallucinations, seeing things, seeing people, visual hallucination, hallucinating, seeing animals
+* REM sleep behavior disorder | 72 | rbd, rem sleep behaviour disorder, acting out dreams, dream enactment, rem behavior disorder, sleep behavior disorder, rem sleep disorder, acts out dreams, rem
+* Parkinsonism | 88 | parkinsonian features, bradykinesia, rigidity, tremor, parkinsonian, extrapyramidal signs, shuffling gait, parkinson, cogwheel rigidity, resting tremor
+~ Neuroleptic sensitivity | antipsychotic sensitivity, sensitivity to antipsychotics, neuroleptic | A supportive feature and a real danger, but not one of the four core features.
+~ Memory loss | forgetfulness | Dementia must be present first; tonight's stars are the four core features.
+
+C: Bishop score
+TOPIC: Pregnancy & childbirth
+FOCUS: cervical readiness for induction
+HINT: At 41 weeks, a first-time mother is booked for induction, and the obstetrician does a gloved exam to see whether she is ready.
+PEARL: A total above 8 predicts about the same chance of vaginal delivery with induction as with spontaneous labor. A score of 6 or less is unfavorable and calls for cervical ripening first, such as with prostaglandins or a balloon catheter.
+DATE: 2027-01-03
+SKY: Cassiopeia
+* Cervical dilation | 90 | dilation, dilatation, cervical dilatation, dilated, cervix dilation, dilated cervix, os dilation
+* Effacement | 88 | cervical effacement, thinning, cervical thinning, effaced, cervical length, efacement
+* Fetal station | 84 | station, head station, station of presenting part, presenting part, descent, fetal head station, level of presenting part
+* Cervical consistency | 80 | consistency, firmness, softness, soft cervix, cervix consistency, firm cervix, cervical softening, texture
+* Cervical position | 78 | position, posterior cervix, anterior cervix, cervix position, midposition, cervical location, position of cervix
+~ Parity | multiparity, nulliparity | Affects the chance of success, but it is not part of the Bishop score.
+~ Fetal heart rate | fhr, cardiotocography | Monitored in labor, but not part of the Bishop score.
+
+C: DIC
+TOPIC: Blood & lymphoreticular
+FOCUS: disseminated intravascular coagulation, lab findings
+HINT: A septic patient in the ICU starts oozing from every IV site and her gums, and the lab calls with critical clotting results.
+PEARL: Treat the trigger (sepsis, trauma, obstetric catastrophe, acute promyelocytic leukemia) and replace platelets, plasma or cryoprecipitate for bleeding. Unlike TTP, the PT and PTT are prolonged.
+DATE: 2027-01-03
+SKY: Cygnus
+* Thrombocytopenia | 92 | low platelets, low platelet count, decreased platelets, thrombocytopaenia, low plt, platelets low, falling platelets
+* Prolonged PT | 86 | high pt, elevated pt, high inr, elevated inr, prolonged inr, pt prolonged, increased pt, inr, prothrombin time, pt
+* Prolonged PTT | 86 | high ptt, elevated ptt, prolonged aptt, aptt, high aptt, partial thromboplastin time, ptt prolonged, elevated aptt, ptt
+* Low fibrinogen | 84 | hypofibrinogenemia, decreased fibrinogen, fibrinogen low, fibrinogen consumption, low fibrinogen level, fibrinogen
+* High D-dimer | 88 | d dimer, elevated d dimer, d-dimer, fibrin degradation products, fdp, fdps, fibrin split products, raised d dimer, high fdp
+* Schistocytes | 84 | schistocytosis, helmet cells, fragmented red cells, fragmented rbcs, microangiopathic hemolytic anemia, maha, red cell fragments, schistocyte, shistocytes
+~ Low factor V and VIII | factor v, factor viii, low factor levels | Consumed in DIC, but not one of tonight's six.
+~ Bleeding | oozing, bleeding from iv sites | The usual clinical clue, but tonight's stars are the lab findings.
+
+C: PCP intoxication
+TOPIC: Behavioral health
+FOCUS: phencyclidine, DSM-5-TR signs
+HINT: Police bring in a sweating man who fought off four officers without flinching; his eyes dart up and down and he winces at every noise.
+PEARL: Vertical nystagmus with violent agitation is the classic clue. Treat with benzodiazepines and a calm room, and watch for rhabdomyolysis and hyperthermia.
+DATE: 2027-01-03
+SKY: Orion
+* Nystagmus | 88 | vertical nystagmus, horizontal nystagmus, rotatory nystagmus, eye jerking, nystagmous, nistagmus
+* Hypertension or tachycardia | 84 | hypertension, tachycardia, high blood pressure, fast heart rate, high heart rate, htn, racing heart, elevated blood pressure
+* Diminished pain response | 76 | numbness, analgesia, decreased pain sensation, insensitivity to pain, does not feel pain, reduced pain response, pain insensitivity, decreased response to pain
+* Ataxia | 82 | unsteady gait, incoordination, ataxic gait, gait instability, clumsiness, uncoordinated
+* Dysarthria | 78 | slurred speech, slurring, dysarthric, speech difficulty, garbled speech, disarthria
+* Muscle rigidity | 76 | rigidity, stiff muscles, muscle stiffness, rigid, hypertonia, muscular rigidity
+* Seizures or coma | 72 | seizures, coma, seizure, convulsions, unresponsive, unconsciousness
+* Hyperacusis | 56 | sensitivity to sound, sound sensitivity, noise sensitivity, hypersensitivity to sound, hyperacousis, loud sounds hurt
+~ Violence | aggression, agitation, combative, belligerence | A behavioral change required for the diagnosis, but not one of the eight physical signs.
+~ Mydriasis | dilated pupils | Pupils are often normal or small with PCP; vertical nystagmus is the classic eye sign.
+
+C: Multiple sclerosis
+TOPIC: Nervous system
+FOCUS: Charcot's neurologic triad
+MNEMONIC: SIN: Scanning speech, Intention tremor, Nystagmus
+HINT: A 30-year-old woman's words come out in broken syllables, her hand shakes as she reaches for her cup, and her eyes flicker when she looks aside.
+PEARL: Charcot's triad reflects cerebellar and brainstem plaques and is neither sensitive nor specific. MRI shows periventricular white matter lesions, and CSF shows oligoclonal bands.
+DATE: 2027-01-04
+SKY: Triangulum
+* Scanning speech | 74 | staccato speech, scanning dysarthria, dysarthria, slurred speech, choppy speech, scanning, halting speech
+* Intention tremor | 86 | action tremor, kinetic tremor, tremor, terminal tremor, cerebellar tremor, intentional tremor
+* Nystagmus | 88 | eye jerking, nystagmous, nistagmus, jerky eye movements, gaze evoked nystagmus
+~ Internuclear ophthalmoplegia | ino, mlf syndrome | Classic for MS, but not part of Charcot's triad.
+~ Optic neuritis | vision loss, painful vision loss | A common first presentation, but not part of Charcot's triad.
+
+C: Centor criteria
+TOPIC: Respiratory
+FOCUS: strep pharyngitis
+HINT: A 20-year-old has a burning throat and hot skin, white spots on his tonsils and tender lumps under his jaw, but no runny nose or hacking.
+PEARL: With 0 or 1 criteria, strep is unlikely and testing is not needed; with more, do a rapid antigen test and treat positives with penicillin or amoxicillin, which prevents rheumatic fever.
+DATE: 2027-01-04
+SKY: Corvus
+* Tonsillar exudate | 88 | exudates, tonsillar exudates, exudative tonsillitis, pus on tonsils, white patches on tonsils, tonsillar swelling, swollen tonsils, exudate
+* Tender anterior cervical nodes | 84 | swollen nodes, enlarged lymph nodes, lymph nodes, swollen neck glands, cervical lymphadenopathy, anterior cervical lymphadenopathy, swollen lymph nodes, tender lymph nodes, lymphadenopathy, swollen glands, neck nodes, tender nodes, adenopathy
+* Fever | 92 | fevers, febrile, pyrexia, high temperature, temperature over 38, temperature
+* Absence of cough | 80 | no cough, absent cough, lack of cough, without cough, cough absent
+~ Age | age under 15, age over 45 | The McIsaac modification adds age; the original Centor criteria are these four.
+~ Sore throat | pharyngitis | The presenting complaint, not one of the four criteria.
+
+C: Alagille syndrome
+TOPIC: Gastrointestinal
+FOCUS: JAG1, the classic features
+HINT: An itchy, yellow toddler has a murmur over his lung fields, an elfin face, and odd-shaped spine bones on his chest film.
+PEARL: Autosomal dominant, usually from JAG1 (Notch pathway) mutations. Consider it in infant cholestasis with a murmur; unlike biliary atresia it is managed medically at first, though some children need a liver transplant.
+DATE: 2027-01-04
+SKY: Auriga
+* Cholestasis | 82 | bile duct paucity, paucity of bile ducts, ductopenia, jaundice, conjugated hyperbilirubinemia, pruritus, xanthomas, cholestatic jaundice, bile duct hypoplasia
+* Peripheral pulmonary stenosis | 70 | pulmonary artery stenosis, pulmonic stenosis, pulmonary stenosis, peripheral pulmonic stenosis, heart murmur, congenital heart disease, tetralogy of fallot, cardiac defect
+* Butterfly vertebrae | 70 | butterfly vertebra, vertebral anomalies, hemivertebrae, butterfly, vertebral defects, spine anomalies
+* Posterior embryotoxon | 60 | embryotoxon, eye anomalies, ocular anomalies, prominent schwalbe line, posterior embryotoxin, eye findings
+* Triangular facies | 68 | characteristic facies, broad forehead, pointed chin, triangular face, dysmorphic facies, deep set eyes, facial features, prominent forehead
+~ Renal anomalies | renal dysplasia, kidney anomalies | Common in Alagille syndrome, but not one of the five classic features.
+
+C: Frontotemporal dementia
+TOPIC: Behavioral health
+FOCUS: behavioral variant, core features
+HINT: A 56-year-old accountant makes crude jokes at a funeral, no longer cares when his wife cries, eats only cookies and cannot plan a budget.
+PEARL: Onset is usually before 65, with personality change before memory loss. Three of the six features make possible bvFTD; imaging shows frontal and anterior temporal atrophy or hypometabolism.
+DATE: 2027-01-04
+SKY: Pleiades
+* Disinhibition | 88 | socially inappropriate behavior, inappropriate behavior, loss of manners, impulsivity, disinhibited, impulsive, loss of decorum, inappropriate comments
+* Apathy | 84 | inertia, loss of motivation, amotivation, apathetic, loss of interest, indifference, abulia
+* Loss of empathy | 80 | lack of empathy, loss of sympathy, reduced empathy, emotional coldness, no empathy, decreased empathy, callousness
+* Compulsive behavior | 78 | perseverative behavior, perseveration, repetitive behavior, stereotyped behavior, ritualistic behavior, compulsions, hoarding, stereotypies
+* Hyperorality | 80 | dietary changes, binge eating, overeating, sweet cravings, oral exploration, carbohydrate craving, increased appetite, putting objects in mouth
+* Executive dysfunction | 80 | executive deficits, poor planning, impaired executive function, poor judgment, frontal deficits, executive impairment, poor organization
+~ Memory loss | amnesia, forgetfulness | Memory is relatively spared early, which helps separate it from Alzheimer disease.
+~ Knife-edge atrophy | frontal atrophy, pick bodies | Imaging or pathology findings, not one of the six clinical features.
+
+C: CHA2DS2-VASc
+TOPIC: Cardiovascular
+FOCUS: atrial fibrillation risk score
+MNEMONIC: CHA2DS2-VASc: Congestive heart failure, Hypertension, Age 75 or older, Diabetes, Stroke or TIA, Vascular disease, Age 65 to 74, Sex category female
+HINT: A 78-year-old grandmother on metformin and lisinopril has a new irregularly irregular pulse, and her doctor weighs a blood thinner.
+PEARL: Anticoagulation is recommended at a score of 2 or more in men or 3 or more in women. A DOAC is preferred over warfarin except with a mechanical valve or moderate to severe mitral stenosis.
+DATE: 2027-01-04
+SKY: Teapot
+* Congestive heart failure | 88 | chf, heart failure, hf, lv dysfunction, reduced ejection fraction, cardiomyopathy, low ejection fraction
+* Hypertension | 92 | htn, high blood pressure, high bp, elevated blood pressure, hypertensive
+* Age 75 or older | 84 | age over 75, over 75, older than 75, age 75, 75 or older, age greater than 75, age above 75, over 80, age over 80
+* Diabetes | 90 | diabetes mellitus, dm, diabetic, t2dm, type 2 diabetes, hyperglycemia
+* Stroke or TIA | 90 | stroke, tia, transient ischemic attack, prior stroke, previous stroke, thromboembolism, prior tia, cva, systemic embolism
+* Vascular disease | 76 | prior mi, myocardial infarction, peripheral artery disease, pad, aortic plaque, peripheral vascular disease, pvd, coronary artery disease, vascular
+* Age 65 to 74 | 80 | age 65, age over 65, over 65, older than 65, 65 to 74, age above 65
+* Female sex | 86 | female, female gender, woman, women, sex category, gender, sex
+~ Smoking | tobacco | A vascular risk factor, but not part of CHA2DS2-VASc.
+~ Bleeding risk | has bled | That is the HAS-BLED score, weighed alongside this one.
+
+C: Vasa previa
+TOPIC: Pregnancy & childbirth
+FOCUS: the classic triad
+HINT: Seconds after her waters break at 38 weeks, a woman feels no discomfort but sees bright red blood, and the baby's heart tracing plummets.
+PEARL: Fetal vessels cross the membranes over the cervix, so the blood lost is fetal and the fetus can bleed out in minutes. Known vasa previa calls for planned cesarean at 34 to 37 weeks; bleeding with fetal distress needs emergency cesarean.
+DATE: 2027-01-05
+SKY: Triangulum Australe
+* Rupture of membranes | 82 | rom, membrane rupture, water breaking, amniotomy, ruptured membranes, srom, waters broke, rupture of amniotic membranes, water broke
+* Painless vaginal bleeding | 90 | vaginal bleeding, painless bleeding, bleeding, bright red bleeding, antepartum hemorrhage, vaginal bleed, fetal blood loss
+* Fetal bradycardia | 86 | bradycardia, fetal heart rate decelerations, fetal distress, sinusoidal pattern, nonreassuring fetal heart rate, decelerations, low fetal heart rate, sinusoidal heart rate
+~ Placenta previa | previa | Also causes painless bleeding, but the blood is maternal and not tied to membrane rupture.
+~ Abdominal pain | uterine tenderness, painful contractions | Suggests placental abruption instead.
+
+C: Somatostatinoma
+TOPIC: Endocrine
+FOCUS: the classic tetrad
+HINT: A 55-year-old newly needs metformin, has pale floating stools that are hard to flush, and an ultrasound shows stones; a pancreatic mass is found.
+PEARL: Somatostatin suppresses insulin, cholecystokinin, secretin and gastrin, which explains the tetrad. Most arise in the pancreas or duodenum; duodenal ones are linked to neurofibromatosis type 1.
+DATE: 2027-01-05
+SKY: Crux
+* Diabetes | 86 | diabetes mellitus, hyperglycemia, glucose intolerance, high blood sugar, dm, impaired glucose tolerance
+* Steatorrhea | 84 | fatty stools, fat malabsorption, greasy stools, oily stools, steatorrhoea, malabsorption, diarrhea
+* Gallstones | 84 | cholelithiasis, gallstone, gall stones, biliary stones, cholecystolithiasis, gallbladder stones
+* Achlorhydria | 74 | hypochlorhydria, low gastric acid, low stomach acid, decreased gastric acid, no stomach acid, reduced acid secretion
+~ Weight loss | losing weight | Common, but not part of the classic tetrad.
+
+C: Schizophrenia
+TOPIC: Behavioral health
+FOCUS: DSM-5-TR criterion A symptoms
+HINT: A 21-year-old college student hears a voice commenting on his every move, believes the FBI bugged his dorm, and barely talks or washes anymore.
+PEARL: Two or more criterion A symptoms for a month, at least one of them delusions, hallucinations or disorganized speech, with signs lasting 6 months. Between 1 and 6 months is schizophreniform disorder.
+DATE: 2027-01-05
+SKY: Cepheus
+* Delusions | 92 | paranoia, paranoid delusions, delusion, persecutory delusions, fixed false beliefs, grandiose delusions, delusional
+* Hallucinations | 92 | auditory hallucinations, hearing voices, voices, hallucination, visual hallucinations, hallucinating
+* Disorganized speech | 84 | word salad, loose associations, loosening of associations, tangentiality, derailment, incoherence, disorganised speech, formal thought disorder, thought disorder, disorganized thinking
+* Disorganized behavior | 78 | catatonia, catatonic, catatonic behavior, grossly disorganized behavior, bizarre behavior, disorganised behaviour, posturing, waxy flexibility
+* Negative symptoms | 86 | flat affect, blunted affect, avolition, alogia, anhedonia, asociality, diminished emotional expression, poverty of speech, social withdrawal
+~ Duration of 6 months | six months | A separate timing criterion, not a criterion A symptom.
+~ Mania | manic episode | A prominent mood episode points to schizoaffective or bipolar disorder instead.
+
+C: RCRI
+TOPIC: Cardiovascular
+FOCUS: revised cardiac risk index, before surgery
+HINT: Before open aortic surgery, a 68-year-old with stents, swollen ankles and weak kidneys who injects himself twice a day is seen in pre-op clinic.
+PEARL: One point each; zero or one predictor means low risk, and surgery can proceed without more testing. With two or more and poor functional capacity (under 4 METs), stress test only if the result would change management.
+DATE: 2027-01-05
+SKY: Lyra
+* High-risk surgery | 80 | high risk surgery, intraperitoneal surgery, intrathoracic surgery, suprainguinal vascular surgery, major surgery, vascular surgery, thoracic surgery, abdominal surgery
+* Ischemic heart disease | 88 | coronary artery disease, cad, prior mi, myocardial infarction, angina, ihd, positive stress test, nitrate use, q waves, heart attack
+* Heart failure | 88 | chf, congestive heart failure, hf, pulmonary edema, s3, reduced ejection fraction
+* Cerebrovascular disease | 82 | stroke, tia, transient ischemic attack, prior stroke, cva, cerebrovascular accident
+* Insulin-treated diabetes | 82 | diabetes on insulin, insulin, diabetes, insulin dependent diabetes, dm, diabetes mellitus, insulin use, type 1 diabetes
+* Creatinine over 2 | 80 | creatinine, renal insufficiency, chronic kidney disease, ckd, renal disease, kidney disease, high creatinine, elevated creatinine, creatinine above 2
+~ Age | elderly, older age | Not part of the RCRI, though it matters in other risk tools.
+~ Hypertension | htn | Not one of the six RCRI predictors.
+
+C: STOP-BANG
+TOPIC: Respiratory
+FOCUS: obstructive sleep apnea screening
+MNEMONIC: STOP-BANG: Snoring, Tired, Observed apnea, Pressure, BMI over 35, Age over 50, Neck circumference over 40 cm, Gender male
+HINT: A 58-year-old trucker nods off at red lights, his wife hears him go silent then gasp at night, and his collar size keeps going up.
+PEARL: A score of 3 or more flags intermediate risk and 5 or more high risk for moderate to severe obstructive sleep apnea; confirm with polysomnography. First-line treatment is CPAP plus weight loss.
+DATE: 2027-01-05
+SKY: Leo
+* Snoring | 94 | loud snoring, snores, snore, snoring loudly
+* Tiredness | 86 | tired, daytime sleepiness, daytime fatigue, fatigue, excessive daytime sleepiness, sleepiness, somnolence, falling asleep during the day
+* Observed apnea | 86 | witnessed apnea, apneas, stops breathing, pauses in breathing, choking at night, gasping, breathing pauses, observed apnoea, witnessed apnoea
+* High blood pressure | 88 | hypertension, htn, high bp, pressure, elevated blood pressure, hypertensive
+* BMI over 35 | 88 | obesity, bmi, obese, high bmi, bmi above 35, body mass index, overweight
+* Age over 50 | 82 | age, older than 50, age above 50, over 50, age 50, older age
+* Neck circumference over 40 cm | 80 | neck circumference, large neck, thick neck, neck size, big neck, wide neck, neck
+* Male gender | 86 | male, male sex, man, men, gender, sex
+~ Morning headache | headaches | Common with sleep apnea, but not part of STOP-BANG.
+~ Polysomnography | sleep study | The test that confirms the diagnosis, not a STOP-BANG item.
+
+C: Hodgkin lymphoma
+TOPIC: Blood & lymphoreticular
+FOCUS: B symptoms
+HINT: A 24-year-old with a rubbery lump above his collarbone soaks his sheets nightly, feels hot in waves and has dropped two belt notches.
+PEARL: B symptoms are fever over 38 C, drenching night sweats and loss of over 10 percent of body weight in 6 months. Any one adds the B suffix to the stage and signals a worse prognosis.
+DATE: 2027-01-06
+SKY: Libra
+* Fever | 90 | fevers, febrile, pyrexia, high temperature, pel-ebstein fever, pel ebstein fever, unexplained fever, temperature
+* Night sweats | 92 | drenching night sweats, sweats, sweating at night, nocturnal sweating, diaphoresis, drenching sweats
+* Weight loss | 92 | unexplained weight loss, weight loss over 10 percent, losing weight, cachexia, unintentional weight loss, wasting
+~ Pruritus | itching, itch | Common in Hodgkin lymphoma, but it is not a B symptom.
+~ Alcohol-induced pain | pain with alcohol, alcohol pain | A rare, classic clue in Hodgkin lymphoma, but not a B symptom.
+
+C: Kocher criteria
+TOPIC: Musculoskeletal & skin
+FOCUS: septic arthritis of the hip in children
+HINT: A 4-year-old suddenly refuses to stand on his right leg and feels hot, and his morning blood tests come back alarming.
+PEARL: With all four predictors the chance of septic arthritis is over 90 percent; with none it is under 1 percent. A septic hip is an emergency needing aspiration and washout to save the joint.
+DATE: 2027-01-06
+SKY: Sagitta
+* Fever over 38.5 C | 88 | fever, fevers, febrile, pyrexia, high temperature, temperature
+* Refusal to bear weight | 86 | non weight bearing, inability to bear weight, cannot bear weight, refuses to walk, limp, not walking, unable to walk, nonweightbearing, non-weight-bearing
+* ESR over 40 | 82 | esr, high esr, elevated esr, sed rate, erythrocyte sedimentation rate, raised esr, inflammatory markers
+* WBC over 12000 | 84 | wbc, leukocytosis, high wbc, elevated white count, white blood cell count, high white count, elevated wbc
+~ CRP over 2 | crp, c reactive protein | Added as a fifth predictor in a later study, but not one of Kocher's original four.
+~ Transient synovitis | toxic synovitis | The main alternative diagnosis the criteria help separate.
+
+C: SF syncope rule
+TOPIC: Cardiovascular
+FOCUS: the San Francisco rule for fainting
+MNEMONIC: CHESS: CHF history, Hematocrit under 30 percent, ECG abnormal, Shortness of breath, Systolic BP under 90
+HINT: A 72-year-old with a weak heart fainted at church; now he is pale, winded on the gurney, and his cuff pressure reads 84 over 50.
+PEARL: Any one item marks high risk of a serious outcome within 7 days. Its sensitivity was lower in later validation studies, so it supports, rather than replaces, clinical judgment.
+DATE: 2027-01-06
+SKY: Delphinus
+* CHF history | 84 | heart failure, congestive heart failure, chf, history of heart failure, hf, history of chf
+* Hematocrit under 30 percent | 78 | hematocrit, anemia, low hematocrit, low hct, hct, anaemia, low hemoglobin
+* Abnormal ECG | 86 | ecg, ekg, abnormal ekg, ecg changes, arrhythmia, new ecg changes, non sinus rhythm
+* Shortness of breath | 86 | dyspnea, sob, breathlessness, short of breath, difficulty breathing, dyspnoea
+* Systolic BP under 90 | 84 | hypotension, low blood pressure, low bp, sbp under 90, systolic blood pressure, low systolic
+~ Age | older age | Not part of the San Francisco rule.
+~ Chest pain | angina | Concerning, but not one of the five CHESS items.
+
+C: Tabes dorsalis
+TOPIC: Nervous system
+FOCUS: tertiary neurosyphilis
+HINT: A 60-year-old sailor stamps his feet as he walks, topples when he shuts his eyes in the shower, and gets sudden stabbing jolts in his legs.
+PEARL: Degeneration of the dorsal columns and dorsal roots years after untreated syphilis. Treat neurosyphilis with IV penicillin G; the CSF VDRL is specific but insensitive.
+DATE: 2027-01-06
+SKY: Cygnus
+* Sensory ataxia | 84 | ataxia, wide based gait, stamping gait, loss of proprioception, impaired proprioception, proprioceptive loss, loss of vibration sense, dorsal column loss, ataxic gait
+* Positive Romberg sign | 80 | romberg, romberg sign, romberg positive, positive romberg, falls with eyes closed
+* Absent reflexes | 80 | areflexia, absent deep tendon reflexes, hyporeflexia, no reflexes, absent dtrs, loss of reflexes, absent ankle reflexes, decreased reflexes
+* Argyll Robertson pupils | 88 | argyll robertson pupil, accommodate but do not react, light near dissociation, argyll robertson, ar pupils, small irregular pupils
+* Charcot joints | 80 | neuropathic arthropathy, charcot joint, neuropathic joints, charcot arthropathy, joint destruction, neuropathic joint
+* Lightning pains | 74 | shooting pains, lancinating pains, lightning pain, shooting pain, stabbing pains, lancinating pain
+~ General paresis | dementia, personality change | A different form of neurosyphilis.
+~ Aortitis | aortic aneurysm | Cardiovascular tertiary syphilis, not a tabes finding.
+
+C: Glasgow-Blatchford score
+TOPIC: Gastrointestinal
+FOCUS: upper GI bleeding
+HINT: A 66-year-old heavy drinker vomited coffee grounds, nearly blacked out on the toilet, and now looks pale and clammy with a racing heartbeat.
+PEARL: A score of 0 or 1 marks low-risk patients who can be managed as outpatients without urgent endoscopy; higher scores predict need for transfusion, endoscopic therapy or surgery.
+DATE: 2027-01-06
+SKY: Orion
+* BUN | 80 | blood urea nitrogen, urea, high bun, elevated bun, elevated urea, blood urea
+* Hemoglobin | 86 | hgb, hb, low hemoglobin, anemia, haemoglobin, low hgb, hematocrit
+* Systolic blood pressure | 84 | sbp, hypotension, low blood pressure, blood pressure, low bp, bp
+* Heart rate 100 or more | 84 | tachycardia, pulse, heart rate, fast heart rate, tachycardic, pulse over 100, hr
+* Melena | 88 | black stools, tarry stools, melaena, black tarry stool, dark stools, black stool
+* Syncope | 82 | fainting, passed out, loss of consciousness, faint, fainted, collapse
+* Hepatic disease | 76 | liver disease, cirrhosis, hepatic failure, liver failure, liver
+* Cardiac failure | 80 | heart failure, chf, congestive heart failure, hf, cardiac
+~ Hematemesis | vomiting blood, coffee ground emesis | The presenting sign, but not scored in the Glasgow-Blatchford score.
+~ Age | older age | Scored in the Rockall and AIMS65 scores, not the Glasgow-Blatchford score.
+
+C: Goodpasture syndrome
+TOPIC: Renal & urinary
+FOCUS: the classic triad
+HINT: A 25-year-old smoker brings up bright red blood after a cold, and a week later his urine looks like cola and his creatinine climbs.
+PEARL: Autoantibodies against the alpha-3 chain of type IV collagen give linear IgG on immunofluorescence. Treat urgently with plasmapheresis, steroids and cyclophosphamide.
+DATE: 2027-01-07
+SKY: Triangulum
+* Pulmonary hemorrhage | 88 | hemoptysis, coughing blood, lung hemorrhage, alveolar hemorrhage, diffuse alveolar hemorrhage, coughing up blood, pulmonary haemorrhage, haemoptysis, lung bleeding
+* Glomerulonephritis | 88 | hematuria, rapidly progressive glomerulonephritis, rpgn, nephritic syndrome, crescentic glomerulonephritis, kidney failure, renal failure, aki, blood in urine, red cell casts
+* Anti-GBM antibodies | 86 | anti gbm, anti gbm antibodies, antiglomerular basement membrane antibodies, linear igg deposits, linear igg, linear immunofluorescence, type iv collagen antibodies, anti basement membrane antibodies
+~ Granulomatosis with polyangiitis | gpa, wegener, c anca | Also a pulmonary-renal syndrome, but ANCA-associated, with granulomas and no linear IgG.
+
+C: Chorioamnionitis
+TOPIC: Pregnancy & childbirth
+FOCUS: intraamniotic infection, diagnostic signs
+HINT: Eighteen hours after her water broke, a laboring woman spikes to 39 C, the baby's heart tracing races and a foul yellow fluid leaks.
+PEARL: Risk rises with prolonged rupture of membranes and many vaginal exams. Treat with ampicillin plus gentamicin and expedite delivery; it is not by itself an indication for cesarean.
+DATE: 2027-01-07
+SKY: Corvus
+* Maternal fever | 92 | fever, febrile, pyrexia, intrapartum fever, high temperature, temperature
+* Fetal tachycardia | 84 | fetal heart rate over 160, high fetal heart rate, fetal heart rate above 160, fast fetal heart rate, baseline fetal tachycardia, fetal heart rate high
+* Maternal leukocytosis | 82 | leukocytosis, high wbc, elevated wbc, high white count, elevated white count, wbc over 15000
+* Purulent cervical discharge | 76 | purulent discharge, foul smelling amniotic fluid, foul discharge, pus from cervix, purulent amniotic fluid, malodorous discharge, cervical discharge, foul smelling discharge
+~ Uterine tenderness | fundal tenderness, tender uterus | Classic, but not among the diagnostic signs in current ACOG criteria.
+
+C: Hurler syndrome
+TOPIC: Multisystem disorders
+FOCUS: MPS I, alpha-L-iduronidase deficiency
+HINT: A 2-year-old with thick features and a huge belly snores like an old man, has hazy-looking eyes and has stopped learning new words.
+PEARL: Autosomal recessive loss of alpha-L-iduronidase builds up heparan and dermatan sulfate. Hunter syndrome is the X-linked, milder look-alike with aggressive behavior and no corneal clouding.
+DATE: 2027-01-07
+SKY: Cassiopeia
+* Coarse facies | 84 | gargoylism, coarse facial features, coarse face, gargoyle facies, thick lips, macroglossia, large tongue
+* Airway obstruction | 72 | upper airway obstruction, obstructive sleep apnea, noisy breathing, snoring, recurrent respiratory infections, airway narrowing
+* Corneal clouding | 86 | cloudy corneas, clouded cornea, corneal opacity, cloudy cornea, corneal opacities, clouding
+* Hepatosplenomegaly | 84 | hepatomegaly, splenomegaly, organomegaly, enlarged liver, enlarged spleen, protuberant abdomen, big belly
+* Developmental delay | 82 | intellectual disability, mental retardation, developmental regression, cognitive impairment, delayed milestones, neurodegeneration
+~ Dysostosis multiplex | skeletal dysplasia, gibbus deformity, skeletal deformities | A major skeletal finding, but outside tonight's five.
+~ Aggressive behavior | aggression | Points to Hunter syndrome, which also lacks corneal clouding.
+
+C: Glucagonoma
+TOPIC: Endocrine
+FOCUS: the six D's
+MNEMONIC: 6 D's: Dermatitis, Diabetes, DVT, Declining weight, Depression, Diarrhea
+HINT: A 58-year-old has a blistering, spreading red eruption around her groin, new high sugars, a swollen calf, and has dropped 10 kg.
+PEARL: An alpha-cell tumor of the pancreas, usually malignant at diagnosis. A very high glucagon level with necrolytic migratory erythema is the clue; octreotide controls symptoms.
+DATE: 2027-01-07
+SKY: Sickle of Leo
+* Dermatitis | 86 | necrolytic migratory erythema, rash, skin rash, migratory rash, erythema, necrolytic erythema
+* Diabetes | 88 | hyperglycemia, diabetes mellitus, glucose intolerance, high blood sugar, dm, high glucose
+* DVT | 76 | deep vein thrombosis, venous thrombosis, thromboembolism, blood clots, vte, thrombosis, clots
+* Declining weight | 80 | weight loss, losing weight, cachexia, wasting, unintentional weight loss
+* Depression | 74 | depressed mood, low mood, depressed, mood changes, psychiatric symptoms
+* Diarrhea | 74 | diarrhoea, loose stools, watery stools, frequent stools
+~ Glossitis | angular cheilitis, stomatitis | Common, but not one of the six D's.
+
+C: Canadian CT head rule
+TOPIC: Nervous system
+FOCUS: minor head injury
+HINT: A 70-year-old cyclist thrown over a car's hood is now talking but cannot recall the ride, has been sick twice, and has bruising behind his ear.
+PEARL: It applies to GCS 13 to 15 after witnessed loss of consciousness, amnesia or disorientation. The five high-risk factors predict need for neurosurgery; the two medium-risk ones add brain injury seen on CT.
+DATE: 2027-01-07
+SKY: Corona Borealis
+* GCS under 15 at 2 hours | 82 | gcs, gcs under 15, low gcs, glasgow coma scale, altered mental status, gcs less than 15, confusion
+* Suspected open skull fracture | 76 | open skull fracture, depressed skull fracture, open or depressed skull fracture, palpable skull fracture
+* Signs of basal skull fracture | 80 | basal skull fracture, basilar skull fracture, battle sign, raccoon eyes, hemotympanum, csf rhinorrhea, csf otorrhea, periorbital ecchymosis
+* Vomiting twice or more | 84 | vomiting, threw up, vomited twice, two episodes of vomiting, emesis, repeated vomiting, recurrent vomiting, vomited, throwing up
+* Age 65 or older | 84 | age, elderly, age over 65, older than 65, over 65, age 65, older age
+* Amnesia before impact | 74 | retrograde amnesia, amnesia, memory loss, amnesia over 30 minutes, cannot remember
+* Dangerous mechanism | 80 | high risk mechanism, dangerous mechanism of injury, pedestrian struck, ejected from vehicle, fall from height, high energy mechanism, fall over 3 feet, mechanism
+~ Anticoagulant use | warfarin, anticoagulation, blood thinners | Patients on anticoagulants were excluded from the rule; they generally need a CT.
+~ Loss of consciousness | loc, passed out | Needed for the rule to apply, but not one of the seven risk factors.
+
+C: PCOS
+TOPIC: Reproductive
+FOCUS: polycystic ovary syndrome, Rotterdam criteria
+HINT: A 24-year-old has had only three periods this year, plucks dark hairs from her chin, and her scan shows a ring of small follicles.
+PEARL: Two of three criteria after excluding look-alikes such as thyroid disease, hyperprolactinemia and nonclassic congenital adrenal hyperplasia. Letrozole is first line for ovulation induction.
+DATE: 2027-01-08
+SKY: Triangulum Australe
+* Oligo- or anovulation | 86 | oligomenorrhea, irregular periods, anovulation, amenorrhea, oligoovulation, irregular menses, infrequent periods, oligo ovulation, menstrual irregularity, anovulatory cycles
+* Hyperandrogenism | 88 | hirsutism, acne, high testosterone, androgen excess, excess hair, elevated androgens, male pattern hair, virilization, alopecia
+* Polycystic ovaries on ultrasound | 86 | polycystic ovaries, ovarian cysts, string of pearls, multiple follicles, cystic ovaries, enlarged ovaries, polycystic ovarian morphology, pcom
+~ Obesity | weight gain, overweight | Common, but not a Rotterdam criterion.
+~ Insulin resistance | acanthosis nigricans, hyperinsulinemia | Common and important, but not a Rotterdam criterion.
+
+C: WAGR syndrome
+TOPIC: Renal & urinary
+FOCUS: 11p13 deletion
+MNEMONIC: WAGR: Wilms tumor, Aniridia, Genitourinary anomalies, Range of developmental delays
+HINT: A baby boy's eyes look all pupil with no colored ring, his testes have not come down, and at age 3 a firm flank mass is felt.
+PEARL: A contiguous deletion at 11p13 removes WT1 and PAX6. Children with aniridia need genetic testing and, if WT1 is deleted, renal ultrasound every 3 months until about age 8.
+DATE: 2027-01-08
+SKY: Crux
+* Wilms tumor | 90 | nephroblastoma, wilms, wilm tumor, kidney tumor, renal tumor, wilms tumour, abdominal mass
+* Aniridia | 86 | absent iris, no iris, missing iris, iris hypoplasia, iris absence
+* Genitourinary anomalies | 80 | gu anomalies, cryptorchidism, hypospadias, ambiguous genitalia, genital anomalies, undescended testes, gonadoblastoma, genitourinary malformations
+* Range of developmental delays | 80 | intellectual disability, developmental delay, mental retardation, cognitive delay, learning disability, developmental delays
+~ Obesity | bdnf | Seen in WAGRO when BDNF is also deleted, but not one of the four letters.
+
+C: LAD type 1
+TOPIC: Immune system
+FOCUS: leukocyte adhesion deficiency, CD18 defect
+HINT: A 5-week-old still has his navel stump, and his angry red skin sores never come to a head and will not close; his white count is sky high.
+PEARL: Autosomal recessive loss of CD18 (beta-2 integrin) keeps neutrophils from leaving the blood, so counts are high but tissues lack them. Stem cell transplant is curative.
+DATE: 2027-01-08
+SKY: Auriga
+* Delayed cord separation | 88 | delayed umbilical cord separation, late cord separation, umbilical cord separation over 30 days, retained umbilical cord, delayed separation of the umbilical cord, omphalitis
+* Recurrent skin infections | 84 | recurrent bacterial infections, skin infections, mucosal infections, recurrent infections, bacterial infections, cellulitis, skin abscesses
+* Absent pus | 84 | no pus, lack of pus, no pus formation, absence of pus, nonpurulent infections
+* Poor wound healing | 80 | impaired wound healing, delayed wound healing, slow healing, poor healing, wound healing
+* Neutrophilia | 82 | leukocytosis, high neutrophils, high wbc, elevated neutrophils, high white count, neutrophil count high
+~ Periodontitis | gingivitis, gum disease | Common in older children, but not one of tonight's five.
+~ Giant granules | chediak higashi | Chediak-Higashi syndrome, a different neutrophil disorder.
+
+C: Phenylketonuria
+TOPIC: Multisystem disorders
+FOCUS: untreated, classic findings
+HINT: A toddler adopted from abroad, never screened at birth, is much lighter than his parents, has itchy patches, and his diapers reek like a mouse cage.
+PEARL: Phenylalanine hydroxylase deficiency (or low tetrahydrobiopterin) raises phenylalanine. A lifelong low-phenylalanine diet prevents the disability; pregnant patients need tight control to avoid fetal microcephaly and heart defects.
+DATE: 2027-01-08
+SKY: Lyra
+* Intellectual disability | 88 | mental retardation, developmental delay, cognitive impairment, learning disability, low iq, global developmental delay
+* Seizures | 76 | seizure, convulsions, epilepsy, infantile spasms, fits
+* Microcephaly | 78 | small head, small head circumference, microcephalic, microcephally
+* Fair skin and hair | 84 | hypopigmentation, fair skin, blond hair, light skin, blue eyes, fair hair, pale skin, light hair, fair complexion, blonde hair
+* Eczema | 76 | atopic dermatitis, eczematous rash, dermatitis, skin rash, rash
+* Musty odor | 90 | mousy odor, musty smell, mousy smell, musty body odor, mousey odor, musty urine, odor, smell, musty odour, mousy odour
+~ Behavioral problems | hyperactivity, autism | Common in untreated PKU, but not one of tonight's six.
+~ Newborn screen | heel prick, guthrie test | How PKU is caught today, which is why these findings are now rare.
+
+C: Tobacco withdrawal
+TOPIC: Behavioral health
+FOCUS: nicotine, DSM-5-TR signs
+HINT: Day 2 after quitting a pack a day, a 45-year-old snaps at her kids, raids the fridge, lies awake at night and cannot finish a single email.
+PEARL: Four or more signs within 24 hours of stopping or cutting down, peaking in the first week. Varenicline is the most effective single drug; combining long- and short-acting nicotine replacement also works well.
+DATE: 2027-01-08
+SKY: Little Dipper
+* Irritability | 88 | anger, frustration, irritable, short temper, angry, moodiness
+* Anxiety | 84 | nervousness, anxious, worry, tension, feeling on edge
+* Difficulty concentrating | 80 | poor concentration, trouble concentrating, inattention, cannot focus, brain fog, impaired concentration, poor focus
+* Increased appetite | 84 | hunger, weight gain, overeating, increased hunger, appetite, eating more, hyperphagia
+* Insomnia | 82 | trouble sleeping, sleep disturbance, cannot sleep, difficulty sleeping, poor sleep, sleeplessness
+* Restlessness | 80 | restless, fidgety, fidgeting, psychomotor agitation, jittery, agitation
+* Depressed mood | 78 | depression, low mood, sadness, dysphoria, depressed, sad
+~ Cravings | craving, urge to smoke | Nearly universal, but not one of the seven DSM signs.
+~ Bradycardia | slow heart rate | A physiologic change after quitting, not a DSM sign.
+
+C: Budd-Chiari syndrome
+TOPIC: Gastrointestinal
+FOCUS: hepatic vein thrombosis, the classic triad
+HINT: A 35-year-old with a very high red cell count has an aching right side, a belly that swells over a week, and a firm edge under her ribs.
+PEARL: Hepatic vein outflow obstruction, often from polycythemia vera, another myeloproliferative disorder or oral contraceptives. Doppler ultrasound is first line; the caudate lobe is spared because it drains straight into the IVC.
+DATE: 2027-01-09
+SKY: Libra
+* Abdominal pain | 90 | right upper quadrant pain, ruq pain, belly pain, abd pain, epigastric pain, upper abdominal pain, liver pain
+* Ascites | 90 | abdominal distension, fluid in the abdomen, peritoneal fluid, distended abdomen, fluid wave, shifting dullness, abdominal swelling
+* Hepatomegaly | 88 | enlarged liver, large liver, liver enlargement, hepatomegally, tender hepatomegaly, big liver, caudate lobe hypertrophy
+~ Jaundice | icterus | Can occur, but not part of the classic triad.
+~ Polycythemia vera | jak2 | The most common underlying cause, not a feature.
+
+C: Fanconi syndrome
+TOPIC: Renal & urinary
+FOCUS: proximal tubule reabsorption defect
+HINT: A 4-year-old with cystinosis has bowed legs and is not growing, and his dipstick is positive for sugar although his blood sugar is normal.
+PEARL: Causes include cystinosis and Wilson disease in children, and tenofovir, ifosfamide, expired tetracyclines and multiple myeloma in adults. It produces a type 2 (proximal) renal tubular acidosis.
+DATE: 2027-01-09
+SKY: Sagitta
+* Glucosuria | 86 | glycosuria, glucose in urine, urine glucose, renal glucosuria, sugar in urine
+* Aminoaciduria | 84 | amino acids in urine, generalized aminoaciduria, urine amino acids, aminoacid uria
+* Phosphaturia | 84 | phosphate wasting, hypophosphatemia, phosphate in urine, urine phosphate, hypophosphataemia, rickets, osteomalacia
+* Bicarbonaturia | 82 | bicarbonate wasting, proximal rta, type 2 rta, metabolic acidosis, rta type 2, bicarbonate loss, non anion gap metabolic acidosis, normal anion gap acidosis
+~ Hypokalemia | low potassium | Common from urinary potassium wasting, but not one of tonight's four.
+~ Hyperglycemia | high blood sugar | Blood glucose is normal; glucose is lost because the tubule cannot reabsorb it.
+
+C: Beckwith-Wiedemann
+TOPIC: Multisystem disorders
+FOCUS: syndrome, an 11p15 imprinting disorder
+HINT: A 4.8 kg newborn's tongue sticks out past his lips, bowel bulges into his cord, one leg is longer, and he is jittery on day one.
+PEARL: An imprinting disorder at 11p15 (IGF2 and CDKN1C). Screen for Wilms tumor with abdominal ultrasound every 3 months until about age 7, and for hepatoblastoma with AFP in early childhood.
+DATE: 2027-01-09
+SKY: Cepheus
+* Macroglossia | 90 | large tongue, big tongue, enlarged tongue, protruding tongue, macroglosia, tongue enlargement
+* Macrosomia | 84 | overgrowth, large for gestational age, lga, tall stature, organomegaly, visceromegaly, large birth weight, big baby
+* Hemihyperplasia | 82 | hemihypertrophy, asymmetric growth, one side larger, limb length discrepancy, asymmetry, body asymmetry
+* Omphalocele | 86 | exomphalos, abdominal wall defect, umbilical hernia, omphalocoele, omphalocel
+* Neonatal hypoglycemia | 80 | hypoglycemia, low blood sugar, low glucose, hypoglycaemia, hyperinsulinism
+~ Wilms tumor | nephroblastoma, hepatoblastoma | A major risk that calls for ultrasound screening, but not one of the five features.
+~ Ear creases | ear pits | A supportive finding, but outside tonight's five.
+
+C: Steinert disease
+TOPIC: Musculoskeletal & skin
+FOCUS: a CTG repeat muscular dystrophy
+HINT: A 35-year-old man cannot release his grip after a handshake, has a long thin face, thinning hair in front and cloudy vision.
+PEARL: Myotonic dystrophy type 1 is an autosomal dominant CTG repeat expansion in DMPK with anticipation, worst when passed from the mother. Conduction disease causes sudden death, so screen with ECGs.
+DATE: 2027-01-09
+SKY: Cygnus
+* Myotonia | 86 | grip myotonia, cannot let go, delayed relaxation, difficulty releasing grip, percussion myotonia, myotonic, sustained contraction
+* Muscle wasting | 80 | muscle atrophy, distal weakness, hatchet face, facial weakness, muscle weakness, temporal wasting, weakness
+* Cataracts | 84 | cataract, christmas tree cataracts, cloudy lens, lens opacity, iridescent cataracts
+* Testicular atrophy | 78 | small testes, hypogonadism, testicular failure, infertility, small testicles, gonadal atrophy
+* Frontal balding | 80 | baldness, balding, frontal baldness, hair loss, alopecia, receding hairline
+* Arrhythmia | 82 | heart block, conduction defects, cardiac arrhythmia, arrhythmias, av block, conduction block, sudden cardiac death
+~ Anticipation | ctg repeats | A genetic feature (worse in each generation), not a clinical finding.
+~ Daytime sleepiness | hypersomnia | Common, but outside tonight's six.
+
+C: Autism spectrum disorder
+TOPIC: Behavioral health
+FOCUS: DSM-5-TR criteria
+HINT: A 3-year-old never points to show his mom a plane, flaps his hands when excited, melts down if his route changes and covers his ears at the vacuum.
+PEARL: Diagnosis needs all three social communication deficits plus at least two of the four restricted, repetitive behaviors, starting in early childhood. Screen with the M-CHAT at 18 and 24 months.
+DATE: 2027-01-09
+SKY: Big Dipper
+* Poor social reciprocity | 80 | social emotional reciprocity, lack of social reciprocity, social deficits, poor back and forth conversation, lack of shared interest, no shared enjoyment, social reciprocity
+* Poor nonverbal communication | 78 | nonverbal communication deficits, poor eye contact, lack of eye contact, no eye contact, lack of gestures, no pointing, lack of facial expression, abnormal body language
+* Trouble with relationships | 76 | difficulty with relationships, no friends, lack of friends, no interest in peers, difficulty making friends, poor peer relationships, lack of imaginative play
+* Repetitive movements | 86 | stereotypies, hand flapping, stereotyped movements, echolalia, lining up toys, rocking, repetitive speech, motor stereotypies
+* Insistence on sameness | 82 | need for routine, rigid routines, resistance to change, inflexible routines, rituals, sameness, rigidity
+* Restricted interests | 82 | fixated interests, intense interests, narrow interests, obsessive interests, circumscribed interests, preoccupation
+* Sensory sensitivity | 76 | hyperreactivity to sensory input, hyporeactivity, sensory issues, sensitivity to sound, sensory processing, indifference to pain, sensory aversion
+~ Intellectual disability | developmental delay | Often co-occurs, but it is not a core criterion.
+~ Onset in early childhood | early onset | A timing criterion, not one of the seven symptom criteria.
